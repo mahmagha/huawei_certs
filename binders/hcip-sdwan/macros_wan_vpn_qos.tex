@@ -1,0 +1,214 @@
+% ==============================================================================
+% macros_wan_vpn_qos.tex — Shared hw_tikz Diagrams for Pages 02-07 (WAN/VPN/QoS)
+% ==============================================================================
+
+% ---- P02: Enterprise WAN Interconnection Modes (Private Line vs VPN Matrix) --
+\newcommand{\tikzWanCompare}{%
+  \cachetikz{sdw-wan-compare}{%
+    \begin{tikzpicture}[hw pic]
+      % Left Pane: Hybrid Enterprise WAN Links
+      \hwPane{0.00, 0.00}{6.75, 3.05}{ceeBlue}{Enterprise WAN Interconnection Modes (Private Line vs Internet)}
+
+      \node[hw dev, hw blue, minimum width=1.45cm, minimum height=0.62cm] (hq) at (1.02, 1.66) {HQ / DC\hwSub{Core Apps}};
+      \node[hw box, hw orange, minimum width=2.25cm, minimum height=0.46cm] (pl) at (3.42, 2.28) {\textbf{Transmission Private Line}\hwSub{Bare Fiber / SDH / MSTP / WDM}};
+      \node[hw box, hw violet, minimum width=2.25cm, minimum height=0.46cm] (mp) at (3.42, 1.66) {\textbf{Carrier MPLS VPN}\hwSub{L2VPN / L3VPN (Primary)}};
+      \node[hw box, hw green, minimum width=2.25cm, minimum height=0.46cm] (in) at (3.42, 1.04) {\textbf{Internet + 4G/5G}\hwSub{IPsec / GRE / DSVPN / SSL}};
+      \node[hw dev, hw aqua, minimum width=1.42cm, minimum height=0.62cm] (br) at (5.80, 1.66) {Branches\hwSub{Mobile / Sites}};
+
+      \draw[hw link, wireOrange] (hq.east) -- (pl.west);
+      \draw[hw link, wireOrange] (pl.east) -- (br.west);
+      \draw[hw link, ceeViolet] (hq.east) -- (mp.west);
+      \draw[hw link, ceeViolet] (mp.east) -- (br.west);
+      \draw[hw link, ceeGreen!80!black] (hq.east) -- (in.west);
+      \draw[hw link, ceeGreen!80!black] (in.east) -- (br.west);
+
+      \hwNoteStrip[hw blue]{3.38, 0.34}{6.25cm}{\textbf{Cost vs SLA:} Bare Fiber $>$ SDH/MSTP $>$ MPLS VPN $>$ Internet + VPN.}
+
+      % Right Pane: 3 Enterprise VPN Categories by Usage
+      \hwPane{7.05, 0.00}{13.80, 3.05}{ceeViolet}{Enterprise Internet VPN Classification by Service Usage}
+
+      \node[hw box, hw blue, minimum width=1.95cm, minimum height=1.35cm] (v1) at (8.22, 1.68)
+        {\textbf{1. Access VPN}\hwSub{(VPDN / Dial-Up)}\hwSub{L2TP over IPsec}\hwSub{PPTP / L2F (Old)}};
+      \node[hw box, hw green, minimum width=1.95cm, minimum height=1.35cm] (v2) at (10.42, 1.68)
+        {\textbf{2. Intranet VPN}\hwSub{(Site-to-Site GW)}\hwSub{GRE / IPsec}\hwSub{DSVPN / A2A}};
+      \node[hw box, hw orange, minimum width=1.95cm, minimum height=1.35cm] (v3) at (12.62, 1.68)
+        {\textbf{3. Extranet VPN}\hwSub{(Partners/Mobile)}\hwSub{SSL VPN (TCP 443)}\hwSub{Clientless Web}};
+
+      \hwNoteStrip[hw violet]{10.42, 0.34}{6.25cm}{\textbf{SSL VPN Modes:} Web Proxy $\vert$ File Sharing $\vert$ Port Forward $\vert$ Net Extension.}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P03: SDN 3-Layer Architecture & Huawei SD-WAN Hybrid Overlay ------------
+\newcommand{\tikzSdwanArch}{%
+  \cachetikz{sdw-overview-arch}{%
+    \begin{tikzpicture}[hw pic]
+      % Left Pane: ONF 3-Layer SDN Architecture
+      \hwPane{0.00, 0.00}{6.65, 3.05}{ceeBlue}{ONF 3-Layer SDN Architecture \& Huawei SD-WAN Mapping}
+
+      \node[hw box, hw violet, minimum width=5.95cm, minimum height=0.52cm] (l3) at (3.32, 2.30)
+        {\textbf{Service / Application Layer:} OSS/BSS, Self-Service Portal, VAS Store};
+      \node[hw box, hw blue, minimum width=5.95cm, minimum height=0.56cm] (l2) at (3.32, 1.54)
+        {\textbf{Control Layer (iMaster NCE-WAN + RR):} Centralized Orchestration};
+      \node[hw box, hw green, minimum width=5.95cm, minimum height=0.52cm] (l1) at (3.32, 0.78)
+        {\textbf{Infrastructure Layer:} AR CPE (CPU+NP), vCPE, SD-WAN Gateway (IWG)};
+
+      \draw[hw biarr, ceeViolet] (l3.south) -- node[hw lbl, right=2pt, text=ceeViolet] {Northbound: RESTful API} (l2.north);
+      \draw[hw biarr, ceeGreen!80!black] (l2.south) -- node[hw lbl, right=2pt, text=ceeGreen!80!black] {Southbound: NETCONF / BGP / DTLS / HTTP2} (l1.north);
+
+      \hwNoteStrip[hw blue]{3.32, 0.24}{6.15cm}{Decouples Control \& Forwarding $\to$ intent-driven, zero-touch branch rollout!}
+
+      % Right Pane: Hybrid WAN Underlay vs Multi-VN IP Overlay
+      \hwPane{6.95, 0.00}{13.80, 3.05}{ceeGreen!85!black}{Hybrid WAN Underlay + Flexible Multi-VN IP Overlay}
+
+      \node[hw box, hw violet, minimum width=6.15cm, minimum height=0.46cm] (ov1) at (10.38, 2.32)
+        {\textbf{Overlay VN 1 (Production / Voice)} + \textbf{Overlay VN 2 (OA / Guest)}};
+      \node[hw dev, hw blue, minimum width=1.60cm, minimum height=0.62cm] (c1) at (7.98, 1.24) {Branch CPE\hwSub{Hybrid Links}};
+      \node[hw box, hw orange, minimum width=2.25cm, minimum height=0.92cm] (ul) at (10.38, 1.24)
+        {\textbf{Hybrid Underlay}\hwSub{MPLS Private Line}\hwSub{Internet Broadband}\hwSub{4G / 5G LTE}};
+      \node[hw dev, hw green, minimum width=1.60cm, minimum height=0.62cm] (c2) at (12.78, 1.24) {HQ / Cloud\hwSub{Hub / vCPE}};
+
+      \draw[hw biarr, wireOrange] (c1.east) -- (ul.west);
+      \draw[hw biarr, wireOrange] (ul.east) -- (c2.west);
+      \draw[hw dasharr, ceeViolet, line width=0.85pt] (c1.north) |- (ov1.west);
+      \draw[hw dasharr, ceeViolet, line width=0.85pt] (ov1.east) -| (c2.north);
+
+      \hwNoteStrip[hw green]{10.38, 0.30}{6.35cm}{\textbf{4 Core Values:} Powerful Interconnect $\vert$ Optimal Experience $\vert$ High Perf $\vert$ Easy O\&M.}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P04: GRE Encapsulation Header (Proto 47) & Keepalive/Key Flow (Lab 1) ---
+\newcommand{\tikzGreEncap}{%
+  \cachetikz{sdw-gre-encap}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeViolet}{GRE (Generic Routing Encapsulation — IP Protocol 47) Frame Anatomy \& Keepalive/Key Check (Lab 1)}
+
+      % Top Strip: GRE Encapsulation Packet
+      \node[hw seg, hw muted, minimum width=1.55cm] (g1) at (1.00, 2.26) {L2 Header\hwSub{Eth / PPP}};
+      \node[hw seg, hw blue, minimum width=2.45cm] (g2) at (3.00, 2.26) {Outer Delivery IP (20B)\hwSub{Src/Dst Tun $\vert$ \textbf{Proto 47}}};
+      \node[hw seg, hw violet, minimum width=3.15cm] (g3) at (5.80, 2.26) {GRE Header (4--12 B)\hwSub{\cmd{C} $\vert$ \cmd{K} $\vert$ Proto Type $\vert$ [Cksum] $\vert$ [Key]}};
+      \node[hw seg, hw green, minimum width=2.55cm] (g4) at (8.65, 2.26) {Inner Passenger IP\hwSub{IPv4 / IPv6 / Multicast}};
+      \node[hw seg, hw orange, minimum width=2.55cm] (g5) at (11.20, 2.26) {Payload Data\hwSub{TCP/UDP/OSPF/RIP}};
+      \node[hw lbl, text=withdrawnred, anchor=west] at (12.55, 2.26) {+24B};
+
+      % Bottom: Lab 1 Spoke <-> Hub GRE Tunnel
+      \node[hw dev, hw orange, minimum width=2.35cm, minimum height=0.58cm] (sp) at (2.10, 1.15)
+        {Spoke (AR)\hwSub{GE0/0/0: 20.1.1.1}\hwSub{Tun0/0/1: 40.1.1.1/24}};
+      \node[hw dev, hw blue, minimum width=2.35cm, minimum height=0.58cm] (hb) at (11.70, 1.15)
+        {Hub (AR)\hwSub{GE0/0/0: 20.1.1.2}\hwSub{Tun0/0/1: 40.1.1.2/24}};
+
+      \draw[hw biarr, ceeViolet, line width=0.95pt] (sp.east) --
+        node[hw lbl, above=1.5pt, text=ceeViolet] {GRE Tunnel (\cmd{gre key 123} + \cmd{gre checksum})}
+        node[hw lbl, below=1.5pt, text=ceeGreen!80!black] {Keepalive: Period 5\,s $\times$ Retry 3 (Detects Peer Unreachable!)} (hb.west);
+
+      \hwNoteStrip[hw violet]{6.90, 0.28}{13.20cm}{\textbf{GRE Caveat:} Carries multicast/OSPF/IPv6 transparently, but provides \textbf{NO encryption} (Key is only a numeric ID check — pair with IPsec!).}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P05: IPsec IKEv1/v2 Two-Phase SA Setup & ESP Encapsulation (Lab 2.1) ----
+\newcommand{\tikzIpsecMode}{%
+  \cachetikz{sdw-ipsec-mode}{%
+    \begin{tikzpicture}[hw pic]
+      % Left Pane: IKE Two-Phase Negotiation
+      \hwPane{0.00, 0.00}{6.70, 3.05}{ceeBlue}{IPsec IKE Two-Phase SA Establishment (UDP 500 / 4500)}
+
+      \hwActor[hw blue]{ra}{1.25}{2.30}{0.72}{RouterA\hwSub{202.38.163.1}}
+      \hwActor[hw green]{rb}{5.45}{2.30}{0.72}{RouterB\hwSub{202.38.163.2}}
+
+      \draw[hw biarr, ceeBlue, line width=0.80pt] (1.25, 1.76) --
+        node[hw lbl, above=1pt, text=ceeBlue] {Phase 1: IKE SA (Main 6 / Aggr 3)} (5.45, 1.76);
+      \draw[hw biarr, ceeViolet, line width=0.80pt] (1.25, 1.32) --
+        node[hw lbl, above=1pt, text=ceeViolet] {Phase 2: IPsec SA (Quick Mode: 3)} (5.45, 1.32);
+      \draw[hw biarr, ceeGreen!80!black, line width=0.90pt] (1.25, 0.88) --
+        node[hw lbl, above=1pt, text=ceeGreen!80!black] {Encrypted ESP Data (2 Unidir SAs)} (5.45, 0.88);
+
+      \hwNoteStrip[hw blue]{3.35, 0.32}{6.20cm}{\textbf{IKEv2:} Cuts total setup to \textbf{4 msgs} (2 exchanges); built-in NAT-T \& DPD!}
+
+      % Right Pane: ESP Tunnel vs Transport Mode
+      \hwPane{7.00, 0.00}{13.80, 3.05}{ceeGreen!85!black}{IPsec ESP Encapsulation: Tunnel Mode vs Transport Mode}
+
+      \node[hw lbl, text=ceeBlue, anchor=west] at (7.12, 2.20) {Tunnel (GW):};
+      \node[hw seg, hw blue, minimum width=1.18cm] (tn1) at (9.15, 2.20) {New IP};
+      \node[hw seg, hw violet, minimum width=0.95cm] (tn2) at (10.22, 2.20) {ESP};
+      \node[hw seg, hw green, minimum width=1.80cm] (tn3) at (11.60, 2.20) {Orig IP + Data};
+      \node[hw seg, hw orange, minimum width=1.08cm] (tn4) at (13.05, 2.20) {Trl+Auth};
+
+      \node[hw lbl, text=wireOrange, anchor=west] at (7.12, 1.24) {Transport:};
+      \node[hw seg, hw muted, minimum width=1.18cm] (tr1) at (9.15, 1.24) {Orig IP};
+      \node[hw seg, hw violet, minimum width=0.95cm] (tr2) at (10.22, 1.24) {ESP};
+      \node[hw seg, hw green, minimum width=1.80cm] (tr3) at (11.60, 1.24) {TCP/GRE+Data};
+      \node[hw seg, hw orange, minimum width=1.08cm] (tr4) at (13.05, 1.24) {Trl+Auth};
+
+      \hwNoteStrip[hw green]{10.40, 0.36}{6.28cm}{\textbf{ESP} = Encryption + Auth; \textbf{AH (51)} = Auth ONLY (breaks behind NAT!).}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P06: GRE over IPsec Encapsulation & Profile Binding (Lab 2.2) -----------
+\newcommand{\tikzGreOverIpsec}{%
+  \cachetikz{sdw-gre-over-ipsec}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeViolet}{GRE over IPsec: Multicast / Routing Inside GRE $\to$ Encrypted by IPsec Profile (Lab 2.2)}
+
+      % Top: Encapsulation Pipeline
+      \node[hw box, hw orange, minimum width=2.25cm, minimum height=0.82cm] (p1) at (1.42, 1.88)
+        {\textbf{1. Original Packet}\hwSub{IPv4 / IPv6 / OSPF}\hwSub{Multicast / Unicast}};
+      \node[hw box, hw blue, minimum width=2.75cm, minimum height=0.82cm] (p2) at (4.65, 1.88)
+        {\textbf{2. GRE Encap (Tun0/0/1)}\hwSub{Adds GRE IP + GRE Hdr}\hwSub{Now a Unicast IP Pkt!}};
+      \node[hw box, hw green, minimum width=3.15cm, minimum height=0.82cm] (p3) at (8.35, 1.88)
+        {\textbf{3. IPsec Profile (\cmd{test1})}\hwSub{Encrypts Entire GRE Pkt}\hwSub{Tunnel or Transport Mode}};
+      \node[hw box, hw dark, minimum width=2.55cm, minimum height=0.82cm] (p4) at (12.05, 1.88)
+        {\textbf{4. Internet Transit}\hwSub{Encrypted ESP (50)}\hwSub{Zero Plaintext Leak!}};
+
+      \draw[hw arr, wireOrange] (p1.east) -- (p2.west);
+      \draw[hw arr, ceeBlue] (p2.east) -- (p3.west);
+      \draw[hw arr, ceeGreen!80!black] (p3.east) -- (p4.west);
+
+      % Bottom Strip: Final Wire Frame
+      \node[hw seg, hw blue, minimum width=1.80cm] (w1) at (1.55, 0.92) {Outer IPsec IP};
+      \node[hw seg, hw violet, minimum width=1.40cm] (w2) at (3.15, 0.92) {ESP Hdr};
+      \node[hw seg, hw aqua, minimum width=1.95cm] (w3) at (4.82, 0.92) {GRE Delivery IP};
+      \node[hw seg, hw green, minimum width=1.45cm] (w4) at (6.52, 0.92) {GRE Hdr};
+      \node[hw seg, hw orange, minimum width=2.70cm] (w5) at (8.60, 0.92) {Orig IP + Multicast Data};
+      \node[hw seg, hw violet, minimum width=2.35cm] (w6) at (11.12, 0.92) {ESP Trl + Auth};
+
+      \hwNoteStrip[hw violet]{6.90, 0.28}{13.20cm}{\textbf{Lab 2.2 Rule:} Apply \cmd{ipsec profile} on the \textbf{Tunnel interface} (NOT physical IF); eliminates complex mirror ACLs \& supports OSPF!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P07: MQC Traffic Classification, CAR Policing vs GTS Shaping (Lab 3.1-3)
+\newcommand{\tikzQosPolShape}{%
+  \cachetikz{sdw-qos-car-gts}{%
+    \begin{tikzpicture}[hw pic]
+      % Left Pane: MQC 3-Stage Architecture (Lab 3.1 / 3.3)
+      \hwPane{0.00, 0.00}{6.65, 3.05}{wireOrange}{MQC Modular QoS: Classifier $\to$ Behavior $\to$ Policy}
+
+      \node[hw box, hw blue, minimum width=1.82cm, minimum height=1.28cm] (c) at (1.16, 1.72)
+        {\textbf{1. Classifier}\hwSub{\cmd{if-match 8021p}}\hwSub{\cmd{if-match vlan-id}}\hwSub{\cmd{if-match dscp}}};
+      \node[hw box, hw violet, minimum width=1.88cm, minimum height=1.28cm] (b) at (3.32, 1.72)
+        {\textbf{2. Behavior}\hwSub{\cmd{remark dscp}}\hwSub{\cmd{car cir 4000}}\hwSub{\cmd{queue af/llq}}};
+      \node[hw box, hw green, minimum width=1.82cm, minimum height=1.28cm] (p) at (5.48, 1.72)
+        {\textbf{3. Policy}\hwSub{Bind C $\to$ B}\hwSub{Apply IF}\hwSub{In / Out}};
+
+      \draw[hw arr, ceeBlue] (c.east) -- (b.west);
+      \draw[hw arr, ceeViolet] (b.east) -- (p.west);
+
+      \hwNoteStrip[hw orange]{3.32, 0.36}{6.15cm}{Operator: \cmd{and} (all rules match) vs \cmd{or} (any rule matches — def).}
+
+      % Right Pane: Traffic Policing (CAR) vs Traffic Shaping (GTS)
+      \hwPane{6.95, 0.00}{13.80, 3.05}{ceeBlue}{Token Bucket Rate Control: CAR (Policing) vs GTS (Shaping)}
+
+      \node[hw box, hw red, minimum width=2.95cm, minimum height=1.26cm] (car) at (8.62, 1.72)
+        {\textbf{Traffic Policing (CAR)}\hwSub{Inbound \& Outbound}\hwSub{Exceed $\to$ \textbf{Drop / Re-mark}}\hwSub{Zero extra delay (Bursty!)}};
+      \node[hw box, hw green, minimum width=2.95cm, minimum height=1.26cm] (gts) at (12.12, 1.72)
+        {\textbf{Traffic Shaping (GTS)}\hwSub{\textbf{Outbound ONLY}}\hwSub{Exceed $\to$ \textbf{Buffer in Queue}}\hwSub{Smooth rate (Adds delay)}};
+
+      \draw[hw biarr, headerbg] (car.east) -- node[hw lbl, above=1pt, text=headerbg] {vs} (gts.west);
+
+      \hwNoteStrip[hw blue]{10.38, 0.36}{6.35cm}{\textbf{Token Bucket:} CIR (Committed Rate), CBS (Burst Size), PIR/PBS $\to$ Green/Yellow/Red!}
+    \end{tikzpicture}%
+  }%
+}

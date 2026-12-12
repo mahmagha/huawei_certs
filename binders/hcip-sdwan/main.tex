@@ -1,0 +1,44 @@
+% ==============================================================================
+% main.tex — Huawei HCIP-Datacom-SD-WAN V1.0 (H12-851) Field & Exam Binder
+% 20 Pages (10 Duplex A4 Landscape Sheets) | Shared common/ Monorepo Engine
+% ==============================================================================
+
+\makeatletter
+\@ifundefined{ifdrafttabs}{\newif\ifdrafttabs\drafttabsfalse}{}
+\@ifundefined{ifextcache}{\newif\ifextcache\extcachetrue}{}
+\@ifundefined{ifduplexprint}{\newif\ifduplexprint\duplexprintfalse}{}
+\makeatother
+
+\ifduplexprint
+  \PassOptionsToClass{twoside}{article}
+\fi
+
+\documentclass[10pt,a4paper,landscape]{article}
+
+\input{track_config}
+\usepackage{hw_binder}
+\usepackage{hw_tikz}
+
+\input{macros_wan_vpn_qos}
+\input{macros_ha_sdwcore}
+\input{macros_sdwexp_ops}
+
+\begin{document}
+
+\input{sec_index}         % Pg 01 [Idx] Clickable 20-sheet directory, 5-Lab stack & defaults
+\clearpage
+\input{sec_wan_sdwan}     % Pg 02-03 [WANScen, SDWAN1] WAN Scenarios & Huawei SD-WAN Overview
+\clearpage
+\input{sec_gre_ipsec}     % Pg 04-06 [GRE, IPsec1-2] GRE, IPsec & GRE over IPsec (Labs 1-2)
+\clearpage
+\input{sec_qos_hqos}      % Pg 07-08 [QoS1-2] MQC, Policing, Shaping, WRED & HQoS (Lab 3)
+\clearpage
+\input{sec_ha_spr}        % Pg 09-10 [HA1-2] VRRP, BFD, NQA, IF Backup & SPR (Lab 4)
+\clearpage
+\input{sec_sdwan_core}    % Pg 11-13 [SDWArch, SDWDep, SDWNet] NCE-WAN, ZTP & Overlay (Lab 5)
+\clearpage
+\input{sec_sdwan_exp}     % Pg 14-16 [SDWApp, SDWOpt, SDWCloud] App-ID, Steering, A-FEC & Cloud
+\clearpage
+\input{sec_sdwan_ops}     % Pg 17-20 [SDWSec, SDWOM, SDWPlan, SDWPrac] Sec, O&M, Plan & Practice
+
+\end{document}

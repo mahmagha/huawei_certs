@@ -1,0 +1,70 @@
+% ==============================================================================
+% sec_qos_hqos.tex — Pages 7-8 [QoS1-2]: MQC, Policing, Shaping, WRED & HQoS
+% ==============================================================================
+
+% ==============================================================================
+% PAGE 7 [QoS1]: MQC Classification, Re-Marking, Policing (CAR) & Shaping (GTS)
+% ==============================================================================
+\pageheader[07 QoS MQC/CAR/GTS]{QoS Technology I: MQC Classification, Re-Marking, Policing (CAR) \& Shaping (GTS)}{MQC 3-Element Framework, 802.1p-to-DSCP Mapping, Token Bucket CIR/CBS/PIR, Interface/Queue GTS \& CAR CLI (Labs 3.1--3.3)}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[wireOrange]{MQC 3-Stage Architecture \& Token Bucket Policing vs Shaping}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzQosPolShape}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{Traffic Policing (CAR) vs Traffic Shaping (GTS) Matrix (Labs 3.2--3.3)}
+  {%
+    \hwTabStyle{7.1}{9.1}{1.34}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.10cm} M{3.35cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Criterion} & \hdrtext{Traffic Policing (CAR)} & \hdrtext{Traffic Shaping (GTS)} \\
+      \textbf{Direction} & Inbound \& Outbound (PFE) & \textbf{Outbound ONLY} (TM buffer!) \\ \tabhline
+      \textbf{Exceed Action} & Immediately \textbf{drops} (default) or lowers priority & \textbf{Buffers} excess packets in queue \& transmits evenly! \\ \tabhline
+      \textbf{Latency / Loss} & Zero queuing delay; causes TCP retransmits & Adds queuing delay; minimizes packet loss (drops only if queue full!) \\ \tabhline
+      \textbf{CLI Modes} & Flow-based (\cmd{[behavior] car cir}) OR IF-based (\cmd{qos car inbound cir}) & Interface-based (\cmd{qos gts cir}) OR Queue-based (\cmd{queue 6 gts cir}) \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeGreen]{MQC Re-Marking \& Flow/IF Policing CLI (Labs 3.1 \& 3.3)}
+  {%
+    \hwTabStyle{7.0}{8.9}{1.32}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{1.95cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Lab Task} & \hdrtext{Exact Huawei AR6120 VRP Commands} \\
+      \textbf{1. Classify \& Remark (3.1)} & \cmd{traffic classifier c1} $\to$ \cmd{if-match 8021p 2}\newline
+        \cmd{traffic behavior b1} $\to$ \cmd{remark dscp 15}\newline
+        \cmd{traffic policy p1} $\to$ \cmd{classifier c1 behavior b1}\newline
+        \cmd{[GE0/0/1] traffic-policy p1 inbound} \\ \tabhline
+      \textbf{2. Flow CAR (3.3)} & \cmd{traffic classifier c2} $\to$ \cmd{if-match vlan-id 20}\newline
+        \cmd{traffic behavior b2} $\to$ \cmd{car cir 4000} $\vert$ \cmd{statistic enable}\newline
+        \cmd{[GE0/0/1] traffic-policy p1 inbound} \\ \tabhline
+      \textbf{3. IF CAR (3.3)} & \cmd{[GE0/0/1] qos car inbound cir 10000} (caps total user ingress!) \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{7pt}
+  \sectitle[ceeViolet]{Interface \& Queue Traffic Shaping CLI (Lab 3.2)}
+  {%
+    \hwTabStyle{7.0}{8.9}{1.32}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{1.95cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Step} & \hdrtext{Exact Huawei AR6120 VRP Commands} \\
+      \textbf{1. Trust 802.1p} & \cmd{[GE0/0/1] trust 8021p} (maps L2 802.1p $\to$ internal queues!) \\ \tabhline
+      \textbf{2. Queue GTS} & \cmd{qos queue-profile qp1} $\to$ \cmd{schedule pq 6 to 7 wfq 0 to 5}\newline
+        \cmd{queue 6 gts cir 256 cbs 6400} (Voice) $\vert$ \cmd{queue 5 gts cir 4000 cbs 100000} \\ \tabhline
+      \textbf{3. Apply Egress} & \cmd{[GE0/0/2] qos gts cir 8000} $\vert$ \cmd{qos queue-profile qp1} \\ \tabhline
+      \textbf{4. Verify} & \cmd{display qos queue-profile qp1} $\vert$ \cmd{display traffic policy statistics interface GE0/0/1 inbound} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
+
+\clearpage
+
+\pageheader[08 WRED \& HQoS]{QoS Technology II: Congestion Management, WRED \& 3-Level HQoS (Lab 3.4--3.5)}{Phase 2 Pending}
+\notebox[hybridbg]{ceeBlue}{Phase 2 Placeholder — Page 08: \normalfont Content and \cmd{hw\_tikz} vector diagrams will be populated in Phase 2.}

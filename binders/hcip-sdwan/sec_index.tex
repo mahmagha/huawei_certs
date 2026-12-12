@@ -1,0 +1,83 @@
+% ==============================================================================
+% sec_index.tex — Page 1 [Idx]: Clickable 20-Sheet Directory & H12-851 Defaults
+% ==============================================================================
+
+\pageheader[01 Index \& Directory]{Huawei HCIP-Datacom-SD-WAN V1.0 (H12-851) Field \& Exam Reference Binder}{Clickable 20-Sheet Directory, 5-Lab Hardware Stack (AR6120 / S5731), SD-WAN Defaults \& Monorepo Controls}
+
+\noindent
+\begin{minipage}[t]{0.565\textwidth}
+  \sectitle[ceeBlue]{Clickable 20-Sheet Directory (Tap Any Row to Jump)}
+  {%
+    \hwTabStyle{6.8}{8.5}{1.44}{3.0pt}
+    \begin{tabularx}{\linewidth}{M{3.25cm} L K{1.34cm} M{2.35cm}}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Sheet / Jump} & \hdrtext{Core H12-851 Topics, Protocols \& AR6120 VRP CLI} & \hdrtext{Domain} & \hdrtext{Source File} \\
+      \dirlink{1}{Master Index} & Clickable 20-sheet directory, 5-lab map, SD-WAN defaults \& Make & \dombadge{headerbg}{INDEX} & \cmd{sec\_index} \\ \grprule
+      \dirlink{2}{WAN Scenarios} & Bare Fiber/SDH/MSTP/MPLS vs Access (L2TP), Intranet \& SSL VPN & \dombadge{ceeBlue}{WAN} & \cmd{sec\_wan\_sdwan} \\ \dirhline
+      \dirlink{3}{SD-WAN Overview} & SDN 3 layers, Core Values, CPU+NP, Enterprise/MSP/Carrier models & \dombadge{ceeBlue}{SD-WAN} & \cmd{sec\_wan\_sdwan} \\ \grprule
+      \dirlink{4}{GRE Technology} & Proto 47 encap, Keepalive (5s/3), GRE Key \& Checksum (Lab 1) & \dombadge{ceeViolet}{GRE} & \cmd{sec\_gre\_ipsec} \\ \dirhline
+      \dirlink{5}{IPsec VPN Core} & AH vs ESP, Transport/Tunnel, IKEv1/v2, NAT-T 4500 (Lab 2.1) & \dombadge{ceeViolet}{IPSEC} & \cmd{sec\_gre\_ipsec} \\ \dirhline
+      \dirlink{6}{GRE over IPsec} & \cmd{ipsec profile} on Tunnel IF, ACL vs Tunnel, DSVPN (Lab 2.2) & \dombadge{ceeViolet}{IPSEC} & \cmd{sec\_gre\_ipsec} \\ \grprule
+      \dirlink{7}{QoS MQC/CAR/GTS} & 802.1p$\to$DSCP remark, GTS shaping, CAR policing (Lab 3.1--3.3) & \dombadge{wireOrange}{QoS} & \cmd{sec\_qos\_hqos} \\ \dirhline
+      \dirlink{8}{WRED \& HQoS} & WRED DSCP drop profiles, PQ/WFQ, 3-level nested HQoS (Lab 3.4--5) & \dombadge{wireOrange}{HQoS} & \cmd{sec\_qos\_hqos} \\ \grprule
+      \dirlink{9}{HA I: VRRP} & Priority, Uplink Track, Preempt Delay, Dual-Group LB (Lab 4.1) & \dombadge{ceeGreen}{HA} & \cmd{sec\_ha\_spr} \\ \dirhline
+      \dirlink{10}{HA II: BFD/NQA/SPR} & BFD, NQA, IF Backup, Floating Routes \& Smart Policy Routing (4.2--5) & \dombadge{ceeGreen}{HA/SPR} & \cmd{sec\_ha\_spr} \\ \grprule
+      \dirlink{11}{SD-WAN Arch} & NCE-WAN, RR/vRR, CPE/vCPE, IWG, PoP \& Control/Data Planes & \dombadge{fiberAqua}{ARCH} & \cmd{sec\_sdwan\_core} \\ \dirhline
+      \dirlink{12}{ZTP \& Tenancy} & Email/USB/DHCP/ESN ZTP, MSP/Tenant planning, Cluster (Lab 5.1--3) & \dombadge{fiberAqua}{ZTP} & \cmd{sec\_sdwan\_core} \\ \dirhline
+      \dirlink{13}{Overlay Net} & Hub-Spoke, Full/Partial Mesh, Multi-PoP, Dual-CPE Interlink (Lab 5.4) & \dombadge{fiberAqua}{NET} & \cmd{sec\_sdwan\_core} \\ \grprule
+      \dirlink{14}{App-ID \& Steer} & SA 6000+/FPI/Custom, SLA/BW (80\%--50\%) steering (Lab 5.5) & \dombadge{wireBrown}{EXP} & \cmd{sec\_sdwan\_exp} \\ \dirhline
+      \dirlink{15}{WAN Opt \& A-FEC} & Adaptive FEC (20\% loss recovery), Packet Duplication, SD-WAN HQoS & \dombadge{wireBrown}{OPT} & \cmd{sec\_sdwan\_exp} \\ \dirhline
+      \dirlink{16}{Cloud Interconn} & Public Cloud IaaS vCPE/VPC \& SaaS Local Breakout / Acceleration & \dombadge{wireBrown}{CLOUD} & \cmd{sec\_sdwan\_exp} \\ \grprule
+      \dirlink{17}{SD-WAN Security} & Control DTLS/NETCONF, Data IPsec, Branch FW/IPS/URL/AV, VAS Chain & \dombadge{withdrawnred}{SEC} & \cmd{sec\_sdwan\_ops} \\ \dirhline
+      \dirlink{18}{Intelligent O\&M} & NCE-WAN 45+ views, Site/Link/App dashboards, Fault tools (Lab 5.6) & \dombadge{withdrawnred}{O\&M} & \cmd{sec\_sdwan\_ops} \\ \dirhline
+      \dirlink{19}{SD-WAN Planning} & Site sizing, CPE/RR/IWG placement, Underlay/Overlay/HA planning & \dombadge{headerbg}{PLAN} & \cmd{sec\_sdwan\_ops} \\ \dirhline
+      \dirlink{20}{Practice \& Traps} & End-to-End Multi-Branch SD-WAN Practice \& Top H12-851 Exam Traps & \dombadge{headerbg}{EXAM} & \cmd{sec\_sdwan\_ops} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.420\textwidth}
+  \sectitle[ceeGreen]{H12-851 V1.0 5-Lab Curriculum \& Hardware Stack}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.38}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.80cm} K{1.35cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Lab Module} & \hdrtext{Focus} & \hdrtext{Key Experimental Tasks} \\
+      \textbf{Lab 1: GRE} & CLI & Basic GRE, Keepalive, Key \& Checksum \\ \tabhline
+      \textbf{Lab 2: IPsec} & CLI & IKEv1 Main Mode, ACL Policy, GRE/IPsec \\ \tabhline
+      \textbf{Lab 3: QoS/HQoS} & CLI & MQC Remark, GTS, CAR, WRED, Nested HQoS \\ \tabhline
+      \textbf{Lab 4: HA \& SPR} & CLI & VRRP, BFD, NQA, IF Backup, Floating, SPR \\ \tabhline
+      \textbf{Lab 5: NCE-WAN} & GUI & Tenancy, Design, ZTP, Site, Policy \& O\&M \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{headerbg}{V1.0 Lab Stack: \normalfont \textbf{NetEngine AR6120 (V300R019C10+)} + \textbf{CloudEngine S5731-H48T4XC (V200R019C00+)} + \textbf{iMaster NCE-WAN}.}
+
+  \vspace{6pt}
+  \sectitle[wireOrange]{SD-WAN High-Frequency Numbers \& Defaults}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.38}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{3.10cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Protocol / Feature} & \hdrtext{Default Value / Key Benchmark} \\
+      \textbf{GRE Keepalive} & Period = \textbf{5\,s}, Retry = \textbf{3} (IP Proto \textbf{47}; Key = digits only!) \\ \tabhline
+      \textbf{IPsec / IKE Ports} & IKE = \textbf{UDP 500}; NAT-T = \textbf{UDP 4500}; ESP = \textbf{50}; AH = \textbf{51} \\ \tabhline
+      \textbf{App Identification} & \textbf{6,000+} apps (SA + FPI + Custom 5-tuple/URL/DSCP) \\ \tabhline
+      \textbf{BW Steering Gate} & Switchover at \textbf{$>80\%$} primary BW $\vert$ Switchback at \textbf{$<50\%$}! \\ \tabhline
+      \textbf{Huawei A-FEC} & Recovers up to \textbf{20\% video packet loss} (no frame freezing!) \\ \tabhline
+      \textbf{5G CPE Uplink} & Up to \textbf{230\,Mbps UL / 2\,Gbps DL}; NSA/SA dual-mode \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{6pt}
+  \sectitle[headerbg]{Shared Monorepo Build Controls (\cmd{common/binder.mk})}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.35}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.65cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Command} & \hdrtext{Action} \\
+      \cmd{make verify} & Lint (\cmd{validate\_tex.py}) + build duplex \& simplex + audit log/pages \\ \tabhline
+      \cmd{make} / \cmd{make duplex} & Fast cached simplex (\cmd{main.pdf}) or mirrored duplex (\cmd{main\_duplex.pdf}) \\ \tabhline
+      \cmd{make png-audit} & Render 150\,DPI PNGs into \cmd{audit\_png/} for visual inspection \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}

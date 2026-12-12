@@ -1,0 +1,115 @@
+% ==============================================================================
+% sec_wan_sdwan.tex — Pages 2-3 [WANScen, SDWAN1]: WAN Scenarios & SD-WAN Intro
+% ==============================================================================
+
+% ==============================================================================
+% PAGE 2 [WANScen]: Enterprise WAN Interconnection Scenarios & Technologies
+% ==============================================================================
+\pageheader[02 WAN Scenarios]{Enterprise WAN Interconnection: Private Lines vs VPNs \& Typical Scenarios}{Carrier Private Lines (Bare Fiber/SDH/MSTP/WDM/MPLS), Access/Intranet/Extranet VPN Taxonomy \& Cost-Reliability Trade-Offs}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeBlue]{Enterprise WAN Link Options \& Internet VPN Categories}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzWanCompare}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeGreen]{Carrier Private Line Technologies Comparison}
+  {%
+    \hwTabStyle{7.1}{9.1}{1.34}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.35cm} M{2.20cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Private Line Type} & \hdrtext{Pipe / Distance} & \hdrtext{Cost, Performance \& Typical Use Case} \\
+      \textbf{Bare Optical Fiber} & Dedicated dark fiber ($\le 300$\,km/hop) & Highest cost (charged by distance); capacity set by enterprise optics; ideal for intra-city HQ--Branch campus links! \\ \tabhline
+      \textbf{SDH / MSTP / WDM} & Hard TDM / Optical pipes (up to 8\,Tbps) & High reliability \& deterministic SLA (exclusive tenant BW); cheaper than bare fiber; standard for financial branches! \\ \tabhline
+      \textbf{MPLS VPN Line} & Shared IP/MPLS (no hard pipe) & Cheapest private line; balances cost \& QoS; Inter-AS uses Option A (small), Option B (mid/large), Option C (ultra-large). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[wireOrange]{Private Line vs Internet VPN Trade-Off Matrix}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.05cm} M{2.75cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Dimension} & \hdrtext{Private Line} & \hdrtext{Internet + VPN} \\
+      \textbf{Security} & High (relies on ISP) & \textbf{Very High} (user-controlled encryption!) \\ \tabhline
+      \textbf{Reliability} & \textbf{High} (ISP SLA) & Medium (depends on public Internet) \\ \tabhline
+      \textbf{OPEX / BW} & High monthly fee, low BW & \textbf{Low OPEX, high cheap BW} \\ \tabhline
+      \textbf{Mobile Users} & Not supported & \textbf{Supported} (L2TP / SSL VPN anywhere!) \\ \tabhline
+      \textbf{Scalability} & Slow (ISP provisioning) & \textbf{Fast} (any IP-reachable link!) \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{7pt}
+  \sectitle[ceeViolet]{Traditional WAN Pain Points Driving SD-WAN Adoption}
+  {%
+    \hwTabStyle{7.1}{9.1}{1.35}{2.6pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Cloud-Era Challenge} & \hdrtext{Operational Bottleneck on Legacy WANs} \\
+      \textbf{Cost vs Quality} & Cloud traffic soars; cross-region private lines are costly while Internet links lack SLA; backup links sit idle! \\ \tabhline
+      \textbf{No App Visibility} & SNMP sees only interface usage—cannot detect 600+ enterprise/SaaS apps or prevent video freeze during peak bursts ($3$--$5\times$ avg)! \\ \tabhline
+      \textbf{Slow Rollout \& O\&M} & Provisioning a new branch takes \textbf{weeks} (site survey + onsite CLI); SaaS hairpins through HQ adding high delay! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 3 [SDWAN1]: SDN Foundations & Huawei SD-WAN Solution Overview
+% ==============================================================================
+\pageheader[03 SD-WAN Overview]{SDN Foundations \& Huawei SD-WAN Solution Overview}{ONF 3-Layer SDN Model, SD-WAN Core Characteristics (Hybrid/ZTP/CPU+NP/A-FEC), 4 Core Values \& 3 Deployment Scenarios}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeBlue]{ONF 3-Layer SDN Model \& Hybrid WAN Multi-VN IP Overlay}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzSdwanArch}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeGreen]{Three SD-WAN Deployment Scenarios (Exam Classification)}
+  {%
+    \hwTabStyle{7.1}{9.1}{1.34}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.35cm} M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Scenario} & \hdrtext{Who Operates NCE} & \hdrtext{Key Architecture \& Target Customers} \\
+      \textbf{Enterprise-Built} & Enterprise HQ IT & Self-deployed iMaster NCE-WAN + RR + CPE + IWG (interworks with legacy sites); ideal for banks, retail chains, gas stations! \\ \tabhline
+      \textbf{MSP-Built} & Managed Service Provider & Multi-tenant NCE-WAN + \textbf{MSP Multi-PoP Backbone}; enterprises lease nearest-PoP access with strict tenant isolation! \\ \tabhline
+      \textbf{Carrier-Built} & Telecom Carrier & Carrier DC hosts NCE-WAN + RRs + \textbf{SD-WAN Gateways} bridging SD-WAN overlays to legacy carrier MPLS backbones! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[wireOrange]{Huawei SD-WAN Solution Key Technical Highlights}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.35cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Highlight} & \hdrtext{Huawei Technical Implementation} \\
+      \textbf{CPU + NP Hardware} & Traditional routers drop $\sim 80\%$ throughput when L3--L7 SD-WAN turns on! Huawei AR CPEs combine \textbf{multi-core CPU + NP chips} (hardware IPsec, HQoS, App-ID) for zero congestion! \\ \tabhline
+      \textbf{5G + Hybrid Links} & Full CPE portfolio supports 5G (230\,Mbps UL / 2\,Gbps DL, NSA/SA) + MPLS + Internet + xDSL! \\ \tabhline
+      \textbf{Full ZTP Automation} & Email-based, USB-based, and DHCP-based plug-and-play + automated IaaS vCPE \& VAS service-chain orchestration! \\ \tabhline
+      \textbf{App Experience \& A-FEC} & 3 App-ID engines (6,000+ apps) + SLA/BW steering ($>80\%$ switchover, $<50\%$ switchback) + \textbf{Adaptive FEC (20\% packet loss, zero video freeze!)} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{7pt}
+  \sectitle[ceeViolet]{4-Level End-to-End High Availability in Huawei SD-WAN}
+  {%
+    \hwTabStyle{7.1}{9.1}{1.35}{2.6pt}
+    \begin{tabularx}{\linewidth}{M{2.15cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{HA Level} & \hdrtext{Redundancy Mechanism} \\
+      \textbf{CPE \& Link HA} & Dual-CPE at site (VRRP / Interlink / Route switchover) + Multi-link underlay (MPLS + Internet + 5G)! \\ \tabhline
+      \textbf{Hub \& Controller} & Dual-CPE single Hub / Dual-Hub site failover + Active/Standby NCE-WAN cluster with remote DR! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
