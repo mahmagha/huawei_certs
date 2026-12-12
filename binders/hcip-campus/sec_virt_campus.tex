@@ -79,7 +79,7 @@
     \begin{tabularx}{\linewidth}{M{2.45cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Onboarding Method} & \hdrtext{Mechanism \& Exact Configuration Details} \\
-      \textbf{1. DHCP Option 148} & Most common in enterprise campuses: DHCP server delivers ASCII string \cmd{agilemode=tradition-fit;agilemanage-mode=ip;agilemanage-domain=172.21.4.253;agilemanage-port=10020;} to enable NETCONF \& point switch to NCE! \\ \tabhline
+      \textbf{1. DHCP Option 148} & Most common in enterprise campuses: DHCP server delivers ASCII string \cmd{agilemode=tradition-fit; agilemanage-mode=ip; agilemanage-domain=172.21.4.253; agilemanage-port=10020;} to enable NETCONF \& point switch to NCE! \\ \tabhline
       \textbf{2. Registration Query Center (RQC)} & For cloud/Internet-connected devices: device queries Huawei RQC URL via DNS $\to$ RQC maps device \textbf{ESN} to tenant's NCE-Campus IP/port! \\ \tabhline
       \textbf{3. Manual CLI / Web} & Pre-configure management IP, default route, and \cmd{netconf} $\to$ \cmd{source ip} + \cmd{callhome} controller IP/port 10020 (used in Lab 4 pre-config!). \\ \tabbottomrule
     \end{tabularx}\par
