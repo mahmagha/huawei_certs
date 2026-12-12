@@ -154,7 +154,7 @@
 \end{minipage}%
 \hfill
 \begin{minipage}[t]{0.435\textwidth}
-  \sectitle[wireOrange]{End-to-End Packet & Route Flow Checklist}
+  \sectitle[wireOrange]{End-to-End Packet \& Route Flow Checklist}
   {%
     \hwTabStyle{7.3}{9.4}{1.38}{2.8pt}
     \begin{tabularx}{\linewidth}{M{2.10cm} L}
@@ -224,7 +224,7 @@
       \textbf{MPLS Superbackbone} & Treats the MPLS VPN backbone as a layer ABOVE OSPF Area 0; PE routers act like ABRs translating MP-BGP VPNv4 routes back into OSPF LSAs. \\ \tabhline
       \textbf{Domain-ID} & Carried in BGP Extended Community (default = OSPF Process ID): \textbf{Same Domain-ID} on PE1 \& PE2 $\Rightarrow$ intra/inter-area routes advertised as \textbf{Type 3 LSAs}! \textbf{Different Domain-ID} $\Rightarrow$ \textbf{Type 5 LSAs}. \\ \tabhline
       \textbf{DN-Bit (Anti-Loop)} & PE sets \textbf{DN=1} in Options of Type 3/5/7 LSAs sent to CE. If another PE receives an LSA with DN=1 from a dual-homed CE, it \textbf{ignores it in SPF} (prevents PE$\to$CE$\to$PE loops!). \\ \tabhline
-      \textbf{VPN Route-Tag} & 32-bit tag (`0xD000` + BGP AS) set on Type 5/7 LSAs for legacy/RFC compatibility: PE ignores incoming Type 5/7 matching its own VPN Route-Tag. \\ \tabbottomrule
+      \textbf{VPN Route-Tag} & 32-bit tag (\cmd{0xD000} + BGP AS) set on Type 5/7 LSAs for legacy/RFC compatibility: PE ignores incoming Type 5/7 matching its own VPN Route-Tag. \\ \tabbottomrule
     \end{tabularx}\par
   }
 

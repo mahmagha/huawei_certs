@@ -198,7 +198,7 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Mechanism} & \hdrtext{Technical Limits \& Huawei VRP CLI} \\
       \textbf{Multi-Process vs Multi-Instance} & \textbf{Multi-Process}: multiple IS-IS processes share global RIB (isolated IF sets). \textbf{Multi-Instance}: each process binds a VRF (\cmd{isis 100 vpn-instance VPN1}). \\ \tabhline
-      \textbf{256 LSP Limit} & 1-byte LSP Number (`0x00`--`0xFF`) caps 1 System ID at \textbf{256} fragments. Virtual systems add up to \textbf{50} extra IDs $\to$ \textbf{13,056} LSPs! \\ \tabhline
+      \textbf{256 LSP Limit} & 1-byte LSP Number (\cmd{0x00}--\cmd{0xFF}) caps 1 System ID at \textbf{256} fragments. Virtual systems add up to \textbf{50} extra IDs $\to$ \textbf{13,056} LSPs! \\ \tabhline
       \textbf{TLV 24 Alias} & Both Originating \& Virtual systems carry \textbf{TLV 24} (IS Alias ID = Normal System ID) in Fragment 0. \\ \tabhline
       \textbf{LSP Ext CLI} & \cmd{[isis-1] lsp-fragments-extend [level-1|2|1-2] [mode-1|mode-2]} (def: \textbf{mode-1, L1-2}) $\to$ \cmd{virtual-system <XXXX.XXXX.XXXX>} $\to$ \textbf{MUST run} \cmd{reset isis all}! \\ \tabbottomrule
     \end{tabularx}\par
