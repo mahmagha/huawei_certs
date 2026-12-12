@@ -1,7 +1,110 @@
-\pageheader[19 CloudWAN O\&M]{CloudWAN O\&M \& Troubleshooting: SR-MPLS, SRv6 \& NCE-IP Fault Trees}{Phase 3 Pending}
-\notebox[hybridbg]{ceeBlue}{Phase 2/3 Placeholder — Page 19: \normalfont Content and \cmd{hw\_tikz} vector diagrams will be populated in the next build phase.}
+% ==============================================================================
+% sec_ops_design.tex — Pages 19-20 [WANOps, FinDes]: O&M, Tshoot & Fin. Design
+% ==============================================================================
+
+% ==============================================================================
+% PAGE 19 [WANOps]: CloudWAN O&M, Troubleshooting & High-Availability Toolkit
+% ==============================================================================
+\pageheader[19 CloudWAN O\&M]{CloudWAN O\&M \& Troubleshooting: SR-MPLS, SRv6, BGP-LS \& HA Toolkit}{4-Layer Fault Demarcation, SR-MPLS/SRv6/NCE-IP Fault Trees, NE8000 Diagnostic \& Packet-Capture CLI \& TI-LFA / VPN FRR}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[headerbg]{CloudWAN 4-Layer Fault Demarcation Stack (Bottom-Up Audit)}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzWanTshoot}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[withdrawnred]{High-Yield CloudWAN Protocol Fault Trees (Labs 1--3)}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.6pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Fault Symptom} & \hdrtext{Top Root Causes \& Exact Fix} \\
+      \textbf{SR-MPLS BE Down} & Missing \cmd{cost-style wide} in IS-IS, missing \cmd{mpls lsr-id}, mismatched/missing SRGB, or missing \cmd{isis prefix-sid index}! \\ \tabhline
+      \textbf{SR-TE / Policy Down} & Wrong static Adj-SID / Node-SID in \cmd{segment-list}, missing \cmd{mpls te}, missing \cmd{tnl-policy p1 evpn} (for EVPN), or \cmd{Color} mismatch! \\ \tabhline
+      \textbf{SRv6 VPN No Route} & Missing \cmd{peer <RR> prefix-sid} on PE or RR, locator not advertised in IS-IS, or missing \cmd{auto-sid-disable} when using manual opcodes! \\ \tabhline
+      \textbf{NCE-IP / BGP-LS Fail} & Forgot \cmd{undo dcn} on NE8000, GE0/0/0 still bound to \cmd{\_\_LOCAL\_OAM\_VPN\_\_}, or missing \cmd{[isis-1] bgp-ls enable} on RR! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeBlue]{Essential NE8000 Verification \& Packet-Capture Commands}
+  {%
+    \hwTabStyle{7.0}{8.9}{1.32}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{4.05cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{NE8000 VRPv8 Command} & \hdrtext{Diagnostic Output Verified} \\
+      \cmd{display segment-routing prefix mpls forwarding} & Active SR-MPLS Node SIDs, Out-Labels \& PHP (3) \\ \tabhline
+      \cmd{display segment-routing ipv6 local-sid [end | end-dt4] forwarding} & Local SRv6 \cmd{End} (PSP) \& \cmd{End.DT4} VPN SIDs \\ \tabhline
+      \cmd{display tunnel-info all} & All \cmd{srbe-lsp}, \cmd{sr-te}, \cmd{srtepolicygroup}, \cmd{srv6tepolicy} states \\ \tabhline
+      \cmd{ping lsp segment-routing ip / te / sr-te policy} & Data-plane OAM reachability of SR-MPLS tunnels \\ \tabhline
+      \cmd{capture-packet forwarding interface GE0/3/0 inbound acl 10000 ... file X.cap} & Hardware wire capture of outer/inner MPLS labels or SRv6 SRH headers into \cmd{cfcard:/logfile/}! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{7pt}
+  \sectitle[ceeGreen]{Bearer WAN End-to-End Reliability Protection Suite}
+  {%
+    \hwTabStyle{7.1}{9.1}{1.35}{2.6pt}
+    \begin{tabularx}{\linewidth}{M{2.15cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{HA Mechanism} & \hdrtext{Protection Scope ($<50$\,ms Carrier Grade)} \\
+      \textbf{TI-LFA FRR} & Topology-Independent LFA uses SR-MPLS / SRv6 repair SIDs to provide \textbf{100\% topology coverage} ($<50$\,ms) even on asymmetric rings! \\ \tabhline
+      \textbf{VPN / EVPN FRR} & Pre-installs backup egress PE in FIB for dual-homed CE sites (instant switchover on PE node failure!). \\ \tabhline
+      \textbf{S-BFD for SR} & Seamless BFD (stateless responder) verifies SR-MPLS / SRv6 Policy candidate paths in milliseconds! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
 
 \clearpage
 
-\pageheader[20 Financial Design]{CloudWAN Design Practice: Financial Two-City 3-Center WAN \& Exam Traps}{Phase 3 Pending}
-\notebox[hybridbg]{ceeBlue}{Phase 2/3 Placeholder — Page 20: \normalfont Content and \cmd{hw\_tikz} vector diagrams will be populated in the next build phase.}
+% ==============================================================================
+% PAGE 20 [FinDes]: Financial CloudWAN Design Practice & H12-871 Exam Traps
+% ==============================================================================
+\pageheader[20 Financial Design]{CloudWAN Design Practice: Financial Two-City 3-Center WAN \& Exam Traps}{Financial Dual-Plane Two-City Three-Center Architecture, Tunnel/Slicing/Security Design Matrix \& Top 8 H12-871 Exam Traps}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeBlue]{Financial Two-City Three-Center Dual-Plane CloudWAN Blueprint}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzFinWanDesign}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeGreen]{Financial Bearer WAN Planning Matrix (Design Practice)}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.32}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} M{2.90cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Design Layer} & \hdrtext{Recommended Tech} & \hdrtext{Financial Engineering Rationale} \\
+      \textbf{Physical Core} & Dual-Plane + Full-Mesh & Intra-city DCs via 10G/100G WDM/fiber; Remote DR \& branches via dual-carrier MSTP/OTN! \\ \tabhline
+      \textbf{Underlay IGP} & IS-IS L2 Wide + IPv6 MT & Fast convergence (I-SPF/Flash-Flood), clean SRv6 Locator flooding, zero OSPF area rules. \\ \tabhline
+      \textbf{Bearer Tunnel} & \textbf{SRv6 TE Policy} + BE DR & Color-based SLA steering (Low-Delay Plane A vs High-BW Plane B) + SRv6 BE auto fallback! \\ \tabhline
+      \textbf{Service VPN} & Unified EVPN / L3VPN & Separate VRFs for Production (Core Banking), Office OA, Video, and DMZ / External Partners. \\ \tabhline
+      \textbf{SLA \& O\&M} & FlexE + DiffServ + iFIT & FlexE hard slice for core banking/settlement; iFIT + 3-node NCE-IP for real-time SLA monitoring! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[withdrawnred]{Top 8 H12-871 V1.0 Exam Traps (Rapid Review)}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.35}{2.6pt}
+    \begin{tabularx}{\linewidth}{K{0.65cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{\#} & \hdrtext{Critical Exam Rule / Distinction} \\
+      \textbf{1} & \textbf{Absolute Bandwidth Guarantee:} Achieved ONLY by \textbf{FlexE-based network slicing} (NOT SRv6 Policy, iFIT, or Telemetry!). \\ \tabhline
+      \textbf{2} & \textbf{SR-MPLS BE Outer Label:} With identical SRGB on all nodes, the outer Node SID label stays \textbf{unchanged} hop-by-hop until PHP! \\ \tabhline
+      \textbf{3} & \textbf{SR Policy 3-Tuple:} Uniquely identified by \textbf{\cmd{<Headend, Color, Endpoint>}}; highest Candidate Path \textbf{Preference} wins! \\ \tabhline
+      \textbf{4} & \textbf{SRv6 BE vs Policy Header:} SRv6 BE carries \textbf{1 SID (\cmd{End.DT4/DT6})} in IPv6 DA with \textbf{NO SRH}; SRv6 Policy adds \textbf{SRH (NH=43, Type=4)}! \\ \tabhline
+      \textbf{5} & \textbf{SRv6 SRH Order:} \cmd{Segment List[0]} is the \textbf{LAST} hop (\cmd{End.DT4}); \cmd{SL} decrements down to 0 (PSP pops SRH on penultimate hop!). \\ \tabhline
+      \textbf{6} & \textbf{EVPN Tunnel Policy:} Must include the \cmd{evpn} keyword (\cmd{tnl-policy p1 evpn}) AND \cmd{advertise l2vpn evpn} under VRF BGP! \\ \tabhline
+      \textbf{7} & \textbf{RR Mandatory Config:} Disable RT filtering on VPNv4/EVPN RRs (\cmd{undo policy vpn-target}) and enable \cmd{prefix-sid} for SRv6! \\ \tabhline
+      \textbf{8} & \textbf{NE8000 Lab Gotchas:} Use \cmd{system-view immediately}, run \cmd{undo dcn}, and configure \cmd{ip binding vpn-instance} BEFORE IP address! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}

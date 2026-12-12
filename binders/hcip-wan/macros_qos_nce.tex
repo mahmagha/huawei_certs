@@ -1,1 +1,216 @@
-% macros_qos_nce.tex — Populated in Phase 3 (Pages 14-20)
+% ==============================================================================
+% macros_qos_nce.tex — Shared hw_tikz Diagrams for Pages 14-20 (QoS, NCE & Ops)
+% ==============================================================================
+
+% ---- P14: Huawei Router DiffServ QoS Processing Pipeline (PFE + TM + SFU) ----
+\newcommand{\tikzWanQosPipeline}{%
+  \cachetikz{wan-qos-pipe}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{wireOrange}{Huawei NetEngine Router DiffServ QoS Processing Pipeline (Uplink LPU $\to$ SFU $\to$ Downlink LPU)}
+
+      % Uplink Board
+      \hwZone{ceeBlue}{0.20, 0.68}{5.85, 2.66}{Uplink Interface Board (Ingress PFE + TM)}
+      \node[hw box, hw blue, minimum width=1.62cm, minimum height=0.95cm] (u1) at (1.18, 1.56)
+        {\textbf{1. Classify}\hwSub{BA (DSCP/EXP)}\hwSub{+ MF (5-Tuple)}};
+      \node[hw box, hw orange, minimum width=1.52cm, minimum height=0.95cm] (u2) at (3.02, 1.56)
+        {\textbf{2. Policing}\hwSub{Ingress CAR}\hwSub{Token Bucket}};
+      \node[hw box, hw aqua, minimum width=1.62cm, minimum height=0.95cm] (u3) at (4.86, 1.56)
+        {\textbf{3. Ingress TM}\hwSub{WRED Drop}\hwSub{SP / WFQ}};
+
+      % SFU
+      \node[hw box, hw dark, minimum width=1.22cm, minimum height=1.20cm] (sfu) at (6.90, 1.56)
+        {\textbf{SFU}\hwSub{Switch}\hwSub{Fabric}};
+
+      % Downlink Board
+      \hwZone{ceeGreen}{7.95, 0.68}{13.60, 2.66}{Downlink Interface Board (Egress PFE + TM)}
+      \node[hw box, hw green, minimum width=1.62cm, minimum height=0.95cm] (d1) at (8.94, 1.56)
+        {\textbf{4. Egress PFE}\hwSub{MF + Egr CAR}\hwSub{BA Re-Mark}};
+      \node[hw box, hw violet, minimum width=1.62cm, minimum height=0.95cm] (d2) at (10.78, 1.56)
+        {\textbf{5. Egress TM}\hwSub{WRED Avoid}\hwSub{Queue Sched}};
+      \node[hw box, hw orange, minimum width=1.55cm, minimum height=0.95cm] (d3) at (12.62, 1.56)
+        {\textbf{6. Shaping}\hwSub{Smooth Rate}\hwSub{Tx Signal}};
+
+      \draw[hw arr, ceeBlue] (u1.east) -- (u2.west);
+      \draw[hw arr, wireOrange] (u2.east) -- (u3.west);
+      \draw[hw arr, headerbg] (u3.east) -- (sfu.west);
+      \draw[hw arr, ceeGreen!80!black] (sfu.east) -- (d1.west);
+      \draw[hw arr, ceeViolet] (d1.east) -- (d2.west);
+      \draw[hw arr, wireOrange] (d2.east) -- (d3.west);
+
+      \hwNoteStrip[hw orange]{6.90, 0.30}{13.20cm}{\textbf{Internal Mapping:} Ingress BA maps DSCP/EXP/802.1p $\to$ internal \textbf{Service Class + Color (Green/Yellow/Red)}; Egress maps back!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P15: FlexE Hard TDM Slicing vs Channelized Sub-IF vs Soft HQoS ----------
+\newcommand{\tikzFlexeSlicing}{%
+  \cachetikz{wan-flexe-slice}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{wireOrange}{Hierarchical WAN Slicing: FlexE L1.5 Hard TDM Calendar Slots vs Soft Statistical Multiplexing}
+
+      % Left: Multi-Service Inputs
+      \node[hw box, hw red, minimum width=2.45cm, minimum height=0.50cm] (sv1) at (1.55, 2.26) {\textbf{Relay Prot. / Train}\hwSub{$<$5ms Delay, 0 Loss}};
+      \node[hw box, hw blue, minimum width=2.45cm, minimum height=0.50cm] (sv2) at (1.55, 1.56) {\textbf{Video / Dispatch}\hwSub{Guaranteed 50M Slice}};
+      \node[hw box, hw muted, minimum width=2.45cm, minimum height=0.50cm] (sv3) at (1.55, 0.86) {\textbf{Office / Bulk}\hwSub{Best-Effort Shared}};
+
+      % Middle: FlexE Shim Calendar (100GE PHY)
+      \node[hw box, hw orange, minimum width=3.95cm, minimum height=1.88cm] (sh) at (6.05, 1.56)
+        {\textbf{FlexE Shim (L1.5 TDM Calendar)}\hwSub{Divides 100GE PHY into 20 $\times$ 5G Slots}\hwSub{(64B/66B Block Granularity)}\hwSub{Slice 1: Slots 0--3 (Hard 20G)}\hwSub{Slice 2: Slots 4--7 (Hard 20G)}\hwSub{Non-Slice: Shared Best-Effort}};
+
+      % Right: E2E Slice Outcomes
+      \node[hw box, hw green, minimum width=4.35cm, minimum height=0.52cm] (o1) at (11.30, 2.26) {\textbf{Hard Pipe 1 (FlexE)} $\to$ 100\% Isolated BW};
+      \node[hw box, hw aqua, minimum width=4.35cm, minimum height=0.52cm] (o2) at (11.30, 1.56) {\textbf{Hard Pipe 2 (Chan Sub-IF)} $\to$ Dedicated Queue};
+      \node[hw box, hw violet, minimum width=4.35cm, minimum height=0.52cm] (o3) at (11.30, 0.86) {\textbf{Soft Pipe (HQoS)} $\to$ Statistical Sharing};
+
+      \draw[hw arr, withdrawnred] (sv1.east) -- (sh.west |- sv1.east);
+      \draw[hw arr, ceeBlue] (sv2.east) -- (sh.west |- sv2.east);
+      \draw[hw arr, shellline] (sv3.east) -- (sh.west |- sv3.east);
+      \draw[hw arr, ceeGreen!80!black] (sh.east |- o1.west) -- (o1.west);
+      \draw[hw arr, fiberAqua!85!black] (sh.east |- o2.west) -- (o2.west);
+      \draw[hw arr, ceeViolet] (sh.east |- o3.west) -- (o3.west);
+
+      \hwNoteStrip[hw yellow]{6.90, 0.28}{13.20cm}{\textbf{Exam Key:} Only \textbf{FlexE} provides true L1.5 TDM physical-slot isolation (zero burst interference between production \& office slices)!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P16: iMaster NCE-IP Controller Architecture & Lab 3.1/3.2 Bus -----------
+\newcommand{\tikzNceIpLab}{%
+  \cachetikz{wan-nceip-lab}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{withdrawnred}{iMaster NCE-IP Controller Delivery Architecture: BGP-LS, BGP SR Policy \& NETCONF (Lab 3.1 / 3.2)}
+
+      % Top: iMaster NCE-IP
+      \node[hw box, hw red, minimum width=5.65cm, minimum height=0.64cm] (nce) at (6.90, 2.26)
+        {\textbf{iMaster NCE-IP Controller (PCE + NMS + Analyzer)}\hwSub{1. Collects IGP/TE Topology via \textbf{BGP-LS} \quad $\vert$ \quad 2. Pushes \textbf{SR-MPLS / SRv6 Policies} via BGP}};
+
+      % Bottom: Lab 3 Topology
+      \node[hw dev, hw blue, minimum width=1.85cm, minimum height=0.58cm] (pe1) at (1.35, 1.08) {PE1 / PE2\hwSub{1.0.0.1 / .2}\hwSub{VPN + SR Head}};
+      \node[hw dev, hw violet, minimum width=2.45cm, minimum height=0.60cm] (rr) at (5.30, 1.08) {P1 / P2 (Dual RRs)\hwSub{BGP-LS + SR Policy}\hwSub{VPNv4 Reflectors}};
+      \node[hw dev, hw green, minimum width=1.85cm, minimum height=0.58cm] (pe3) at (9.25, 1.08) {PE3 / PE4\hwSub{1.0.0.3 / .4}\hwSub{VPN + SR End}};
+      \node[hw box, hw aqua, minimum width=2.45cm, minimum height=0.72cm] (mgmt) at (12.25, 1.08) {\textbf{Mgmt Plane}\hwSub{GE0/0/0 (172.21.17.x)}\hwSub{NETCONF + SNMP + SSH}};
+
+      \draw[hw biarr, ceeBlue] (pe1.east) -- node[hw lbl, above=1pt, text=ceeBlue] {IBGP} (rr.west);
+      \draw[hw biarr, ceeGreen!80!black] (rr.east) -- node[hw lbl, above=1pt, text=ceeGreen!80!black] {IBGP} (pe3.west);
+      \draw[hw arr, ceeViolet, line width=0.85pt] ([xshift=-0.45cm]rr.north) -- node[hw lbl, left=2pt, text=ceeViolet] {BGP-LS} ([xshift=-2.05cm]nce.south);
+      \draw[hw arr, withdrawnred, line width=0.85pt] ([xshift=-1.15cm]nce.south) -- node[hw lbl, right=2pt, text=withdrawnred] {BGP SR Policy} ([xshift=0.45cm]rr.north);
+      \draw[hw dasharr, fiberAqua!85!black] ([xshift=2.10cm]nce.south) -- (mgmt.north);
+
+      \hwNoteStrip[hw red]{6.90, 0.28}{13.20cm}{\textbf{Lab 3 Pre-Req:} Disable \cmd{undo dcn} on NE8000, unbind \cmd{\_\_LOCAL\_OAM\_VPN\_\_} on GE0/0/0, enable IS-IS \cmd{bgp-ls enable} on RRs!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P17: Global Traffic Optimization & Intelligent Cloud-Map Loop -----------
+\newcommand{\tikzWanTrafficOpt}{%
+  \cachetikz{wan-traffic-opt}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeBlue}{CloudWAN 3-Phase Global Traffic Optimization \& Intelligent Cloud-Map Scheduling}
+
+      \node[hw step, hw aqua, minimum width=3.55cm, minimum height=1.22cm] (s1) at (2.05, 1.72)
+        {\textbf{1. Global Collection}\hwSub{\textbf{BGP-LS:} IGP + TE BW Topo}\hwSub{\textbf{TWAMP:} Real-Time Delay}\hwSub{\textbf{Telemetry/SNMP:} Traffic}};
+      \node[hw step, hw violet, minimum width=3.95cm, minimum height=1.22cm] (s2) at (6.90, 1.72)
+        {\textbf{2. Multi-Constraint Comp.}\hwSub{Constraints: BW, Delay, Hop/MSD,}\hwSub{Affinity, Priority, Explicit Path}\hwSub{\textbf{Cloud-Map:} Net + Compute/Store}};
+      \node[hw step, hw green, minimum width=3.55cm, minimum height=1.22cm] (s3) at (11.75, 1.72)
+        {\textbf{3. Path Result Delivery}\hwSub{\textbf{BGP SR Policy} (SRv6/SR-MPLS)}\hwSub{\textbf{PCEP} (RSVP-TE / SR-TE)}\hwSub{\textbf{NETCONF/YANG} (Config)}};
+
+      \draw[hw arr, fiberAqua!85!black] (s1.east) -- (s2.west);
+      \draw[hw arr, ceeViolet] (s2.east) -- (s3.west);
+      \draw[hw dasharr, ceeBlue] (s3.south) -- (11.75, 0.80) -- (2.05, 0.80) -- (s1.south);
+      \node[hw lbl, text=ceeBlue] at (6.90, 0.64) {Closed-Loop Trigger: Time Range $\vert$ Link Utilization Threshold $\vert$ Traffic Burst / Congestion};
+
+      \hwNoteStrip[hw blue]{6.90, 0.24}{13.20cm}{\textbf{Global vs Distributed:} Eliminates local SPF congestion \& tunnel-order blocking by computing all paths globally on NCE-IP!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P18: iFIT (RFC 8321) In-Band Flow Coloring & Hop-by-Hop Telemetry -------
+\newcommand{\tikzIfitFlow}{%
+  \cachetikz{wan-ifit-flow}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeGreen!85!black}{iFIT (In-Situ Flow Information Telemetry — RFC 8321): Real-Service Hop-by-Hop SLA ($10^{-6}$ Loss Precision)}
+
+      \node[hw dev, hw blue, minimum width=2.25cm, minimum height=0.66cm] (ing) at (1.52, 1.32)
+        {Ingress PE1\hwSub{1. Identify Service}\hwSub{2. Set Color Bits (L/D)}};
+      \node[hw dev, hw orange, minimum width=2.25cm, minimum height=0.66cm] (tr1) at (5.10, 1.32)
+        {Transit P1\hwSub{Count Colored Pkts}\hwSub{Stamp Rx/Tx Time}};
+      \node[hw dev, hw orange, minimum width=2.25cm, minimum height=0.66cm] (tr2) at (8.70, 1.32)
+        {Transit P2\hwSub{Count Colored Pkts}\hwSub{Stamp Rx/Tx Time}};
+      \node[hw dev, hw green, minimum width=2.25cm, minimum height=0.66cm] (egr) at (12.28, 1.32)
+        {Egress PE4\hwSub{Final Count/Stamp}\hwSub{Clear Color Bits}};
+
+      \node[hw box, hw violet, minimum width=7.25cm, minimum height=0.58cm] (an) at (6.90, 2.34)
+        {\textbf{iMaster NCE-IP Analyzer (Second-Level gRPC Telemetry)}\hwSub{Computes E2E \& Per-Hop Delay, Jitter, Packet Loss ($10^{-6}$) $\to$ Auto Path Demarcation!}};
+
+      \draw[hw arr, ceeGreen!80!black, line width=0.95pt] (ing.east) -- node[hw lbl, below=1pt, text=ceeBlue] {Colored Flow} (tr1.west);
+      \draw[hw arr, ceeGreen!80!black, line width=0.95pt] (tr1.east) -- node[hw lbl, below=1pt, text=ceeBlue] {Colored Flow} (tr2.west);
+      \draw[hw arr, ceeGreen!80!black, line width=0.95pt] (tr2.east) -- node[hw lbl, below=1pt, text=ceeBlue] {Colored Flow} (egr.west);
+
+      \draw[hw dasharr, ceeViolet] (ing.north) -- ([xshift=-2.80cm]an.south);
+      \draw[hw dasharr, ceeViolet] (tr1.north) -- ([xshift=-1.00cm]an.south);
+      \draw[hw dasharr, ceeViolet] (tr2.north) -- ([xshift=1.00cm]an.south);
+      \draw[hw dasharr, ceeViolet] (egr.north) -- ([xshift=2.80cm]an.south);
+
+      \hwNoteStrip[hw green]{6.90, 0.30}{13.20cm}{\textbf{Key Edge:} Measures \textbf{actual customer packets} (zero synthetic probe distortion); full config needed ONLY on Ingress \& Egress!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P19: CloudWAN Layered Fault Demarcation & TI-LFA / VPN FRR --------------
+\newcommand{\tikzWanTshoot}{%
+  \cachetikz{wan-tshoot-layers}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{headerbg}{CloudWAN 4-Layer Fault Demarcation Stack (Underlay $\to$ SR/SRv6 Tunnel $\to$ VPN $\to$ NCE-IP Controller)}
+
+      \node[hw step, hw blue, minimum width=2.95cm, minimum height=1.22cm] (l1) at (1.78, 1.72)
+        {\textbf{L1: IGP Underlay}\hwSub{IS-IS Wide / IPv6 MT}\hwSub{LoopBack0 /32 or /128}\hwSub{MTU + \cmd{undo dcn}}};
+      \node[hw step, hw green, minimum width=2.95cm, minimum height=1.22cm] (l2) at (5.20, 1.72)
+        {\textbf{L2: SR / SRv6 Tunnel}\hwSub{SRGB / Node / Adj SID}\hwSub{SRv6 Locator / End}\hwSub{\cmd{display tunnel-info}}};
+      \node[hw step, hw violet, minimum width=2.95cm, minimum height=1.22cm] (l3) at (8.62, 1.72)
+        {\textbf{L3: VPN \& Recursion}\hwSub{VRF RD / RT + Color}\hwSub{\cmd{tnl-policy} / \cmd{prefix-sid}}\hwSub{RR \cmd{undo policy vpn-t}}};
+      \node[hw step, hw red, minimum width=2.95cm, minimum height=1.22cm] (l4) at (12.04, 1.72)
+        {\textbf{L4: NCE-IP Control}\hwSub{NETCONF / SNMP}\hwSub{BGP-LS Topo Sync}\hwSub{BGP SR Policy Push}};
+
+      \draw[hw arr, ceeBlue] (l1.east) -- (l2.west);
+      \draw[hw arr, ceeGreen!80!black] (l2.east) -- (l3.west);
+      \draw[hw arr, ceeViolet] (l3.east) -- (l4.west);
+
+      \hwNoteStrip[hw muted]{6.90, 0.36}{13.20cm}{\textbf{Fastest Verification:} Always check \cmd{display tunnel-info all} + \cmd{display ip routing-table vpn-instance <v> <p> verbose} first!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P20: Financial Two-City Three-Center Dual-Plane CloudWAN Design ---------
+\newcommand{\tikzFinWanDesign}{%
+  \cachetikz{wan-fin-design}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeBlue}{Financial Bearer WAN Practice: Two-City Three-Center Dual-Plane SRv6 + FlexE + iFIT Blueprint}
+
+      % Dual Planes
+      \node[hw box, hw blue, minimum width=4.65cm, minimum height=0.58cm] (pa) at (3.65, 2.26)
+        {\textbf{Plane A (Primary Production — FlexE Slice 1)}\hwSub{Core Banking / Settlement $\vert$ SRv6 Policy (Low Delay)}};
+      \node[hw box, hw green, minimum width=4.65cm, minimum height=0.58cm] (pb) at (10.15, 2.26)
+        {\textbf{Plane B (Backup / Office — FlexE Slice 2)}\hwSub{OA / Video / DR Sync $\vert$ SRv6 Policy (High BW / WCMP)}};
+
+      % Three Centers & Branches
+      \node[hw dev, hw violet, minimum width=2.55cm, minimum height=0.62cm] (dc1) at (1.72, 1.15)
+        {City A: Primary DC\hwSub{DC-PE1/2 + TI-LFA}\hwSub{WDM to Intra-City DR}};
+      \node[hw dev, hw aqua, minimum width=2.55cm, minimum height=0.62cm] (dc2) at (5.18, 1.15)
+        {City A: Intra-City DR\hwSub{Active-Active Sync}\hwSub{$<$2ms Fiber Ring}};
+      \node[hw dev, hw orange, minimum width=2.55cm, minimum height=0.62cm] (dc3) at (8.64, 1.15)
+        {City B: Remote DR\hwSub{MSTP / OTN Dual Link}\hwSub{Async Replication}};
+      \node[hw dev, hw red, minimum width=2.55cm, minimum height=0.62cm] (br) at (12.10, 1.15)
+        {Provincial Branches\hwSub{Dual-Homed BR-PE}\hwSub{VPN FRR + BFD}};
+
+      \draw[hw link, ceeBlue] (dc1.north) -- (pa.south west);
+      \draw[hw link, ceeBlue] (dc2.north) -- (pa.south east);
+      \draw[hw link, ceeGreen!80!black] (dc3.north) -- (pb.south west);
+      \draw[hw link, ceeGreen!80!black] (br.north) -- (pb.south east);
+      \draw[hw biarr, ceeViolet] (dc1.east) -- (dc2.west);
+      \draw[hw biarr, wireOrange] (dc2.east) -- (dc3.west);
+      \draw[hw biarr, withdrawnred] (dc3.east) -- (br.west);
+
+      \hwNoteStrip[hw blue]{6.90, 0.28}{13.20cm}{\textbf{End-to-End HA:} Dual-Plane Backbone + TI-LFA ($<$50ms) + EVPN/VPN FRR + Dual RRs + 3-Node NCE-IP + iFIT Real-Time SLA!}
+    \end{tikzpicture}%
+  }%
+}
