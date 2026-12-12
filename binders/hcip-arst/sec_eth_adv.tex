@@ -1,12 +1,198 @@
-\pageheader[11 Adv VLAN \& QinQ]{Advanced Ethernet I: Super-VLAN, MUX VLAN \& QinQ}{Phase 2 Pending}
-\notebox[hybridbg]{ceeBlue}{Phase 2/3 Placeholder — Page 11: \normalfont Content and \cmd{hw\_tikz} vector diagrams will be populated in the next build phase.}
+% ==============================================================================
+% sec_eth_adv.tex — Pages 11-13 [VLAN+, L2Sec1, L2Sec2]: Adv VLAN & L2 Security
+% ==============================================================================
+
+% ==============================================================================
+% PAGE 11 [VLAN+]: Super-VLAN, MUX VLAN & QinQ (Basic & Selective)
+% ==============================================================================
+\pageheader[11 Adv VLAN \& QinQ]{Advanced Ethernet I: VLAN Aggregation (Super-VLAN), MUX VLAN \& QinQ}{Sub-VLAN Proxy ARP, Principal/Group/Separate Access Matrix, Basic vs Selective QinQ (802.1ad) \& Huawei VRP CLI}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[wireOrange]{Super-VLAN, MUX VLAN Hierarchy \& QinQ Double-Tag Frame}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzAdvVlanQinq}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{VLAN Aggregation (Super-VLAN / Sub-VLAN) Mechanics}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.34}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Component} & \hdrtext{Rules, Proxy ARP \& Huawei VRP CLI} \\
+      \textbf{Purpose} & Saves IPv4 addresses (no wasted subnet ID / broadcast / gateway per VLAN) while keeping L2 broadcast domains isolated per Sub-VLAN! \\ \tabhline
+      \textbf{Super-VLAN} & Has a \cmd{Vlanif} L3 gateway IP, but \textbf{CANNOT contain physical interfaces}. Status = Up as long as $\ge 1$ Sub-VLAN has an Up port. \\ \tabhline
+      \textbf{Sub-VLAN} & Contains physical ports only (\textbf{CANNOT create \cmd{Vlanif}}). Isolated at L2 from other Sub-VLANs; all share the Super-VLAN subnet \& gateway. \\ \tabhline
+      \textbf{Inter-Sub Comms} & Because hosts share the same subnet, they send ARP directly $\to$ \textbf{MUST enable} \cmd{[Vlanif100] arp-proxy inter-sub-vlan-proxy enable}! \\ \tabhline
+      \textbf{VRP CLI} & \cmd{vlan 100} $\to$ \cmd{aggregate-vlan} $\to$ \cmd{access-vlan 10 20} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeViolet]{MUX VLAN (Multiplex VLAN) Access Control Matrix}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.34}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{1.90cm} K{1.35cm} K{1.45cm} K{1.45cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{From $\downarrow$ / To $\to$} & \hdrtext{Principal} & \hdrtext{Same Grp} & \hdrtext{Diff Grp} & \hdrtext{Separate} \\
+      \textbf{Principal} & Yes & \textbf{Yes} & \textbf{Yes} & \textbf{Yes} \\ \tabhline
+      \textbf{Sub Group} & \textbf{Yes} & \textbf{Yes} & No & No \\ \tabhline
+      \textbf{Sub Separate} & \textbf{Yes} & No & No & \textbf{No (Even intra!)} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{headerbg}{MUX VLAN Constraints: \normalfont Max \textbf{1 Separate VLAN} per Principal (up to 128 Group VLANs). \textbf{MUST enable} \cmd{[IF] port mux-vlan enable} on EVERY access port! Cannot enable \cmd{Vlanif} on Subordinate VLANs.}
+
+  \vspace{6pt}
+  \sectitle[ceeGreen]{QinQ (802.1Q-in-802.1Q) — Basic vs Selective \& CLI}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.35}{2.6pt}
+    \begin{tabularx}{\linewidth}{M{2.15cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{QinQ Mode} & \hdrtext{Encapsulation Scope \& VRP Configuration} \\
+      \textbf{Basic QinQ} & Port-based: ALL frames entering the port receive the SAME outer S-VLAN tag (ignores inner C-VLAN).\\
+      & \cmd{[IF] port link-type dot1q-tunnel} $\to$ \cmd{port default vlan 100} \\ \tabhline
+      \textbf{Selective QinQ} & Flexible: assigns DIFFERENT outer S-VLAN tags based on inner C-VLAN ID, 802.1p, MAC, or IP (via \cmd{qinq vlan-translation} or MQC).\\
+      & \cmd{[IF] port link-type hybrid} $\to$ \cmd{qinq vlan-translation enable}\\
+      & \cmd{port vlan-stacking vlan 10 to 20 stack-vlan 100} \\ \tabhline
+      \textbf{TPID \& MTU} & Default outer TPID = \cmd{0x8100}; interoperate via \cmd{[IF] qinq protocol 88a8}. Increase carrier MTU by \textbf{+4\,B} (1526\,B). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
 
 \clearpage
 
-\pageheader[12 L2 Security I]{Advanced Ethernet II: Port Isolation, MAC/Port Security \& MACsec}{Phase 2 Pending}
-\notebox[hybridbg]{ceeBlue}{Phase 2/3 Placeholder — Page 12: \normalfont Content and \cmd{hw\_tikz} vector diagrams will be populated in the next build phase.}
+% ==============================================================================
+% PAGE 12 [L2Sec1]: L2 Security I — Port Isolation, MAC/Port Sec, Flap & MACsec
+% ==============================================================================
+\pageheader[12 L2 Security I]{Advanced Ethernet II: Port Isolation, MAC/Port Security, MAC Flapping \& MACsec}{L2 vs All Isolation, MAC Table Limit/Blackhole, Sticky Port Security, Flapping Priority/Actions \& IEEE 802.1AE MACsec}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeBlue]{Port Security Violation Actions \& MAC Address Flapping Guard}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzLtwoSecMatrix}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeGreen]{Port Isolation \& MAC Address Table Hardening}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.35}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.35cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Security Feature} & \hdrtext{Operational Scope \& Huawei VRP CLI} \\
+      \textbf{Port Isolation} & Isolates ports in the \textbf{SAME VLAN} without wasting VLAN IDs. Same group = isolated; different groups or non-isolated ports = communicate!\\
+      & Modes: \cmd{port-isolate mode l2} (def: L2 isolated, L3 via Vlanif OK) vs \cmd{all} (L2+L3 blocked!).\\
+      & CLI: \cmd{[IF] port-isolate enable group 1} $\vert$ Unidirectional: \cmd{am isolate <target-if>}. \\ \tabhline
+      \textbf{MAC Table Types} & \textbf{Dynamic} (aged 300\,s, lost on reboot); \textbf{Static} (\cmd{mac-address static}, never ages, survives reboot); \textbf{Blackhole} (\cmd{mac-address blackhole}, drops Src OR Dst MAC!). \\ \tabhline
+      \textbf{MAC Limit} & Stops MAC table overflow (CAM flood attacks): \cmd{[IF/VLAN] mac-limit maximum <N> [action discard|forward] [alarm enable]}. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeViolet]{Port Security (Dynamic, Static \& Sticky MAC)}
+  {%
+    \hwTabStyle{7.3}{9.4}{1.38}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Port-Sec Option} & \hdrtext{Behavior \& Huawei VRP CLI (\cmd{[IF]})} \\
+      \textbf{Enable \& Max} & \cmd{port-security enable} $\to$ \cmd{port-security max-mac-num <N>} (def \textbf{1}!). Converts dynamic MACs into \textbf{Secure Dynamic MACs}. \\ \tabhline
+      \textbf{Sticky MAC} & \cmd{port-security mac-address sticky}: converts learned MACs into Sticky MACs (do NOT age; persist after \cmd{save}!). \\ \tabhline
+      \textbf{Action \& Aging} & \cmd{port-security protect-action \{protect | restrict | shutdown\}} (def \textbf{restrict}).\\
+      & Aging: \cmd{port-security aging-time <min> type \{absolute | inactivity\}}. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{7pt}
+  \sectitle[withdrawnred]{MAC Flapping Detection \& IEEE 802.1AE MACsec}
+  {%
+    \hwTabStyle{7.3}{9.4}{1.38}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Mechanism} & \hdrtext{Detection Rules \& VRP CLI} \\
+      \textbf{MAC Flapping} & Detects L2 loops or MAC spoofing when the same MAC jumps between ports in a VLAN:\\
+      & \cmd{[sys] mac-address flapping detection}\\
+      & \cmd{[IF] mac-address flapping action \{error-down | quit-vlan\}} \\ \tabhline
+      \textbf{Learn Priority} & \cmd{[IF] mac-learning priority <0-3>} (def 0). High-priority port overrides low without flapping; equal-priority triggers flap action! \\ \tabhline
+      \textbf{MACsec (802.1AE)} & Hop-by-hop \textbf{Layer 2 encryption} (AES-GCM-128/256 + integrity check) using \textbf{MKA} (MACsec Key Agreement, 802.1X-2010) with CKN/CAK keys; protects against wiretapping \& MITM on campus links. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
 
 \clearpage
 
-\pageheader[13 L2 Security II]{Advanced Ethernet III: Storm Control, DHCP Snooping, DAI \& IPSG}{Phase 2 Pending}
-\notebox[hybridbg]{ceeBlue}{Phase 2/3 Placeholder — Page 13: \normalfont Content and \cmd{hw\_tikz} vector diagrams will be populated in the next build phase.}
+% ==============================================================================
+% PAGE 13 [L2Sec2]: L2 Security II — Storm Control, DHCP Snooping, DAI & IPSG
+% ==============================================================================
+\pageheader[13 L2 Security II]{Advanced Ethernet III: Storm Control, DHCP Snooping, DAI \& IPSG}{Traffic Suppression vs Storm Control (BUM), DHCP Snooping Attacks/Binding Table, Dynamic ARP Inspection \& IP Source Guard CLI}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeGreen]{Unified L2 Access Defense Pipeline (DHCP Snooping $\to$ DAI \& IPSG)}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzDhcpDaiIpsg}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[wireOrange]{Traffic Suppression vs Storm Control (BUM Flood Defense)}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.34}{2.6pt}
+    \begin{tabularx}{\linewidth}{M{2.10cm} M{4.10cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Dimension} & \hdrtext{Traffic Suppression (Rate-Limit)} & \hdrtext{Storm Control (Detect \& Block)} \\
+      \textbf{Traffic Scope} & Broadcast, Multicast, Unknown Unicast (\textbf{BUM}) + Known Unicast (in/out) & \textbf{BUM} on \textbf{inbound} interface only (Broadcast, Multicast, Unknown Unicast) \\ \tabhline
+      \textbf{Action on Exceed} & \textbf{Drops excess packets only} (normal traffic below limit still passes!) & \textbf{Blocks all traffic} (\cmd{block}) OR shuts port (\cmd{error-down}) until rate drops below lower threshold! \\ \tabhline
+      \textbf{VRP CLI (\cmd{[IF]})} & \cmd{broadcast-suppression \{pct | pps | cir\}} & \cmd{storm-control whitelist} $\vert$ \cmd{storm-control action \{block | error-down\}} $\vert$ \cmd{storm-control min-rate/max-rate} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{6pt}
+  \sectitle[ceeBlue]{DHCP Snooping Attacks Mitigated (Untrusted vs Trusted)}
+  {%
+    \hwTabStyle{7.1}{9.1}{1.33}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{DHCP Attack} & \hdrtext{Exact DHCP Snooping Countermeasure} \\
+      \textbf{Bogus DHCP Server} & All ports default \textbf{Untrusted} (drop Offer/ACK/NAK). Configure \cmd{[Uplink] dhcp snooping trusted}. \\ \tabhline
+      \textbf{DHCP Starvation} & \cmd{dhcp snooping check dhcp-chaddr enable} (verifies L2 SMAC == DHCP CHADDR) + \cmd{dhcp snooping max-user-number <N>}. \\ \tabhline
+      \textbf{DHCP DoS / Spoof} & \cmd{dhcp snooping check dhcp-rate enable} (rate-limits Discover/Request) + \cmd{check dhcp-request enable} (validates Release/Renewal against binding table!). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[withdrawnred]{DAI (Dynamic ARP Inspection) \& ARP Spoofing Defense}
+  {%
+    \hwTabStyle{7.3}{9.4}{1.38}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{ARP Defense} & \hdrtext{Mechanism \& Huawei VRP CLI} \\
+      \textbf{DAI Operation} & Inspects incoming ARP packets on access ports against the \textbf{DHCP Snooping Binding Table} (+ static \cmd{user-bind} entries): mismatches of \textbf{IP + MAC + VLAN + IF} are silently dropped! \\ \tabhline
+      \textbf{VRP DAI CLI} & \cmd{[IF or VLAN] arp anti-attack check user-bind enable}\\
+      & Optional strict tuple: \cmd{arp anti-attack check user-bind check-item ip-address mac-address vlan} \\ \tabhline
+      \textbf{Gateway Guard} & \cmd{arp anti-attack gateway-duplicate enable} + \cmd{arp speed-limit source-ip} protect gateways from ARP spoofing \& CPU exhaustion. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{7pt}
+  \sectitle[ceeViolet]{IPSG (IP Source Guard) Configuration Playbook (Lab 5)}
+  {%
+    \hwTabStyle{7.3}{9.4}{1.38}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.15cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Stage} & \hdrtext{Exact VRP Commands (Dynamic \& Static)} \\
+      \textbf{1. Snooping Base} & \cmd{[sys] dhcp enable} $\to$ \cmd{dhcp snooping enable}\\
+      & \cmd{[vlan10] dhcp snooping enable} $\vert$ \cmd{[Uplink] dhcp snooping trusted} \\ \tabhline
+      \textbf{2. Static Binding} & For servers/static IPs (no DHCP):\\
+      & \cmd{[sys] user-bind static ip-address 10.1.1.10 mac-address 00e0-fc01-0101 interface GE0/0/1 vlan 10} \\ \tabhline
+      \textbf{3. Enable IPSG} & \cmd{[IF or VLAN] ip source check user-bind enable}\\
+      & \cmd{ip source check user-bind alarm enable} (IPv6 equiv: \cmd{ipv6 source check user-bind enable}) \\ \tabhline
+      \textbf{4. Verify} & \cmd{display dhcp snooping user-bind all} $\vert$ \cmd{display user-bind static} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}

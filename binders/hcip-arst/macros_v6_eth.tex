@@ -1,1 +1,229 @@
-% macros_v6_eth.tex — Populated in Phase 2 (Pages 07-13)
+% ==============================================================================
+% macros_v6_eth.tex — Shared hw_tikz Diagrams for Pages 07-13 (IPv6 & Adv Eth)
+% ==============================================================================
+
+% ---- P07: OSPFv3 16-Bit LSA Type Encoding & Topology/Prefix Decoupling -------
+\newcommand{\tikzOspfvThreeLsaType}{%
+  \cachetikz{arst-ospfv3-lsa-type}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeViolet}{OSPFv3 16-Bit LSA Type Anatomy \& Topology-Prefix Decoupling (RFC 5340)}
+
+      % Top Strip: 16-bit LSA Type field
+      \node[hw seg, hw red, minimum width=1.15cm] (u) at (0.85, 2.26) {U (1b)\hwSub{Unkwn}};
+      \node[hw seg, hw blue, minimum width=1.25cm] (s2) at (2.05, 2.26) {S2 (1b)\hwSub{Scope}};
+      \node[hw seg, hw blue, minimum width=1.25cm] (s1) at (3.30, 2.26) {S1 (1b)\hwSub{Scope}};
+      \node[hw seg, hw violet, minimum width=3.95cm] (fc) at (5.90, 2.26) {LSA Function Code (13 Bits)\hwSub{1=Rtr, 2=Net, 3=IAP, 4=IAR, 5=ASE, 8=Link, 9=Intra}};
+
+      % Scope legend box on right
+      \node[hw box, hw aqua, minimum width=5.35cm, minimum height=0.84cm, align=left] (sc) at (10.85, 2.15)
+        {\textbf{S2/S1 Flooding Scope:} \cmd{00}=Link (\cmd{0x0008})\\
+         \cmd{01}=Area (\cmd{0x2001--2004, 2007, 2009})\\
+         \cmd{10}=AS (\cmd{0x4005}) $\vert$ \textbf{U=0}: Link; \textbf{U=1}: Store/Flood};
+
+      % Bottom: Topology vs Prefix Decoupling
+      \node[hw box, hw blue, minimum width=4.15cm, minimum height=0.80cm] (topo) at (2.35, 1.05)
+        {\textbf{Topology LSAs (NO IPv6 Prefixes!)}\hwSub{Router-LSA (\cmd{0x2001}) + Network-LSA (\cmd{0x2002})}\hwSub{Identified by 32b Router ID + Interface ID}};
+      \node[hw box, hw green, minimum width=4.45cm, minimum height=0.80cm] (pref) at (7.55, 1.05)
+        {\textbf{Prefix LSAs (Decoupled from SPT!)}\hwSub{Link-LSA (\cmd{0x0008}): LLA + Link Prefixes}\hwSub{Intra-Area-Prefix (\cmd{0x2009}): Area Prefixes}};
+      \node[hw box, hw orange, minimum width=3.15cm, minimum height=0.80cm] (ben) at (11.95, 1.05)
+        {\textbf{Key Benefit}\hwSub{Prefix changes trigger PRC}\hwSub{ONLY — zero full SPF!}};
+
+      \draw[hw arr, ceeBlue] (topo.east) -- (pref.west);
+      \draw[hw arr, ceeGreen!80!black] (pref.east) -- (ben.west);
+
+      \hwNoteStrip[hw violet]{6.90, 0.28}{13.20cm}{\textbf{Exam Rule:} OSPFv3 runs per-link over \textbf{Link-Local (\cmd{FE80::/10})} using IPv6 Next Header \textbf{89}; subnets need NOT match!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P08: OSPFv3 Three Flooding Scopes (Link / Area / AS) --------------------
+\newcommand{\tikzOspfvThreeScopes}{%
+  \cachetikz{arst-ospfv3-scopes}{%
+    \begin{tikzpicture}[hw pic]
+      \hwZone{ceeBlue}{0.10, 0.62}{10.55, 3.05}{AS-Wide Flooding Scope (S2=1, S1=0): Type 5 AS-External LSA (0x4005)}
+      \hwZone{ceeGreen}{0.32, 0.78}{6.65, 2.66}{Area Flooding Scope (S2=0, S1=1): Types 1, 2, 3, 4, 7, 9 (0x200x)}
+
+      \node[hw dev, hw green, minimum width=1.45cm, minimum height=0.60cm] (r1) at (1.28, 1.72) {R1 (IR)\hwSub{Area 1}};
+      \node[hw dev, hw violet, minimum width=1.45cm, minimum height=0.60cm] (r2) at (5.65, 1.72) {R2 (ABR)\hwSub{Area 1 / 0}};
+      \node[hw dev, hw blue, minimum width=1.45cm, minimum height=0.60cm] (r3) at (9.45, 1.72) {R3 (ASBR)\hwSub{Area 0}};
+      \node[hw dev, hw orange, minimum width=1.65cm, minimum height=0.60cm] (ext) at (12.65, 1.72) {External IPv6\hwSub{2001:DB8:99::/48}};
+
+      % Link-local scope highlight
+      \draw[fill=wireOrange!18, draw=wireOrange, rounded corners=2pt, line width=0.55pt] (2.22, 1.32) rectangle (4.70, 2.12);
+      \draw[hw biarr, wireOrange, line width=0.85pt] (r1.east) -- (r2.west);
+      \node[hw lbl, text=wireOrange, align=center] at (3.46, 1.94) {Link Scope (\cmd{0x0008})};
+      \node[hw lbl, text=headerbg, align=center] at (3.46, 1.48) {Link-LSA (Never leaves link)};
+
+      \draw[hw biarr, ceeBlue, line width=0.80pt] (r2.east) -- node[hw lbl, above=1.5pt, text=ceeBlue] {Area 0 (T3/T4/T5)} (r3.west);
+      \draw[hw dasharr, wireOrange, line width=0.80pt] (ext.west) -- node[hw lbl, above=1.5pt, text=wireOrange] {Import} (r3.east);
+
+      \hwNoteStrip[hw green]{6.90, 0.28}{13.20cm}{\textbf{Renamed LSAs:} T3 = \textbf{Inter-Area-Prefix} (\cmd{0x2003}) $\vert$ T4 = \textbf{Inter-Area-Router} (\cmd{0x2004}) $\vert$ T8 = \textbf{Link} $\vert$ T9 = \textbf{Intra-Area-Prefix}.}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P09: IS-IS Single-Topology Blackhole vs Multi-Topology (Lab 3) ----------
+\newcommand{\tikzIsisMultiTopo}{%
+  \cachetikz{arst-isis-mt}{%
+    \begin{tikzpicture}[hw pic]
+      % Left Pane: Single-Topology Trap
+      \hwPane{0.00, 0.00}{6.70, 3.05}{withdrawnred}{Single-Topology (ST) Trap — IPv6 Blackhole!}
+
+      \node[hw dev, hw blue, minimum width=1.18cm, minimum height=0.56cm] (s2) at (1.02, 1.18) {R2\hwSub{v4 + v6}};
+      \node[hw dev, hw blue, minimum width=1.18cm, minimum height=0.56cm] (s3) at (3.35, 2.26) {R3\hwSub{v4 + v6}};
+      \node[hw dev, hw blue, minimum width=1.18cm, minimum height=0.56cm] (s4) at (5.68, 1.18) {R4\hwSub{v4 + v6}};
+
+      \draw[hw link, ceeBlue] (s2.north) -- node[hw lbl, above=1pt, sloped, text=ceeBlue] {v4+v6 (Cost 10)} (s3.west);
+      \draw[hw link, ceeBlue] (s3.east) -- node[hw lbl, above=1pt, sloped, text=ceeBlue] {v4+v6 (Cost 10)} (s4.north);
+      \draw[hw dasharr, withdrawnred, line width=0.90pt] (s2.east) -- node[hw lbl, above=1pt, text=withdrawnred] {IPv4-Only Link (Cost 10)} node[hw lbl, below=1pt, text=withdrawnred] {IPv6 DROPPED ($\times$)} (s4.west);
+
+      \hwNoteStrip[hw red]{3.35, 0.34}{6.20cm}{\textbf{ST Bug:} Shared SPT picks direct R2--R4 (Cost 10 $<$ 20) $\to$ IPv6 packets drop!}
+
+      % Right Pane: Multi-Topology (MT) Fix
+      \hwPane{7.00, 0.00}{13.80, 3.05}{ceeGreen!85!black}{Multi-Topology (MT: \cmd{topology ipv6}) — Independent SPTs}
+
+      \node[hw dev, hw green, minimum width=1.18cm, minimum height=0.56cm] (m2) at (8.05, 1.18) {R2\hwSub{MT v4/v6}};
+      \node[hw dev, hw green, minimum width=1.18cm, minimum height=0.56cm] (m3) at (10.40, 2.26) {R3\hwSub{MT v4/v6}};
+      \node[hw dev, hw green, minimum width=1.18cm, minimum height=0.56cm] (m4) at (12.75, 1.18) {R4\hwSub{MT v4/v6}};
+
+      \draw[hw arr, ceeViolet, line width=0.95pt] (m2.north) -- node[hw lbl, above=1pt, sloped, text=ceeViolet] {IPv6 SPT (MTID 2)} (m3.west);
+      \draw[hw arr, ceeViolet, line width=0.95pt] (m3.east) -- node[hw lbl, above=1pt, sloped, text=ceeViolet] {IPv6 SPT (MTID 2)} (m4.north);
+      \draw[hw arr, ceeBlue, line width=0.85pt] (m2.east) -- node[hw lbl, above=1pt, text=ceeBlue] {IPv4 SPT (MTID 0)} (m4.west);
+
+      \hwNoteStrip[hw green]{10.40, 0.34}{6.28cm}{\textbf{MT Fix:} Separate SPF per AF (TLV 229/222/237); requires \cmd{cost-style wide}!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P10: BGP4+ MP_REACH_NLRI & Dual-Stack Lab 3 Topology --------------------
+\newcommand{\tikzBgpFourPlusDual}{%
+  \cachetikz{arst-bgp4plus-dual}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeViolet}{BGP4+ \cmd{MP\_REACH\_NLRI} (Attr 14) \& Dual-Stack AS 65100 Architecture (Lab 3)}
+
+      % Top Strip: MP_REACH_NLRI TLV Anatomy
+      \node[hw lbl, text=headerbg, anchor=west] at (0.15, 2.30) {\cmd{MP\_REACH\_NLRI}:};
+      \node[hw seg, hw blue, minimum width=1.55cm] (afi) at (3.20, 2.30) {AFI = 2\hwSub{IPv6 (2B)}};
+      \node[hw seg, hw aqua, minimum width=1.65cm] (safi) at (4.85, 2.30) {SAFI = 1\hwSub{Unicast (1B)}};
+      \node[hw seg, hw orange, minimum width=1.55cm] (nhl) at (6.50, 2.30) {NH Len\hwSub{16B or 32B}};
+      \node[hw seg, hw green, minimum width=2.75cm] (nh) at (8.70, 2.30) {Next-Hop Address\hwSub{GUA (+ LLA if shared link)}};
+      \node[hw seg, hw violet, minimum width=3.20cm] (nlri) at (11.72, 2.30) {IPv6 NLRI Prefixes\hwSub{Len (1B) + Prefix (var)}};
+
+      % Bottom: Dual-Stack Lab 3 Topology
+      \node[hw dev, hw orange, minimum width=1.42cm, minimum height=0.58cm] (s1) at (0.95, 1.18) {S1 (AS 65001)\hwSub{2001:DB8::1}};
+      \node[hw dev, hw blue, minimum width=1.36cm, minimum height=0.58cm] (r1) at (3.35, 1.18) {R1 (Edge)\hwSub{OSPF/v3 + NH-L}};
+      \node[hw dev, hw green, minimum width=1.50cm, minimum height=0.58cm] (r2) at (5.75, 1.18) {R2 (ASBR)\hwSub{Redist v4+v6}};
+      \node[hw dev, hw violet, minimum width=1.62cm, minimum height=0.58cm] (r3) at (8.20, 1.18) {R3 (Dual RR)\hwSub{10.10.10.3 / 3::3}};
+      \node[hw dev, hw green, minimum width=1.50cm, minimum height=0.58cm] (r4) at (10.65, 1.18) {R4 (ASBR)\hwSub{Redist v4+v6}};
+      \node[hw dev, hw orange, minimum width=1.45cm, minimum height=0.58cm] (r5) at (12.88, 1.18) {R5 $\leftrightarrow$ S2\hwSub{AS 65002}};
+
+      \draw[hw biarr, wireOrange] (s1.east) -- node[hw lbl, above=1pt, text=wireOrange] {EBGP} (r1.west);
+      \draw[hw link, ceeBlue] (r1.east) -- node[hw lbl, above=1pt, text=ceeBlue] {OSPFv3} (r2.west);
+      \draw[hw link, ceeGreen!80!black] (r2.east) -- node[hw lbl, above=1pt, text=ceeGreen!80!black] {IS-IS MT} (r3.west);
+      \draw[hw link, ceeGreen!80!black] (r3.east) -- node[hw lbl, above=1pt, text=ceeGreen!80!black] {IS-IS MT} (r4.west);
+      \draw[hw link, ceeBlue] (r4.east) -- node[hw lbl, above=1pt, text=ceeBlue] {OSPFv3} (r5.west);
+
+      \hwNoteStrip[hw violet]{6.90, 0.30}{13.20cm}{\textbf{BGP4+ Rule:} Always enable \cmd{ipv6-family unicast} $\to$ \cmd{peer <v6> enable}; set \cmd{router-id} manually on IPv6-only routers!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P11: Super-VLAN, MUX VLAN & QinQ Double-Tag Frame -----------------------
+\newcommand{\tikzAdvVlanQinq}{%
+  \cachetikz{arst-adv-vlan-qinq}{%
+    \begin{tikzpicture}[hw pic]
+      % Left Pane: VLAN Aggregation (Super/Sub-VLAN + Proxy ARP)
+      \hwPane{0.00, 0.00}{6.65, 3.05}{wireOrange}{VLAN Aggregation (Super-VLAN) \& MUX VLAN Matrix}
+
+      \node[hw box, hw orange, minimum width=2.85cm, minimum height=0.52cm] (sup) at (1.68, 2.28) {\textbf{Super-VLAN 100}\hwSub{Vlanif100: 10.1.1.254/24 (No Phys IF)}};
+      \node[hw box, hw blue, minimum width=1.30cm, minimum height=0.52cm] (sub1) at (0.90, 1.32) {\textbf{Sub-V10}\hwSub{10.1.1.1}};
+      \node[hw box, hw blue, minimum width=1.30cm, minimum height=0.52cm] (sub2) at (2.46, 1.32) {\textbf{Sub-V20}\hwSub{10.1.1.2}};
+      \draw[hw link, wireOrange] (sup.south) -- (sub1.north);
+      \draw[hw link, wireOrange] (sup.south) -- (sub2.north);
+      \draw[hw dasharr, ceeGreen!80!black] (sub1.east) -- node[hw lbl, below=2pt, text=ceeGreen!80!black] {Proxy ARP} (sub2.west);
+
+      % MUX VLAN Mini-Hierarchy
+      \node[hw box, hw violet, minimum width=2.65cm, minimum height=0.52cm] (muxp) at (5.10, 2.28) {\textbf{Principal VLAN}\hwSub{Talks to ALL}};
+      \node[hw box, hw green, minimum width=1.22cm, minimum height=0.52cm] (muxg) at (4.38, 1.32) {\textbf{Group}\hwSub{Intra OK}};
+      \node[hw box, hw red, minimum width=1.22cm, minimum height=0.52cm] (muxs) at (5.82, 1.32) {\textbf{Separate}\hwSub{Isolated}};
+      \draw[hw biarr, ceeViolet] (muxp.south) -- (muxg.north);
+      \draw[hw biarr, ceeViolet] (muxp.south) -- (muxs.north);
+      \draw[withdrawnred, dashed, line width=0.7pt] (muxg.east) -- node[hw lbl, below=2pt, text=withdrawnred] {$\times$} (muxs.west);
+
+      \hwNoteStrip[hw orange]{3.32, 0.36}{6.15cm}{\textbf{Rules:} Super-VLAN saves IPs (Sub-VLANs share 1 GW); MUX Separate = 1 per Principal.}
+
+      % Right Pane: QinQ (802.1ad) Double-Tagged Ethernet Frame
+      \hwPane{6.95, 0.00}{13.80, 3.05}{ceeBlue}{QinQ (802.1Q-in-802.1Q) Double-Tagged Frame (+4 Bytes)}
+
+      \node[hw seg, hw muted, minimum width=1.08cm] (q1) at (7.68, 1.98) {DMAC\hwSub{6B}};
+      \node[hw seg, hw muted, minimum width=1.08cm] (q2) at (8.76, 1.98) {SMAC\hwSub{6B}};
+      \node[hw seg, hw blue, minimum width=1.48cm] (q3) at (10.04, 1.98) {S-Tag (ISP)\hwSub{TPID+4B}};
+      \node[hw seg, hw green, minimum width=1.48cm] (q4) at (11.52, 1.98) {C-Tag (Cust)\hwSub{0x8100 4B}};
+      \node[hw seg, hw muted, minimum width=1.35cm] (q5) at (12.94, 1.98) {Payload\hwSub{+ FCS}};
+
+      \node[hw box, hw blue, minimum width=2.95cm, minimum height=0.56cm] (qb) at (8.62, 1.10) {\textbf{Basic QinQ (Port)}\hwSub{1 Outer S-Tag per Port}};
+      \node[hw box, hw violet, minimum width=3.15cm, minimum height=0.56cm] (qs) at (11.98, 1.10) {\textbf{Selective QinQ (MQC/VLAN)}\hwSub{Diff S-Tags by C-VLAN/802.1p}};
+
+      \hwNoteStrip[hw blue]{10.38, 0.36}{6.35cm}{\textbf{Scale:} $4094 \times 4094 \approx \mathbf{16.7\text{M}}$ VLANs $\vert$ Outer TPID: \cmd{0x8100} (def) or \cmd{0x88A8} / \cmd{0x9100}.}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P12: Port Isolation, Port Security Actions & MAC Flapping ---------------
+\newcommand{\tikzLtwoSecMatrix}{%
+  \cachetikz{arst-l2-sec-matrix}{%
+    \begin{tikzpicture}[hw pic]
+      % Left Pane: Port Security Violation Actions
+      \hwPane{0.00, 0.00}{6.65, 3.05}{ceeBlue}{Port Security Violation Actions (When MAC Count $>$ Max)}
+
+      \node[hw box, hw orange, minimum width=1.90cm, minimum height=1.22cm] (p1) at (1.16, 1.72) {\textbf{Protect}\hwSub{Drop excess}\hwSub{NO Trap/Log}\hwSub{Port stays Up}};
+      \node[hw box, hw blue, minimum width=1.95cm, minimum height=1.22cm] (p2) at (3.32, 1.72) {\textbf{Restrict (Def)}\hwSub{Drop excess}\hwSub{Send SNMP Trap}\hwSub{Port stays Up}};
+      \node[hw box, hw red, minimum width=1.90cm, minimum height=1.22cm] (p3) at (5.48, 1.72) {\textbf{Shutdown}\hwSub{Err-Down Port!}\hwSub{Send SNMP Trap}\hwSub{Manual/Auto Rec}};
+
+      \hwNoteStrip[hw blue]{3.32, 0.38}{6.15cm}{\textbf{Sticky MAC:} Dynamic MACs converted to sticky (\cmd{save}d across reboot; no aging!).}
+
+      % Right Pane: MAC Flapping Detection & Loop Mitigation
+      \hwPane{6.95, 0.00}{13.80, 3.05}{withdrawnred}{MAC Address Flapping Detection (L2 Loop / Spoof Guard)}
+
+      \node[hw dev, hw blue, minimum width=1.65cm, minimum height=0.60cm] (sw) at (8.05, 1.78) {SW1 (Detect)\hwSub{MAC Moves P1$\leftrightarrow$P2}};
+      \node[hw dec, minimum width=2.05cm, minimum height=0.60cm] (thr) at (10.35, 1.78) {Flap Priority\hwSub{Equal vs Higher}};
+      \node[hw box, hw red, minimum width=2.10cm, minimum height=0.92cm] (act) at (12.58, 1.78) {\textbf{Block Action}\hwSub{\cmd{error-down} (Port)}\hwSub{or \cmd{quit-vlan} (VLAN)}};
+
+      \draw[hw arr] (sw.east) -- (thr.west);
+      \draw[hw arr, withdrawnred] (thr.east) -- (act.west);
+
+      \hwNoteStrip[hw red]{10.38, 0.38}{6.35cm}{\textbf{Priority Rule:} Higher learn-priority (def 0) overrides lower without alarm; equal triggers block!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P13: DHCP Snooping + DAI + IPSG Unified Access Defense Pipeline ---------
+\newcommand{\tikzDhcpDaiIpsg}{%
+  \cachetikz{arst-dhcp-dai-ipsg}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeGreen!85!black}{Unified L2 Access Defense: DHCP Snooping $\to$ Binding Table $\to$ DAI \& IPSG}
+
+      \node[hw dev, hw orange, minimum width=1.62cm, minimum height=0.62cm] (cli) at (1.05, 1.85) {Client / Rogue\hwSub{Untrusted Port}};
+      \node[hw dev, hw blue, minimum width=2.15cm, minimum height=0.68cm] (sw) at (4.15, 1.85) {Access Switch\hwSub{DHCP Snooping Enabled}};
+      \node[hw dev, hw green, minimum width=1.78cm, minimum height=0.62cm] (srv) at (7.35, 1.85) {Valid DHCP Srv\hwSub{Trusted Uplink}};
+
+      % Binding Table Core
+      \node[hw box, hw violet, minimum width=4.05cm, minimum height=0.82cm] (bind) at (11.45, 2.08)
+        {\textbf{DHCP Snooping Binding Table}\hwSub{IP $\vert$ MAC $\vert$ VLAN $\vert$ Port $\vert$ Lease}\hwSub{(+ Static \cmd{user-bind static} entries)}};
+
+      % Consumers: DAI & IPSG
+      \node[hw box, hw red, minimum width=2.75cm, minimum height=0.62cm] (dai) at (9.80, 0.92)
+        {\textbf{DAI (ARP Inspect)}\hwSub{Drops spoofed ARP pkts}};
+      \node[hw box, hw aqua, minimum width=2.75cm, minimum height=0.62cm] (ipsg) at (12.22, 0.92)
+        {\textbf{IPSG (Source Guard)}\hwSub{Drops spoofed IP/MAC data}};
+
+      \draw[hw biarr, wireOrange] (cli.east) -- node[hw lbl, above=1pt, text=wireOrange] {Discover/Req} node[hw lbl, below=1pt, text=withdrawnred] {Drop Offer!} (sw.west);
+      \draw[hw biarr, ceeGreen!80!black] (sw.east) -- node[hw lbl, above=1pt, text=ceeGreen!80!black] {Trusted} (srv.west);
+      \draw[hw dasharr, ceeViolet, line width=0.80pt] (sw.south) -- (4.15, 0.92) -- node[hw lbl, above=1pt, text=ceeViolet] {Snoops ACK $\to$ Builds Table} (dai.west);
+      \draw[hw arr, ceeViolet] (bind.south) -- (dai.north);
+      \draw[hw arr, ceeViolet] (bind.south) -- (ipsg.north);
+
+      \hwNoteStrip[hw green]{3.85, 0.34}{7.15cm}{\textbf{Golden Rule:} Untrusted ports DROP DHCP Offer/ACK/NAK; DAI validates ARP; IPSG validates IPv4/v6 data!}
+    \end{tikzpicture}%
+  }%
+}
