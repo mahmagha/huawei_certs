@@ -1,0 +1,55 @@
+% ==============================================================================
+% main.tex — Huawei HCIP-Datacom-Core Technology V1.0 (H12-821) Reference Binder
+% 24 Pages (12 Duplex A4 Landscape Sheets) | Modular Flat-Folder Architecture
+%
+% Compile (cached):    make          (simplex main.pdf, uses tikzcache/)
+% Compile (draft):     make draft    (fast 1-pass preview, skips edge tabs)
+% Compile (duplex):    make duplex   (mirrored even-page tabs -> main_duplex.pdf)
+% ==============================================================================
+
+% ---- Top-Level Build Toggles (MUST precede \documentclass and preamble) ------
+\makeatletter
+\@ifundefined{ifdrafttabs}{\newif\ifdrafttabs\drafttabsfalse}{}
+\@ifundefined{ifextcache}{\newif\ifextcache\extcachetrue}{}
+\@ifundefined{ifduplexprint}{\newif\ifduplexprint\duplexprintfalse}{}
+\makeatother
+
+\ifduplexprint
+  \PassOptionsToClass{twoside}{article}
+\fi
+
+\documentclass[10pt,a4paper,landscape]{article}
+
+% ---- Core Preamble & Cached Vector Diagram Libraries -------------------------
+\input{preamble}
+\input{macros_igp}
+\input{macros_bgp_pol}
+\input{macros_l2_mcast_v6}
+\input{macros_sec_ha_wlan}
+
+% ---- Modular 24-Sheet Manifest (Single \clearpage between section files) -----
+\begin{document}
+
+\input{sec_index}         % Pg  1       [Idx]           Clickable 24-sheet directory, defaults, abbreviations
+\clearpage
+\input{sec_arch_ospf}     % Pg  2--5    [Arch, OSPF1-3] Device 3-plane arch, RIB/FIB, OSPF LSA 1-7 & special areas
+\clearpage
+\input{sec_isis}          % Pg  6--7    [ISIS1, ISIS2]  NSAP/NET, L1/L2, DIS, IIH/LSP/CSNP/PSNP, route leaking
+\clearpage
+\input{sec_bgp}           % Pg  8--10   [BGP1-3]        BGP FSM, attributes, 13-step best path, RR, MP-BGP & EVPN
+\clearpage
+\input{sec_policy}        % Pg 11--12   [Pol1, Pol2]    ACL, ip-prefix, AS-path/community, route-policy, PBR, MQC
+\clearpage
+\input{sec_switching}     % Pg 13       [L2SW]          RSTP P/A & protections, MSTP regions/MSTI, iStack/CSS & MAD
+\clearpage
+\input{sec_multicast}     % Pg 14--15   [Mcast1-2]      Mcast scopes/MAC, RPF, IGMPv1-3/Snooping, PIM-DM vs PIM-SM
+\clearpage
+\input{sec_ipv6_core}     % Pg 16       [IPv6]          IPv6 header/ext, GUA/LLA/ULA, NDP/DAD, SLAAC/DHCPv6, OSPFv3/BGP4+
+\clearpage
+\input{sec_security}      % Pg 17--19   [FW, Sec, VPN]  USG FW zones/ASPF/NAT, CP-CAR/URPF/IPSG/VRF, GRE/IPsec/MPLS VPN
+\clearpage
+\input{sec_reliability}   % Pg 20--21   [Rel1, Rel2]    BFD single/multi-hop & linkage, VRRP election/track/v2 vs v3
+\clearpage
+\input{sec_svc_wlan}      % Pg 22--24   [SvcOps,WLAN,Sol] DHCP/SNMPv3/NETCONF/gRPC, Large WLAN/NAC, Campus/DC/WAN/SD-WAN
+
+\end{document}

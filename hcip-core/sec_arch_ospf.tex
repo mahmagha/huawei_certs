@@ -1,0 +1,399 @@
+% ==============================================================================
+% sec_arch_ospf.tex — Pages 2-5: Device Architecture, RIB/FIB & OSPF Deep-Dive
+% ==============================================================================
+
+% ==============================================================================
+% PAGE 2 [Arch]: Network Device Architecture, 3 Planes & RIB/FIB Pipeline
+% ==============================================================================
+\pageheader[02 Device Arch \& RIB]{Network Device Architecture, 3 Planes \& RIB/FIB Forwarding Pipeline}{Modular Hardware (MPU/SFU/LPU/CMU), Forwarding-Control Decoupling, RIB vs FIB, Route Recursion \& Route Import}
+
+\noindent
+\begin{minipage}[t]{0.555\textwidth}
+  \sectitle[ceeBlue]{Modular Switch 3-Plane Architecture \& Packet Pipeline}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzDevicePipeline}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeGreen]{Modular Hardware Components \& Three Logical Planes}
+  {%
+    \fontsize{7.1}{8.9}\selectfont
+    \setlength{\tabcolsep}{3.0pt}
+    \renewcommand{\arraystretch}{1.28}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{2.72cm} M{2.44cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Hardware / Plane} & \hdrtext{Scope / Chips} & \hdrtext{Core Responsibility (S12700E / NE Series)} \\
+      \textbf{MPU} (Main Proc) & Control + Mgmt Plane & Runs routing protocols (OSPF/IS-IS/BGP), calculates RIB, generates FIB, logs/alarms, software upgrades \\ \tabhline
+      \textbf{SFU} (Switch Fabric) & Data Plane (Core) & Non-blocking internal high-speed crossbar; interconnects all LPUs and MPUs inside modular chassis \\ \tabhline
+      \textbf{LPU} (Line Proc) & Data Plane (Edge) & Optical/electrical service interfaces; local \textbf{PFE} (NP or ASIC) performs wire-speed L2/L3 lookup \\ \tabhline
+      \textbf{CMU} (Monitor) & Monitoring Plane & Centralized voltage/temp sensors, fan speed, power control; isolates faulty boards to protect chassis \\ \tabhline
+      \textbf{Fixed Device} & Integrated Chassis & Same 3 logical planes \& internal bus, but MPU/SFU/LPU are integrated on a single motherboard \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{6pt}
+  \sectitle[wireOrange]{Service Packet vs Protocol Packet Processing}
+  {%
+    \fontsize{7.1}{8.9}\selectfont
+    \setlength{\tabcolsep}{3.0pt}
+    \renewcommand{\arraystretch}{1.28}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{2.50cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Packet Class} & \hdrtext{Exact Hardware Forwarding Path inside Modular Switch} \\
+      \textbf{Service Packets} (User Data) & \textbf{Uplink LPU} parses L2/L3 $\to$ PFE queries local \textbf{FIB}/MAC $\to$ determines egress LPU/port $\to$ fragments into fixed-length cells $\to$ \textbf{SFU} switches cells $\to$ \textbf{Downlink LPU} reassembles, applies egress QoS/encap \& transmits. \textbf{MPU CPU is NOT involved} (forwarding-control decoupling). \\ \tabhline
+      \textbf{Protocol Packets} (Control) & ARP, OSPF, IS-IS, BGP, STP, ICMP Request: PFE identifies via L2 EtherType or reserved multicast (\cmd{224.0.0.1--255}) $\to$ punts to \textbf{MPU CPU} (rate-limited via CP-CAR). Reply constructed by MPU CPU $\to$ sent via LPU. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.43\textwidth}
+  \sectitle[ceeViolet]{RIB vs FIB, Longest Match \& Route Recursion}
+  {%
+    \fontsize{7.1}{8.9}\selectfont
+    \setlength{\tabcolsep}{3.0pt}
+    \renewcommand{\arraystretch}{1.30}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{2.39cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Concept} & \hdrtext{Operational Mechanics \& VRP Field Notes} \\
+      \textbf{Protocol RIB} & Per-protocol routing table (Direct, Static, OSPF, IS-IS, BGP); holds all routes learned by that protocol (\cmd{<Active>} / \cmd{<Inactive>}) \\ \tabhline
+      \textbf{Core IP RIB} & Control-plane master table (\cmd{display ip routing-table}); selects best route across protocols via \textbf{External Pref} $\to$ \textbf{Internal Pref} $\to$ \textbf{Cost} \\ \tabhline
+      \textbf{FIB Table} & Data-plane forwarding table (\cmd{display fib [slot-id]}) downloaded from Core RIB to LPU PFE; guides actual packet lookup via \textbf{Longest Prefix Match (LPM)} (bitwise AND with mask) \\ \tabhline
+      \textbf{FIB Flags \& TunnelID} & \textbf{G}: Gateway, \textbf{H}: Host, \textbf{U}: Up, \textbf{S}: Static, \textbf{D}: Dynamic, \textbf{B}: Blackhole (Null0). \cmd{TunnelID=0x0} = pure IP; non-zero = MPLS/tunnel \\ \tabhline
+      \textbf{Route Recursion} & Static or BGP routes with indirect Next-Hop MUST resolve recursively to a directly connected Next-Hop \& egress interface before becoming valid in FIB \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{6pt}
+  \sectitle[withdrawnred]{Huawei Route Preferences \& Route Import Risks}
+  {%
+    \fontsize{7.1}{8.9}\selectfont
+    \setlength{\tabcolsep}{3.0pt}
+    \renewcommand{\arraystretch}{1.30}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{2.61cm} K{1.16cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Route Type} & \hdrtext{Pref} & \hdrtext{Notes \& Exam Traps} \\
+      Direct & \textbf{0} & Automatically generated on Up L3 interfaces \\ \tabhline
+      OSPF Intra/Inter & \textbf{10} & Lower preference value = higher priority \\ \tabhline
+      IS-IS (L1/L2) & \textbf{15} & Beats Static (60) and OSPF ASE/NSSA (150)! \\ \tabhline
+      Static & \textbf{60} & Floating backup: raise pref (e.g., 80/100) \\ \tabhline
+      OSPF ASE / NSSA & \textbf{150} & External OSPF routes (LSA 5 / LSA 7) \\ \tabhline
+      IBGP / EBGP & \textbf{255} & Both EBGP \& IBGP = 255 on Huawei (unlike Cisco 20/200) \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{6pt}
+  \sectitle[ceeBlue]{Route Import Mechanics \& Key VRP CLI}
+  {%
+    \fontsize{7.1}{8.9}\selectfont
+    \setlength{\tabcolsep}{3.0pt}
+    \renewcommand{\arraystretch}{1.30}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{2.31cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Aspect / CLI} & \hdrtext{Behavior \& Mandatory HCIP Exam Rules} \\
+      \textbf{Directionality} & One-way! Importing OSPF into IS-IS does NOT import IS-IS into OSPF. Run \cmd{import-route} inside the \textbf{destination} protocol view. \\ \tabhline
+      \textbf{3 Pitfalls} & (1) \textbf{Preference inversion} (IS-IS 15 beats OSPF ASE 150 $\to$ sub-optimal path); (2) \textbf{Route injection/feedback loop} on dual border routers; (3) \textbf{Metric mismatch} (incompatible cost scales). \\ \tabhline
+      \textbf{VRP CLI} & \cmd{[R1-ospf-1] import-route \{direct|static|isis 1|bgp\} [cost N | type 1|2 | tag T | route-policy P]} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox{withdrawnred}{\trap{import-route direct} imports active direct subnets into OSPF as \cmd{O\_ASE} (Pref 150) — it does NOT activate OSPF or send Hello packets on those interfaces! Only active routes in the global Core RIB can be imported.}
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 3 [OSPF1]: OSPF Intra-Area (LSA 1/2) & Inter-Area (LSA 3) Calculation
+% ==============================================================================
+\pageheader[03 OSPF Intra \& Inter]{OSPF Intra-Area (LSA 1/2) \& Inter-Area (LSA 3) Route Calculation}{LSA Identity/Freshness, Type 1 Router-LSA Link Types, Type 2 Network-LSA, 2-Phase SPF \& Inter-Area Loop Prevention}
+
+\noindent
+\begin{minipage}[t]{0.555\textwidth}
+  \sectitle[ceeGreen]{Multi-Area OSPF LSA Flooding Scope (Types 1--5)}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzOspfLsaFlow}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{Type 1 Router-LSA: Link Types, Link ID \& Link Data Matrix}
+  {%
+    \fontsize{7.2}{9.2}\selectfont
+    \setlength{\tabcolsep}{2.8pt}
+    \renewcommand{\arraystretch}{1.32}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{1.69cm} M{2.23cm} M{2.56cm} M{2.34cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Link Type} & \hdrtext{Describes} & \hdrtext{Link ID} & \hdrtext{Link Data} & \hdrtext{Info Type \& Metric} \\
+      \textbf{P2P} (1) & P2P neighbor link & Neighbor Router ID & Local IF IP addr & \textbf{Topology} (IF Cost) \\ \tabhline
+      \textbf{TransNet} (2) & Broadcast / NBMA MA & DR interface IP addr & Local IF IP addr & \textbf{Topology} (IF Cost) \\ \tabhline
+      \textbf{StubNet} (3) & Stub / Loopback / P2P & Network IP prefix & Subnet Mask & \textbf{Route Prefix} (IF Cost) \\ \tabhline
+      \textbf{Vlink} (4) & Virtual Link peer & Remote Vlink RID & Local IF IP addr & \textbf{Topology} (Path Cost) \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{7pt}
+  \sectitle[ceeViolet]{LSA Header Identity, Flags \& Freshness Comparison Rules}
+  {%
+    \fontsize{7.2}{9.2}\selectfont
+    \setlength{\tabcolsep}{3.0pt}
+    \renewcommand{\arraystretch}{1.32}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{2.78cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{LSA Field / Rule} & \hdrtext{Exact OSPF Protocol Behavior (RFC 2328 / VRP)} \\
+      \textbf{Unique 3-Tuple} & \textbf{LS Type} + \textbf{Link State ID} + \textbf{Advertising Router} uniquely identify an LSA in the LSDB \\ \tabhline
+      \textbf{Type 1 Flags} & \textbf{V}=1 (Virtual-Link endpoint), \textbf{E}=1 (ASBR), \textbf{B}=1 (ABR). LS ID = Originating Router ID. \\ \tabhline
+      \textbf{Type 2 (Network)} & Originated by \textbf{DR} on Broadcast/NBMA. LS ID = DR IF IP; carries \textbf{Net Mask} + all \textbf{Attached Routers} (DR + Full neighbors). Cost from DR $\to$ Router = \textbf{0}. \\ \tabhline
+      \textbf{Freshness Order} & (1) Higher \textbf{Sequence Number} (\cmd{0x80000001} $\to$ \cmd{0x7FFFFFFF}); (2) Higher \textbf{Checksum}; (3) \textbf{LS Age = 3600\,s} (MaxAge flush wins); (4) If $|$Age$_1-$Age$_2| > \mathbf{900\,s}$ (15\,m), smaller Age wins; else treated as identical (keep existing). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.43\textwidth}
+  \sectitle[wireOrange]{Two-Phase Intra-Area SPF Algorithm (Dijkstra)}
+  {%
+    \fontsize{7.2}{9.2}\selectfont
+    \setlength{\tabcolsep}{3.0pt}
+    \renewcommand{\arraystretch}{1.32}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{1.87cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{SPF Phase} & \hdrtext{Step-by-Step Calculation Logic} \\
+      \textbf{Phase 1: SPF Tree} & Root = local Router ID. Parse \textbf{P2P}, \textbf{TransNet}, \textbf{Vlink} links in Type 1 \& Attached Routers in Type 2 (ignore StubNet). Add neighbors to \textbf{Candidate List}; pop lowest cumulative cost node into SPF Tree (DR$\to$Rtr edge cost = \textbf{0}). Guarantees loop-free intra-area tree. \\ \tabhline
+      \textbf{Phase 2: Routes} & Walk SPF tree from root; attach \textbf{StubNet} (Type 1) and \textbf{Net Mask} (Type 2) leaf prefixes. Already-installed prefixes with lower cost are skipped. \\ \tabhline
+      \textbf{P2P Dual Link} & A single P2P interface generates \textbf{TWO} links inside its Type 1 LSA: one \textbf{P2P} link (topology) + one \textbf{StubNet} link (network/mask). Loopbacks advertise as \cmd{/32} StubNet unless changed to \cmd{broadcast}/\cmd{nbma}. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{7pt}
+  \sectitle[ceeGreen]{Type 3 Network-Summary-LSA \& Inter-Area Loop Prevention}
+  {%
+    \fontsize{7.2}{9.2}\selectfont
+    \setlength{\tabcolsep}{3.0pt}
+    \renewcommand{\arraystretch}{1.32}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{2.38cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Mechanism} & \hdrtext{Inter-Area Distance-Vector Behavior \& Anti-Loop Rules} \\
+      \textbf{Type 3 Fields} & Originated by \textbf{ABR}. LS ID = dest network; AdvRouter = ABR RID; carries Net Mask + Cost from ABR to dest. Each downstream ABR \textbf{regenerates} Type 3 (replaces AdvRouter with own RID, adds cost to reach previous ABR). \\ \tabhline
+      \textbf{Rule 1 (Hub)} & All non-backbone areas MUST connect directly to \textbf{Area 0}. Inter-area routes MUST traverse Area 0 (star topology). \\ \tabhline
+      \textbf{Rule 2 (Split)} & An ABR NEVER reinjects a Type 3 LSA back into the area where that route originated. \\ \tabhline
+      \textbf{Rule 3 (ABR Trap)} & \textbf{An ABR ignores Type 3 LSAs received from a non-backbone area} for route calculation \& re-advertisement (prevents loop when Area 0 is partitioned). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{7pt}
+  \sectitle[ceeBlue]{Essential VRP Verification Commands}
+  {%
+    \fontsize{7.2}{9.2}\selectfont
+    \setlength{\tabcolsep}{3.0pt}
+    \renewcommand{\arraystretch}{1.32}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{4.43cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{VRP Command} & \hdrtext{Diagnostic Purpose} \\
+      \cmd{display ospf lsdb router [rid]} & Inspect Type 1 V/E/B bits \& P2P/TransNet/StubNet links \\ \tabhline
+      \cmd{display ospf lsdb network [dr-ip]} & Inspect Type 2 Net Mask \& Attached Routers \\ \tabhline
+      \cmd{display ospf lsdb summary [net]} & Inspect Type 3 AdvRouter, Mask \& ABR Cost \\ \tabhline
+      \cmd{display ospf routing} & Check OSPF RIB (Intra/Inter/ASE/NSSA) vs Global RIB \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox{withdrawnred}{\trap{True ABR Definition on Huawei:} A router is a true ABR ONLY if it has at least one active interface (or Up Virtual-Link) in \textbf{Area 0} AND another area. Two non-backbone areas on one router will NOT exchange Type 3 LSAs!}
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 4 [OSPF2]: OSPF External Routes (LSA 4/5), FA Rules & Summarization
+% ==============================================================================
+\pageheader[04 OSPF Ext \& Summ]{OSPF External Routes (LSA 4/5), FA Rules \& Route Summarization}{ASBR Import, E1 vs E2 Cost Math, Route Selection Priority, Forwarding Address Mechanics \& ABR/ASBR Summarization CLI}
+
+\noindent
+\begin{minipage}[t]{0.52\textwidth}
+  \sectitle[withdrawnred]{Type 5 (AS-External) \& Type 4 (ASBR-Summary) LSAs}
+  {%
+    \fontsize{7.3}{9.4}\selectfont
+    \setlength{\tabcolsep}{3.0pt}
+    \renewcommand{\arraystretch}{1.36}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{2.41cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{LSA / Field} & \hdrtext{Originator, Scope \& Key Payload Fields} \\
+      \textbf{Type 5 (AS-External)} & Originated by \textbf{ASBR} (\cmd{import-route}). Flooded \textbf{AS-wide} (except Stub/Totally Stub/NSSA/Totally NSSA). \textbf{AdvRouter stays ASBR RID} across all areas! \\ \tabhline
+      \textbf{Type 5 Payload} & \textbf{LS ID} = Ext Network; \textbf{Net Mask}; \textbf{E-bit} (0=Type-1, 1=Type-2); \textbf{Metric} (default \textbf{1}); \textbf{Forwarding Address (FA)}; \textbf{External Route Tag} (default \textbf{1}). \\ \tabhline
+      \textbf{Type 4 (ASBR-Sum)} & Originated by \textbf{ABR} when it sees a Router-LSA with \textbf{E=1} in its area. Flooded into other areas (regenerated by each ABR). \textbf{LS ID = ASBR Router ID}; \textbf{Mask = 0.0.0.0}; \textbf{Metric} = cost from ABR to ASBR. \\ \tabhline
+      \textbf{Why Type 4?} & Routers in the \textbf{same area} as the ASBR locate the ASBR via Type 1/2 SPF. Routers in \textbf{other areas} lack the ASBR's Type 1 LSA, so they use Type 4 to reach the ASBR! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{7pt}
+  \sectitle[ceeGreen]{Metric-Type-1 (E1) vs Metric-Type-2 (E2) \& Priority Order}
+  {%
+    \fontsize{7.3}{9.4}\selectfont
+    \setlength{\tabcolsep}{3.0pt}
+    \renewcommand{\arraystretch}{1.36}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{2.13cm} M{3.28cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Ext Type} & \hdrtext{Total Path Cost Formula} & \hdrtext{Selection Behavior \& Use Case} \\
+      \textbf{E1} (Type 1) & $\text{Cost}_{\text{Ext}} + \text{Cost}_{\text{Int}\to\text{ASBR/FA}}$ & Reflects true end-to-end topology; preferred over E2 regardless of cost value. \\ \tabhline
+      \textbf{E2} (Type 2, \textbf{Default}) & $\text{Cost}_{\text{Ext}}$ only (constant across AS) & Compare $\text{Cost}_{\text{Ext}}$ first; \textbf{tie-breaker}: compare internal cost to ASBR (or FA). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[ceeGreen!10]{ceeGreen!85!black}{\textbf{OSPF Route Type Selection Order (Independent of Cost!):}\quad \textbf{1. Intra-Area (O)} $>$ \textbf{2. Inter-Area (O\_IA)} $>$ \textbf{3. External Type-1 (E1 / N1)} $>$ \textbf{4. External Type-2 (E2 / N2)}. Under RFC 3101 (Huawei default), equal-cost \textbf{Type 5 (E1/E2) beats Type 7 (N1/N2)}. (\cmd{rfc1583 compatible} controls legacy multi-area ASBR path preference.)}
+
+  \vspace{7pt}
+  \sectitle[wireOrange]{Forwarding Address (FA) Rules — Sub-Optimal Path Avoidance}
+  {%
+    \fontsize{7.3}{9.4}\selectfont
+    \setlength{\tabcolsep}{3.0pt}
+    \renewcommand{\arraystretch}{1.36}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{2.41cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{FA Value} & \hdrtext{Next-Hop Resolution \& Exact Non-Zero Conditions} \\
+      \textbf{FA = \cmd{0.0.0.0}} (Standard) & Traffic destined for the external prefix is routed toward the \textbf{ASBR} (via Type 1/2 if same area, or Type 4 if remote area). \\ \tabhline
+      \textbf{FA $\neq$ \cmd{0.0.0.0}} (Non-Zero) & Traffic is forwarded directly to the \textbf{FA IP} (bypasses ASBR to eliminate extra hop on shared MA segment). \textbf{Type 4 LSA is NOT needed}, but the \textbf{FA MUST be reachable via an OSPF Intra/Inter-area route} (else Type 5 route is ignored!). \\ \tabhline
+      \textbf{3 Mandatory Conditions for Non-Zero FA (Type 5)} & \textbf{ALL 3} must be true on the ASBR's outbound interface toward the external route's next-hop: (1) Interface is \textbf{enabled in OSPF}; (2) Interface is \textbf{NOT a silent-interface}; (3) Interface network type is \textbf{Broadcast or NBMA} (NOT P2P/P2MP). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.465\textwidth}
+  \sectitle[ceeBlue]{OSPF Route Summarization: ABR vs ASBR}
+  {%
+    \fontsize{7.4}{9.5}\selectfont
+    \setlength{\tabcolsep}{3.0pt}
+    \renewcommand{\arraystretch}{1.38}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{2.36cm} M{3.97cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Feature} & \hdrtext{Inter-Area (ABR)} & \hdrtext{External (ASBR / NSSA ABR)} \\
+      \textbf{Config View} & \cmd{area <src-area-id>} & \cmd{ospf <process-id>} \\ \tabhline
+      \textbf{VRP Command} & \cmd{abr-summary <ip> <mask>} & \cmd{asbr-summary <ip> <mask>} \\ \tabhline
+      \textbf{Target LSAs} & Summarizes Intra-area routes into 1 \textbf{Type 3 LSA} & Summarizes locally imported \textbf{Type 5} (or NSSA \textbf{Type 7} / translated 7$\to$5) \\ \tabhline
+      \textbf{Suppress Option} & \cmd{not-advertise} (filters all specific Type 3s out of area) & \cmd{not-advertise} (suppresses external prefix completely) \\ \tabhline
+      \textbf{Summary Cost} & Largest cost among specific routes (Huawei default; configurable via \cmd{cost}) & Largest cost among specifics (E1/E2); manual \cmd{cost} / \cmd{tag} / \cmd{type} optional \\ \tabhline
+      \textbf{Anti-Loop Null0} & Auto-installs blackhole route to \cmd{Null0} on ABR (prevents summary loops) & Auto-installs blackhole route to \cmd{Null0} on ASBR (if \cmd{generate-null0-route} active) \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{7pt}
+  \sectitle[ceeViolet]{VRP CLI Configuration \& Verification Playbook}
+  {%
+    \fontsize{7.4}{9.5}\selectfont
+    \setlength{\tabcolsep}{3.0pt}
+    \renewcommand{\arraystretch}{1.38}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{2.64cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Task} & \hdrtext{Huawei VRP CLI Syntax} \\
+      \textbf{Import External} & \cmd{[ASBR-ospf-1] import-route static type 1 cost 10 tag 100} \\ \tabhline
+      \textbf{ABR Summary} & \cmd{[ABR-ospf-1-area-0.0.0.1] abr-summary 172.16.0.0 255.255.248.0 [not-advertise | cost 20]} \\ \tabhline
+      \textbf{ASBR Summary} & \cmd{[ASBR-ospf-1] asbr-summary 172.17.0.0 255.255.248.0 [not-advertise | tag 200 | cost 5]} \\ \tabhline
+      \textbf{Inspect Type 5} & \cmd{display ospf lsdb ase [prefix | self-originate]} (check E type, Metric, FA, Tag) \\ \tabhline
+      \textbf{Inspect Type 4} & \cmd{display ospf lsdb asbr [asbr-rid]} (verify ABR reachability cost to ASBR) \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{7pt}
+  \sectitle[withdrawnred]{High-Yield HCIP External \& Summary Exam Traps}
+  \begin{itemize}\fontsize{7.4}{9.5}\selectfont\setlength{\itemsep}{2.4pt}
+    \item \textbf{ABR Summary Scope:} \cmd{abr-summary} ONLY summarizes \textbf{intra-area} routes originated inside that specific area; it does NOT summarize Type 3 routes learned from another area!
+    \item \textbf{NSSA 7$\to$5 Summary:} An NSSA ABR translating Type 7 to Type 5 acts as an ASBR; run \cmd{asbr-summary} on the \textbf{translating ABR} to summarize the resulting Type 5 LSAs entering Area 0.
+    \item \textbf{FA Unreachable Trap:} In an NSSA, Type 7 LSAs always carry a non-zero FA (loopback or active NSSA IF IP). If that FA subnet is filtered out or fails SPF, the translated Type 5 route will NOT enter the routing table!
+    \item \textbf{Flapping Containment:} Summarization stops downstream SPF recalculation when a specific subnet flaps, as long as at least one specific route remains active.
+  \end{itemize}
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 5 [OSPF3]: OSPF Special Areas & Advanced Operational Features
+% ==============================================================================
+\pageheader[05 OSPF Special \& Adv]{OSPF Special Areas \& Advanced Operational Features}{Stub, Totally Stub, NSSA, Totally NSSA (Type 7$\to$5 \& P-bit), Virtual-Link, Authentication, Silent-IF, GR \& BFD}
+
+\noindent
+\begin{minipage}[t]{0.555\textwidth}
+  \sectitle[ceeGreen]{OSPF Special Area Architecture \& Type 7 $\to$ 5 Translation}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzOspfSpecial}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{LSA 1--7 Flood Matrix Across All 5 OSPF Area Types}
+  {%
+    \fontsize{7.4}{9.6}\selectfont
+    \setlength{\tabcolsep}{2.5pt}
+    \renewcommand{\arraystretch}{1.40}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{2.13cm} K{1.04cm} K{0.93cm} K{1.04cm} K{0.93cm} K{1.69cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Area Type} & \hdrtext{LSA 1/2} & \hdrtext{LSA 3} & \hdrtext{LSA 4/5} & \hdrtext{LSA 7} & \hdrtext{Auto Default} & \hdrtext{Mandatory CLI \& Rules} \\
+      \textbf{Normal / Area 0} & \textbf{Yes} & \textbf{Yes} & \textbf{Yes} & No & None (manual) & \cmd{default-route-advertise [always]} \\ \tabhline
+      \textbf{Stub} & \textbf{Yes} & \textbf{Yes} & \textcolor{withdrawnred}{\textbf{No}} & No & \textbf{LSA 3} (\cmd{0/0}) & \cmd{stub} on \textbf{ALL} routers in area; E-bit=0 \\ \tabhline
+      \textbf{Totally Stub} & \textbf{Yes} & \textcolor{withdrawnred}{\textbf{0/0 only}} & \textcolor{withdrawnred}{\textbf{No}} & No & \textbf{LSA 3} (\cmd{0/0}) & ABR: \cmd{stub no-summary}; others: \cmd{stub} \\ \tabhline
+      \textbf{NSSA} & \textbf{Yes} & \textbf{Yes} & \textcolor{withdrawnred}{\textbf{No}} & \textbf{Yes} & \textbf{LSA 7} (\cmd{0/0}) & \cmd{nssa} on \textbf{ALL} routers; N-bit=1, E-bit=0 \\ \tabhline
+      \textbf{Totally NSSA} & \textbf{Yes} & \textcolor{withdrawnred}{\textbf{0/0 only}} & \textcolor{withdrawnred}{\textbf{No}} & \textbf{Yes} & \textbf{LSA 3} (+7) & ABR: \cmd{nssa no-summary}; others: \cmd{nssa} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{8pt}
+  \sectitle[wireOrange]{NSSA Type 7 $\to$ Type 5 Translation \& P-Bit Mechanics}
+  {%
+    \fontsize{7.4}{9.6}\selectfont
+    \setlength{\tabcolsep}{3.0pt}
+    \renewcommand{\arraystretch}{1.40}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{2.64cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{NSSA Rule} & \hdrtext{Exact Exam Behavior (RFC 3101 / Huawei VRP)} \\
+      \textbf{Translator Election} & When multiple ABRs connect an NSSA to Area 0, the ABR with the \textbf{largest Router ID} translates Type 7 $\to$ Type 5 (avoids duplicate Type 5s). Override via \cmd{nssa translator-always}. \\ \tabhline
+      \textbf{P-Bit (Propagate)} & Located in Type 7 LSA Options. \textbf{P=1}: ABR translates Type 7 into Type 5 for Area 0. \textbf{P=0}: stays strictly inside NSSA (e.g., ABR-originated Type 7 default route has P=0, or \cmd{nssa no-import-route} blocks local import; \cmd{nssa suppress-forwarding-address} clears FA to 0.0.0.0 in translated Type 5). \\ \tabhline
+      \textbf{NSSA Default Trap} & ABR auto-generates Type 7 \cmd{0/0} in NSSA even without a default in RIB! An NSSA ASBR can inject Type 7 \cmd{0/0} ONLY if it already has \cmd{0/0} in RIB (via \cmd{nssa default-route-advertise}). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.43\textwidth}
+  \sectitle[ceeViolet]{Virtual-Link, Authentication \& Silent-Interface}
+  {%
+    \fontsize{7.5}{9.7}\selectfont
+    \setlength{\tabcolsep}{3.0pt}
+    \renewcommand{\arraystretch}{1.42}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{2.36cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Feature} & \hdrtext{Key Rules \& VRP Configuration CLI} \\
+      \textbf{Virtual-Link} & Repairs partitioned Area 0 or connects remote area across a \textbf{Normal} transit area (NEVER Stub/NSSA). Configured between two ABRs using \textbf{Router IDs}: \cmd{[R-ospf-1-area-0.0.0.1] vlink-peer <peer-rid>}. Belongs logically to Area 0; sends unicast packets. \\ \tabhline
+      \textbf{Area Auth} & Applied to all interfaces in area: \cmd{[ospf-area] authentication-mode \{simple|md5 <id>|hmac-sha256\} cipher <pwd>}. \\ \tabhline
+      \textbf{Interface Auth} & Applied per link (\textbf{takes precedence over Area auth}): \cmd{[IF] ospf authentication-mode md5 1 cipher Huawei}. \\ \tabhline
+      \textbf{Silent-Interface} & \cmd{[ospf-1] silent-interface GE0/0/1} (or \cmd{all}). Stops Tx/Rx of Hello/OSPF packets on user-facing LANs while \textbf{still advertising} the direct subnet as StubNet. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{8pt}
+  \sectitle[ceeRed]{OSPF Fast Convergence, Reliability \& Tuning Parameters}
+  {%
+    \fontsize{7.5}{9.7}\selectfont
+    \setlength{\tabcolsep}{3.0pt}
+    \renewcommand{\arraystretch}{1.42}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{2.42cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Feature} & \hdrtext{Operational Detail \& VRP CLI} \\
+      \textbf{OSPF BFD} & Sub-second link failure detection bypassing 40\,s Dead timer: \cmd{[ospf-1] bfd all-interfaces enable} (or per-IF \cmd{ospf bfd enable}). \\ \tabhline
+      \textbf{Graceful Restart} & Non-stop forwarding during MPU active/standby switchover via Type 9 Grace-LSA: \cmd{[ospf-1] opaque-capability enable} + \cmd{graceful-restart}. \\ \tabhline
+      \textbf{MTU Check} & \textbf{Disabled by default on Huawei!} Enable with \cmd{[IF] ospf mtu-enable}; mismatch stalls peers in \textbf{ExStart/Exchange}. \\ \tabhline
+      \textbf{Cost \& RefBW} & $\text{Cost} = \lfloor \text{RefBW} / \text{BW} \rfloor$ (default RefBW \textbf{100\,Mbps} $\to$ FE/GE/10GE all = 1). Tune via \cmd{bandwidth-reference <Mbps>} (must match on all routers) or per-IF \cmd{ospf cost <1--65535>}. \\ \tabhline
+      \textbf{Timers \& P2P} & Hello/Dead must match on both ends (\cmd{ospf timer hello/dead}). On point-to-point Ethernet links, set \cmd{ospf network-type p2p} to skip 40\,s DR Wait timer! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox{withdrawnred}{\trap{Special Area Hello Options Mismatch:} Stub requires \textbf{E=0, N=0}; NSSA requires \textbf{E=0, N=1}; Normal requires \textbf{E=1, N=0}. Mismatched E/N bits prevent OSPF neighbor establishment immediately!}
+\end{minipage}

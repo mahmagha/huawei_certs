@@ -1,0 +1,286 @@
+% ==============================================================================
+% preamble.tex — Huawei HCIP-Datacom-Core V1.0 (H12-821) Field & Exam Binder
+% ==============================================================================
+
+% ---- Fallback Toggles (normally defined in main.tex before \input{preamble}) -
+\makeatletter
+\@ifundefined{ifdrafttabs}{\newif\ifdrafttabs\drafttabsfalse}{}
+\@ifundefined{ifextcache}{\newif\ifextcache\extcachefalse}{}
+\@ifundefined{ifduplexprint}{\newif\ifduplexprint\duplexprintfalse}{}
+\makeatother
+
+% ---- Fonts & Encoding --------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[scaled=0.95]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{microtype}
+
+% ---- Page Geometry (A4 Landscape, Duplex-Aware Outer Tab Margin) -------------
+\ifduplexprint
+  \usepackage[a4paper,landscape,top=8mm,bottom=9mm,inner=10mm,outer=14mm]{geometry}
+\else
+  \usepackage[a4paper,landscape,top=8mm,bottom=9mm,left=10mm,right=14mm]{geometry}
+\fi
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+% ---- Core Layout, Math & Table Packages --------------------------------------
+\usepackage[table]{xcolor}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+
+% ---- Exact Hex Color Palette -------------------------------------------------
+% Structural
+\definecolor{headerbg}{HTML}{1E293B}     % Slate dark
+\definecolor{rowalt}{HTML}{F8FAFC}       % Alternating row tint
+\definecolor{hybridbg}{HTML}{EEF2F6}     % Highlighted row / callout tint
+\definecolor{rulegray}{HTML}{CBD5E1}     % Table & tab borders
+\definecolor{shellfill}{HTML}{ECEFF1}    % Diagram / inactive tab fill
+\definecolor{shellline}{HTML}{263238}    % Diagram strokes
+\definecolor{pinfill}{HTML}{111111}      % Dark accents
+\definecolor{withdrawnred}{HTML}{C62828} % Warnings, traps, critical rules
+
+% Semantic Accents
+\definecolor{ceeBlue}{HTML}{2563EB}
+\definecolor{ceeGreen}{HTML}{16A34A}
+\definecolor{ceeRed}{HTML}{DC2626}
+\definecolor{ceeYellow}{HTML}{EAB308}
+\definecolor{wireOrange}{HTML}{EA580C}
+\definecolor{wireBrown}{HTML}{854D0E}
+\definecolor{ceeViolet}{HTML}{7E22CE}
+\definecolor{fiberAqua}{HTML}{06B6D4}
+\definecolor{ceeGrey}{HTML}{94A3B8}
+
+% ---- TikZ & Optional Externalization -----------------------------------------
+\usepackage{tikz}
+\usetikzlibrary{
+  positioning,
+  arrows.meta,
+  shapes.geometric,
+  shapes.multipart,
+  calc,
+  fit,
+  backgrounds,
+  decorations.pathreplacing
+}
+
+\makeatletter
+\ifextcache
+  \usetikzlibrary{external}
+  \tikzexternalize[prefix=tikzcache/, optimize=false]
+  \newif\ifhc@ext\tikzifexternalizing{\hc@exttrue}{\hc@extfalse}
+  \newcommand{\hc@ifext}{\ifhc@ext\expandafter\@firstoftwo\else\expandafter\@secondoftwo\fi}
+\else
+  \newcommand{\hc@ifext}{\@secondoftwo}
+\fi
+
+\newcommand{\cachetikz}[2]{%
+  \hc@ifext{%
+    \tikzsetnextfilename{fig-#1}#2%
+  }{%
+    \@ifundefined{hc@tikzbox@#1}{%
+      \expandafter\newsavebox\csname hc@tikzbox@#1\endcsname
+      \ifextcache\tikzsetnextfilename{fig-#1}\fi
+      \global\setbox\csname hc@tikzbox@#1\endcsname=\hbox{#2}%
+    }{}%
+    \expandafter\usebox\csname hc@tikzbox@#1\endcsname
+  }%
+}
+\makeatother
+
+% ---- Dynamic Real Page Count (Zero Hardcoding) -------------------------------
+\newcommand{\totalpages}{??}
+\newcommand{\binderrev}{HCIP-Datacom-Core V1.0 (H12-821) Field \& Exam Binder \textbullet\ Rev 1.0}
+\makeatletter
+\newcommand{\settotalpages}[1]{\gdef\totalpages{#1}}
+\AddToHook{shipout/before}{%
+  \hc@ifext{}{%
+    \if@filesw
+      \immediate\write\@auxout{\string\settotalpages{\the\value{page}}}%
+    \fi
+  }%
+}
+\makeatother
+
+% ---- Auto-Scaling Clickable Edge Tabs (24-Sheet Manifest, Zero Stray Spaces) -
+\newcommand{\tabitems}{%
+  1/Idx,2/Arch,3/OSPF1,4/OSPF2,5/OSPF3,6/ISIS1,7/ISIS2,8/BGP1,%
+  9/BGP2,10/BGP3,11/Pol1,12/Pol2,13/L2SW,14/Mcast1,15/Mcast2,16/IPv6,%
+  17/FW,18/Sec,19/VPN,20/Rel1,21/Rel2,22/SvcOps,23/WLAN,24/Sol%
+}
+
+\makeatletter
+\newcount\hc@tabcount
+\hc@tabcount=0
+\@for\hc@tmp:=\tabitems\do{\advance\hc@tabcount by 1}
+
+% Auto-compute tab height (mm) to fit inside 191 mm vertical print span
+% (8 mm top margin down to 199 mm, reserving 11 mm for bottom revision footer)
+\pgfmathsetmacro{\hc@tabtop}{8.0}
+\pgfmathsetmacro{\hc@tabspan}{191.0}
+\pgfmathsetmacro{\hc@tabgap}{0.70}
+\pgfmathsetmacro{\hc@tabh}{(\hc@tabspan - (\the\hc@tabcount - 1)*\hc@tabgap)/\the\hc@tabcount}
+\pgfmathsetmacro{\hc@tabstep}{\hc@tabh + \hc@tabgap}
+\pgfmathsetmacro{\hc@tabw}{10.2}
+\pgfmathsetmacro{\hc@tabwact}{11.2}
+
+\newcommand{\drawpagetabs}[1]{%
+  \ifdrafttabs
+    % Draft mode: skip overlay TikZ tabs for fastest compile
+  \else
+    \hc@ifext{}{%
+    \ifextcache\tikzexternaldisable\fi
+    \begin{tikzpicture}[remember picture, overlay]
+      \newif\ifhc@leftedge
+      \hc@leftedgefalse
+      \ifduplexprint
+        \ifodd\value{page}\else\hc@leftedgetrue\fi
+      \fi
+
+      \foreach \idx/\lbl [count=\tabpos] in \tabitems {%
+        \pgfmathsetmacro{\hc@ytop}{-(\hc@tabtop + (\tabpos - 1)*\hc@tabstep)}%
+        \pgfmathsetmacro{\hc@ybot}{\hc@ytop - \hc@tabh}%
+        \pgfmathsetmacro{\hc@ymid}{0.5*(\hc@ytop + \hc@ybot)}%
+        \ifnum\idx=#1\relax
+          \def\hc@tfill{headerbg}%
+          \def\hc@tline{headerbg}%
+          \def\hc@ttext{white}%
+          \let\hc@tw\hc@tabwact
+        \else
+          \def\hc@tfill{shellfill}%
+          \def\hc@tline{rulegray}%
+          \def\hc@ttext{headerbg!85}%
+          \let\hc@tw\hc@tabw
+        \fi
+
+        \ifhc@leftedge
+          % Even page in duplex mode: mirror tabs to left outer edge
+          \filldraw[fill=\hc@tfill, draw=\hc@tline, line width=0.45pt, rounded corners=1.2pt]
+            ($(current page.north west) + (-1.0mm, \hc@ytop mm)$) rectangle
+            ($(current page.north west) + (\hc@tw mm, \hc@ybot mm)$);
+          \node[inner sep=0pt, outer sep=0pt, anchor=center]
+            at ($(current page.north west) + (0.5*\hc@tw mm, \hc@ymid mm)$) {%
+              \hyperlink{tabpage:\idx}{%
+                \vbox to \hc@tabh mm{\vfil
+                  \hbox to \hc@tw mm{\hfil\color{\hc@ttext}\sffamily\bfseries\fontsize{5.9}{6.3}\selectfont\lbl\hfil}%
+                \vfil}%
+              }%
+            };
+        \else
+          % Odd page / simplex mode: tabs on right outer edge
+          \filldraw[fill=\hc@tfill, draw=\hc@tline, line width=0.45pt, rounded corners=1.2pt]
+            ($(current page.north east) + (-\hc@tw mm, \hc@ytop mm)$) rectangle
+            ($(current page.north east) + (1.0mm, \hc@ybot mm)$);
+          \node[inner sep=0pt, outer sep=0pt, anchor=center]
+            at ($(current page.north east) + (-0.5*\hc@tw mm, \hc@ymid mm)$) {%
+              \hyperlink{tabpage:\idx}{%
+                \vbox to \hc@tabh mm{\vfil
+                  \hbox to \hc@tw mm{\hfil\color{\hc@ttext}\sffamily\bfseries\fontsize{5.9}{6.3}\selectfont\lbl\hfil}%
+                \vfil}%
+              }%
+            };
+        \fi
+      }%
+
+      % Subtle bottom-corner revision footer (below tab strip)
+      \ifhc@leftedge
+        \node[anchor=south west, inner sep=0pt, font=\tiny\color{black!45}]
+          at ($(current page.south west) + (14mm, 3.6mm)$) {\binderrev};
+      \else
+        \node[anchor=south east, inner sep=0pt, font=\tiny\color{black!45}]
+          at ($(current page.south east) + (-14mm, 3.6mm)$) {\binderrev};
+      \fi
+    \end{tikzpicture}%
+    \ifextcache\tikzexternalenable\fi
+    }%
+  \fi
+}
+\makeatother
+
+% ---- Two-Line Sheet Header (Auto-Targets, Auto-Bookmarks, Auto-Tabs) ---------
+% Usage: \pageheader[Optional Short Bookmark]{Main Sheet Title}{Subtitle}
+\newcommand{\pageheader}[3][]{%
+  \noindent\hypertarget{tabpage:\the\value{page}}{}%
+  \if\relax\detokenize{#1}\relax
+    \pdfbookmark[1]{#2}{bm:p\the\value{page}}%
+  \else
+    \pdfbookmark[1]{#1}{bm:p\the\value{page}}%
+  \fi
+  \drawpagetabs{\the\value{page}}%
+  {\Large\bfseries\color{headerbg}#2}\par\vspace{1.2pt}%
+  \noindent{\small\color{black!65}#3}\hfill\mbox{\small\bfseries\color{headerbg}Page~\thepage\ of~\totalpages}\par
+  \vspace{2.2pt}{\color{headerbg}\hrule height 0.8pt}\vspace{4.5pt}%
+}
+
+% ---- Section Title Bar, Inline Pills, Index Links & CLI Helpers --------------
+% Usage: \sectitle[accentcolor]{Heading Text}
+\newcommand{\sectitle}[2][headerbg]{%
+  \par\vspace{3pt}%
+  \noindent{\color{#1}\rule[-1.6pt]{2.6pt}{9.5pt}}\hspace{4.5pt}%
+  {\footnotesize\bfseries\color{headerbg}#2}\par\vspace{2pt}%
+}
+
+% Pure-LaTeX inline pill badge: \rpbadge{fg}{bg}{text}
+\newcommand{\rpbadge}[3]{%
+  {\setlength{\fboxsep}{1.2pt}%
+   \colorbox{#2}{\textcolor{#1}{\sffamily\bfseries\fontsize{6.2}{6.6}\selectfont\vphantom{Ag}#3}}}%
+}
+
+% Clickable index link for Page 1 directory: \idxlink{page}{label}
+\newcommand{\idxlink}[2]{%
+  \hyperlink{tabpage:#1}{\rpbadge{white}{headerbg}{P#1}\hspace{3.5pt}\textcolor{headerbg}{\bfseries #2}}%
+}
+
+% Compact inline VRP CLI & exam trap helpers
+\newcommand{\cmd}[1]{{\ttfamily\color{headerbg}#1}}
+\newcommand{\trap}[1]{\rpbadge{white}{withdrawnred}{TRAP}\hspace{3pt}{\color{withdrawnred}\bfseries #1}}
+
+% Compact callout box (pure LaTeX, zero TikZ overhead)
+\newcommand{\notebox}[3][hybridbg]{%
+  \par\vspace{3pt}%
+  \noindent\colorbox{#1}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \scriptsize{\bfseries\color{#2}#3}%
+    }%
+  }\par\vspace{2pt}%
+}
+
+% ---- Table Styling & Struts --------------------------------------------------
+\renewcommand{\tabularxcolumn}[1]{m{#1}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
+\newcolumntype{M}[1]{>{\raggedright\arraybackslash}m{#1}}
+\newcolumntype{N}[1]{>{\raggedleft\arraybackslash}m{#1}}
+\newcolumntype{K}[1]{>{\centering\arraybackslash}m{#1}}
+
+\newcommand{\hdrstrut}{\rule[-3.2pt]{0pt}{11.2pt}}
+\newcommand{\subhdrstrut}{\rule[-2.4pt]{0pt}{9.2pt}}
+\newcommand{\hdrtext}[1]{{\color{white}\bfseries #1}}
+\newcommand{\tabhline}{\arrayrulecolor{rulegray}\hline}
+\newcommand{\grprule}{\arrayrulecolor{headerbg!55}\specialrule{0.75pt}{0pt}{0pt}\arrayrulecolor{rulegray}}
+\newcommand{\tabbottomrule}{\arrayrulecolor{headerbg}\specialrule{0.95pt}{0pt}{0pt}\arrayrulecolor{rulegray}}
+
+% Compact list defaults
+\setlist[itemize]{nosep,leftmargin=9pt,label=\textcolor{headerbg}{\tiny$\blacksquare$},itemsep=1.2pt}
+\setlist[enumerate]{nosep,leftmargin=12pt,itemsep=1.2pt}
+
+% ---- Hyperref (MUST BE LOADED LAST) ------------------------------------------
+\usepackage[
+  hidelinks,
+  bookmarks=true,
+  bookmarksopen=true,
+  bookmarksnumbered=false,
+  pdfpagemode=UseOutlines,
+  pdftitle={Huawei HCIP-Datacom-Core Technology (H12-821) Field \& Exam Reference Binder},
+  pdfsubject={Huawei HCIP-Datacom-Core Technology V1.0 (H12-821) Quick Reference},
+  pdfauthor={Network Engineering Field Reference}
+]{hyperref}

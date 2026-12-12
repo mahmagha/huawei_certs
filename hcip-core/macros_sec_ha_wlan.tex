@@ -1,0 +1,164 @@
+% ==============================================================================
+% macros_sec_ha_wlan.tex — Cached TikZ Diagrams for FW, VPN, BFD/VRRP, WLAN, Sol
+% ==============================================================================
+
+% ---- P17: Huawei USG Firewall Stateful Packet Processing Pipeline ------------
+\newcommand{\tikzUsgFirewallFlow}{%
+  \cachetikz{sec-usg-pipeline}{%
+    \begin{tikzpicture}[
+      >=Latex,
+      font=\sffamily,
+      box/.style={draw=headerbg, fill=white, line width=0.55pt, rounded corners=2pt, inner sep=2.2pt, align=center, font=\sffamily\fontsize{5.2}{5.9}\selectfont},
+      dec/.style={draw=withdrawnred, fill=withdrawnred!10, line width=0.55pt, rounded corners=2pt, inner sep=2.2pt, align=center, font=\sffamily\bfseries\fontsize{5.2}{5.8}\selectfont}
+    ]
+      % Top Fast-Path (Session Hit)
+      \node[box, fill=ceeBlue!12, draw=ceeBlue, minimum width=1.45cm, align=center] (rx) at (0.85, 1.85) {\textbf{Rx Packet}\\Zone Lookup};
+      \node[dec, minimum width=2.25cm, align=center] (sess) at (3.55, 1.85) {Match Existing\\Session Table?};
+      \node[box, fill=ceeGreen!16, draw=ceeGreen!80!black, minimum width=2.45cm, align=center] (fast) at (7.10, 1.85) {\textbf{Fast Forward}\\Update Timer \& NAT\\(Skip Policy Check)};
+      \node[box, fill=ceeViolet!12, draw=ceeViolet, minimum width=2.55cm, align=center] (aspf) at (10.75, 1.85) {\textbf{ASPF Multi-Channel}\\Inspect FTP/SIP Payload\\Create \textbf{Server-Map}};
+      \node[box, fill=headerbg, text=white, minimum width=1.35cm, align=center] (tx) at (13.55, 1.85) {\textbf{Tx Egress}\\Interface};
+
+      % Bottom First-Packet Slow-Path
+      \node[dec, draw=wireOrange, fill=wireOrange!12, minimum width=2.25cm, align=center] (smap) at (3.55, 0.50) {Match Dynamic\\Server-Map?};
+      \node[box, fill=ceeBlue!10, draw=ceeBlue, minimum width=2.45cm, align=center] (pol) at (7.10, 0.50) {\textbf{1st-Pkt Slow Path}\\Dest-NAT $\to$ Route $\to$ Zone\\Security Policy + Src-NAT};
+      \node[box, fill=ceeGreen!12, draw=ceeGreen!80!black, minimum width=2.55cm, align=center] (cre) at (10.75, 0.50) {\textbf{Permit $\to$ Create Session}\\5-Tuple + Zone + NAT\\(Deny $\to$ Drop Packet)};
+
+      \draw[->, headerbg, line width=0.7pt] (rx) -- (sess);
+      \draw[->, ceeGreen!80!black, line width=0.75pt] (sess) -- node[above, font=\sffamily\bfseries\fontsize{4.9}{5.4}\selectfont, text=ceeGreen!80!black] {Yes} (fast);
+      \draw[->, headerbg, line width=0.7pt] (fast) -- (aspf);
+      \draw[->, headerbg, line width=0.7pt] (aspf) -- (tx);
+
+      \draw[->, withdrawnred, line width=0.7pt] (sess) -- node[right, font=\sffamily\bfseries\fontsize{4.9}{5.4}\selectfont, text=withdrawnred] {No (1st Pkt)} (smap);
+      \draw[->, wireOrange, line width=0.7pt] (smap) -- node[above, font=\sffamily\bfseries\fontsize{4.9}{5.4}\selectfont, text=wireOrange] {No} (pol);
+      \draw[->, ceeGreen!80!black, dashed, line width=0.7pt] (smap.south) -- ++(0,-0.25) -| node[pos=0.25, below, font=\sffamily\bfseries\fontsize{4.8}{5.3}\selectfont, text=ceeGreen!80!black] {Yes (ASPF/NAT-Server bypasses policy)} (cre.south);
+      \draw[->, headerbg, line width=0.7pt] (pol) -- (cre);
+      \draw[->, ceeGreen!80!black, line width=0.75pt] (cre.east) -| (tx.south);
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P19: IPsec AH vs ESP — Transport Mode vs Tunnel Mode Anatomy ------------
+\newcommand{\tikzIpsecPacketMode}{%
+  \cachetikz{sec-ipsec-anatomy}{%
+    \begin{tikzpicture}[
+      >=Latex,
+      font=\sffamily,
+      seg/.style={draw=headerbg, line width=0.5pt, minimum height=0.48cm, font=\sffamily\bfseries\fontsize{5.0}{5.5}\selectfont, align=center}
+    ]
+      % Row 1: Original IP Packet
+      \node[anchor=west, font=\sffamily\bfseries\fontsize{5.2}{5.7}\selectfont, text=headerbg] at (0.0, 2.38) {Original IP:};
+      \node[seg, fill=rowalt, minimum width=1.85cm] (o1) at (3.65, 2.38) {Orig IP Hdr};
+      \node[seg, fill=ceeBlue!12, draw=ceeBlue, minimum width=3.55cm] (o2) at (6.35, 2.38) {TCP / UDP + Payload};
+
+      % Row 2: ESP Transport Mode (Host-to-Host)
+      \node[anchor=west, font=\sffamily\bfseries\fontsize{5.2}{5.7}\selectfont, text=ceeBlue] at (0.0, 1.56) {ESP Transport:};
+      \node[seg, fill=rowalt, minimum width=1.85cm] (t1) at (3.65, 1.56) {Orig IP Hdr};
+      \node[seg, fill=ceeViolet!16, draw=ceeViolet, minimum width=1.35cm] (t2) at (5.25, 1.56) {ESP Hdr};
+      \node[seg, fill=ceeGreen!16, draw=ceeGreen!80!black, minimum width=3.20cm] (t3) at (7.525, 1.56) {TCP/UDP + Data};
+      \node[seg, fill=ceeGreen!16, draw=ceeGreen!80!black, minimum width=1.25cm] (t4) at (9.75, 1.56) {ESP Trl};
+      \node[seg, fill=wireOrange!18, draw=wireOrange, minimum width=1.35cm] (t5) at (11.05, 1.56) {ESP Auth};
+
+      % Row 3: ESP Tunnel Mode (Site-to-Site GW — Most Common)
+      \node[anchor=west, font=\sffamily\bfseries\fontsize{5.2}{5.7}\selectfont, text=withdrawnred] at (0.0, 0.72) {ESP Tunnel:};
+      \node[seg, fill=withdrawnred!14, draw=withdrawnred, minimum width=1.85cm] (u0) at (3.65, 0.72) {New IP Hdr};
+      \node[seg, fill=ceeViolet!16, draw=ceeViolet, minimum width=1.35cm] (u1) at (5.25, 0.72) {ESP Hdr};
+      \node[seg, fill=ceeGreen!16, draw=ceeGreen!80!black, minimum width=1.55cm] (u2) at (6.70, 0.72) {Orig IP Hdr};
+      \node[seg, fill=ceeGreen!16, draw=ceeGreen!80!black, minimum width=2.45cm] (u3) at (8.70, 0.72) {TCP/UDP + Data};
+      \node[seg, fill=ceeGreen!16, draw=ceeGreen!80!black, minimum width=1.15cm] (u4) at (10.50, 0.72) {ESP Trl};
+      \node[seg, fill=wireOrange!18, draw=wireOrange, minimum width=1.35cm] (u5) at (11.75, 0.72) {ESP Auth};
+
+      % Coverage braces underneath Row 3 (generous 0.62 cm gap between brace 1 & brace 2)
+      \draw[decorate, decoration={brace, amplitude=3pt, mirror}, ceeGreen!80!black, line width=0.7pt]
+        (5.95, 0.40) -- (11.05, 0.40) node[midway, below=3pt, font=\sffamily\bfseries\fontsize{4.9}{5.4}\selectfont, text=ceeGreen!80!black] {Encrypted (AES / SM4)};
+      \draw[decorate, decoration={brace, amplitude=3pt, mirror}, ceeViolet, line width=0.7pt]
+        (4.58, -0.22) -- (11.05, -0.22) node[midway, below=3pt, font=\sffamily\bfseries\fontsize{4.9}{5.4}\selectfont, text=ceeViolet] {Authenticated by ESP Auth (HMAC-SHA256) — New IP Hdr NOT auth (NAT-T OK!)};
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P21: VRRP + BFD Uplink Track Fast-Failover Topology ---------------------
+\newcommand{\tikzBfdVrrpFailover}{%
+  \cachetikz{ha-bfd-vrrp}{%
+    \begin{tikzpicture}[
+      >=Latex,
+      font=\sffamily,
+      nd/.style={draw=headerbg, fill=white, line width=0.55pt, rounded corners=2pt, minimum width=1.85cm, minimum height=0.68cm, font=\sffamily\bfseries\fontsize{5.2}{5.8}\selectfont, align=center}
+    ]
+      % Top Core Router
+      \node[nd, fill=ceeBlue!12, draw=ceeBlue, minimum width=2.6cm, align=center] (core) at (6.50, 2.30) {Core / ISP Router\\\normalfont\fontsize{4.8}{5.3}\selectfont Uplink Next-Hop};
+
+      % Master & Backup Gateways
+      \node[nd, fill=ceeGreen!14, draw=ceeGreen!80!black, minimum width=2.95cm, align=center] (m) at (2.85, 1.15) {R1 (VRRP Master)\\\normalfont\fontsize{4.8}{5.3}\selectfont Pri 120 $\to$ Track $-30$ = 90};
+      \node[nd, fill=wireOrange!12, draw=wireOrange, minimum width=2.95cm, align=center] (b) at (10.15, 1.15) {R2 (VRRP Backup)\\\normalfont\fontsize{4.8}{5.3}\selectfont Pri 100 (Preempt ON)};
+
+      % Access Switch + Host
+      \node[nd, fill=rowalt, draw=headerbg, minimum width=3.9cm, minimum height=0.56cm, align=center] (lan) at (6.50, 0.12) {Access LAN — VIP \cmd{192.168.1.254} / VMAC \cmd{00-00-5E-00-01-01}};
+
+      % Uplinks
+      \draw[withdrawnred, dashed, line width=0.85pt] (m.north) -- node[above, sloped, font=\sffamily\bfseries\fontsize{4.9}{5.4}\selectfont, text=withdrawnred] {Uplink Fail ($\times$) / BFD Down} (core.west);
+      \draw[ceeGreen!80!black, line width=0.85pt] (b.north) -- node[above, sloped, font=\sffamily\bfseries\fontsize{4.9}{5.4}\selectfont, text=ceeGreen!80!black] {Active Uplink} (core.east);
+
+      % VRRP Heartbeat + Peer BFD
+      \draw[<->, ceeViolet, line width=0.75pt] (m.east) -- node[above, font=\sffamily\bfseries\fontsize{4.8}{5.3}\selectfont, text=ceeViolet, align=center] {VRRP Adv (1\,s, \cmd{224.0.0.18})\\+ Peer BFD ($<50$\,ms)} (b.west);
+
+      % LAN downlinks
+      \draw[headerbg, line width=0.65pt] (m.south) -- (lan.north west);
+      \draw[headerbg, line width=0.65pt] (b.south) -- (lan.north east);
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P23: Large-Scale WLAN L3 Roaming (HAP -> FAP via Home Agent) ------------
+\newcommand{\tikzWlanRoaming}{%
+  \cachetikz{wlan-lthree-roam}{%
+    \begin{tikzpicture}[
+      >=Latex,
+      font=\sffamily,
+      nd/.style={draw=headerbg, fill=white, line width=0.55pt, rounded corners=2pt, minimum width=1.75cm, minimum height=0.62cm, font=\sffamily\bfseries\fontsize{5.1}{5.7}\selectfont, align=center}
+    ]
+      % Top ACs
+      \node[nd, fill=fiberAqua!16, draw=fiberAqua!80!black, minimum width=2.55cm, align=center] (hac) at (3.20, 2.15) {HAC (Home AC / HA)\\\normalfont\fontsize{4.7}{5.2}\selectfont Anchors STA IP \& VLAN 10};
+      \node[nd, fill=ceeBlue!12, draw=ceeBlue, minimum width=2.55cm, align=center] (fac) at (9.90, 2.15) {FAC (Foreign AC)\\\normalfont\fontsize{4.7}{5.2}\selectfont Manages Roamed STA};
+
+      % Bottom APs
+      \node[nd, fill=ceeGreen!12, draw=ceeGreen!80!black, align=center] (hap) at (2.10, 0.90) {HAP (Home AP)\\\normalfont\fontsize{4.7}{5.2}\selectfont Subnet 10.1.10.0/24};
+      \node[nd, fill=wireOrange!12, draw=wireOrange, align=center] (fap) at (11.00, 0.90) {FAP (Foreign AP)\\\normalfont\fontsize{4.7}{5.2}\selectfont Subnet 10.1.20.0/24};
+
+      % STA Roaming
+      \node[draw=headerbg, fill=ceeYellow!20, rounded corners=1.6pt, inner sep=2pt, font=\sffamily\bfseries\fontsize{5.0}{5.5}\selectfont, align=center] (sta) at (6.55, 0.22)
+        {STA (\cmd{10.1.10.50} unchanged!) — Roams HAP $\to$ FAP Across L3 Subnet};
+
+      % Inter-AC Mobility Tunnel
+      \draw[<->, ceeViolet, line width=0.85pt] (hac.east) -- node[above, font=\sffamily\bfseries\fontsize{4.9}{5.4}\selectfont, text=ceeViolet, align=center] {Inter-AC Mobility Tunnel\\(CAPWAP / UDP 5246/5247)} (fac.west);
+      % CAPWAP tunnels
+      \draw[<->, fiberAqua!80!black, line width=0.7pt] (hac.south) -- node[left, font=\sffamily\fontsize{4.7}{5.2}\selectfont, text=fiberAqua!80!black] {CAPWAP} (hap.north);
+      \draw[<->, ceeBlue, line width=0.7pt] (fac.south) -- node[right, font=\sffamily\fontsize{4.7}{5.2}\selectfont, text=ceeBlue] {CAPWAP} (fap.north);
+      % Roaming path
+      \draw[->, withdrawnred, dashed, line width=0.85pt] (hap.east) -- node[above, font=\sffamily\bfseries\fontsize{4.9}{5.4}\selectfont, text=withdrawnred] {L3 Roam (Traffic tunnels FAP $\to$ FAC $\to$ HAC $\to$ Home GW)} (fap.west);
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P24: Enterprise Datacom 4-Domain SDN Architecture Strip -----------------
+\newcommand{\tikzEnterpriseSol}{%
+  \cachetikz{sol-four-domains}{%
+    \begin{tikzpicture}[
+      >=Latex,
+      font=\sffamily,
+      dom/.style={draw=headerbg, line width=0.55pt, rounded corners=2pt, minimum width=3.15cm, minimum height=1.32cm, inner sep=2pt, align=center, font=\sffamily\fontsize{5.1}{5.8}\selectfont}
+    ]
+      \node[dom, fill=ceeGreen!10, draw=ceeGreen!80!black, align=center] (d1) at (1.70, 0.72)
+        {\textbf{CloudCampus Fabric}\\Underlay: OSPF/IS-IS\\Overlay: \textbf{VXLAN + EVPN}\\Free Mobility (Security Group)\\Ctrl: iMaster NCE-Campus};
+      \node[dom, fill=ceeBlue!10, draw=ceeBlue, align=center] (d2) at (5.15, 0.72)
+        {\textbf{Data Center Fabric}\\Clos \textbf{Spine-Leaf} (ECMP)\\Overlay: \textbf{VXLAN + BGP EVPN}\\Distributed Anycast GW\\Ctrl: iMaster NCE-Fabric};
+      \node[dom, fill=ceeViolet!10, draw=ceeViolet, align=center] (d3) at (8.60, 0.72)
+        {\textbf{IP WAN Transport}\\MPLS $\to$ \textbf{SR-MPLS / SRv6}\\Source Routing (No LDP/RSVP)\\Network Slicing / FlexE\\Ctrl: iMaster NCE-IP};
+      \node[dom, fill=wireOrange!10, draw=wireOrange, align=center] (d4) at (12.05, 0.72)
+        {\textbf{Enterprise SD-WAN}\\Underlay: MPLS + Internet + 5G\\Overlay: \textbf{RR EVPN + IPsec}\\ZTP + App-Aware Steering\\Ctrl: iMaster NCE-WAN};
+
+      \draw[<->, headerbg, line width=0.65pt] (d1.east) -- (d2.west);
+      \draw[<->, headerbg, line width=0.65pt] (d2.east) -- (d3.west);
+      \draw[<->, headerbg, line width=0.65pt] (d3.east) -- (d4.west);
+    \end{tikzpicture}%
+  }%
+}

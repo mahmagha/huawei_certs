@@ -1,0 +1,87 @@
+% ==============================================================================
+% sec_ipv6_core.tex — Page 16 [IPv6]: IPv6 Core, NDP/SLAAC/DHCPv6, OSPFv3 & BGP4+
+% ==============================================================================
+
+\pageheader[16 IPv6 Core Routing]{IPv6 Core Protocol, NDP / SLAAC / DHCPv6, OSPFv3 \& BGP4+}{40-Byte Fixed Header, Extension Chain, Address Taxonomy, ICMPv6/NDP/DAD, RA Flags \& IPv6 Dynamic Routing CLI}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeBlue]{IPv6 40-Byte Header, Extension Chain \& RA M/O Flag Logic}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzIpvSixHeaderNdp}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeGreen]{IPv6 Address Architecture \& Solicited-Node Multicast Mapping}
+  {%
+    \fontsize{7.2}{9.2}\selectfont
+    \setlength{\tabcolsep}{2.6pt}
+    \renewcommand{\arraystretch}{1.32}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{2.18cm} M{2.99cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Address Type} & \hdrtext{Prefix / Range} & \hdrtext{Scope, Characteristics \& Mapping Rules} \\
+      \textbf{GUA} (Global) & \cmd{2000::/3} (\cmd{2000--3FFF}) & Globally routable public unicast (48b Global + 16b Subnet + 64b IID) \\ \tabhline
+      \textbf{ULA} (Unique Local) & \cmd{FC00::/7} (\cmd{FD00::/8} local) & Private enterprise unicast (like RFC\,1918); non-routable on Internet \\ \tabhline
+      \textbf{LLA} (Link-Local) & \cmd{FE80::/10} & Mandatory on every IPv6 IF; NEVER routed; used by \textbf{NDP, OSPFv3, RIPng} next-hops \\ \tabhline
+      \textbf{Special / Anycast} & \cmd{::/128}, \cmd{::1/128} & Unspecified (\cmd{::}), Loopback (\cmd{::1}); Anycast shares unicast space (nearest node) \\ \tabhline
+      \textbf{Key Multicast} & \cmd{FF00::/8} (Flags+Scope) & \cmd{FF02::1} All-Nodes, \cmd{FF02::2} All-Routers, \cmd{FF02::5/.6} OSPFv3, \cmd{FF02::1:2} DHCPv6 \\ \tabhline
+      \textbf{Solicited-Node} & \cmd{FF02::1:FFxx:xxxx/104} & Appends \textbf{last 24 bits} of unicast/anycast IPv6 addr; maps to MAC \cmd{33-33-FF-xx-xx-xx} (used by NDP NS \& DAD!) \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{7pt}
+  \sectitle[wireOrange]{ICMPv6 NDP (Next Header = 58) — 5 Core Message Types}
+  {%
+    \fontsize{7.2}{9.2}\selectfont
+    \setlength{\tabcolsep}{2.6pt}
+    \renewcommand{\arraystretch}{1.32}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{K{0.98cm} M{2.24cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Type} & \hdrtext{NDP Message} & \hdrtext{Exact Function (Replaces IPv4 ARP + ICMP Redirect)} \\
+      \textbf{133 / 134} & \textbf{RS} / \textbf{RA} & Router Discovery: Host sends RS (\cmd{FF02::2}); Router replies RA (\cmd{FF02::1}, every 200\,s) with Prefix, MTU, M/O flags, Default GW (LLA) \\ \tabhline
+      \textbf{135 / 136} & \textbf{NS} / \textbf{NA} & \textbf{Address Resolution} (NS to Solicited-Node \cmd{FF02::1:FFxx:xxxx}; unicast NA reply) \& \textbf{NUD} (Neighbor Unreachability Detection) \\ \tabhline
+      \textbf{135 (::)} & \textbf{DAD} (NS w/ Src \cmd{::}) & Before enabling ANY unicast IPv6 addr (Tentative), host sends NS from \cmd{::} to its own Solicited-Node; NA reply = duplicate (abort!) \\ \tabhline
+      \textbf{137} & \textbf{Redirect} & Router informs host of a better first-hop router on the same link \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeViolet]{IPv6 Core Improvements, Fragmentation \& EUI-64}
+  {%
+    \fontsize{7.5}{9.7}\selectfont
+    \setlength{\tabcolsep}{2.8pt}
+    \renewcommand{\arraystretch}{1.42}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Mechanism} & \hdrtext{IPv6 Rule \& Operational Detail} \\
+      \textbf{No Router Frag} & Intermediate routers \textbf{NEVER fragment} IPv6 packets! Oversized packets are dropped with ICMPv6 \textbf{Packet Too Big} (Type 2) $\to$ triggers \textbf{PMTU Discovery} (min IPv6 MTU = \textbf{1280\,B}). Only source uses Fragment Ext Hdr (44). \\ \tabhline
+      \textbf{Ext Hdr Order} & Processed ONLY by destination (except \textbf{Hop-by-Hop (0)} processed by every router!). Strict RFC order: Base $\to$ Hop(0) $\to$ Dest(60) $\to$ Routing(43) $\to$ Frag(44) $\to$ AH(51) $\to$ ESP(50) $\to$ Upper Layer. \\ \tabhline
+      \textbf{EUI-64 Math} & Insert \cmd{FFFE} in middle of 48-bit MAC, then \textbf{invert 7th bit (U/L bit)} of 1st byte! E.g., \cmd{00e0-fc12-3456} $\to$ \cmd{02e0:fcff:fe12:3456}. \\ \tabhline
+      \textbf{DHCPv6 (546/547)} & Client UDP \textbf{546}, Server/Relay UDP \textbf{547}. 4-step Stateful: \textbf{Solicit $\to$ Advertise $\to$ Request $\to$ Reply} (2-step Rapid-Commit optional). Stateless uses \textbf{Information-Request $\to$ Reply}. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{8pt}
+  \sectitle[ceeBlue]{OSPFv3 (RFC 5340) vs OSPFv2 \& BGP4+ Essentials}
+  {%
+    \fontsize{7.5}{9.7}\selectfont
+    \setlength{\tabcolsep}{2.8pt}
+    \renewcommand{\arraystretch}{1.42}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{2.24cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Protocol / Aspect} & \hdrtext{Key Differences \& Huawei VRP CLI} \\
+      \textbf{OSPFv3 Diffs} & Runs \textbf{per-link} (not per-subnet); uses \textbf{Link-Local} addresses as source \& next-hop; \textbf{32-bit Router ID} still mandatory; built-in IPsec auth (no OSPF auth field); splits topology from prefixes via new \textbf{LSA 8 (Link-LSA)} \& \textbf{LSA 9 (Intra-Area-Prefix-LSA)}! \\ \tabhline
+      \textbf{OSPFv3 CLI} & \cmd{[sys] ipv6} $\to$ \cmd{ospfv3 1} $\to$ \cmd{router-id 1.1.1.1}\newline \cmd{[IF] ipv6 enable} $\to$ \cmd{ipv6 address 2001:db8:1::1/64} $\to$ \cmd{ospfv3 1 area 0} \\ \tabhline
+      \textbf{BGP4+ (MP-BGP)} & Uses \textbf{MP\_REACH/UNREACH\_NLRI} (AFI 2, SAFI 1). Must activate peers inside \cmd{ipv6-family unicast}! \\ \tabhline
+      \textbf{BGP4+ CLI} & \cmd{bgp 100} $\to$ \cmd{router-id 1.1.1.1} $\to$ \cmd{peer 2001:db8::2 as-number 200}\newline \cmd{ipv6-family unicast} $\to$ \cmd{peer 2001:db8::2 enable} $\to$ \cmd{network 2001:db8:1:: 64} \\ \tabhline
+      \textbf{Verification} & \cmd{display ipv6 neighbors} $\vert$ \cmd{display ospfv3 peer} $\vert$ \cmd{display bgp ipv6 routing-table} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox{withdrawnred}{\trap{IPv6 Traps on Huawei VRP:} (1) You MUST run global \cmd{ipv6} AND per-interface \cmd{ipv6 enable}; (2) On Huawei, RA advertisements are \textbf{halted by default} — run \cmd{[IF] undo ipv6 nd ra halt} for SLAAC! (3) OSPFv3 Type 1/2 LSAs carry ZERO IPv6 prefixes (prefixes moved to LSA 9).}
+\end{minipage}

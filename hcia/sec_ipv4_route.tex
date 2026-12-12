@@ -1,0 +1,203 @@
+% ==============================================================================
+% sec_ipv4_route.tex — Pages 5-6 [IPv4, Route]: IPv4, VLSM, ICMP, RIB/FIB & Routing
+% ==============================================================================
+
+% ==============================================================================
+% PAGE 5: IPv4 Header, Fragmentation, Addressing, VLSM/CIDR & ICMP
+% ==============================================================================
+\pageheader[05 IPv4 \& VLSM]{Network Layer: IPv4 Header, Addressing, VLSM/CIDR \& ICMP}{20\,B Header, Fragmentation (DF/MF/Offset), Classes \& RFC\,1918, Subnet Math \& VRP \texttt{ping}/\texttt{tracert}}
+
+\noindent
+\begin{minipage}[t]{0.49\textwidth}
+  \sectitle[ceeBlue]{IPv4 20-Byte Fixed Header (RFC 791)}
+  \begin{center}
+    \vspace{-3pt}
+    \resizebox{\linewidth}{!}{\tikzIPvFourHeader}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[wireOrange]{Critical IPv4 Header Fields, Fragmentation \& Protocol Numbers}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.3pt}
+    \renewcommand{\arraystretch}{1.12}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{2.15cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Field / Rule} & \hdrtext{Behavior, Units \& Exam-Tested Values} \\
+      \textbf{IHL (4 bits)} & Header length in \textbf{4\,B words}: min \textbf{5} (20\,B), max \textbf{15} (60\,B with 40\,B options). \\ \tabhline
+      \textbf{TTL (8 bits)} & Decremented by \textbf{1 per L3 hop}; dropped at \textbf{0} (router sends ICMP Time Exceeded). Prevents L3 loops. \\ \tabhline
+      \textbf{Protocol (8 b)} & Upper-layer ID: \textbf{1}=ICMP, \textbf{2}=IGMP, \textbf{6}=TCP, \textbf{17}=UDP, \textbf{47}=GRE, \textbf{89}=OSPF. \\ \tabhline
+      \textbf{Flags (3 bits)} & Bit 0 = \textbf{0} (reserved); \textbf{DF}=1 (Don't Fragment; drop if $>$ MTU); \textbf{MF}=1 (More Fragments follow; last frag \textbf{MF=0}). \\ \tabhline
+      \textbf{Frag Offset} & 13-bit offset in \textbf{8-byte blocks} (e.g., Ethernet MTU 1500\,B $\Rightarrow$ max payload 1480\,B $\Rightarrow$ 2nd frag offset = $1480/8 = \mathbf{185}$). Reassembled \textbf{only at destination host}. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{2pt}
+  \sectitle[ceeGreen]{IPv4 Classes, Private (RFC 1918) \& Special Addresses}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.2pt}
+    \renewcommand{\arraystretch}{1.11}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{K{1.10cm} M{2.85cm} K{1.05cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Class} & \hdrtext{1st Octet / Range} & \hdrtext{Mask} & \hdrtext{Private Range / Usage} \\
+      \rpbadge{white}{ceeBlue}{A} & \cmd{0--127} (Lead \cmd{0}) & \cmd{/8} & Private: \cmd{10.0.0.0/8} (10.0.0.0--10.255.255.255) \\ \tabhline
+      \rpbadge{white}{ceeGreen}{B} & \cmd{128--191} (Lead \cmd{10}) & \cmd{/16} & Private: \cmd{172.16.0.0/12} (172.16.0.0--172.31.255.255) \\ \tabhline
+      \rpbadge{white}{wireOrange}{C} & \cmd{192--223} (Lead \cmd{110}) & \cmd{/24} & Private: \cmd{192.168.0.0/16} (192.168.0.0--192.168.255.255) \\ \tabhline
+      \rpbadge{white}{ceeViolet}{D / E} & \cmd{224--239} / \cmd{240--255} & --- & \textbf{D}: Multicast (\cmd{1110}) $\vert$ \textbf{E}: Experimental (\cmd{1111}) \\ \grprule
+      \textbf{Special} & \cmd{0.0.0.0} / \cmd{255.255.255.255} & --- & Any / default route $\vert$ Limited broadcast (never routed) \\ \tabhline
+      \textbf{Special} & \cmd{127.0.0.0/8} & \cmd{/8} & Local loopback self-test (e.g., \cmd{127.0.0.1}) \\ \tabhline
+      \textbf{Special} & \cmd{169.254.0.0/16} & \cmd{/16} & APIPA / Link-Local (auto-assigned when DHCP fails) \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.49\textwidth}
+  \sectitle[headerbg]{CIDR / VLSM Quick-Lookup Table \& Subnet Formulas}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.0pt}
+    \renewcommand{\arraystretch}{1.11}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{K{0.85cm} M{2.55cm} N{1.30cm} N{1.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{CIDR} & \hdrtext{Subnet Mask} & \hdrtext{Block} & \hdrtext{Usable} & \hdrtext{Wildcard / Typical Role} \\
+      \textbf{/32} & \cmd{255.255.255.255} & 1 & 1 & \cmd{0.0.0.0} -- Host route, Loopback0, RID \\ \tabhline
+      \textbf{/30} & \cmd{255.255.255.252} & 4 & 2 & \cmd{0.0.0.3} -- Point-to-point WAN/router link \\ \tabhline
+      \textbf{/29} & \cmd{255.255.255.248} & 8 & 6 & \cmd{0.0.0.7} -- Small DMZ / cluster transit \\ \tabhline
+      \textbf{/28} & \cmd{255.255.255.240} & 16 & 14 & \cmd{0.0.0.15} -- Small server/mgmt VLAN \\ \tabhline
+      \textbf{/27} & \cmd{255.255.255.224} & 32 & 30 & \cmd{0.0.0.31} -- Branch / small department \\ \tabhline
+      \textbf{/26} & \cmd{255.255.255.192} & 64 & 62 & \cmd{0.0.0.63} -- Medium floor / voice VLAN \\ \tabhline
+      \textbf{/25} & \cmd{255.255.255.128} & 128 & 126 & \cmd{0.0.0.127} -- Half Class C LAN \\ \tabhline
+      \textbf{/24} & \cmd{255.255.255.0} & 256 & 254 & \cmd{0.0.0.255} -- Standard campus VLAN \\ \tabhline
+      \textbf{/23} & \cmd{255.255.254.0} & 512 & 510 & \cmd{0.0.1.255} -- Large Wi-Fi / 2$\times$/24 summary \\ \tabhline
+      \textbf{/22} & \cmd{255.255.252.0} & 1024 & 1022 & \cmd{0.0.3.255} -- 4$\times$/24 block aggregation \\ \tabhline
+      \textbf{/16} & \cmd{255.255.0.0} & 65536 & 65534 & \cmd{0.0.255.255} -- Campus site supernet \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \notebox[hybridbg]{headerbg}{Fast Subnet Formulas: \normalfont
+    Host bits $h = 32 - \text{prefix}$; usable hosts $= 2^h - 2$ (excludes \textbf{all-0s Network ID} \& \textbf{all-1s Broadcast}).
+    Borrowed bits $n \Rightarrow 2^n$ subnets. Block size in interesting octet $= 256 - \text{mask octet}$.
+    \textbf{VLSM Order:} Always allocate the \textbf{largest host requirement first} to prevent overlap.}
+
+  \vspace{2pt}
+  \sectitle[ceeViolet]{ICMP Message Types (IP Proto 1) \& VRP Diagnostic CLI}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.2pt}
+    \renewcommand{\arraystretch}{1.11}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{K{1.15cm} K{0.85cm} M{2.35cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Type} & \hdrtext{Code} & \hdrtext{ICMP Message} & \hdrtext{Trigger / Diagnostic Role} \\
+      \textbf{8 / 0} & 0 / 0 & Echo Request / Reply & End-to-end reachability test (\cmd{ping}); RTT \& loss. \\ \tabhline
+      \textbf{3} & 0 / 1 / 3 / 4 & Dest.\ Unreachable & Net (0), Host (1), Port (3), \textbf{Frag Needed \& DF Set (4)}. \\ \tabhline
+      \textbf{5} & 0 & ICMP Redirect & Router notifies host of a better gateway on same LAN. \\ \tabhline
+      \textbf{11} & 0 / 1 & Time Exceeded & \textbf{TTL=0 in transit (0)} (used by \cmd{tracert}); reassembly timeout (1). \\ \grprule
+      \multicolumn{2}{l}{\cmd{ping -a \textit{src} -c \textit{n} -s \textit{len} \textit{dst}}} & \multicolumn{2}{L}{Source IP (\cmd{-a}), count (\cmd{-c}, def 5), payload bytes (\cmd{-s}, def 56), \cmd{-f} sets DF bit (Path MTU test).} \\ \tabhline
+      \multicolumn{2}{l}{\cmd{tracert -a \textit{src} -m \textit{max} \textit{dst}}} & \multicolumn{2}{L}{Sends UDP probes (ports 33434+) with TTL 1, 2, 3\dots; hops return \textbf{Type 11}, target returns \textbf{Type 3 Code 3}.} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 6: IP Routing Basics, RIB/FIB, Huawei Preferences & Static Routing CLI
+% ==============================================================================
+\pageheader[06 IP Routing Basics]{IP Routing Fundamentals, RIB/FIB, Preferences \& Static Routing}{Longest-Prefix Match, Huawei Default Route Preferences, Route Recursion, CIDR Summary \& VRP CLI}
+
+\noindent
+\begin{minipage}[t]{0.49\textwidth}
+  \sectitle[ceeBlue]{RIB $\to$ FIB Selection \& Longest-Prefix Match Pipeline}
+  \begin{center}
+    \vspace{-3pt}
+    \resizebox{\linewidth}{!}{\tikzRouteLookup}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[withdrawnred]{Huawei Default Route Preferences (Lower = Higher Priority)}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.5pt}
+    \renewcommand{\arraystretch}{1.13}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{3.00cm} N{1.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Route Type / Protocol} & \hdrtext{Default Pref} & \hdrtext{Origin \& Exam Notes} \\
+      \textbf{Direct} & \textbf{0} & Up/Up local interface subnet; \textbf{cannot be manually modified}. \\ \tabhline
+      \textbf{OSPF (Internal)} & \textbf{10} & Intra-area \& inter-area OSPF routes (LSAs 1--3). \\ \tabhline
+      \textbf{IS-IS} & \textbf{15} & Link-state IGP (Level-1 / Level-2). \\ \tabhline
+      \textbf{Static} & \textbf{60} & Manually configured; tune higher (e.g., 70/100) for floating backup. \\ \tabhline
+      \textbf{RIP} & \textbf{100} & Distance-vector IGP (max hop count 15; 16 = unreachable). \\ \tabhline
+      \textbf{OSPF ASE / NSSA} & \textbf{150} & External routes imported into OSPF (Type 5 / Type 7 LSAs). \\ \tabhline
+      \textbf{IBGP / EBGP} & \textbf{255} & Both IBGP \& EBGP default to \textbf{255} on Huawei VRP! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{2pt}
+  \sectitle[ceeGreen]{Route Selection Order, Recursion \& CIDR Summarization}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.5pt}
+    \renewcommand{\arraystretch}{1.12}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{2.15cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Mechanism} & \hdrtext{Exact Decision Rule} \\
+      \textbf{1. Forwarding (LPM)} & When forwarding a packet, the router ALWAYS picks the entry with the \textbf{longest matching subnet mask} first (regardless of Preference/Cost). \\ \tabhline
+      \textbf{2. RIB Install} & For the \textbf{exact same prefix/mask} from different protocols: lowest \textbf{Preference} wins (only optimal route enters RIB/FIB). \\ \tabhline
+      \textbf{3. Same Protocol} & Same prefix \& same Preference: lowest \textbf{Cost (Metric)} wins. Equal Preference + equal Cost $\Rightarrow$ \textbf{ECMP Load Balancing}. \\ \tabhline
+      \textbf{Route Recursion} & If a static route's next-hop is not directly connected, the router recursively looks up the next-hop in the RIB until it resolves a direct outbound interface. \\ \tabhline
+      \textbf{CIDR Summary} & Aggregates contiguous subnets (e.g., \cmd{10.1.0.0/24}--\cmd{10.1.3.0/24} $\to$ \cmd{10.1.0.0/22}) to shrink RIB size; add a \cmd{NULL0} route to stop summary loops! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.49\textwidth}
+  \sectitle[headerbg]{Huawei VRP Static, Default, Floating, ECMP \& Blackhole CLI}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.4pt}
+    \renewcommand{\arraystretch}{1.13}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{2.15cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Scenario} & \hdrtext{Huawei VRP Configuration (\texttt{[Huawei]})} \\
+      \textbf{Static (Broadcast)} & \cmd{ip route-static 192.168.2.0 24 10.1.12.2} (on Ethernet/MA links, \textbf{always specify next-hop IP} so ARP resolves the peer MAC!). \\ \tabhline
+      \textbf{Static (P2P Serial)} & \cmd{ip route-static 192.168.2.0 24 Serial 1/0/0} (outbound IF alone is valid only on P2P links like PPP/HDLC). \\ \tabhline
+      \textbf{Default Route} & \cmd{ip route-static 0.0.0.0 0 202.1.1.1} (gateway of last resort; matches any IP if no longer prefix exists). \\ \tabhline
+      \textbf{Floating Static} & \cmd{ip route-static 192.168.2.0 24 10.1.13.3 preference 70} (inactive backup while primary pref 60 or OSPF pref 10 is Up; activates automatically on failure). \\ \tabhline
+      \textbf{ECMP Load-Share} & Configure 2+ static routes to the \textbf{same prefix} with \textbf{same preference (60)} via different next-hops; both appear in RIB/FIB. \\ \tabhline
+      \textbf{Blackhole Route} & \cmd{ip route-static 10.1.0.0 22 NULL 0} (silently discards packets matching unallocated subnets inside a summary, preventing routing loops). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{2pt}
+  \sectitle[ceeViolet]{Reading \texttt{display ip routing-table} Output \& Flags}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.4pt}
+    \renewcommand{\arraystretch}{1.12}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{3.80cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Command / Output Field} & \hdrtext{Meaning \& Troubleshooting Check} \\
+      \cmd{display ip routing-table} & Shows active best routes only (Destination/Mask, Proto, Pre, Cost, Flags, NextHop, Interface). \\ \tabhline
+      \cmd{display ip routing-table verbose} & Reveals \textbf{inactive backup routes} (e.g., floating static routes) \& next-hop recursion state. \\ \tabhline
+      \cmd{display ip routing-table \textit{ip}} & Tests exact LPM lookup for a specific destination IP address. \\ \tabhline
+      \cmd{display fib [\textit{ip}]} & Inspects hardware forwarding table (data plane) derived from active RIB. \\ \grprule
+      \textbf{Flag \cmd{D} (Download to FIB)} & Route is active and programmed into the forwarding engine. \\ \tabhline
+      \textbf{Flag \cmd{R} (Relay / Recursive)} & Next-hop required recursive lookup to find physical exit interface. \\ \tabhline
+      \textbf{Flag \cmd{T} (NextHop = Tunnel)} & Route forwards traffic over an LSP/GRE/MPLS tunnel interface. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \notebox[hybridbg]{headerbg}{Classic HCIA Routing Exam Traps: \normalfont
+    \textbf{1.} \trap{Ethernet static route with ONLY an outbound interface} (no next-hop IP) triggers Proxy ARP for every destination IP—often fails if peer disables Proxy ARP. Always specify \textbf{Next-Hop IP} (or both IF + Next-Hop).
+    \textbf{2.} A floating static route does \textbf{NOT} show in \cmd{display ip routing-table} while the primary route is up—verify with \cmd{display ip routing-table protocol static} or \cmd{verbose}.
+    \textbf{3.} Static routes are \textbf{unidirectional}: always verify the \textbf{return route} on downstream routers!}
+\end{minipage}

@@ -1,0 +1,197 @@
+% ==============================================================================
+% sec_l2_vlan.tex — Pages 9-10 [L2, VLAN]: Ethernet, MAC, 802.1Q, VLAN & Inter-VLAN
+% ==============================================================================
+
+% ==============================================================================
+% PAGE 9: Ethernet Switching Basics, Frame Formats & MAC Address Operations
+% ==============================================================================
+\pageheader[09 Ethernet \& MAC]{Ethernet Switching Basics, Frame Formats \& MAC Operations}{Ethernet II vs.\ IEEE 802.3, Common EtherTypes, Collision/Broadcast Domains, MAC Structure \& VRP CLI}
+
+\noindent
+\begin{minipage}[t]{0.49\textwidth}
+  \sectitle[ceeBlue]{Ethernet II vs.\ IEEE 802.3 Frames \& 802.1Q Tag Anatomy}
+  \begin{center}
+    \vspace{-3pt}
+    \resizebox{\linewidth}{!}{\tikzEthFrame}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[wireOrange]{Frame Discrimination \& Common EtherType Values}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.2pt}
+    \renewcommand{\arraystretch}{1.11}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{1.45cm} M{2.25cm} M{1.45cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Hex Value} & \hdrtext{Protocol} & \hdrtext{Hex Value} & \hdrtext{Protocol} \\
+      \cmd{>= 0x0600} & \textbf{Ethernet II} (Type) & \cmd{<= 0x05DC} & \textbf{IEEE 802.3} (Length $\le 1500$) \\ \grprule
+      \cmd{0x0800} & IPv4 & \cmd{0x86DD} & IPv6 \\ \tabhline
+      \cmd{0x0806} & ARP & \cmd{0x8847} & MPLS Unicast \\ \tabhline
+      \cmd{0x8100} & IEEE 802.1Q VLAN Tag & \cmd{0x8863/64} & PPPoE Discovery / Session \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{2pt}
+  \sectitle[ceeGreen]{Collision vs.\ Broadcast Domains \& Duplex / CSMA/CD}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.2pt}
+    \renewcommand{\arraystretch}{1.12}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{1.60cm} K{1.65cm} K{1.75cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Device} & \hdrtext{Collision Dom.} & \hdrtext{Broadcast Dom.} & \hdrtext{Duplex / Notes} \\
+      \textbf{Hub (L1)} & 1 shared (all ports) & 1 shared & Half-duplex only; \textbf{CSMA/CD} required. \\ \tabhline
+      \textbf{L2 Switch} & \textbf{1 per port} & 1 (unless VLANs) & Full-duplex eliminates collisions (no CSMA/CD). \\ \tabhline
+      \textbf{Router (L3)} & \textbf{1 per port} & \textbf{1 per L3 IF} & Drops L2 broadcasts; routes L3 packets. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{headerbg}{Frame Size Limits: \normalfont Minimum Ethernet frame = \textbf{64\,B} (padded if payload $< 46$\,B; shorter = runt). Max standard untagged = \textbf{1518\,B} (payload MTU 1500\,B); max 802.1Q tagged = \textbf{1522\,B}.}
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.49\textwidth}
+  \sectitle[ceeBlue]{L2 Switch MAC Learning, Flooding, Forwarding \& Filtering}
+  \begin{center}
+    \vspace{-3pt}
+    \resizebox{\linewidth}{!}{\tikzSwitchLearn}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeViolet]{48-Bit MAC Address Structure \& Unicast/Multicast Bit Rule}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.4pt}
+    \renewcommand{\arraystretch}{1.12}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{2.15cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Component / Type} & \hdrtext{Bit Rule, Format \& Exam Test} \\
+      \textbf{Format (48 bits)} & 6 bytes (12 hex digits); Huawei CLI writes \cmd{HHHH-HHHH-HHHH} (e.g., \cmd{48a4-721c-8f4f}). \\ \tabhline
+      \textbf{OUI vs.\ NIC ID} & Left \textbf{24 bits} = IEEE-assigned \textbf{OUI} (vendor); right \textbf{24 bits} = vendor serial. \\ \tabhline
+      \textbf{I/G Bit (Bit 8)} & Least-significant bit of \textbf{1st byte} (2nd hex digit): \textbf{Even (0)} = \textbf{Unicast} (e.g., \cmd{48-..}); \textbf{Odd (1)} = \textbf{Multicast} (e.g., \cmd{01-00-5E-..}). \\ \tabhline
+      \textbf{Broadcast MAC} & \cmd{FF-FF-FF-FF-FF-FF} (all 1s); flooded to all ports in same VLAN except ingress. \\ \tabhline
+      \textbf{Aging \& Limits} & Dynamic entries age out after \textbf{300\,s} (default) if no frames arrive from that SMAC; refreshed on every ingress frame. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{2pt}
+  \sectitle[headerbg]{Huawei VRP MAC Table Management \& Verification CLI}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.4pt}
+    \renewcommand{\arraystretch}{1.12}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{4.90cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Huawei VRP Command} & \hdrtext{Purpose \& Behavior} \\
+      \cmd{display mac-address [dynamic | static | vlan \textit{id}]} & Inspect learned MAC $\leftrightarrow$ Port $\leftrightarrow$ VLAN mappings. \\ \tabhline
+      \cmd{display mac-address summary} & Check total dynamic, static, and blackhole MAC counts. \\ \tabhline
+      \cmd{mac-address static \textit{mac} g0/0/1 vlan 10} & Bind static MAC (never ages out; survives reboot if saved). \\ \tabhline
+      \cmd{mac-address blackhole \textit{mac} [vlan 10]} & Silently drop frames with matching SMAC or DMAC (anti-spoof). \\ \tabhline
+      \cmd{mac-address aging-time \textit{sec}} & Change dynamic MAC aging timer (\cmd{0} disables aging; default \textbf{300\,s}). \\ \tabhline
+      \cmd{undo mac-address dynamic [interface g0/0/1]} & Flush dynamic MAC entries manually during troubleshooting. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 10: VLAN Principles, Access/Trunk/Hybrid Matrix & Inter-VLAN Routing
+% ==============================================================================
+\pageheader[10 VLAN \& Inter-VLAN]{VLAN Tagging (802.1Q), Port Modes \& Inter-VLAN Routing}{Access/Trunk/Hybrid Ingress--Egress Matrix, 5 Assignment Methods, ROAS vs.\ \texttt{Vlanif} SVI \& CLI}
+
+\noindent
+\begin{minipage}[t]{0.49\textwidth}
+  \sectitle[ceeBlue]{IEEE 802.1Q Frame Flow Across Access, Trunk \& Hybrid Ports}
+  \begin{center}
+    \vspace{-3pt}
+    \resizebox{\linewidth}{!}{\tikzVLANPorts}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[withdrawnred]{Access / Trunk / Hybrid Ingress \& Egress Tagging Matrix (Exam Gold)}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{2.8pt}
+    \renewcommand{\arraystretch}{1.12}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{K{1.15cm} L L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Port Type} & \hdrtext{Ingress (Frame Arrives at Port)} & \hdrtext{Egress (Frame Leaves Port)} \\
+      \rpbadge{white}{ceeBlue}{Access} & \textbf{Untagged}: Tag with \textbf{PVID}, accept. \newline \textbf{Tagged}: Accept ONLY if $\text{VID} = \text{PVID}$; else \textbf{Drop}. & Only forwards if $\text{VID} = \text{PVID}$; \textbf{ALWAYS strips tag} (leaves untagged). \\ \tabhline
+      \rpbadge{white}{ceeGreen}{Trunk} & \textbf{Untagged}: Tag with \textbf{PVID}; accept if PVID in \cmd{allow-pass}. \newline \textbf{Tagged}: Accept if VID in \cmd{allow-pass}; else \textbf{Drop}. & Forward if VID in \cmd{allow-pass}: \newline $\text{VID} = \text{PVID} \Rightarrow$ \textbf{Strip tag}; \newline $\text{VID} \ne \text{PVID} \Rightarrow$ \textbf{Keep tag}. \\ \tabhline
+      \rpbadge{white}{ceeViolet}{Hybrid} & \textbf{Untagged}: Tag with \textbf{PVID}; accept if PVID in \cmd{tagged} or \cmd{untagged} list. \newline \textbf{Tagged}: Accept if VID in either list; else \textbf{Drop}. & Check explicit lists: \newline In \cmd{untagged} $\Rightarrow$ \textbf{Strip tag}; \newline In \cmd{tagged} $\Rightarrow$ \textbf{Keep tag} (allows \textbf{multiple untagged VLANs}!). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{2pt}
+  \sectitle[headerbg]{Huawei VRP VLAN Creation \& Port Configuration CLI}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.1pt}
+    \renewcommand{\arraystretch}{1.11}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{5.05cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Huawei VRP Command (\texttt{[SW]})} & \hdrtext{Action \& Default Notes} \\
+      \cmd{vlan batch 10 20 30 to 40} & Bulk-create VLANs (usable \textbf{1--4094}; \textbf{0/4095} reserved; \textbf{1} cannot be deleted). \\ \tabhline
+      \cmd{port link-type access} $\to$ \cmd{port default vlan 10} & Assign Access port to VLAN 10 (sets PVID=10). \\ \tabhline
+      \cmd{port link-type trunk} $\to$ \cmd{port trunk allow-pass vlan 10 20} & Permit VLANs on Trunk (\cmd{vlan 1} allowed by default; optionally \cmd{undo ... vlan 1}). \\ \tabhline
+      \cmd{port trunk pvid vlan 99} & Change Trunk native VLAN (must match both ends!). \\ \tabhline
+      \cmd{port link-type hybrid} (Huawei S-series default!) & \cmd{port hybrid pvid vlan 10} $\vert$ \cmd{port hybrid untagged vlan 10 100} $\vert$ \cmd{tagged vlan 20}. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.49\textwidth}
+  \sectitle[ceeGreen]{Inter-VLAN Routing: Router-on-a-Stick vs.\ Layer 3 \texttt{Vlanif} SVI}
+  \begin{center}
+    \vspace{-3pt}
+    \resizebox{\linewidth}{!}{\tikzInterVLAN}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[wireOrange]{5 VLAN Assignment Methods (Priority Order)}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.2pt}
+    \renewcommand{\arraystretch}{1.10}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Method} & \hdrtext{Match Basis \& Deployment Scope} \\
+      \textbf{1. Port-based} & Ingress physical port PVID (\textbf{most common}, simplest). \\ \tabhline
+      \textbf{2. MAC-based} & Source MAC $\to$ VLAN mapping (mobile users moving ports; Hybrid port). \\ \tabhline
+      \textbf{3. IP-subnet / Proto} & Source IP subnet or Ethernet Type (IPv4/IPv6/IPX) on Hybrid port. \\ \tabhline
+      \textbf{4. Policy-based} & Combined Port + MAC + IP matching (highest priority when overlapping). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{2pt}
+  \sectitle[headerbg]{Inter-VLAN Routing VRP CLI (ROAS vs.\ L3 \texttt{Vlanif}) \& Verify}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.2pt}
+    \renewcommand{\arraystretch}{1.11}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{5.10cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Configuration Block} & \hdrtext{Role \& Critical Requirement} \\
+      \multicolumn{2}{l}{\textbf{\color{wireOrange}A. Router-on-a-Stick (ROAS on Router Sub-Interface)}} \\ \tabhline
+      \cmd{interface GigabitEthernet 0/0/1.10} & Create sub-IF for VLAN 10 (parent IF must be \cmd{undo shutdown}). \\ \tabhline
+      \cmd{ dot1q termination vid 10} & Strip/add 802.1Q tag 10 on ingress/egress. \\ \tabhline
+      \cmd{ ip address 10.1.10.1 24} & Default gateway IP for VLAN 10 hosts. \\ \tabhline
+      \cmd{ arp broadcast enable} & \textbf{\color{withdrawnred}MANDATORY!} Sub-IF drops broadcast ARP by default! \\ \grprule
+      \multicolumn{2}{l}{\textbf{\color{ceeBlue}B. Layer 3 Switch (\texttt{Vlanif} SVI -- Recommended Campus Design)}} \\ \tabhline
+      \cmd{vlan batch 10 20} $\to$ \cmd{interface Vlanif 10} & Create L3 logical gateway interface (\cmd{ip address 10.1.10.1 24}). \\ \tabhline
+      \cmd{display vlan [summary]} / \cmd{display port vlan} & Verify VLAN membership, link-types (A/T/H), and PVIDs. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \notebox[hybridbg]{withdrawnred}{Classic HCIA VLAN Traps: \normalfont
+    \textbf{1.} \trap{Forgetting \cmd{arp broadcast enable}} on a Huawei ROAS sub-interface breaks ARP completely (ping fails even with valid IPs).
+    \textbf{2.} A \cmd{Vlanif \textit{N}} interface stays \textbf{Protocol DOWN} unless VLAN \textit{N} exists AND at least one physical port carrying VLAN \textit{N} is \textbf{Up}.
+    \textbf{3.} Changing a Trunk port's \cmd{pvid} on only one side causes cross-VLAN leakage!}
+\end{minipage}

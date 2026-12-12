@@ -1,0 +1,117 @@
+% ==============================================================================
+% macros_v2.tex — Cached TikZ Vector Diagrams for HCIA-Datacom V2.0 Delta (P21-22)
+% ==============================================================================
+
+% ------------------------------------------------------------------------------
+% 1. Spine-Leaf Clos Fabric + VXLAN Overlay Tunnel & Encapsulation Anatomy
+% ------------------------------------------------------------------------------
+\newcommand{\tikzSpineLeafVXLAN}{%
+\cachetikz{spineleafvxlan}{%
+\begin{tikzpicture}[
+  font=\sffamily,
+  spine/.style={draw=ceeBlue, fill=ceeBlue!12, rounded corners=2pt, line width=0.8pt,
+                minimum width=2.05cm, minimum height=0.62cm, align=center,
+                font=\sffamily\bfseries\fontsize{6.0}{6.8}\selectfont, text=ceeBlue!90!black},
+  leaf/.style={draw=ceeGreen, fill=ceeGreen!10, rounded corners=2pt, line width=0.8pt,
+               minimum width=2.05cm, minimum height=0.68cm, align=center,
+               font=\sffamily\bfseries\fontsize{5.8}{6.6}\selectfont, text=ceeGreen!85!black},
+  host/.style={draw=headerbg!80, fill=rowalt, rounded corners=1.5pt, line width=0.6pt,
+               minimum width=1.65cm, minimum height=0.48cm, align=center,
+               font=\sffamily\fontsize{5.4}{6.2}\selectfont, text=black!85},
+  hdr/.style={draw=black!55, line width=0.55pt, minimum height=0.46cm, align=center,
+              font=\sffamily\bfseries\fontsize{5.2}{5.8}\selectfont, inner sep=1.8pt}
+]
+  % Underlay backdrop label
+  \node[font=\sffamily\bfseries\fontsize{5.6}{6.2}\selectfont, text=ceeBlue] at (0.0, 2.38) {SPINE LAYER (L3 ECMP Underlay -- No STP Blocking)};
+  \node[spine] (sp1) at (-2.05, 1.85) {Spine-1\\[-1pt]\normalfont\fontsize{5.0}{5.6}\selectfont OSPF / BGP};
+  \node[spine] (sp2) at ( 2.05, 1.85) {Spine-2\\[-1pt]\normalfont\fontsize{5.0}{5.6}\selectfont OSPF / BGP};
+
+  % Leaf layer
+  \node[leaf] (lf1) at (-3.55, 0.35) {Leaf-1 (VTEP 1)\\[-1pt]\normalfont\fontsize{4.9}{5.5}\selectfont NVE: 10.0.0.1};
+  \node[leaf] (lf2) at ( 0.00, 0.35) {Leaf-2 (VTEP 2)\\[-1pt]\normalfont\fontsize{4.9}{5.5}\selectfont NVE: 10.0.0.2};
+  \node[leaf] (lf3) at ( 3.55, 0.35) {Leaf-3 (Border)\\[-1pt]\normalfont\fontsize{4.9}{5.5}\selectfont NVE: 10.0.0.3};
+
+  % Full-mesh Underlay links
+  \foreach \s in {sp1,sp2} {
+    \foreach \l in {lf1,lf2,lf3} {
+      \draw[ceeBlue!70, line width=0.65pt] (\s.south) -- (\l.north);
+    }
+  }
+
+  % VXLAN Overlay Tunnel arc between Leaf-1 and Leaf-2
+  \draw[ceeViolet, line width=1.15pt, dashed, {Stealth[length=4.2pt]}-{Stealth[length=4.2pt]}, shorten <=2pt, shorten >=2pt]
+    ([xshift=0.55cm]lf1.south) to[bend right=16]
+    node[below=2pt, align=center, font=\sffamily\bfseries\fontsize{5.0}{5.7}\selectfont,
+         text=ceeViolet, fill=ceeViolet!6, draw=ceeViolet!50, rounded corners=1.5pt, inner sep=2pt]
+    {VXLAN Overlay Tunnel\\[-1pt]\normalfont UDP 4789 $\vert$ VNI 10010}
+    ([xshift=-0.55cm]lf2.south);
+
+  % Hosts / VMs
+  \node[host] (vm1) at (-3.55, -1.04) {\textbf{VM-A} (BD 10)\\[-1pt]\ttfamily 192.168.10.11};
+  \node[host] (vm2) at ( 0.00, -1.04) {\textbf{VM-B} (BD 10)\\[-1pt]\ttfamily 192.168.10.22};
+  \node[host] (ext) at ( 3.55, -1.04) {\textbf{WAN / FW}\\[-1pt]L3 Gateway};
+  \draw[black!65, line width=0.65pt] (lf1.south) -- (vm1.north);
+  \draw[black!65, line width=0.65pt] (lf2.south) -- (vm2.north);
+  \draw[black!65, line width=0.65pt] (lf3.south) -- (ext.north);
+
+  % VXLAN MAC-in-UDP Frame Strip at bottom
+  \node[font=\sffamily\bfseries\fontsize{5.4}{6.0}\selectfont, text=headerbg, anchor=west] at (-4.95, -1.60) {VXLAN Frame (+50\,B Overhead):};
+  \node[hdr, fill=ceeBlue!18, text=ceeBlue!90!black, minimum width=1.22cm, anchor=west]   (f1) at (-4.95, -2.04) {Outer Eth\\[-1pt]\normalfont 14\,B};
+  \node[hdr, fill=ceeBlue!12, text=ceeBlue!90!black, minimum width=1.25cm, anchor=west]   (f2) at (f1.east)    {Outer IP\\[-1pt]\normalfont 20\,B (VTEP)};
+  \node[hdr, fill=wireOrange!20, text=wireOrange!90!black, minimum width=1.28cm, anchor=west] (f3) at (f2.east) {Outer UDP\\[-1pt]\normalfont 8\,B (Dst 4789)};
+  \node[hdr, fill=ceeViolet!22, text=ceeViolet!90!black, minimum width=1.60cm, anchor=west]   (f4) at (f3.east) {VXLAN Hdr\\[-1pt]\normalfont 8\,B (24\,b VNI)};
+  \node[hdr, fill=ceeGreen!18, text=ceeGreen!85!black, minimum width=1.28cm, anchor=west]     (f5) at (f4.east) {Inner Eth\\[-1pt]\normalfont Orig.\ L2};
+  \node[hdr, fill=rowalt, text=black!85, minimum width=2.45cm, anchor=west]                   (f6) at (f5.east) {Inner IP + L4 + Payload\\[-1pt]\normalfont Original Tenant Packet};
+  \node[hdr, fill=black!10, text=black!80, minimum width=0.80cm, anchor=west]                 (f7) at (f6.east) {FCS\\[-1pt]\normalfont 4\,B};
+
+  % Brace over 50B VXLAN outer overhead
+  \draw[decorate, decoration={brace, amplitude=3pt, mirror}, withdrawnred, line width=0.7pt]
+    ([yshift=-2pt]f1.south west) -- ([yshift=-2pt]f4.south east)
+    node[midway, below=3pt, font=\sffamily\bfseries\fontsize{5.2}{5.8}\selectfont, text=withdrawnred]
+    {Outer Encapsulation = 50\,B (Set Underlay MTU $\ge$ 1550\,B)};
+\end{tikzpicture}%
+}%
+}
+
+% ------------------------------------------------------------------------------
+% 2. Structured Network Troubleshooting Workflow (HCIA-Datacom V2.0)
+% ------------------------------------------------------------------------------
+\newcommand{\tikzTroubleshootFlow}{%
+\cachetikz{troubleshootflow}{%
+\begin{tikzpicture}[
+  font=\sffamily,
+  stepbox/.style={draw=##1, fill=##1!11, rounded corners=2.5pt, line width=0.8pt,
+                  minimum width=1.82cm, minimum height=0.82cm, align=center,
+                  font=\sffamily\bfseries\fontsize{5.7}{6.5}\selectfont, text=##1!90!black},
+  meth/.style={draw=##1, fill=white, rounded corners=2pt, line width=0.65pt,
+               minimum width=2.85cm, minimum height=0.50cm, align=center,
+               font=\sffamily\fontsize{5.3}{6.0}\selectfont, text=black!88},
+  arr/.style={-{Stealth[length=4.2pt]}, line width=0.85pt, draw=headerbg!85}
+]
+  \node[stepbox=ceeBlue]     (s1) at (0.00, 0) {1. Collect\\[-1pt]\normalfont\fontsize{5.0}{5.6}\selectfont Scope, Logs, Diff};
+  \node[stepbox=wireOrange]  (s2) at (2.15, 0) {2. Analyze\\[-1pt]\normalfont\fontsize{5.0}{5.6}\selectfont Pick Method};
+  \node[stepbox=ceeViolet]   (s3) at (4.30, 0) {3. Isolate\\[-1pt]\normalfont\fontsize{5.0}{5.6}\selectfont Ping / Display};
+  \node[stepbox=ceeGreen]    (s4) at (6.45, 0) {4. Resolve\\[-1pt]\normalfont\fontsize{5.0}{5.6}\selectfont Fix \& Verify};
+  \node[stepbox=headerbg]    (s5) at (8.60, 0) {5. Close\\[-1pt]\normalfont\fontsize{5.0}{5.6}\selectfont Save \& Doc};
+
+  \draw[arr] (s1) -- (s2);
+  \draw[arr] (s2) -- (s3);
+  \draw[arr] (s3) -- (s4);
+  \draw[arr] (s4) -- (s5);
+
+  % Feedback loop if not fixed
+  \draw[withdrawnred, line width=0.7pt, dashed, -{Stealth[length=4pt]}]
+    (s4.north) -- ++(0, 0.28) -| node[pos=0.25, above, font=\sffamily\bfseries\fontsize{5.0}{5.5}\selectfont, text=withdrawnred]
+    {Fault persists? Rollback \& re-isolate} (s2.north);
+
+  % 3 Core Method Pills underneath Step 2-3
+  \node[meth=ceeBlue, minimum width=2.75cm]    (m1) at (1.20, -1.16) {\textbf{Bottom-Up (L1 $\to$ L7)}\\[-1pt]Link / VLAN / ARP faults};
+  \node[meth=ceeViolet, minimum width=2.95cm]  (m2) at (4.30, -1.16) {\textbf{Divide-\&-Conquer (L3 First)}\\[-1pt]\cmd{ping} / \cmd{tracert} split};
+  \node[meth=wireOrange, minimum width=2.75cm] (m3) at (7.40, -1.16) {\textbf{Top-Down (L7 $\to$ L1)}\\[-1pt]Single-app / DNS faults};
+
+  \draw[headerbg!60, line width=0.6pt, -{Stealth[length=3.5pt]}] (s2.south) -- ++(0,-0.16) -| (m1.north);
+  \draw[headerbg!60, line width=0.6pt, -{Stealth[length=3.5pt]}] (s3.south) -- (m2.north);
+  \draw[headerbg!60, line width=0.6pt, -{Stealth[length=3.5pt]}] (s2.south) -- ++(0,-0.16) -| (m3.north);
+\end{tikzpicture}%
+}%
+}

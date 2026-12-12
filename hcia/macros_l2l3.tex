@@ -1,0 +1,467 @@
+% ==============================================================================
+% macros_l2l3.tex — Cached Vector Diagrams: Routing, OSPF, L2, VLAN, STP, Trunk
+% Macro names: LETTERS ONLY (no digits). Wrapped in \cachetikz for fast builds.
+% ==============================================================================
+
+% ---- 1. RIB -> FIB Route Selection & Longest-Prefix Match Pipeline ----------
+\newcommand{\tikzRouteLookup}{%
+\cachetikz{routelookup}{%
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  sbox/.style={draw=headerbg, rounded corners=1.4pt, line width=0.55pt,
+               font=\sffamily\fontsize{5.9}{6.5}\selectfont, align=center,
+               inner sep=2.5pt},
+  arr/.style={-{Stealth[length=3.8pt]}, headerbg, line width=0.65pt}
+]
+  % Step 1: Sources -> RIB
+  \node[sbox, fill=ceeBlue!12, minimum width=2.40cm, minimum height=1.55cm] (src) at (1.25, 1.35) {%
+    {\bfseries\color{headerbg}Route Sources}\\[2pt]
+    Direct (\textbf{0})\\
+    OSPF (\textbf{10}) / IS-IS (\textbf{15})\\
+    Static (\textbf{60}) / RIP (\textbf{100})\\
+    BGP (\textbf{255})
+  };
+
+  % Step 2: RIB Decision (Pref -> Cost)
+  \node[sbox, fill=ceeGreen!14, minimum width=2.95cm, minimum height=1.55cm] (rib) at (4.55, 1.35) {%
+    {\bfseries\color{headerbg}IP Routing Table (RIB)}\\[2pt]
+    {\fontsize{5.5}{6.1}\selectfont Same prefix? Compare:}\\
+    \textbf{1.} Lowest \textbf{Preference}\\
+    \textbf{2.} Lowest \textbf{Cost (Metric)}\\
+    {\fontsize{5.5}{6.0}\selectfont Equal $\Rightarrow$ \textbf{ECMP} load-share}
+  };
+
+  % Step 3: FIB
+  \node[sbox, fill=wireOrange!14, minimum width=2.45cm, minimum height=1.55cm] (fib) at (7.85, 1.35) {%
+    {\bfseries\color{headerbg}FIB (Data Plane)}\\[2pt]
+    Active routes only\\
+    {\fontsize{5.5}{6.0}\selectfont Destination / Mask}\\
+    {\fontsize{5.5}{6.0}\selectfont Next-Hop + Out-IF}\\
+    {\fontsize{5.5}{6.0}\selectfont (Recursive resolved)}
+  };
+
+  % Step 4: Packet Forwarding (LPM)
+  \node[sbox, fill=ceeViolet!14, minimum width=2.65cm, minimum height=1.55cm] (lpm) at (11.00, 1.35) {%
+    {\bfseries\color{headerbg}Packet Forwarding}\\[2pt]
+    {\bfseries\color{withdrawnred}Longest-Prefix Match}\\
+    {\ttfamily\fontsize{5.5}{6.0}\selectfont /24} beats {\ttfamily\fontsize{5.5}{6.0}\selectfont /16} beats {\ttfamily\fontsize{5.5}{6.0}\selectfont /0}\\
+    {\fontsize{5.5}{6.0}\selectfont No match $\Rightarrow$ Drop +}\\
+    {\fontsize{5.5}{6.0}\selectfont ICMP Unreachable}
+  };
+
+  \draw[arr] (src.east) -- (rib.west);
+  \draw[arr] (rib.east) -- (fib.west);
+  \draw[arr] (fib.east) -- (lpm.west);
+
+  % Bottom note strip
+  \node[fill=hybridbg, draw=rulegray, rounded corners=1pt,
+        font=\sffamily\fontsize{5.6}{6.0}\selectfont, inner sep=2pt,
+        minimum width=12.25cm] at (6.18, 0.20)
+    {\textbf{Exam Rule:} During forwarding, \textbf{Longest Mask ALWAYS wins first} (even if a shorter mask has better Preference or lower Cost).};
+\end{tikzpicture}%
+}%
+}
+
+% ---- 2. OSPF 8-State Neighbor FSM -------------------------------------------
+\newcommand{\tikzOSPFFSM}{%
+\cachetikz{ospffsm}{%
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  st/.style={draw=headerbg, rounded corners=1.5pt, line width=0.55pt,
+             font=\sffamily\bfseries\fontsize{6.0}{6.4}\selectfont,
+             minimum width=1.42cm, minimum height=0.56cm, align=center},
+  arr/.style={-{Stealth[length=3.5pt]}, headerbg, line width=0.65pt},
+  lbl/.style={font=\sffamily\fontsize{5.3}{5.7}\selectfont, text=black!75, align=center}
+]
+  % Top row: Down -> Init -> 2-Way -> ExStart
+  \node[st, fill=shellfill]       (down) at (0.85, 2.05) {Down};
+  \node[st, fill=ceeBlue!12]      (init) at (3.25, 2.05) {Init};
+  \node[st, fill=ceeYellow!24]    (twow) at (5.95, 2.05) {2-Way};
+  \node[st, fill=wireOrange!18]   (exst) at (8.75, 2.05) {ExStart};
+  \node[st, fill=ceeViolet!18]    (exch) at (11.45, 2.05) {Exchange};
+
+  % Attempt (NBMA only) below Down->Init
+  \node[st, fill=hybridbg, dashed, minimum width=1.35cm, minimum height=0.46cm,
+        font=\sffamily\fontsize{5.6}{6.0}\selectfont] (att) at (2.05, 0.72) {\textbf{Attempt}\\{\tiny NBMA only}};
+
+  % Bottom right: Loading -> Full
+  \node[st, fill=fiberAqua!22]    (load) at (8.75, 0.72) {Loading};
+  \node[st, fill=ceeGreen!26, draw=ceeGreen!80!black, line width=0.8pt] (full) at (5.95, 0.72) {\color{ceeGreen!70!black}Full};
+
+  % Transitions
+  \draw[arr] (down.east) -- (init.west) node[lbl, midway, above=1pt] {Rx Hello};
+  \draw[arr] (init.east) -- (twow.west) node[lbl, midway, above=1pt] {See own\\Router ID};
+  \draw[arr] (twow.east) -- (exst.west) node[lbl, midway, above=1pt] {DR/BDR\\elected};
+  \draw[arr] (exst.east) -- (exch.west) node[lbl, midway, above=1pt] {Master/Slave\\(1st DD)};
+
+  \draw[arr, rounded corners=3pt] (exch.south) |- (load.east)
+    node[lbl, pos=0.72, below=1pt] {DD summary done};
+  \draw[arr] (load.west) -- (full.east)
+    node[lbl, midway, above=1pt] {LSR/LSU/LSAck};
+
+  % Attempt dashed path
+  \draw[-{Stealth[length=3.2pt]}, shellline, dashed, line width=0.5pt] (down.south) |- (att.west);
+  \draw[-{Stealth[length=3.2pt]}, shellline, dashed, line width=0.5pt] (att.east) -| (init.south);
+
+  % Key annotations
+  \node[fill=ceeYellow!16, draw=ceeYellow!80!black, rounded corners=1pt,
+        font=\sffamily\fontsize{5.4}{5.8}\selectfont, inner sep=1.8pt, align=left] at (2.40, 0.14)
+    {\textbf{Neighbor:} 2-Way (DROther--DROther stays here)};
+  \node[fill=ceeGreen!14, draw=ceeGreen!80!black, rounded corners=1pt,
+        font=\sffamily\fontsize{5.4}{5.8}\selectfont, inner sep=1.8pt, align=left] at (9.15, 0.14)
+    {\textbf{Adjacency:} Full (LSDB synchronized; DR/BDR--All)};
+\end{tikzpicture}%
+}%
+}
+
+% ---- 3. OSPF DR / BDR Multicast Adjacency Reduction -------------------------
+\newcommand{\tikzOSPFDRBDR}{%
+\cachetikz{ospfdrbdr}{%
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  rtr/.style={draw=headerbg, rounded corners=2pt, line width=0.6pt,
+              font=\sffamily\bfseries\fontsize{5.9}{6.3}\selectfont,
+              align=center, minimum width=1.80cm, minimum height=0.62cm}
+]
+  % Central Ethernet segment bar
+  \filldraw[fill=shellfill, draw=shellline, rounded corners=1.2pt, line width=0.55pt]
+    (0.35, 1.08) rectangle (12.05, 1.44);
+  \node[font=\sffamily\bfseries\fontsize{5.8}{6.2}\selectfont, text=headerbg]
+    at (6.20, 1.26) {Broadcast MA Segment \quad|\quad DR/BDR listen: \texttt{224.0.0.6} \quad|\quad All OSPF routers: \texttt{224.0.0.5}};
+
+  % Top routers: DR and BDR
+  \node[rtr, fill=ceeBlue!22, draw=ceeBlue] (dr) at (3.60, 2.32) {DR\\{\fontsize{5.2}{5.6}\selectfont Highest Pri/RID}};
+  \node[rtr, fill=fiberAqua!22, draw=fiberAqua!80!black] (bdr) at (8.80, 2.32) {BDR\\{\fontsize{5.2}{5.6}\selectfont 2nd Highest}};
+
+  % Bottom routers: DROthers
+  \node[rtr, fill=rowalt] (d1) at (2.10, 0.30) {DROther 1\\{\fontsize{5.2}{5.6}\selectfont Pri 1 (or 0)}};
+  \node[rtr, fill=rowalt] (d2) at (6.20, 0.30) {DROther 2\\{\fontsize{5.2}{5.6}\selectfont Pri 1 (or 0)}};
+  \node[rtr, fill=rowalt] (d3) at (10.30, 0.30) {DROther 3\\{\fontsize{5.2}{5.6}\selectfont Pri 1 (or 0)}};
+
+  % Connections to segment
+  \draw[ceeBlue, line width=0.8pt] (dr.south) -- (3.60, 1.44);
+  \draw[fiberAqua!80!black, line width=0.8pt] (bdr.south) -- (8.80, 1.44);
+  \draw[shellline, line width=0.7pt] (d1.north) -- (2.10, 1.08);
+  \draw[shellline, line width=0.7pt] (d2.north) -- (6.20, 1.08);
+  \draw[shellline, line width=0.7pt] (d3.north) -- (10.30, 1.08);
+
+  % Adjacency indicators
+  \draw[<->, ceeGreen!80!black, line width=0.75pt] (dr.east) -- (bdr.west)
+    node[midway, above=1pt, font=\sffamily\bfseries\fontsize{5.4}{5.8}\selectfont, text=ceeGreen!80!black] {Full Adjacency};
+  \draw[<->, wireOrange, dashed, line width=0.7pt] (d1.east) -- (d2.west)
+    node[midway, below=1pt, font=\sffamily\bfseries\fontsize{5.4}{5.8}\selectfont, text=wireOrange] {2-Way only};
+  \draw[<->, wireOrange, dashed, line width=0.7pt] (d2.east) -- (d3.west)
+    node[midway, below=1pt, font=\sffamily\bfseries\fontsize{5.4}{5.8}\selectfont, text=wireOrange] {2-Way only};
+\end{tikzpicture}%
+}%
+}
+
+% ---- 4. OSPF Multi-Area Topology & Router Roles (IR/BR/ABR/ASBR) -----------
+\newcommand{\tikzOSPFAreas}{%
+\cachetikz{ospfareas}{%
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  area/.style={rounded corners=4pt, line width=0.7pt, dashed},
+  rtr/.style={draw=headerbg, rounded corners=1.6pt, line width=0.6pt,
+              font=\sffamily\bfseries\fontsize{5.8}{6.2}\selectfont,
+              align=center, minimum width=1.45cm, minimum height=0.56cm}
+]
+  % Area ovals / boxes
+  \filldraw[area, fill=ceeGreen!8, draw=ceeGreen!75!black]   (0.15, 0.20) rectangle (3.55, 2.38);
+  \filldraw[area, fill=ceeBlue!10, draw=ceeBlue]            (3.75, 0.20) rectangle (8.45, 2.38);
+  \filldraw[area, fill=wireOrange!10, draw=wireOrange]      (8.65, 0.20) rectangle (12.25, 2.38);
+
+  \node[font=\sffamily\bfseries\fontsize{6.0}{6.4}\selectfont, text=ceeGreen!75!black] at (1.50, 2.18) {Area 1 (Non-Backbone)};
+  \node[font=\sffamily\bfseries\fontsize{6.0}{6.4}\selectfont, text=ceeBlue]           at (6.10, 2.18) {Area 0 (Backbone -- Mandatory Core)};
+  \node[font=\sffamily\bfseries\fontsize{6.0}{6.4}\selectfont, text=wireOrange]        at (10.55, 2.18) {Area 2 + External};
+
+  % Routers
+  \node[rtr, fill=white]         (ir1)  at (1.25, 1.28) {IR\\{\fontsize{5.1}{5.5}\selectfont Intra-Area}};
+  \node[rtr, fill=ceeYellow!28]  (abr1) at (3.65, 1.28) {ABR\\{\fontsize{5.1}{5.5}\selectfont Type 3 LSA}};
+  \node[rtr, fill=ceeBlue!18]    (br)   at (6.10, 1.28) {BR\\{\fontsize{5.1}{5.5}\selectfont Backbone}};
+  \node[rtr, fill=ceeYellow!28]  (abr2) at (8.55, 1.28) {ABR\\{\fontsize{5.1}{5.5}\selectfont Type 3/4}};
+  \node[rtr, fill=withdrawnred!18, draw=withdrawnred] (asbr) at (11.15, 1.28) {\color{withdrawnred}ASBR\\{\fontsize{5.1}{5.5}\selectfont Type 5 LSA}};
+
+  % Links
+  \draw[headerbg, line width=0.75pt] (ir1.east) -- (abr1.west);
+  \draw[headerbg, line width=0.75pt] (abr1.east) -- (br.west);
+  \draw[headerbg, line width=0.75pt] (br.east) -- (abr2.west);
+  \draw[headerbg, line width=0.75pt] (abr2.east) -- (asbr.west);
+
+  % External arrow
+  \draw[-{Stealth[length=3.5pt]}, withdrawnred, dashed, line width=0.7pt] (asbr.south) -- (11.15, 0.36)
+    node[left=2pt, font=\sffamily\fontsize{5.3}{5.7}\selectfont, text=withdrawnred] {Static/BGP Import};
+
+  % LSA scope strip
+  \node[font=\sffamily\fontsize{5.4}{5.8}\selectfont, text=headerbg] at (1.85, 0.45) {Type 1, 2 (Intra)};
+  \node[font=\sffamily\fontsize{5.4}{5.8}\selectfont, text=ceeBlue]  at (6.10, 0.45) {Inter-area traffic MUST transit Area 0};
+\end{tikzpicture}%
+}%
+}
+
+% ---- 5. Ethernet Switch MAC Learning, Flooding & Forwarding -----------------
+\newcommand{\tikzSwitchLearn}{%
+\cachetikz{switchlearn}{%
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  pc/.style={draw=headerbg, fill=rowalt, rounded corners=1.4pt, line width=0.55pt,
+             font=\sffamily\fontsize{5.7}{6.2}\selectfont, align=center,
+             minimum width=1.90cm, minimum height=0.66cm},
+  sw/.style={draw=ceeBlue, fill=ceeBlue!14, rounded corners=1.8pt, line width=0.7pt,
+             font=\sffamily\bfseries\fontsize{6.0}{6.4}\selectfont, align=center,
+             minimum width=3.40cm, minimum height=1.18cm}
+]
+  \node[pc] (p1) at (1.10, 1.35) {\textbf{Host A}\\{\ttfamily\tiny MAC-A}\\{(\tiny G0/0/1)}};
+  \node[sw] (sw) at (6.15, 1.35) {L2 Switch\\{\fontsize{5.4}{5.9}\selectfont MAC Table (Aging 300\,s)}\\{\ttfamily\fontsize{5.3}{5.7}\selectfont MAC-A -> G0/0/1}};
+  \node[pc] (p2) at (11.15, 1.92) {\textbf{Host B} ({\ttfamily\tiny MAC-B})\\{\tiny G0/0/2}};
+  \node[pc] (p3) at (11.15, 0.78) {\textbf{Host C} ({\ttfamily\tiny MAC-C})\\{\tiny G0/0/3}};
+
+  % Step 1: Learn Source MAC
+  \draw[-{Stealth[length=3.8pt]}, ceeBlue, line width=0.8pt] (p1.east) -- (sw.west)
+    node[midway, above=1pt, font=\sffamily\bfseries\fontsize{5.5}{5.9}\selectfont, text=ceeBlue] {1. Learn SMAC};
+  \node[font=\sffamily\fontsize{5.2}{5.6}\selectfont, text=black!70] at (3.25, 1.06) {Dst: MAC-B};
+
+  % Step 2a: Known Unicast -> Forward
+  \draw[-{Stealth[length=3.8pt]}, ceeGreen!80!black, line width=0.8pt] ($(sw.east)+(0, 0.25)$) -- (p2.west)
+    node[midway, above=2pt, sloped, font=\sffamily\bfseries\fontsize{5.4}{5.8}\selectfont, text=ceeGreen!80!black] {Known: Forward};
+
+  % Step 2b: Unknown / BUM -> Flood
+  \draw[-{Stealth[length=3.8pt]}, wireOrange, dashed, line width=0.8pt] ($(sw.east)+(0,-0.25)$) -- (p3.west)
+    node[midway, below=2pt, sloped, font=\sffamily\bfseries\fontsize{5.4}{5.8}\selectfont, text=wireOrange] {BUM: Flood all other};
+
+  % Filter rule
+  \node[fill=hybridbg, draw=rulegray, rounded corners=1pt,
+        font=\sffamily\fontsize{5.5}{5.9}\selectfont, inner sep=1.8pt, minimum width=12.15cm] at (6.12, 0.14)
+    {\textbf{3 Switch Actions:} \textbf{(1) Flood} BUM (Broadcast, Unknown unicast, Multicast) \quad|\quad \textbf{(2) Forward} Known unicast \quad|\quad \textbf{(3) Discard} if Out-IF = In-IF};
+\end{tikzpicture}%
+}%
+}
+
+% ---- 6. VLAN Access / Trunk / Hybrid Tagging Schematic ----------------------
+\newcommand{\tikzVLANPorts}{%
+\cachetikz{vlanports}{%
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  nd/.style={draw=headerbg, fill=rowalt, rounded corners=1.2pt, line width=0.55pt,
+             font=\sffamily\bfseries\fontsize{5.8}{6.2}\selectfont, align=center,
+             minimum width=1.40cm, minimum height=0.55cm},
+  tag/.style={draw=shellline, rounded corners=0.8pt, line width=0.45pt,
+              font=\sffamily\bfseries\fontsize{5.2}{5.6}\selectfont, inner sep=1.4pt}
+]
+  % Nodes
+  \node[nd] (pc1) at (0.85, 1.22) {PC1\\{\fontsize{5.1}{5.5}\selectfont VLAN 10}};
+  \node[nd, fill=ceeBlue!14, draw=ceeBlue, minimum width=2.05cm, minimum height=1.18cm] (sw1) at (4.05, 1.22)
+    {SW1\\{\fontsize{5.2}{5.6}\selectfont Access: PVID 10}\\{\fontsize{5.2}{5.6}\selectfont Trunk: Allow 10,20}};
+  \node[nd, fill=ceeBlue!14, draw=ceeBlue, minimum width=2.05cm, minimum height=1.18cm] (sw2) at (8.55, 1.22)
+    {SW2\\{\fontsize{5.2}{5.6}\selectfont Trunk: PVID 1}\\{\fontsize{5.2}{5.6}\selectfont Hybrid: Untag 10,20}};
+  \node[nd] (srv) at (11.65, 1.22) {Server\\{\fontsize{5.1}{5.5}\selectfont Multi-VLAN}};
+
+  % Links
+  \draw[headerbg, line width=0.8pt] (pc1.east) -- (sw1.west);
+  \draw[ceeGreen!80!black, line width=1.0pt] (sw1.east) -- (sw2.west);
+  \draw[ceeViolet, line width=0.8pt] (sw2.east) -- (srv.west);
+
+  % Frame pills above links
+  \node[tag, fill=shellfill] at (2.28, 1.62) {Untagged};
+  \node[tag, fill=ceeGreen!24, text=ceeGreen!75!black] at (6.30, 1.62) {802.1Q Tag=10};
+  \node[tag, fill=ceeViolet!20, text=ceeViolet] at (10.28, 1.62) {Untagged (Hybrid)};
+
+  % Port type labels below links
+  \node[font=\sffamily\bfseries\fontsize{5.4}{5.8}\selectfont, text=ceeBlue] at (2.28, 0.84) {Access};
+  \node[font=\sffamily\bfseries\fontsize{5.4}{5.8}\selectfont, text=ceeGreen!80!black] at (6.30, 0.84) {Trunk (Tag $\ne$ PVID)};
+  \node[font=\sffamily\bfseries\fontsize{5.4}{5.8}\selectfont, text=ceeViolet] at (10.28, 0.84) {Hybrid};
+
+  % Internal switch note
+  \node[fill=hybridbg, draw=rulegray, rounded corners=1pt,
+        font=\sffamily\fontsize{5.5}{5.9}\selectfont, inner sep=1.8pt, minimum width=12.15cm] at (6.25, 0.22)
+    {\textbf{Golden Rule:} All frames inside a Huawei switch fabric are ALWAYS \textbf{802.1Q-tagged}. Untagged frames get \textbf{PVID} on ingress.};
+\end{tikzpicture}%
+}%
+}
+
+% ---- 7. Inter-VLAN Routing: Router-on-a-Stick (ROAS) vs L3 Vlanif -----------
+\newcommand{\tikzInterVLAN}{%
+\cachetikz{intervlan}{%
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  dev/.style={draw=headerbg, rounded corners=1.4pt, line width=0.55pt,
+              font=\sffamily\bfseries\fontsize{5.7}{6.1}\selectfont, align=center,
+              inner sep=2pt}
+]
+  % Left: ROAS
+  \node[font=\sffamily\bfseries\fontsize{6.1}{6.5}\selectfont, text=wireOrange] at (2.90, 2.38) {A. Router-on-a-Stick (Sub-Interfaces)};
+  \node[dev, fill=wireOrange!18, minimum width=2.45cm, minimum height=0.58cm] (r1) at (2.90, 1.88)
+    {Router\\{\ttfamily\fontsize{5.1}{5.5}\selectfont G0/0/1.10 (.1) | .20 (.1)}};
+  \node[dev, fill=ceeBlue!14, minimum width=1.85cm, minimum height=0.46cm] (l2s) at (2.90, 0.96) {L2 Switch};
+  \node[dev, fill=rowalt, minimum width=1.35cm, minimum height=0.38cm] (v10a) at (1.50, 0.26) {VLAN 10};
+  \node[dev, fill=rowalt, minimum width=1.35cm, minimum height=0.38cm] (v20a) at (4.30, 0.26) {VLAN 20};
+
+  \draw[ceeGreen!80!black, line width=0.9pt] (r1.south) -- (l2s.north)
+    node[midway, right=2pt, font=\sffamily\fontsize{5.2}{5.6}\selectfont, text=ceeGreen!80!black] {802.1Q Trunk};
+  \draw[headerbg, line width=0.65pt] (l2s.south west) -- (v10a.north);
+  \draw[headerbg, line width=0.65pt] (l2s.south east) -- (v20a.north);
+
+  % Divider
+  \draw[rulegray, dashed, line width=0.7pt] (6.15, 2.48) -- (6.15, 0.08);
+
+  % Right: L3 Switch Vlanif
+  \node[font=\sffamily\bfseries\fontsize{6.1}{6.5}\selectfont, text=ceeBlue] at (9.35, 2.38) {B. Layer 3 Switch (\texttt{Vlanif} SVI -- Wire-Speed)};
+  \node[dev, fill=ceeBlue!16, draw=ceeBlue, minimum width=4.60cm, minimum height=0.96cm] (l3s) at (9.35, 1.56)
+    {Layer 3 Switch (Internal Routing)\\[2pt]
+     {\ttfamily\fontsize{5.2}{5.6}\selectfont Vlanif 10: 10.1.10.1} $\leftrightarrow$ {\ttfamily\fontsize{5.2}{5.6}\selectfont Vlanif 20: 10.1.20.1}};
+  \node[dev, fill=rowalt, minimum width=1.55cm, minimum height=0.42cm] (v10b) at (7.85, 0.34) {VLAN 10 Host};
+  \node[dev, fill=rowalt, minimum width=1.55cm, minimum height=0.42cm] (v20b) at (10.85, 0.34) {VLAN 20 Host};
+
+  \draw[headerbg, line width=0.7pt] (7.85, 1.08) -- (v10b.north)
+    node[midway, left=2pt, font=\sffamily\fontsize{5.2}{5.6}\selectfont] {Access 10};
+  \draw[headerbg, line width=0.7pt] (10.85, 1.08) -- (v20b.north)
+    node[midway, right=2pt, font=\sffamily\fontsize{5.2}{5.6}\selectfont] {Access 20};
+\end{tikzpicture}%
+}%
+}
+
+% ---- 8. STP Root Bridge, RP, DP, AP Election Triangle -----------------------
+\newcommand{\tikzSTPElection}{%
+\cachetikz{stpelection}{%
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  sw/.style={draw=headerbg, rounded corners=1.6pt, line width=0.65pt,
+             font=\sffamily\bfseries\fontsize{5.8}{6.3}\selectfont,
+             align=center, minimum width=2.85cm, minimum height=0.68cm},
+  role/.style={rounded corners=0.8pt, font=\sffamily\bfseries\fontsize{5.2}{5.6}\selectfont,
+               inner sep=1.2pt, text=white}
+]
+  % Root Bridge (SW1)
+  \node[sw, fill=ceeBlue!20, draw=ceeBlue] (s1) at (6.15, 2.38)
+    {SW1 -- ROOT BRIDGE\\{\ttfamily\fontsize{5.2}{5.6}\selectfont BID: 4096.4c1f-aa01} (RPC=0)};
+  % SW2 & SW3
+  \node[sw, fill=rowalt] (s2) at (2.25, 0.56)
+    {SW2 (Non-Root)\\{\ttfamily\fontsize{5.2}{5.6}\selectfont BID: 32768.4c1f-aa02}};
+  \node[sw, fill=rowalt] (s3) at (10.05, 0.56)
+    {SW3 (Non-Root)\\{\ttfamily\fontsize{5.2}{5.6}\selectfont BID: 32768.4c1f-aa03}};
+
+  % Links
+  \draw[headerbg, line width=0.85pt] (s1.south west) -- (s2.north east)
+    node[midway, left=4pt, font=\sffamily\fontsize{5.3}{5.7}\selectfont] {1G (Cost 20k)};
+  \draw[headerbg, line width=0.85pt] (s1.south east) -- (s3.north west)
+    node[midway, right=4pt, font=\sffamily\fontsize{5.3}{5.7}\selectfont] {1G (Cost 20k)};
+  \draw[withdrawnred, dashed, line width=0.85pt] (s2.east) -- (s3.west)
+    node[midway, below=1.5pt, font=\sffamily\fontsize{5.3}{5.7}\selectfont, text=withdrawnred]
+    {Redundant Link (SW2 BID $<$ SW3 BID $\Rightarrow$ SW3 port Blocked)};
+
+  % Port Role Pills
+  \node[role, fill=ceeBlue]           at (4.55, 1.88) {DP};
+  \node[role, fill=ceeBlue]           at (7.75, 1.88) {DP};
+  \node[role, fill=ceeGreen!85!black] at (3.65, 1.06) {RP};
+  \node[role, fill=ceeGreen!85!black] at (8.65, 1.06) {RP};
+  \node[role, fill=ceeBlue]           at (4.15, 0.56) {DP};
+  \node[role, fill=withdrawnred]      at (8.10, 0.56) {AP (BLK)};
+\end{tikzpicture}%
+}%
+}
+
+% ---- 9. STP (5 States) vs RSTP (3 States) Convergence -----------------------
+\newcommand{\tikzSTPRSTPStates}{%
+\cachetikz{stprstpstates}{%
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  st/.style={draw=headerbg, rounded corners=1.2pt, line width=0.5pt,
+             font=\sffamily\bfseries\fontsize{5.6}{6.0}\selectfont,
+             minimum width=1.82cm, minimum height=0.46cm, align=center},
+  arr/.style={-{Stealth[length=3.4pt]}, headerbg, line width=0.6pt}
+]
+  % STP Row (y=1.52)
+  \node[font=\sffamily\bfseries\fontsize{5.8}{6.2}\selectfont, text=wireOrange, anchor=west] at (0.0, 1.96)
+    {STP (802.1D) -- Timer-based: 30\,s (direct) / 50\,s (indirect with MaxAge 20\,s)};
+  \node[st, fill=shellfill]      (d1) at (0.95, 1.50) {Disabled};
+  \node[st, fill=withdrawnred!16] (b1) at (3.25, 1.50) {Blocking};
+  \node[st, fill=ceeYellow!24]   (l1) at (5.85, 1.50) {Listening};
+  \node[st, fill=fiberAqua!22]   (lr) at (8.45, 1.50) {Learning};
+  \node[st, fill=ceeGreen!22]    (f1) at (11.15, 1.50) {Forwarding};
+
+  \draw[arr] (d1.east) -- (b1.west);
+  \draw[arr] (b1.east) -- (l1.west) node[midway, above=0.5pt, font=\sffamily\fontsize{5.0}{5.4}\selectfont] {MaxAge 20s};
+  \draw[arr] (l1.east) -- (lr.west) node[midway, above=0.5pt, font=\sffamily\fontsize{5.0}{5.4}\selectfont] {FD 15s};
+  \draw[arr] (lr.east) -- (f1.west) node[midway, above=0.5pt, font=\sffamily\fontsize{5.0}{5.4}\selectfont] {FD 15s};
+
+  % RSTP Row (y=0.38)
+  \node[font=\sffamily\bfseries\fontsize{5.8}{6.2}\selectfont, text=ceeGreen!80!black, anchor=west] at (0.0, 0.86)
+    {RSTP (802.1w) -- 3 States + P/A Handshake + Edge Port (sub-second convergence)};
+  \node[st, fill=withdrawnred!16, minimum width=3.95cm] (rd) at (2.02, 0.36) {Discarding (Dis + Blk + Lis)};
+  \node[st, fill=fiberAqua!22, minimum width=2.40cm]    (rl) at (6.75, 0.36) {Learning};
+  \node[st, fill=ceeGreen!24, draw=ceeGreen!80!black, minimum width=2.45cm] (rf) at (10.85, 0.36) {Forwarding};
+
+  \draw[arr] (rd.east) -- (rl.west) node[midway, above=0.5pt, font=\sffamily\fontsize{5.0}{5.4}\selectfont] {P/A or FD};
+  \draw[arr] (rl.east) -- (rf.west) node[midway, above=0.5pt, font=\sffamily\fontsize{5.0}{5.4}\selectfont] {MAC learn};
+  \draw[-{Stealth[length=3.4pt]}, ceeGreen!80!black, dashed, line width=0.7pt]
+    (rd.south) -- ++(0,-0.22) -| (rf.south)
+    node[pos=0.25, below=0.5pt, font=\sffamily\bfseries\fontsize{5.2}{5.6}\selectfont, text=ceeGreen!80!black]
+    {Edge Port (stp edged-port enable) / P/A Sync: Immediate Forwarding};
+\end{tikzpicture}%
+}%
+}
+
+% ---- 10. Eth-Trunk LACP Static Mode (Active / Backup M:N) -------------------
+\newcommand{\tikzEthTrunkLACP}{%
+\cachetikz{ethtrunklacp}{%
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  sw/.style={draw=headerbg, rounded corners=1.8pt, line width=0.65pt,
+             font=\sffamily\bfseries\fontsize{5.9}{6.4}\selectfont,
+             align=center, minimum width=2.75cm, minimum height=1.65cm}
+]
+  \node[sw, fill=ceeBlue!16, draw=ceeBlue] (actor) at (1.50, 1.15)
+    {SW1 (Actor)\\{\fontsize{5.3}{5.8}\selectfont Sys Pri = \textbf{100}}\\{\fontsize{5.2}{5.6}\selectfont Decides Active links}\\{\ttfamily\fontsize{5.2}{5.6}\selectfont Eth-Trunk 1}};
+  \node[sw, fill=rowalt] (partner) at (10.75, 1.15)
+    {SW2 (Partner)\\{\fontsize{5.3}{5.8}\selectfont Sys Pri = 32768}\\{\fontsize{5.2}{5.6}\selectfont Follows Actor}\\{\ttfamily\fontsize{5.2}{5.6}\selectfont Eth-Trunk 1}};
+
+  % Logical bundle ellipse
+  \draw[ceeBlue, dashed, line width=0.75pt, rounded corners=6pt] (3.35, 0.25) rectangle (8.90, 2.05);
+  \node[fill=white, font=\sffamily\bfseries\fontsize{5.5}{5.9}\selectfont, text=ceeBlue, inner sep=1pt]
+    at (6.12, 2.05) {Eth-Trunk 1 (max active-linknumber 2)};
+
+  % 2 Active Links + 1 Backup Link
+  \draw[ceeGreen!80!black, line width=1.1pt] (actor.east |- 0, 1.62) -- (partner.west |- 0, 1.62)
+    node[midway, above=0.5pt, font=\sffamily\bfseries\fontsize{5.3}{5.7}\selectfont, text=ceeGreen!80!black]
+    {G0/0/1 -- Active (Selected) | Pri 32768};
+  \draw[ceeGreen!80!black, line width=1.1pt] (actor.east |- 0, 1.12) -- (partner.west |- 0, 1.12)
+    node[midway, above=0.5pt, font=\sffamily\bfseries\fontsize{5.3}{5.7}\selectfont, text=ceeGreen!80!black]
+    {G0/0/2 -- Active (Selected) | Pri 32768};
+  \draw[wireOrange, dashed, line width=0.9pt] (actor.east |- 0, 0.56) -- (partner.west |- 0, 0.56)
+    node[midway, above=0.5pt, font=\sffamily\bfseries\fontsize{5.3}{5.7}\selectfont, text=wireOrange]
+    {G0/0/3 -- Backup (Unselected) | LACPDU Failover};
+\end{tikzpicture}%
+}%
+}
+
+% ---- 11. Switch Virtualization: iStack (Box) vs CSS (Modular Chassis) -------
+\newcommand{\tikzStackCSS}{%
+\cachetikz{stackcss}{%
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  unit/.style={draw=headerbg, fill=white, rounded corners=1.2pt, line width=0.55pt,
+               font=\sffamily\bfseries\fontsize{5.6}{6.0}\selectfont, align=center},
+  outer/.style={draw=ceeBlue, fill=ceeBlue!8, dashed, rounded corners=3pt, line width=0.7pt}
+]
+  % Left: iStack
+  \node[font=\sffamily\bfseries\fontsize{6.0}{6.4}\selectfont, text=ceeBlue] at (3.00, 2.08) {iStack (Fixed Box Switches, 2--9 units)};
+  \filldraw[outer] (0.20, 0.28) rectangle (5.80, 1.88);
+  \node[unit, fill=ceeBlue!20, minimum width=1.45cm, minimum height=0.78cm] (m) at (1.10, 1.18) {Master\\{\fontsize{5.0}{5.4}\selectfont Control}};
+  \node[unit, fill=fiberAqua!22, minimum width=1.45cm, minimum height=0.78cm] (s) at (3.00, 1.18) {Standby\\{\fontsize{5.0}{5.4}\selectfont Hot Sync}};
+  \node[unit, fill=rowalt, minimum width=1.45cm, minimum height=0.78cm] (sl) at (4.90, 1.18) {Slave\\{\fontsize{5.0}{5.4}\selectfont Forward}};
+  \draw[ceeGreen!80!black, line width=0.8pt] (m.east) -- (s.west);
+  \draw[ceeGreen!80!black, line width=0.8pt] (s.east) -- (sl.west);
+  \draw[ceeGreen!80!black, line width=0.65pt, rounded corners=2pt] (sl.south) -- ++(0,-0.22) -| (m.south);
+  \node[font=\sffamily\fontsize{5.2}{5.6}\selectfont, text=headerbg] at (3.00, 0.42) {Ring stack cables $\to$ 1 logical switch (no STP loop)};
+
+  % Right: CSS
+  \node[font=\sffamily\bfseries\fontsize{6.0}{6.4}\selectfont, text=ceeViolet] at (9.35, 2.08) {CSS (Modular Chassis -- Strictly 2 units)};
+  \filldraw[outer, draw=ceeViolet, fill=ceeViolet!8] (6.55, 0.28) rectangle (12.15, 1.88);
+  \node[unit, fill=ceeViolet!20, minimum width=2.15cm, minimum height=0.86cm] (c1) at (7.95, 1.18) {Chassis 1 (Master)\\{\fontsize{5.0}{5.4}\selectfont MPU / SFU / LPU}};
+  \node[unit, fill=rowalt, minimum width=2.15cm, minimum height=0.86cm] (c2) at (10.75, 1.18) {Chassis 2 (Standby)\\{\fontsize{5.0}{5.4}\selectfont MPU / SFU / LPU}};
+  \draw[ceeViolet, line width=1.0pt] ($(c1.east)+(0, 0.14)$) -- ($(c2.west)+(0, 0.14)$);
+  \draw[ceeViolet, line width=1.0pt] ($(c1.east)+(0,-0.14)$) -- ($(c2.west)+(0,-0.14)$);
+  \node[font=\sffamily\fontsize{5.2}{5.6}\selectfont, text=headerbg] at (9.35, 0.42) {Inter-chassis Eth-Trunk + MAD (dual-active detect)};
+\end{tikzpicture}%
+}%
+}

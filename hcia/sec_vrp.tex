@@ -1,0 +1,121 @@
+% ==============================================================================
+% sec_vrp.tex — Page 4 [VRP]: Huawei VRP Views, Levels, Shortcuts, Files & VTY
+% ==============================================================================
+
+\pageheader[04 Huawei VRP CLI]{Huawei VRP Basics, CLI Navigation \& Device Management}{VRP Views, Storage \& File System, Command Levels 0--15, Shortcuts, Boot Management \& Console/VTY/SSH}
+
+\noindent
+\begin{minipage}[t]{0.49\textwidth}
+  \sectitle[ceeBlue]{VRP CLI Views \& Navigation Hierarchy}
+  \begin{center}
+    \vspace{-3pt}
+    \resizebox{\linewidth}{!}{\tikzVRPViews}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeViolet]{VRP Command Privilege Levels (User vs.\ Command Levels)}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.5pt}
+    \renewcommand{\arraystretch}{1.12}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{K{0.95cm} M{2.00cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Level} & \hdrtext{Name} & \hdrtext{Permitted Operations (Default Hierarchy)} \\
+      \rpbadge{white}{shellline}{0} & \textbf{Visit} & Network diagnostics (\cmd{ping}, \cmd{tracert}), outbound \cmd{telnet}/\cmd{ssh}, \cmd{language-mode}. \\ \tabhline
+      \rpbadge{white}{ceeBlue}{1} & \textbf{Monitoring} & System maintenance \& display commands (\cmd{display current-configuration} excluded). \\ \tabhline
+      \rpbadge{white}{wireOrange}{2} & \textbf{Configuration} & Service configuration (routing, VLAN, ACL, interfaces); no file/user admin. \\ \tabhline
+      \rpbadge{white}{ceeGreen}{3--15} & \textbf{Management} & Full device control: file system, FTP/TFTP, user/AAA admin, \cmd{debugging}, \cmd{reboot}. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{2pt}
+  \sectitle[ceeGreen]{Device Storage Media \& VRP System File Types}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.5pt}
+    \renewcommand{\arraystretch}{1.11}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{1.65cm} K{1.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Medium} & \hdrtext{Volatility} & \hdrtext{Role in VRP Boot \& Runtime} \\
+      \textbf{SDRAM} & \rpbadge{white}{withdrawnred}{Volatile} & Runs VRP OS \& \textbf{current-configuration} (lost on power-off unless \cmd{save}d). \\ \tabhline
+      \textbf{Flash} & \rpbadge{white}{ceeGreen}{Non-Vol.} & Primary storage: VRP image (\cmd{.cc}), \textbf{saved-configuration} (\cmd{.cfg}/\cmd{.zip}), patches (\cmd{.pat}). \\ \tabhline
+      \textbf{NVRAM} & \rpbadge{white}{ceeGreen}{Non-Vol.} & Fast non-volatile cache for logs / startup parameters (select models). \\ \tabhline
+      \textbf{BootROM} & \rpbadge{white}{headerbg}{Read-Only} & Bootstrap loader: POST, loads VRP \cmd{.cc} into SDRAM; password recovery menu (\cmd{Ctrl+B}). \\ \tabhline
+      \textbf{SD / USB} & \rpbadge{white}{ceeBlue}{Removable} & External storage for image upgrades, config backups \& log archiving. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{2pt}
+  \sectitle[wireOrange]{Essential CLI Shortcuts, Help \& Paging Keys}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.2pt}
+    \renewcommand{\arraystretch}{1.10}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{1.55cm} L M{1.65cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Key} & \hdrtext{Action} & \hdrtext{Key} & \hdrtext{Action} \\
+      \cmd{?} & Context help / params & \cmd{Tab} & Auto-complete keyword \\ \tabhline
+      \cmd{Ctrl+Z} & Jump to User View & \cmd{Ctrl+C} & Abort running command \\ \tabhline
+      \cmd{Ctrl+A/E} & Line start / end & \cmd{Up / Down} & Command history recall \\ \tabhline
+      \cmd{Space} & Next page (\cmd{---- More ----}) & \cmd{Enter} & Advance 1 line in pager \\ \tabhline
+      \cmd{undo ...} & Negate / restore default & \cmd{Ctrl+]} & Terminate Telnet/inbound \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.49\textwidth}
+  \sectitle[headerbg]{File System, Configuration \& Startup Management (User View)}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.5pt}
+    \renewcommand{\arraystretch}{1.12}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{4.45cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Huawei VRP Command (\texttt{<Huawei>})} & \hdrtext{Function \& Exam Behavior} \\
+      \cmd{pwd} / \cmd{dir [/all]} / \cmd{cd \textit{dir}} & Show working path, list Flash files (\cmd{/all} shows recycle bin), change dir. \\ \tabhline
+      \cmd{mkdir \textit{d}} / \cmd{rmdir \textit{d}} / \cmd{more \textit{f}} & Create/remove empty directory; view text file contents. \\ \tabhline
+      \cmd{copy \textit{src dst}} / \cmd{move} / \cmd{rename} & Duplicate, move, or rename files on Flash/SD/USB. \\ \tabhline
+      \cmd{delete [/unreserved] \textit{file}} & Moves file to recycle bin (\cmd{/unreserved} permanently erases immediately). \\ \tabhline
+      \cmd{undelete \textit{f}} / \cmd{reset recycle-bin} & Restore deleted file from recycle bin / permanently empty recycle bin. \\ \grprule
+      \cmd{save [\textit{filename.cfg}]} & Write running RAM config to Flash (default \cmd{vrpcfg.zip}). \\ \tabhline
+      \cmd{display current-configuration} & Inspect active running config in \textbf{SDRAM} (any view). \\ \tabhline
+      \cmd{display saved-configuration} & Inspect startup config stored in \textbf{Flash}. \\ \tabhline
+      \cmd{compare configuration} & Diff running config against next-startup saved config. \\ \tabhline
+      \cmd{reset saved-configuration} & Wipe startup config; takes effect after \cmd{reboot} (answer \textbf{N} to save prompt!). \\ \grprule
+      \cmd{display startup} & Verify current \& next-boot VRP image (\cmd{.cc}), config (\cmd{.cfg}), patch (\cmd{.pat}). \\ \tabhline
+      \cmd{startup system-software \textit{f.cc}} & Set VRP system image for next boot. \\ \tabhline
+      \cmd{startup saved-configuration \textit{f.cfg}} & Bind a specific config file for next boot (must exist in Flash). \\ \tabhline
+      \cmd{reboot [fast]} & Restart device (\cmd{display version} checks uptime \& VRP version). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{2pt}
+  \sectitle[ceeBlue]{Initial Device Setup, Console \& VTY (Telnet / SSH) CLI}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.5pt}
+    \renewcommand{\arraystretch}{1.12}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{4.45cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Configuration Block (\texttt{[Huawei]})} & \hdrtext{Purpose \& Defaults} \\
+      \cmd{sysname R1} & Set device hostname (updates prompt immediately). \\ \tabhline
+      \cmd{clock timezone \textit{name} add \textit{HH:MM:SS}} & Set UTC offset (System View); \cmd{clock datetime \textit{HH:MM:SS YYYY-MM-DD}} (User View). \\ \tabhline
+      \cmd{header login|shell information "\textit{txt}"} & Pre-auth login banner / post-auth shell banner. \\ \tabhline
+      \cmd{interface GigabitEthernet 0/0/0} & Enter L3 IF: \cmd{ip address 10.1.1.1 24} $\vert$ \cmd{undo shutdown} $\vert$ \cmd{description ...} \\ \grprule
+      \cmd{user-interface console 0} & \cmd{authentication-mode password} $\vert$ \cmd{set authentication password cipher \textit{pwd}} \\ \tabhline
+      \cmd{user-interface vty 0 4} & Up to 5 concurrent sessions (max \cmd{0 14} or \cmd{0 20}); \cmd{idle-timeout 10 0} (default 10\,min). \\ \tabhline
+      \cmd{authentication-mode aaa} & Bind VTY to local AAA user (\cmd{local-user admin password cipher ...}, \cmd{privilege level 15}, \cmd{service-type telnet ssh}). \\ \tabhline
+      \cmd{protocol inbound ssh} & Restrict VTY to SSH (\cmd{telnet}/\cmd{ssh}/\cmd{all}); enable \cmd{stelnet server enable}, \cmd{rsa local-key-pair create}, \cmd{ssh user \textit{u} auth-type password}. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \notebox[hybridbg]{headerbg}{Exam Traps \& Field Checks: \normalfont
+    \textbf{1.} Console RS-232 defaults: \textbf{9600 bps, 8 data bits, No parity, 1 stop bit, No flow control}.
+    \textbf{2.} \cmd{save}, \cmd{reboot}, \cmd{reset saved-configuration}, \cmd{startup ...}, and \cmd{clock datetime} run ONLY in \textbf{User View} (\cmd{<Huawei>}).
+    \textbf{3.} \trap{When rebooting after \cmd{reset saved-configuration}, choose \textbf{N} if prompted to save current config, or your old config overwrites the wipe!}}
+\end{minipage}

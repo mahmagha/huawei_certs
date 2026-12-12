@@ -1,0 +1,190 @@
+% ==============================================================================
+% sec_multicast.tex — Pages 14-15: IP Multicast, RPF, IGMP & PIM-DM / PIM-SM
+% ==============================================================================
+
+% ==============================================================================
+% PAGE 14 [Mcast1]: IP Multicast Fundamentals, RPF Check & IGMPv1/v2/v3 + Snooping
+% ==============================================================================
+\pageheader[14 Mcast \& IGMP]{IP Multicast Fundamentals, RPF Check \& IGMPv1/v2/v3 + Snooping}{224.0.0.0/4 Address Scopes, 01-00-5E (32:1) MAC Mapping, Reverse Path Forwarding, IGMP Evolution \& L2 Snooping}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[wireBrown]{IPv4 Multicast-to-Ethernet MAC Mapping (23-Bit / 32:1 Overlap)}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzMcastMacRpf}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{IPv4 Multicast Address Scopes (\cmd{224.0.0.0/4}, Class D)}
+  {%
+    \fontsize{7.3}{9.4}\selectfont
+    \setlength{\tabcolsep}{2.6pt}
+    \renewcommand{\arraystretch}{1.36}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{3.54cm} M{2.36cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Address Range} & \hdrtext{Scope / Model} & \hdrtext{Usage \& Key Well-Known Groups} \\
+      \cmd{224.0.0.0--224.0.0.255} & Permanent Link-Local & TTL=1 (not routed): \cmd{.1} All-Hosts, \cmd{.2} All-Routers, \cmd{.5/.6} OSPF, \cmd{.13} PIM, \cmd{.18} VRRP, \cmd{.22} IGMPv3 \\ \tabhline
+      \cmd{224.0.1.0--238.255.255.255} & Global / \textbf{ASM} (Temporary) & Any-Source Multicast (except \cmd{232.0.0.0/8}); routed across internetworks \\ \tabhline
+      \cmd{232.0.0.0--232.255.255.255} & \textbf{SSM} (\cmd{232/8}) & Source-Specific Multicast (requires IGMPv3 + PIM-SSM; no RP needed!) \\ \tabhline
+      \cmd{239.0.0.0--239.255.255.255} & Admin-Scoped (Private) & Private enterprise multicast (like RFC\,1918); blocked at domain borders \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{7pt}
+  \sectitle[withdrawnred]{RPF (Reverse Path Forwarding) Check — Multicast Anti-Loop}
+  {%
+    \fontsize{7.3}{9.4}\selectfont
+    \setlength{\tabcolsep}{2.8pt}
+    \renewcommand{\arraystretch}{1.36}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{2.42cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{RPF Rule} & \hdrtext{Exact Forwarding Logic \& Table Priority} \\
+      \textbf{Core RPF Check} & When a multicast packet arrives on interface \textbf{I}, router looks up the \textbf{Source IP (S)} (or RP IP for (*,G)) to find the optimal \textbf{RPF Interface}. If \textbf{I == RPF IF}: PASS \& forward; else \textbf{SILENTLY DROP}! \\ \tabhline
+      \textbf{3 Route Sources} & Checked in order: (1) \textbf{Unicast RIB}; (2) \textbf{MBGP RIB}; (3) \textbf{Multicast Static Routes} (\cmd{ip rpf-route-static}). \\ \tabhline
+      \textbf{Tie-Break Order} & (1) \textbf{Longest Prefix Match} (beats everything!); (2) \textbf{Best Preference} (lowest wins; if equal: Static Mcast $>$ MBGP $>$ Unicast); (3) \textbf{Highest Next-Hop IP} (on equal-cost ECMP links!). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeGreen]{IGMPv1 vs IGMPv2 vs IGMPv3 (IP Proto 2, TTL=1)}
+  {%
+    \fontsize{7.5}{9.7}\selectfont
+    \setlength{\tabcolsep}{2.5pt}
+    \renewcommand{\arraystretch}{1.42}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{1.85cm} M{2.18cm} M{2.34cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Feature} & \hdrtext{IGMPv1} & \hdrtext{IGMPv2 (\textbf{Def})} & \hdrtext{IGMPv3 (SSM)} \\
+      \textbf{Querier Election} & Relies on PIM DR & \textbf{Lowest IP} on LAN & \textbf{Lowest IP} on LAN \\ \tabhline
+      \textbf{Leave Mechanism} & Silent timeout (130\,s) & \textbf{Leave Group} (\cmd{224.0.0.2}) $\to$ Group-Spec Query & Report w/ \cmd{BLOCK} / \cmd{TO\_IN(\{\})} to \cmd{224.0.0.22} \\ \tabhline
+      \textbf{Report Suppress} & Yes (1 host replies) & Yes (1 host replies) & \textbf{Removed!} (All hosts report) \\ \tabhline
+      \textbf{Source Filtering} & None (ASM only) & None (ASM only) & \textbf{INCLUDE / EXCLUDE} source lists \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{headerbg}{\textbf{IGMPv2 Key Timers:} General Query = \textbf{60\,s} (\cmd{224.0.0.1}); Max Response = \textbf{10\,s}; Group Timeout = \textbf{130\,s} ($2\times 60+10$); Other Querier Present = \textbf{125\,s}; Group-Specific Query = \textbf{2$\times$1\,s}.}
+
+  \vspace{8pt}
+  \sectitle[ceeViolet]{IGMP Snooping (Layer 2 Multicast Optimization)}
+  {%
+    \fontsize{7.5}{9.7}\selectfont
+    \setlength{\tabcolsep}{2.8pt}
+    \renewcommand{\arraystretch}{1.42}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{2.42cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Snooping Element} & \hdrtext{L2 Switch Behavior \& Aging Timers} \\
+      \textbf{Problem Solved} & Without Snooping, L2 switches flood multicast frames to \textbf{ALL} VLAN ports like broadcast. Snooping listens to IGMP to build L2 \cmd{(VLAN, G) $\to$ Port List} entries. \\ \tabhline
+      \textbf{Router Port} & Port facing L3 multicast router; dynamically learned from \textbf{IGMP General Query} (ages \textbf{180\,s}) or \textbf{PIM Hello} (ages by Holdtime, def 105\,s). Static: \cmd{igmp-snooping static-router-port}. \\ \tabhline
+      \textbf{Member Port} & Port facing interested host; learned from \textbf{IGMP Report} (ages \textbf{260\,s} or $2\times$Query+MaxResp). \\ \tabhline
+      \textbf{Proxy \& Fast-Leave} & \textbf{IGMP Snooping Proxy} aggregates host reports into 1 upstream report (reduces router load). \cmd{igmp-snooping prompt-leave} drops single-host ports instantly on Leave. \\ \tabhline
+      \textbf{VRP CLI} & \cmd{[sys] igmp-snooping enable} $\to$ \cmd{[vlan10] igmp-snooping enable} $\to$ \cmd{[IF] igmp enable} + \cmd{igmp version 2|3}. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox{withdrawnred}{\trap{Enable Multicast Globally First!} On Huawei routers, you MUST run \cmd{[sys] multicast routing-enable} before PIM or IGMP interface commands take effect! Remember: \cmd{display igmp-snooping port-info} verifies Router vs Member ports.}
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 15 [Mcast2]: PIM-DM vs PIM-SM (RP/BSR, Register, RPT->SPT Switchover)
+% ==============================================================================
+\pageheader[15 PIM-DM vs PIM-SM]{PIM-DM (Dense Mode) vs PIM-SM (Sparse Mode) Routing}{Flood-and-Prune, SPT, Assert, Graft, State Refresh; Static/BSR RP, DR Election, Source Register, RPT$\to$SPT \& CLI}
+
+\noindent
+\begin{minipage}[t]{0.555\textwidth}
+  \sectitle[wireBrown]{PIM-SM Architecture: (*,G) RPT Build, Source Register \& RPT$\to$SPT Switchover}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzPimSmFlow}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{PIM-DM vs PIM-SM Architectural Comparison (IP Proto 103, \cmd{224.0.0.13})}
+  {%
+    \fontsize{7.0}{8.9}\selectfont
+    \setlength{\tabcolsep}{2.6pt}
+    \renewcommand{\arraystretch}{1.26}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{2.20cm} M{4.12cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Criterion} & \hdrtext{PIM-DM (Push / Dense)} & \hdrtext{PIM-SM (Pull / Sparse)} \\
+      \textbf{Design Model} & Assumes receivers everywhere: \textbf{Flood-and-Prune} periodically every 3\,min & Assumes few receivers: explicit \textbf{Join/Prune} toward \textbf{RP} (Rendezvous Point) \\ \tabhline
+      \textbf{Tree Type} & \textbf{(S,G) SPT} only (Shortest Path Tree) & \textbf{(*,G) RPT} first $\to$ switches to \textbf{(S,G) SPT} \\ \tabhline
+      \textbf{RP / DR Roles} & \textbf{No RP}; DR only used if IGMPv1 runs on LAN & Requires \textbf{RP} (Static or BSR); \textbf{Src DR} sends Register; \textbf{Rcv DR} sends (*,G) Join \\ \tabhline
+      \textbf{Key Timers} & Hello \textbf{30\,s}, Hold \textbf{105\,s}; Prune hold \textbf{210\,s}; State Refresh \textbf{60\,s} & Hello \textbf{30\,s}, Hold \textbf{105\,s}; Join/Prune \textbf{60\,s}; Register-Suppression \textbf{60\,s} \\ \tabhline
+      \textbf{Scalability} & Small/dense LANs only (flood overhead) & Enterprise / ISP WANs (industry standard) \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{6pt}
+  \sectitle[wireOrange]{PIM-DM Core Mechanisms (Assert, Graft, Prune Override \& Refresh)}
+  {%
+    \fontsize{7.0}{8.9}\selectfont
+    \setlength{\tabcolsep}{2.8pt}
+    \renewcommand{\arraystretch}{1.26}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Mechanism} & \hdrtext{Exact Protocol Behavior (Exam High-Yield)} \\
+      \textbf{Assert Election} & Eliminates duplicate multicast streams on shared MA LANs. Winner (single forwarder) selected by: (1) \textbf{Best Unicast Preference} to S; (2) \textbf{Lowest Metric} to S; (3) \textbf{Highest Interface IP}. \\ \tabhline
+      \textbf{Graft / Graft-Ack} & When a new receiver joins a pruned branch, router sends \textbf{unicast Graft} upstream to immediately restore forwarding (bypassing 210\,s prune timeout); upstream replies with \textbf{Graft-Ack}. \\ \tabhline
+      \textbf{Prune Override} & On MA LANs, if Router A sends Prune, upstream waits \textbf{3\,s}; Router B (still needing traffic) sends \textbf{Join} to cancel the prune. \\ \tabhline
+      \textbf{State Refresh} & First-hop router sends periodic Refresh (60\,s) down SPT to reset prune timers (prevents periodic 3-min re-flooding!). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.43\textwidth}
+  \sectitle[ceeViolet]{PIM-SM Elections: DR, Static RP vs Dynamic BSR / C-RP}
+  {%
+    \fontsize{7.3}{9.4}\selectfont
+    \setlength{\tabcolsep}{2.8pt}
+    \renewcommand{\arraystretch}{1.36}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{2.36cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Election / Role} & \hdrtext{Rules \& Priority Tie-Breakers} \\
+      \textbf{PIM DR Election} & Elected on every MA LAN via PIM Hello: (1) \textbf{Highest DR Priority} (def \textbf{1}, 0--$2^{32}\!-1$); (2) \textbf{Highest Interface IP}. \textbf{Preemptive!} \\ \tabhline
+      \textbf{Static RP} & Manually configured on \textbf{ALL} PIM-SM routers (no dynamic overhead; specify \cmd{preferred} to override BSR). \\ \tabhline
+      \textbf{Dynamic BSR} & \textbf{C-BSR} elects 1 \textbf{BSR}: (1) \textbf{Highest BSR Priority} (def 0); (2) \textbf{Highest IP}. BSR collects C-RP unicast ads \& floods \textbf{RP-Set} domain-wide in Bootstrap messages (60\,s). \\ \tabhline
+      \textbf{C-RP Selection} & Each router runs deterministic hash on RP-Set: (1) \textbf{Longest Group Mask}; (2) \textbf{Highest C-RP Priority} (NOTE: \textbf{LOWER value = HIGHER priority!} def 0 on Huawei); (3) \textbf{Highest Hash Value}; (4) \textbf{Highest C-RP IP}. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{7pt}
+  \sectitle[ceeGreen]{RPT $\to$ SPT Switchover \& PIM-SSM (\cmd{232.0.0.0/8})}
+  {%
+    \fontsize{7.3}{9.4}\selectfont
+    \setlength{\tabcolsep}{2.8pt}
+    \renewcommand{\arraystretch}{1.36}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{2.36cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Feature} & \hdrtext{Operational Detail \& Huawei Defaults} \\
+      \textbf{SPT Switchover} & On Huawei, \cmd{spt-switch-threshold} defaults to \textbf{0} (switches immediately upon receiving the \textbf{1st multicast packet} from RP!). Set \cmd{spt-switch-threshold infinity} to stay on RPT forever. \\ \tabhline
+      \textbf{PIM-SSM} & Uses IGMPv3 + PIM-SM subset (\cmd{232.0.0.0/8}). Receiver knows S upfront $\to$ Rcv DR sends \textbf{(S,G) Join directly toward S} (NO RP, NO RPT, NO Register!). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{7pt}
+  \sectitle[ceeBlue]{Complete Huawei VRP PIM-SM / BSR Configuration CLI}
+  {%
+    \fontsize{7.3}{9.4}\selectfont
+    \setlength{\tabcolsep}{2.8pt}
+    \renewcommand{\arraystretch}{1.36}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{2.24cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Task} & \hdrtext{VRP CLI Syntax} \\
+      \textbf{Enable PIM-SM} & \cmd{multicast routing-enable} $\to$ \cmd{[IF] pim sm} (or \cmd{pim dm}) \\ \tabhline
+      \textbf{Static RP} & \cmd{[sys] pim} $\to$ \cmd{static-rp 10.0.3.3 [acl] [preferred]} \\ \tabhline
+      \textbf{BSR \& C-RP} & \cmd{[pim] c-bsr LoopBack0 [priority 10]}\newline \cmd{[pim] c-rp LoopBack0 [group-policy 2000] [priority 0]} \\ \tabhline
+      \textbf{Verification} & \cmd{display pim neighbor} $\vert$ \cmd{display pim rp-info} $\vert$ \cmd{display pim routing-table} $\vert$ \cmd{display multicast rpf-info <S>} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox{withdrawnred}{\trap{C-RP Priority Trap:} Unlike DR Priority and BSR Priority (where \textbf{HIGHER} wins), for \textbf{C-RP Priority}, a \textbf{SMALLER} number means \textbf{HIGHER} priority (def 0 = highest)! Also: RP/BSR loopbacks MUST be enabled with \cmd{pim sm} and reachable via IGP.}
+\end{minipage}

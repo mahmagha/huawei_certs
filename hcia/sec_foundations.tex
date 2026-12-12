@@ -1,0 +1,218 @@
+% ==============================================================================
+% sec_foundations.tex — Pages 2-3 [Model, TCP]: Devices, Topologies, OSI/TCP-IP, TCP/UDP, ARP
+% ==============================================================================
+
+% ==============================================================================
+% PAGE 2: Data Communication Network Basis & Network Reference Models
+% ==============================================================================
+\pageheader[02 Models \& Devices]{Data Communication Basics, Topologies \& Reference Models}{Network Devices, LAN/MAN/WAN, 6 Topology Trade-Offs, OSI vs.\ Equivalent TCP/IP \& Well-Known Ports}
+
+\noindent
+\begin{minipage}[t]{0.49\textwidth}
+  \sectitle[ceeBlue]{Core Network Devices \& Broadcast Domain Boundaries}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.5pt}
+    \renewcommand{\arraystretch}{1.14}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{1.65cm} K{0.85cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Device} & \hdrtext{Layer} & \hdrtext{Primary Functions \& Broadcast Behavior} \\
+      \textbf{Switch} & \rpbadge{white}{wireOrange}{L2} & Closest to terminals; Ethernet frame switching via MAC table, access security, L2 redundancy. \textbf{All ports = 1 broadcast domain} (unless VLANs split it). \\ \tabhline
+      \textbf{Router} & \rpbadge{white}{ceeGreen}{L3} & Connects different networks; \textbf{isolates broadcast domains}; maintains routing table, selects paths, forwards IP packets, WAN access \& NAT. \\ \tabhline
+      \textbf{Firewall} & \rpbadge{white}{withdrawnred}{L3--L7} & Isolates zones (\textbf{Trust / DMZ / Untrust}); enforces security policies, user auth, VPN encryption, NAT, shields internal topology. \\ \tabhline
+      \textbf{AP (Fat/Fit/Cloud)} & \rpbadge{white}{fiberAqua}{L2} & \textbf{Fat AP}: standalone (home); \textbf{Fit AP}: AC-managed (medium/large enterprise); \textbf{Cloud AP}: cloud-managed plug-and-play (SMB). \\ \tabhline
+      \textbf{AC} & \rpbadge{white}{ceeViolet}{L2/L3} & Access Controller at aggregation layer; centrally manages Fit APs, wireless user auth, roaming \& security policies. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{2pt}
+  \sectitle[ceeGreen]{Network Coverage Types (LAN / MAN / WAN) \& Media}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.5pt}
+    \renewcommand{\arraystretch}{1.13}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{1.10cm} M{2.10cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Type} & \hdrtext{Coverage Scope} & \hdrtext{Typical Technologies \& Physical Media} \\
+      \textbf{LAN} & Few $\text{km}^2$ (office, campus, home) & Ethernet (IEEE 802.3), Wi-Fi (IEEE 802.11); UTP/STP twisted pair (RJ45) \& optical fiber. \\ \tabhline
+      \textbf{MAN} & Single city / university metro & High-speed 10G/100G Ethernet, WiMAX; municipal e-gov \& education metro cores. \\ \tabhline
+      \textbf{WAN} & Tens to thousands of km (ISP) & HDLC, PPP, PPPoE, MPLS; telecom leased lines, V.24/V.35 serial, POS, CE1/PRI. Internet = largest WAN (ARPAnet 1969). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{2pt}
+  \sectitle[wireOrange]{Six Network Topologies: Pros, Cons \& Exam Selection}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.2pt}
+    \renewcommand{\arraystretch}{1.12}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{1.70cm} L L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Topology} & \hdrtext{Advantages} & \hdrtext{Disadvantages / Risk} \\
+      \textbf{Star} & Easy node addition; central monitoring & Central node = single point of failure (SPOF) \\ \tabhline
+      \textbf{Bus} & Simple install, low cable cost; node fault isolated & Shared bus fault kills LAN; low security (all hear) \\ \tabhline
+      \textbf{Ring} & Saves cabling; deterministic closed loop & Adding nodes interrupts ring; break disrupts loop \\ \tabhline
+      \textbf{Tree} & Hierarchical star; fast scalable expansion & Higher-layer node fault impacts entire subtree \\ \tabhline
+      \textbf{Full-Mesh} & \textbf{Highest reliability} \& efficiency & High port/cable cost ($\frac{n(n-1)}{2}$ links); hard to scale \\ \tabhline
+      \textbf{Partial-Mesh} & Lower cost than full-mesh (key nodes linked) & Lower reliability than full-mesh; combined in practice \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{2pt}
+  \sectitle[headerbg]{Key Terms \& Standards Bodies}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.2pt}
+    \renewcommand{\arraystretch}{1.10}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{1.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Body} & \hdrtext{Standardization Domain} \\
+      \textbf{IETF} & Internet / TCP-IP suite via \textbf{RFCs} (TCP RFC\,793, UDP RFC\,768, IP, OSPF) \\ \tabhline
+      \textbf{IEEE} & $\sim$30\% EE/CS standards: \textbf{802.3} (Ethernet), \textbf{802.11} (Wi-Fi), \textbf{802.1Q/1D/1w} \\ \tabhline
+      \textbf{ISO} & International standards: \textbf{OSI 7-Layer Model} (\textbf{ISO/IEC 7498-1}, 1984) \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.49\textwidth}
+  \sectitle[ceeBlue]{OSI vs.\ Equivalent TCP/IP Model \& PDU Encapsulation}
+  \begin{center}
+    \vspace{-3pt}
+    \resizebox{\linewidth}{!}{\tikzOSIStack}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeViolet]{Layer Functions, Encapsulation \& Intermediate Forwarding}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.2pt}
+    \renewcommand{\arraystretch}{1.12}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{1.65cm} K{1.05cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Equiv.\ Layer} & \hdrtext{PDU} & \hdrtext{Core Responsibility \& Device Processing} \\
+      \textbf{Application} & \rpbadge{white}{ceeBlue}{Data} & App interfaces (HTTP, FTP, Telnet, DNS, SMTP, DHCP, SNMP); selects L4 port. \\ \tabhline
+      \textbf{Transport} & \rpbadge{white}{ceeViolet}{Segment} & End-to-end (port-to-port) delivery, sequencing, flow/error control (TCP/UDP). \\ \tabhline
+      \textbf{Network} & \rpbadge{white}{ceeGreen}{Packet} & Logical addressing (IPv4/IPv6), routing, path selection (IP, ICMP, IGMP). \textbf{Routers decapsulate up to L3}. \\ \tabhline
+      \textbf{Data Link} & \rpbadge{white}{wireOrange}{Frame} & Framing, MAC addressing, FCS error check (Eth, PPP, PPPoE). \textbf{L2 switches decapsulate up to L2 only}. \\ \tabhline
+      \textbf{Physical} & \rpbadge{white}{shellline}{Bits} & Bitstreams over electrical, optical, or RF media; voltages, pins, rates. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{2pt}
+  \sectitle[ceeGreen]{Exam-Tested Well-Known TCP / UDP Ports}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3pt}
+    \renewcommand{\arraystretch}{1.10}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{L K{1.05cm} N{1.05cm} L K{1.05cm} N{1.05cm}}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Protocol} & \hdrtext{L4} & \hdrtext{Port} & \hdrtext{Protocol} & \hdrtext{L4} & \hdrtext{Port} \\
+      \textbf{FTP Data} & TCP & 20 & \textbf{DNS} & UDP/TCP & 53 \\ \tabhline
+      \textbf{FTP Ctrl} & TCP & 21 & \textbf{DHCP Srv/Cli} & UDP & 67 / 68 \\ \tabhline
+      \textbf{SSH} & TCP & 22 & \textbf{TFTP} & UDP & 69 \\ \tabhline
+      \textbf{Telnet} & TCP & 23 & \textbf{HTTP / HTTPS} & TCP & 80 / 443 \\ \tabhline
+      \textbf{SMTP} & TCP & 25 & \textbf{NTP} & UDP & 123 \\ \tabhline
+      \textbf{HWTACACS} & TCP & 49 & \textbf{SNMP / Trap} & UDP & 161 / 162 \\ \tabhline
+      \textbf{RADIUS} & UDP & 1812/13 & \textbf{CAPWAP C/D} & UDP & 5246/47 \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \notebox[hybridbg]{headerbg}{Layered Model Benefits (Quiz Q1): \normalfont (1) Clear layer boundaries simplify design \& troubleshooting; (2) Drives industry standardization; (3) Ensures multi-vendor hardware/software compatibility. \trap{Client source port is randomly chosen ($> 1023$); destination port = server listening port.}}
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 3: Transport Layer (TCP/UDP), Handshakes, Windowing & ARP Mechanics
+% ==============================================================================
+\pageheader[03 TCP, UDP \& ARP]{Transport Layer (TCP / UDP), Flow Control \& ARP Resolution}{TCP 20\,B vs.\ UDP 8\,B Headers, 3-Way Setup, Seq/Ack Math, Sliding Window, 4-Way Shutdown \& ARP}
+
+\noindent
+\begin{minipage}[t]{0.49\textwidth}
+  \sectitle[ceeBlue]{TCP (20 B) vs.\ UDP (8 B) Header Formats}
+  \begin{center}
+    \vspace{-3pt}
+    \resizebox{\linewidth}{!}{\tikzTCPUDPHeader}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeViolet]{TCP vs.\ UDP Protocol Comparison}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.5pt}
+    \renewcommand{\arraystretch}{1.13}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{1.90cm} L L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Attribute} & \hdrtext{TCP (RFC 793, Proto 6)} & \hdrtext{UDP (RFC 768, Proto 17)} \\
+      \textbf{Connection} & Connection-oriented (3-way setup) & Connectionless (no handshake) \\ \tabhline
+      \textbf{Reliability} & Reliable (Seq/Ack, retransmission) & Unreliable (app ensures reliability) \\ \tabhline
+      \textbf{Header Size} & \textbf{20\,B} fixed (+0--40\,B Options; max 60\,B) & \textbf{8\,B} fixed (min 8\,B; max 65535\,B total) \\ \tabhline
+      \textbf{Flow Control} & \textbf{Sliding Window} (16-bit, max 65535\,B) & None \\ \tabhline
+      \textbf{Checksum} & \textbf{Mandatory} (+12\,B pseudo-header) & Optional in IPv4 (mandatory in IPv6) \\ \tabhline
+      \textbf{Use Cases} & HTTP, FTP, Telnet, SSH, SMTP, BGP & DNS, DHCP, TFTP, SNMP, VoIP, Video \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{2pt}
+  \sectitle[headerbg]{Key TCP Header Fields \& Exam Arithmetic}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.5pt}
+    \renewcommand{\arraystretch}{1.12}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{2.15cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Field / Mechanism} & \hdrtext{Exact Rule \& Exam Calculation} \\
+      \textbf{Header Length} & 4-bit field in \textbf{32-bit (4\,B) words}. Value \textbf{5} = $5\times 4 = \mathbf{20\,B}$ (no options). \\ \tabhline
+      \textbf{Seq Number} & Byte index of the \textbf{first payload byte} in the current segment. \\ \tabhline
+      \textbf{Ack Number} & Next expected byte = $\text{Rx Seq} + \text{Payload Length}$ (valid only when \cmd{ACK=1}). \\ \tabhline
+      \textbf{SYN / FIN Math} & Both \cmd{SYN} and \cmd{FIN} consume \textbf{1 virtual sequence number} ($\text{Ack} = \text{Seq} + 1$). \\ \tabhline
+      \textbf{Sliding Window} & Receiver advertises free buffer space in \textbf{Window} field; sender caps unacknowledged bytes in flight to peer's Window. \\ \tabhline
+      \textbf{Control Flags} & \cmd{SYN} (setup), \cmd{ACK} (ack valid), \cmd{FIN} (graceful close), \cmd{RST} (abort), \cmd{PSH} (immediate app delivery), \cmd{URG} (Urgent Pointer valid). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.49\textwidth}
+  \sectitle[ceeBlue]{TCP 3-Way Handshake (Setup) \& 4-Way Handshake (Shutdown)}
+  \begin{center}
+    \vspace{-3pt}
+    \resizebox{\linewidth}{!}{\tikzTCPHandshake}
+    \vspace{-4pt}
+  \end{center}
+
+  \notebox[hybridbg]{headerbg}{Course Exam Questions (Seq/Ack \& Window): \normalfont (1) Why does PC1's \textbf{Ack} stay constant while sending consecutive data? Because PC2 sent \textbf{0-byte} pure ACK segments. (2) Why does PC1's \textbf{Window} stay unchanged? Because PC1's own receive buffer was not consumed by PC2 data. (3) Why \textbf{4-way} teardown? TCP is full-duplex; each direction closes independently (\cmd{FIN} then \cmd{ACK}).}
+
+  \vspace{2pt}
+  \sectitle[wireOrange]{Address Resolution Protocol (ARP -- IPv4 $\to$ MAC, EthType \texttt{0x0806})}
+  \begin{center}
+    \vspace{-3pt}
+    \resizebox{\linewidth}{!}{\tikzARPFlow}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeGreen]{ARP Variants, Cache Rules \& VRP Verification Commands}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.5pt}
+    \renewcommand{\arraystretch}{1.12}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{2.15cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{ARP Concept / CLI} & \hdrtext{Behavior, Defaults \& Exam Traps} \\
+      \textbf{Same vs.\ Remote Net} & Same subnet: ARP for \textbf{destination IP}. Different subnet: ARP for \textbf{default gateway IP} (gateway re-encapsulates L2 MACs hop-by-hop). \\ \tabhline
+      \textbf{ARP Request Fields} & Eth Dst = \cmd{FF-FF-FF-FF-FF-FF} (broadcast); ARP Target MAC = \cmd{00-00-00-00-00-00} (unknown). Flooded by switches across the broadcast domain. \\ \tabhline
+      \textbf{ARP Reply Fields} & \textbf{Unicast} directly to requester's MAC; requester installs dynamic ARP entry. \\ \tabhline
+      \textbf{Gratuitous ARP} & Sender IP = Target IP (broadcast). Used for \textbf{IP conflict detection (DAD)} and updating peer MAC caches after failover (e.g., VRRP). \\ \tabhline
+      \textbf{Proxy ARP} & Router replies with its own MAC for remote subnets when hosts lack a gateway route (\cmd{arp-proxy enable}). \\ \tabhline
+      \textbf{VRP CLI / Verify} & \cmd{display arp [all | dynamic | static]} $\vert$ \cmd{reset arp all} $\vert$ \cmd{arp static \textit{ip mac}} $\vert$ \cmd{arp expire-time \textit{sec}} (course default aging: \textbf{180\,s}). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}

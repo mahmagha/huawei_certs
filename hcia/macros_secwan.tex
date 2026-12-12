@@ -1,0 +1,428 @@
+% ==============================================================================
+% macros_secwan.tex — Cached Vector Diagrams: ACL, AAA, NAT, Services, WLAN, WAN, SDN
+% Macro names: LETTERS ONLY (no digits). Wrapped in \cachetikz for fast builds.
+% ==============================================================================
+
+% ---- 1. ACL Rule Matching Pipeline (First-Match-Wins) -----------------------
+\newcommand{\tikzACLPipeline}{%
+\cachetikz{aclpipeline}{%
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  box/.style={draw=headerbg, rounded corners=1.3pt, line width=0.55pt,
+              font=\sffamily\fontsize{5.6}{6.1}\selectfont, align=center,
+              inner sep=2pt},
+  dec/.style={draw=ceeBlue, fill=ceeBlue!12, rounded corners=1.3pt, line width=0.55pt,
+              font=\sffamily\bfseries\fontsize{5.6}{6.1}\selectfont, align=center,
+              inner sep=2pt},
+  arr/.style={-{Stealth[length=3.4pt]}, headerbg, line width=0.6pt}
+]
+  \node[box, fill=shellfill, minimum width=1.45cm, minimum height=0.72cm] (pkt) at (0.78, 1.48)
+    {\textbf{Packet}\\Inbound /\\Outbound};
+  \node[dec, minimum width=1.85cm, minimum height=0.72cm] (r1) at (3.08, 1.48)
+    {Rule 5\\{\fontsize{5.0}{5.4}\selectfont (Lowest ID)}};
+  \node[dec, minimum width=1.85cm, minimum height=0.72cm] (r2) at (5.68, 1.48)
+    {Rule 10\\{\fontsize{5.0}{5.4}\selectfont (Step 5 def.)}};
+  \node[dec, minimum width=1.85cm, minimum height=0.72cm] (rn) at (8.28, 1.48)
+    {Last Rule\\{\fontsize{5.0}{5.4}\selectfont (config/auto)}};
+  \node[box, fill=wireOrange!18, draw=wireOrange, minimum width=2.40cm, minimum height=0.78cm] (def) at (11.18, 1.48)
+    {\textbf{No Match}\\{\fontsize{5.1}{5.5}\selectfont Module Default}\\{\fontsize{5.0}{5.4}\selectfont (Permit or Deny)}};
+
+  % Bottom action outcomes
+  \node[box, fill=ceeGreen!18, draw=ceeGreen!80!black, minimum width=3.50cm, minimum height=0.52cm] (act) at (5.68, 0.36)
+    {\textbf{STOP Immediately (First-Match-Wins)}\\Execute \textbf{\color{ceeGreen!75!black}permit} or \textbf{\color{withdrawnred}deny} -- skip lower rules};
+
+  % Horizontal chain (No match -> next)
+  \draw[arr] (pkt.east) -- (r1.west);
+  \draw[arr] (r1.east) -- (r2.west) node[midway, above=0.5pt, font=\sffamily\fontsize{5.0}{5.4}\selectfont] {No};
+  \draw[arr] (r2.east) -- (rn.west) node[midway, above=0.5pt, font=\sffamily\fontsize{5.0}{5.4}\selectfont] {No};
+  \draw[arr] (rn.east) -- (def.west) node[midway, above=0.5pt, font=\sffamily\fontsize{5.0}{5.4}\selectfont] {No};
+
+  % Match arrows downward
+  \draw[-{Stealth[length=3.4pt]}, ceeGreen!80!black, line width=0.65pt] (r1.south) |- ($(act.west)+(0,0.08)$)
+    node[pos=0.28, right=1pt, font=\sffamily\bfseries\fontsize{5.0}{5.4}\selectfont, text=ceeGreen!80!black] {Hit};
+  \draw[-{Stealth[length=3.4pt]}, ceeGreen!80!black, line width=0.65pt] (r2.south) -- (act.north)
+    node[midway, right=1pt, font=\sffamily\bfseries\fontsize{5.0}{5.4}\selectfont, text=ceeGreen!80!black] {Hit};
+  \draw[-{Stealth[length=3.4pt]}, ceeGreen!80!black, line width=0.65pt] (rn.south) |- ($(act.east)+(0,0.08)$)
+    node[pos=0.28, left=1pt, font=\sffamily\bfseries\fontsize{5.0}{5.4}\selectfont, text=ceeGreen!80!black] {Hit};
+
+  % Trap callout
+  \node[font=\sffamily\bfseries\fontsize{5.2}{5.6}\selectfont, text=withdrawnred, anchor=east] at (12.38, 0.36)
+    {VRP Trap: \texttt{traffic-filter} = default PERMIT};
+\end{tikzpicture}%
+}%
+}
+
+% ---- 2. AAA Architecture (User -> NAS -> Local / RADIUS / HWTACACS) ---------
+\newcommand{\tikzAAAArch}{%
+\cachetikz{aaaarch}{%
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  nd/.style={draw=headerbg, rounded corners=1.4pt, line width=0.55pt,
+             font=\sffamily\fontsize{5.6}{6.1}\selectfont, align=center,
+             inner sep=2pt}
+]
+  \node[nd, fill=rowalt, minimum width=2.15cm, minimum height=1.25cm] (usr) at (1.12, 1.05)
+    {\textbf{User / Admin}\\{\fontsize{5.1}{5.5}\selectfont \texttt{user@domain}}\\Telnet / SSH\\802.1X / PPP};
+
+  \node[nd, fill=ceeBlue!16, draw=ceeBlue, minimum width=3.15cm, minimum height=1.45cm] (nas) at (5.45, 1.05)
+    {\textbf{NAS (VRP Device)}\\{\fontsize{5.1}{5.6}\selectfont Router / Switch / AC}\\[1.5pt]
+     {\fontsize{5.1}{5.5}\selectfont Domain $\to$ Auth / Author / Acct}\\
+     {\fontsize{5.1}{5.5}\selectfont Schemes (Default: \texttt{default})}};
+
+  \node[nd, fill=ceeGreen!14, draw=ceeGreen!80!black, minimum width=3.35cm, minimum height=0.46cm] (loc) at (10.65, 1.72)
+    {\textbf{Local DB} (on NAS) -- No server};
+  \node[nd, fill=wireOrange!14, draw=wireOrange, minimum width=3.35cm, minimum height=0.52cm] (rad) at (10.65, 1.05)
+    {\textbf{RADIUS} -- UDP \textbf{1812} (Auth/Author)\\UDP \textbf{1813} (Acct) | Pwd only encrypted};
+  \node[nd, fill=ceeViolet!14, draw=ceeViolet, minimum width=3.35cm, minimum height=0.52cm] (tac) at (10.65, 0.38)
+    {\textbf{HWTACACS} -- TCP \textbf{49}\\Full payload encrypted | Cmd Author};
+
+  \draw[<->, headerbg, line width=0.7pt] (usr.east) -- (nas.west)
+    node[midway, above=1pt, font=\sffamily\bfseries\fontsize{5.1}{5.5}\selectfont] {Access Req};
+  \draw[<->, ceeGreen!80!black, line width=0.65pt] ($(nas.east)+(0, 0.42)$) -- (loc.west);
+  \draw[<->, wireOrange, line width=0.65pt] (nas.east) -- (rad.west);
+  \draw[<->, ceeViolet, line width=0.65pt] ($(nas.east)+(0,-0.42)$) -- (tac.west);
+\end{tikzpicture}%
+}%
+}
+
+% ---- 3. NAPT / Easy IP Translation & NAT Server Flow ------------------------
+\newcommand{\tikzNATFlow}{%
+\cachetikz{natflow}{%
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  dev/.style={draw=headerbg, rounded corners=1.4pt, line width=0.55pt,
+              font=\sffamily\fontsize{5.5}{6.0}\selectfont, align=center, inner sep=2pt}
+]
+  % Private LAN Hosts
+  \node[dev, fill=ceeBlue!12, minimum width=2.20cm, minimum height=0.62cm] (h1) at (1.15, 1.72)
+    {\textbf{Host A} (Private)\\{\ttfamily\fontsize{5.1}{5.5}\selectfont 192.168.1.10:1025}};
+  \node[dev, fill=ceeBlue!12, minimum width=2.20cm, minimum height=0.62cm] (h2) at (1.15, 0.88)
+    {\textbf{Host B} (Private)\\{\ttfamily\fontsize{5.1}{5.5}\selectfont 192.168.1.20:1025}};
+
+  % NAT Gateway & Session Table
+  \node[dev, fill=wireOrange!14, draw=wireOrange, minimum width=4.65cm, minimum height=1.55cm] (gw) at (6.05, 1.30) {%
+    {\bfseries\color{headerbg}NAT Gateway (Outbound NAPT / Easy IP)}\\[2pt]
+    {\ttfamily\fontsize{5.1}{5.6}\selectfont Priv IP:Port $\longleftrightarrow$ Pub IP:Port}\\
+    {\ttfamily\fontsize{5.1}{5.6}\selectfont 192.168.1.10:1025 $\leftrightarrow$ 202.1.1.1:2001}\\
+    {\ttfamily\fontsize{5.1}{5.6}\selectfont 192.168.1.20:1025 $\leftrightarrow$ 202.1.1.1:2002}\\
+    {\fontsize{5.0}{5.5}\selectfont \textbf{Outbound:} Translate Src IP+Port | \textbf{Inbound:} Match session}
+  };
+
+  % Public Internet Server
+  \node[dev, fill=ceeGreen!14, draw=ceeGreen!80!black, minimum width=2.45cm, minimum height=1.20cm] (srv) at (11.10, 1.30)
+    {\textbf{Internet Server}\\{\ttfamily\fontsize{5.1}{5.5}\selectfont 8.8.8.8:80}\\[2pt]
+     {\fontsize{5.0}{5.5}\selectfont Sees Src as}\\{\ttfamily\fontsize{5.1}{5.5}\selectfont 202.1.1.1:2001/2}};
+
+  % Arrows
+  \draw[-{Stealth[length=3.5pt]}, ceeBlue, line width=0.7pt] (h1.east) -- ($(gw.west)+(0, 0.42)$);
+  \draw[-{Stealth[length=3.5pt]}, ceeBlue, line width=0.7pt] (h2.east) -- ($(gw.west)+(0,-0.42)$);
+  \draw[<->, ceeGreen!80!black, line width=0.8pt] (gw.east) -- (srv.west)
+    node[midway, above=1pt, font=\sffamily\bfseries\fontsize{5.1}{5.5}\selectfont, text=ceeGreen!80!black] {Public};
+
+  % Bottom NAT Server reverse mapping strip
+  \node[fill=hybridbg, draw=rulegray, rounded corners=1pt,
+        font=\sffamily\fontsize{5.4}{5.8}\selectfont, inner sep=1.8pt, minimum width=12.25cm] at (6.18, 0.18)
+    {\textbf{NAT Server (Inbound Port Forward):} Maps Public \texttt{202.1.1.2:80} $\to$ DMZ Server \texttt{10.1.1.10:8080} (static 1:1 port binding).};
+\end{tikzpicture}%
+}%
+}
+
+% ---- 4. DHCP DORA Exchange & Lease Renewal Timeline (T1 / T2) ---------------
+\newcommand{\tikzDHCPDora}{%
+\cachetikz{dhcpdora}{%
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  nd/.style={draw=headerbg, fill=headerbg, text=white, rounded corners=1.2pt,
+             font=\sffamily\bfseries\fontsize{5.8}{6.2}\selectfont,
+             minimum width=2.25cm, minimum height=0.38cm},
+  msg/.style={font=\sffamily\fontsize{5.5}{5.9}\selectfont, fill=white, inner sep=1pt}
+]
+  % DORA Sequence
+  \node[nd] at (1.35, 2.52) {DHCP Client (UDP 68)};
+  \node[nd] at (11.00, 2.52) {DHCP Server (UDP 67)};
+  \draw[rulegray, line width=0.8pt] (1.35, 2.31) -- (1.35, 0.72);
+  \draw[rulegray, line width=0.8pt] (11.00, 2.31) -- (11.00, 0.72);
+
+  \draw[-{Stealth[length=3.6pt]}, wireOrange, dashed, line width=0.75pt] (1.35, 2.04) -- (11.00, 2.04)
+    node[msg, midway, above=0.5pt, text=wireOrange] {\textbf{1. Discover (Broadcast):} Src \texttt{0.0.0.0} $\to$ Dst \texttt{255.255.255.255} (find servers)};
+  \draw[-{Stealth[length=3.6pt]}, ceeBlue, line width=0.75pt] (11.00, 1.62) -- (1.35, 1.62)
+    node[msg, midway, above=0.5pt, text=ceeBlue] {\textbf{2. Offer (Unicast/Bcast):} Proposed IP, Mask, GW, DNS, Lease (default 1 day)};
+  \draw[-{Stealth[length=3.6pt]}, wireOrange, dashed, line width=0.75pt] (1.35, 1.20) -- (11.00, 1.20)
+    node[msg, midway, above=0.5pt, text=wireOrange] {\textbf{3. Request (Broadcast):} Accepts selected Offer \& notifies other servers};
+  \draw[-{Stealth[length=3.6pt]}, ceeGreen!80!black, line width=0.75pt] (11.00, 0.78) -- (1.35, 0.78)
+    node[msg, midway, above=0.5pt, text=ceeGreen!80!black] {\textbf{4. ACK (Unicast/Bcast):} Confirms lease (Client sends Gratuitous ARP DAD)};
+
+  % Lease Timeline Bar (y=0.14..0.44)
+  \filldraw[fill=ceeGreen!20, draw=shellline, line width=0.45pt] (0.20, 0.14) rectangle (6.20, 0.44);
+  \filldraw[fill=ceeYellow!28, draw=shellline, line width=0.45pt] (6.20, 0.14) rectangle (10.70, 0.44);
+  \filldraw[fill=withdrawnred!22, draw=shellline, line width=0.45pt] (10.70, 0.14) rectangle (12.20, 0.44);
+  \node[font=\sffamily\bfseries\fontsize{5.3}{5.7}\selectfont] at (3.20, 0.29) {0\% -- Active Lease -- 50\%};
+  \node[font=\sffamily\bfseries\fontsize{5.3}{5.7}\selectfont] at (8.45, 0.29) {T1 (50\%): Unicast Renew};
+  \node[font=\sffamily\bfseries\fontsize{5.1}{5.5}\selectfont, text=withdrawnred] at (11.45, 0.29) {T2 87.5\% Bcast};
+\end{tikzpicture}%
+}%
+}
+
+% ---- 5. WLAN CAPWAP Tunneling: Direct vs Tunnel Forwarding ------------------
+\newcommand{\tikzCAPWAPFlow}{%
+\cachetikz{capwapflow}{%
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  dev/.style={draw=headerbg, rounded corners=1.4pt, line width=0.55pt,
+              font=\sffamily\bfseries\fontsize{5.6}{6.1}\selectfont, align=center, inner sep=2pt}
+]
+  \node[dev, fill=rowalt, minimum width=1.45cm, minimum height=0.62cm] (sta) at (0.80, 1.30)
+    {STA\\{\fontsize{5.0}{5.4}\selectfont Wi-Fi}};
+  \node[dev, fill=ceeBlue!16, draw=ceeBlue, minimum width=1.65cm, minimum height=0.68cm] (ap) at (3.25, 1.30)
+    {Fit AP\\{\fontsize{5.0}{5.4}\selectfont Mgmt+Svc}};
+  \node[dev, fill=shellfill, minimum width=2.25cm, minimum height=0.72cm] (sw) at (6.45, 1.30)
+    {Aggregation SW\\{\fontsize{5.0}{5.4}\selectfont Core / VLANs}};
+  \node[dev, fill=ceeViolet!18, draw=ceeViolet, minimum width=2.15cm, minimum height=0.66cm] (ac) at (6.45, 2.38)
+    {AC (Off-Path)\\{\fontsize{5.0}{5.4}\selectfont Control + Policy}};
+  \node[dev, fill=ceeGreen!16, draw=ceeGreen!80!black, minimum width=2.25cm, minimum height=0.68cm] (net) at (11.00, 1.30)
+    {Core / Internet\\{\fontsize{5.0}{5.4}\selectfont Service VLAN}};
+
+  % Physical links
+  \draw[headerbg, line width=0.7pt] (sta.east) -- (ap.west)
+    node[midway, above=1pt, font=\sffamily\fontsize{5.0}{5.4}\selectfont] {802.11};
+  \draw[headerbg, line width=0.7pt] (ap.east) -- (sw.west);
+  \draw[headerbg, line width=0.7pt] (sw.north) -- (ac.south);
+  \draw[headerbg, line width=0.7pt] (sw.east) -- (net.west);
+
+  % CAPWAP Control Tunnel (UDP 5246)
+  \draw[-{Stealth[length=3.4pt]}, ceeViolet, dashed, line width=0.75pt, rounded corners=3pt]
+    (ap.north) |- (ac.west)
+    node[pos=0.72, above=1pt, font=\sffamily\bfseries\fontsize{5.2}{5.6}\selectfont, text=ceeViolet, align=center]
+    {CAPWAP Ctrl (UDP 5246)\\[-1pt]+ Tunnel Data (UDP 5247)};
+
+  % Tunnel Forwarding return path
+  \draw[-{Stealth[length=3.4pt]}, wireOrange, dashed, line width=0.75pt, rounded corners=3pt]
+    (ac.east) -| ($(net.north)+(-0.35,0)$)
+    node[pos=0.28, above=1pt, font=\sffamily\bfseries\fontsize{5.2}{5.6}\selectfont, text=wireOrange]
+    {Tunnel Fwd (via AC)};
+
+  % Direct Forwarding path
+  \draw[-{Stealth[length=3.5pt]}, ceeGreen!80!black, line width=0.85pt, rounded corners=3pt]
+    (ap.south) -- ++(0,-0.45) -| ($(net.south)+(0,0)$)
+    node[pos=0.25, below=0.5pt, font=\sffamily\bfseries\fontsize{5.3}{5.7}\selectfont, text=ceeGreen!80!black]
+    {Direct Forwarding (Local Breakout): Data goes AP $\to$ SW $\to$ Core (bypasses AC)};
+\end{tikzpicture}%
+}%
+}
+
+% ---- 6. Huawei AC WLAN Profile Binding Hierarchy ----------------------------
+\newcommand{\tikzWLANProfiles}{%
+\cachetikz{wlanprofiles}{%
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  pbox/.style={draw=headerbg, rounded corners=1.2pt, line width=0.5pt,
+               font=\sffamily\fontsize{5.4}{5.9}\selectfont, align=center, inner sep=2pt},
+  arr/.style={-{Stealth[length=3.2pt]}, headerbg, line width=0.55pt}
+]
+  \node[pbox, fill=ceeBlue!18, draw=ceeBlue, minimum width=2.25cm, minimum height=0.85cm] (apg) at (1.20, 1.05)
+    {\textbf{AP Group}\\{\ttfamily\fontsize{5.0}{5.4}\selectfont ap-group name}\\Assigns APs};
+
+  \node[pbox, fill=ceeViolet!16, draw=ceeViolet, minimum width=2.60cm, minimum height=0.58cm] (reg) at (5.35, 1.72)
+    {\textbf{Regulatory Domain}\\{\fontsize{5.0}{5.4}\selectfont \texttt{country-code} (CN/SA/EG)}};
+
+  \node[pbox, fill=wireOrange!18, draw=wireOrange, minimum width=2.60cm, minimum height=0.72cm] (vap) at (5.35, 0.72)
+    {\textbf{VAP Profile}\\{\fontsize{5.0}{5.4}\selectfont \texttt{forward-mode} (direct/tunnel)}\\{\fontsize{5.0}{5.4}\selectfont \texttt{service-vlan vlan-id}}};
+
+  \node[pbox, fill=ceeGreen!14, minimum width=3.25cm, minimum height=0.44cm] (ssid) at (10.55, 1.66)
+    {\textbf{SSID Profile} -- Broadcast name};
+  \node[pbox, fill=withdrawnred!12, minimum width=3.25cm, minimum height=0.46cm] (sec) at (10.55, 1.05)
+    {\textbf{Security Profile} -- WPA2/WPA3-PSK/802.1X};
+  \node[pbox, fill=rowalt, minimum width=3.25cm, minimum height=0.44cm] (trf) at (10.55, 0.44)
+    {\textbf{Traffic Profile} -- Rate limit / QoS};
+
+  \draw[arr] ($(apg.east)+(0, 0.20)$) -- (reg.west);
+  \draw[arr] ($(apg.east)+(0,-0.20)$) -- (vap.west)
+    node[midway, below=1pt, font=\sffamily\fontsize{4.9}{5.3}\selectfont] {radio 0/1};
+  \draw[arr] ($(vap.east)+(0, 0.22)$) -- (ssid.west);
+  \draw[arr] (vap.east) -- (sec.west);
+  \draw[arr] ($(vap.east)+(0,-0.22)$) -- (trf.west);
+\end{tikzpicture}%
+}%
+}
+
+% ---- 7. PPP Lifecycle & CHAP 3-Way MD5 Authentication -----------------------
+\newcommand{\tikzPPPChap}{%
+\cachetikz{pppchap}{%
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  st/.style={draw=headerbg, rounded corners=1.2pt, line width=0.5pt,
+             font=\sffamily\bfseries\fontsize{5.4}{5.8}\selectfont, align=center,
+             minimum width=1.82cm, minimum height=0.44cm},
+  nd/.style={draw=headerbg, fill=headerbg, text=white, rounded corners=1.1pt,
+             font=\sffamily\bfseries\fontsize{5.5}{5.9}\selectfont,
+             minimum width=1.80cm, minimum height=0.34cm},
+  arr/.style={-{Stealth[length=3.3pt]}, headerbg, line width=0.6pt}
+]
+  % Top row: PPP State Progression
+  \node[st, fill=shellfill]      (s1) at (0.95, 2.22) {1. Dead};
+  \node[st, fill=ceeBlue!16]     (s2) at (3.35, 2.22) {2. Establish\\{\fontsize{4.8}{5.2}\selectfont (LCP MRU/Auth)}};
+  \node[st, fill=wireOrange!18]  (s3) at (5.95, 2.22) {3. Authenticate\\{\fontsize{4.8}{5.2}\selectfont (PAP / CHAP)}};
+  \node[st, fill=ceeViolet!16]   (s4) at (8.55, 2.22) {4. Network\\{\fontsize{4.8}{5.2}\selectfont (NCP / IPCP)}};
+  \node[st, fill=ceeGreen!20]    (s5) at (11.15, 2.22) {5. Open\\{\fontsize{4.8}{5.2}\selectfont (Data Ready)}};
+
+  \draw[arr] (s1.east) -- (s2.west);
+  \draw[arr] (s2.east) -- (s3.west);
+  \draw[arr] (s3.east) -- (s4.west);
+  \draw[arr] (s4.east) -- (s5.west);
+
+  % Bottom: CHAP 3-Way Handshake
+  \node[font=\sffamily\bfseries\fontsize{5.7}{6.1}\selectfont, text=wireOrange, anchor=west] at (0.05, 1.62)
+    {CHAP 3-Way Handshake (MD5 Hash -- Password NEVER sent in plaintext):};
+
+  \node[nd] (au) at (1.55, 1.24) {Authenticator};
+  \node[nd] (pe) at (10.75, 1.24) {Peer (Client)};
+  \draw[rulegray, line width=0.75pt] (1.55, 1.05) -- (1.55, 0.10);
+  \draw[rulegray, line width=0.75pt] (10.75, 1.05) -- (10.75, 0.10);
+
+  \draw[-{Stealth[length=3.5pt]}, ceeBlue, line width=0.7pt] (1.55, 0.88) -- (10.75, 0.88)
+    node[midway, above=0.3pt, fill=white, inner sep=0.8pt, font=\sffamily\fontsize{5.3}{5.7}\selectfont, text=ceeBlue]
+    {\textbf{1. Challenge:} ID + Random Value + Authenticator Name};
+  \draw[-{Stealth[length=3.5pt]}, wireOrange, line width=0.7pt] (10.75, 0.52) -- (1.55, 0.52)
+    node[midway, above=0.3pt, fill=white, inner sep=0.8pt, font=\sffamily\fontsize{5.3}{5.7}\selectfont, text=wireOrange]
+    {\textbf{2. Response:} \texttt{MD5(ID + Password + Random)} + Username};
+  \draw[-{Stealth[length=3.5pt]}, ceeGreen!80!black, line width=0.7pt] (1.55, 0.18) -- (10.75, 0.18)
+    node[midway, above=0.3pt, fill=white, inner sep=0.8pt, font=\sffamily\fontsize{5.3}{5.7}\selectfont, text=ceeGreen!80!black]
+    {\textbf{3. Success / Failure:} Authenticator verifies local MD5 hash match};
+\end{tikzpicture}%
+}%
+}
+
+% ---- 8. MPLS 32-Bit Shim Header & Push / Swap / Pop Forwarding --------------
+\newcommand{\tikzMPLSLabel}{%
+\cachetikz{mplslabel}{%
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  fld/.style={font=\sffamily\fontsize{5.7}{6.1}\selectfont, align=center},
+  rtr/.style={draw=headerbg, rounded corners=1.4pt, line width=0.55pt,
+              font=\sffamily\bfseries\fontsize{5.5}{6.0}\selectfont, align=center,
+              minimum width=2.25cm, minimum height=0.68cm}
+]
+  % Top: 32-bit MPLS Shim Header (12.0 cm = 32 bits -> 0.375 cm/bit)
+  \node[font=\sffamily\bfseries\fontsize{5.9}{6.3}\selectfont, text=headerbg, anchor=west] at (0.15, 2.40)
+    {MPLS 32-Bit Label Header (Layer 2.5 -- Inserted between L2 \& IP; EthType \texttt{0x8847})};
+  \filldraw[fill=ceeBlue!20, draw=shellline, line width=0.5pt] (0.15, 1.72) rectangle (7.65, 2.22);
+  \node[fld] at (3.90, 1.97) {\textbf{Label} (20 bits -- 0--15 reserved, 16--1048575)};
+  \filldraw[fill=ceeYellow!28, draw=shellline, line width=0.5pt] (7.65, 1.72) rectangle (8.775, 2.22);
+  \node[fld] at (8.21, 1.97) {\textbf{EXP}\\3 b};
+  \filldraw[fill=wireOrange!26, draw=shellline, line width=0.5pt] (8.775, 1.72) rectangle (9.15, 2.22);
+  \node[fld] at (8.96, 1.97) {\textbf{S}\\1b};
+  \filldraw[fill=withdrawnred!16, draw=shellline, line width=0.5pt] (9.15, 1.72) rectangle (12.15, 2.22);
+  \node[fld, text=withdrawnred] at (10.65, 1.97) {\textbf{TTL} (8 bits)};
+
+  % Bottom: Push -> Swap -> Pop LSP
+  \node[rtr, fill=ceeBlue!14, draw=ceeBlue] (in) at (1.55, 0.62)
+    {Ingress LER\\{\fontsize{5.0}{5.4}\selectfont \textbf{PUSH} Label 1024}};
+  \node[rtr, fill=ceeViolet!14, draw=ceeViolet] (tr) at (6.15, 0.62)
+    {Transit LSR\\{\fontsize{5.0}{5.4}\selectfont \textbf{SWAP} 1024 $\to$ 2048}};
+  \node[rtr, fill=ceeGreen!14, draw=ceeGreen!80!black] (eg) at (10.75, 0.62)
+    {Egress LER\\{\fontsize{5.0}{5.4}\selectfont \textbf{POP} Label $\to$ IP}};
+
+  \draw[-{Stealth[length=3.6pt]}, headerbg, line width=0.75pt] (in.east) -- (tr.west)
+    node[midway, above=1pt, font=\sffamily\fontsize{5.2}{5.6}\selectfont] {LSP (L=1024)};
+  \draw[-{Stealth[length=3.6pt]}, headerbg, line width=0.75pt] (tr.east) -- (eg.west)
+    node[midway, above=1pt, font=\sffamily\fontsize{5.2}{5.6}\selectfont] {LSP (L=2048)};
+
+  \node[font=\sffamily\fontsize{5.2}{5.6}\selectfont, text=black!70] at (6.15, 0.12)
+    {\textbf{S=1}: Bottom of label stack \quad|\quad \textbf{EXP}: QoS priority \quad|\quad \textbf{LDP} / \textbf{SR} distributes labels};
+\end{tikzpicture}%
+}%
+}
+
+% ---- 9. Huawei SDN Architecture (3 Planes + NB/SB APIs) ---------------------
+\newcommand{\tikzSDNArch}{%
+\cachetikz{sdnarch}{%
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  plane/.style={draw=headerbg, rounded corners=1.8pt, line width=0.6pt,
+                font=\sffamily\fontsize{5.6}{6.1}\selectfont, align=center,
+                minimum width=11.90cm}
+]
+  % Top: Application Layer
+  \node[plane, fill=ceeBlue!12, minimum height=0.62cm] (app) at (6.15, 2.52)
+    {\textbf{Application Layer} \quad|\quad OSS / Cloud Platforms / Security Apps / Business Orchestration};
+
+  % Middle: Control Layer (iMaster NCE)
+  \node[plane, fill=ceeViolet!16, draw=ceeViolet, minimum height=0.78cm] (ctrl) at (6.15, 1.38)
+    {\textbf{Control Layer -- Centralized SDN Controller (Huawei iMaster NCE)}\\
+     {\fontsize{5.2}{5.6}\selectfont Global Topology View \textbullet\ Path Computation \textbullet\ Policy Automation \textbullet\ Intent-Driven O\&M}};
+
+  % Bottom: Infrastructure / Forwarding Layer
+  \node[plane, fill=ceeGreen!12, draw=ceeGreen!80!black, minimum height=0.64cm] (dev) at (6.15, 0.34)
+    {\textbf{Infrastructure / Forwarding Layer} \quad|\quad Campus Switches \textbullet\ Routers \textbullet\ Firewalls \textbullet\ WLAN APs (Pure Data Plane)};
+
+  % Northbound & Southbound APIs
+  \draw[<->, ceeBlue, line width=0.8pt] (app.south) -- (ctrl.north)
+    node[midway, right=4pt, font=\sffamily\bfseries\fontsize{5.3}{5.7}\selectfont, text=ceeBlue]
+    {Northbound API: RESTful / HTTP(S) / JSON};
+  \draw[<->, wireOrange, line width=0.8pt] (ctrl.south) -- (dev.north)
+    node[midway, right=4pt, font=\sffamily\bfseries\fontsize{5.3}{5.7}\selectfont, text=wireOrange]
+    {Southbound API: NETCONF/YANG, OpenFlow, BGP-LS, PCEP, SNMP, Telemetry};
+\end{tikzpicture}%
+}%
+}
+
+% ---- 10. Typical 3-Tier Enterprise Campus Network Architecture --------------
+\newcommand{\tikzCampusTopo}{%
+\cachetikz{campustopo}{%
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  tier/.style={font=\sffamily\bfseries\fontsize{5.5}{5.9}\selectfont, text=headerbg, anchor=west},
+  box/.style={draw=headerbg, rounded corners=1.3pt, line width=0.55pt,
+              font=\sffamily\bfseries\fontsize{5.4}{5.8}\selectfont, align=center, inner sep=1.8pt}
+]
+  % Tier bands (subtle backgrounds)
+  \fill[ceeBlue!7]    (0.05, 2.28) rectangle (12.25, 2.86);
+  \fill[ceeViolet!7]  (0.05, 1.56) rectangle (12.25, 2.18);
+  \fill[ceeGreen!7]   (0.05, 0.84) rectangle (12.25, 1.46);
+  \fill[shellfill!80] (0.05, 0.12) rectangle (12.25, 0.74);
+
+  \node[tier] at (0.16, 2.57) {Egress / WAN};
+  \node[tier] at (0.16, 1.87) {Core Layer};
+  \node[tier] at (0.16, 1.15) {Aggregation};
+  \node[tier] at (0.16, 0.43) {Access Layer};
+
+  % Nodes
+  \node[box, fill=withdrawnred!14, draw=withdrawnred, minimum width=2.40cm, minimum height=0.44cm] (fw) at (4.40, 2.57)
+    {Firewall (NAT/ACL/Zones)};
+  \node[box, fill=wireOrange!16, draw=wireOrange, minimum width=2.40cm, minimum height=0.44cm] (wan) at (8.55, 2.57)
+    {Egress Router (PPP/ISP)};
+
+  \node[box, fill=ceeViolet!18, draw=ceeViolet, minimum width=4.60cm, minimum height=0.44cm] (core) at (6.45, 1.87)
+    {Core Switches (CSS / OSPF Area 0 -- High-Speed L3)};
+
+  \node[box, fill=ceeGreen!18, draw=ceeGreen!80!black, minimum width=3.20cm, minimum height=0.44cm] (agg1) at (4.45, 1.15)
+    {Agg SW (iStack + Vlanif GW)};
+  \node[box, fill=ceeBlue!18, draw=ceeBlue, minimum width=2.55cm, minimum height=0.44cm] (ac) at (8.75, 1.15)
+    {WLAN AC + DHCP / AAA};
+
+  \node[box, fill=white, minimum width=2.30cm, minimum height=0.42cm] (acc1) at (3.55, 0.43)
+    {Access SW (VLAN/RSTP)};
+  \node[box, fill=white, minimum width=2.30cm, minimum height=0.42cm] (acc2) at (6.45, 0.43)
+    {Access SW (PoE/802.1X)};
+  \node[box, fill=fiberAqua!20, minimum width=2.30cm, minimum height=0.42cm] (ap) at (9.35, 0.43)
+    {Fit APs (CAPWAP/Wi-Fi)};
+
+  % Interconnects
+  \draw[headerbg, line width=0.7pt] (fw.east) -- (wan.west);
+  \draw[headerbg, line width=0.75pt] (fw.south) -- ($(core.north)+(-1.4,0)$);
+  \draw[headerbg, line width=0.75pt] (wan.south) -- ($(core.north)+(1.4,0)$);
+  \draw[ceeGreen!80!black, line width=0.8pt] ($(core.south)+(-1.4,0)$) -- (agg1.north);
+  \draw[ceeBlue, line width=0.8pt] ($(core.south)+(1.4,0)$) -- (ac.north);
+  \draw[headerbg, line width=0.65pt] (agg1.south west) -- (acc1.north);
+  \draw[headerbg, line width=0.65pt] (agg1.south east) -- (acc2.north);
+  \draw[ceeBlue, dashed, line width=0.65pt] (ac.south) -- (ap.north);
+  \draw[headerbg, line width=0.65pt] (acc2.east) -- (ap.west);
+
+  % Right-side protocol notes
+  \node[font=\sffamily\fontsize{5.0}{5.5}\selectfont, text=black!75, anchor=west] at (10.15, 2.57) {Easy IP / Static};
+  \node[font=\sffamily\fontsize{5.0}{5.5}\selectfont, text=black!75, anchor=west] at (10.15, 1.87) {Eth-Trunk / ECMP};
+  \node[font=\sffamily\fontsize{5.0}{5.5}\selectfont, text=black!75, anchor=west] at (10.15, 1.15) {RSTP Root / ACL};
+  \node[font=\sffamily\fontsize{5.0}{5.5}\selectfont, text=black!75, anchor=west] at (10.65, 0.43) {Edged-Port};
+\end{tikzpicture}%
+}%
+}

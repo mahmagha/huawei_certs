@@ -1,0 +1,189 @@
+% ==============================================================================
+% sec_policy.tex — Pages 11-12: Route Matching Tools, Route-Policy, PBR & MQC
+% ==============================================================================
+
+% ==============================================================================
+% PAGE 11 [Pol1]: Route Matching Tools & Route-Policy Evaluation Engine
+% ==============================================================================
+\pageheader[11 Route Match \& Pol]{Route Matching Tools \& Route-Policy Evaluation Engine}{Basic/Advanced ACL, ip ip-prefix ge/le Math, AS-Path Regex, Community Filter \& route-policy Node Logic}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeViolet]{Route-Policy Multi-Node Evaluation Engine}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzRoutePolicyFlow}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{ACL vs IP Prefix List (\cmd{ip ip-prefix}) — Precision Matching}
+  {%
+    \fontsize{7.3}{9.4}\selectfont
+    \setlength{\tabcolsep}{2.8pt}
+    \renewcommand{\arraystretch}{1.34}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{2.47cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Tool / Syntax} & \hdrtext{Matching Rules, Wildcard / Mask Math \& Traps} \\
+      \textbf{Basic ACL} (\cmd{2000--2999}) & Matches \textbf{route prefix ONLY} (cannot match subnet mask length!). Step \textbf{5}, config order. Wildcard: \textbf{0}=exact match, \textbf{1}=ignore (non-contiguous OK: \cmd{1.1.1.1 0.0.0.254} matches odd hosts!). \\ \tabhline
+      \textbf{Advanced ACL} (\cmd{3000--3999}) & In traffic filtering: 5-tuple. In BGP/OSPF route-filter: \cmd{source} matches \textbf{prefix} and \cmd{destination} matches \textbf{subnet mask} (rare; prefer \cmd{ip ip-prefix}!). \\ \tabhline
+      \textbf{IP Prefix List} (\cmd{ip ip-prefix}) & Matches BOTH \textbf{leftmost N prefix bits} AND \textbf{mask length range}: $\text{mask} \le \text{ge} \le \text{le} \le 32$. Auto-index step \textbf{10}. Implicit \textbf{deny} at end! \\ \tabhline
+      \textbf{Prefix Cheat-Sheet} & \cmd{0.0.0.0 0} = default route \cmd{0/0} ONLY $\vert$ \cmd{0.0.0.0 0 le 32} = \textbf{ANY route} $\vert$ \cmd{0.0.0.0 0 ge 32} = all \cmd{/32} host routes $\vert$ \cmd{10.1.0.0 16 ge 24 le 26} = \cmd{10.1.x.x} with \cmd{/24--/26}. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{7pt}
+  \sectitle[ceeGreen]{BGP AS-Path Filter (\cmd{ip as-path-filter}) Regex Cheat-Sheet}
+  {%
+    \fontsize{7.3}{9.4}\selectfont
+    \setlength{\tabcolsep}{2.6pt}
+    \renewcommand{\arraystretch}{1.34}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{K{1.25cm} M{2.78cm} M{1.80cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Token} & \hdrtext{Meaning} & \hdrtext{Regex} & \hdrtext{Matches BGP Routes ...} \\
+      \cmd{\^{}} / \cmd{\$} & Start / End of string & \cmd{\^{}\$} & Originated in \textbf{local AS} (empty AS\_Path) \\ \tabhline
+      \cmd{\_} & Delimiter (space, start, end, \cmd{\{\}}) & \cmd{\^{}100\_} & Learned directly from neighbor \textbf{AS 100} \\ \tabhline
+      \cmd{.} / \cmd{*} & Any 1 char / 0 or more & \cmd{\_200\$} & Originated in \textbf{AS 200} \\ \tabhline
+      \cmd{+} / \cmd{?} & 1 or more / 0 or 1 & \cmd{\_300\_} & Transiting through \textbf{AS 300} anywhere \\ \tabhline
+      \cmd{|} / \cmd{[]} & Logical OR / Char set & \cmd{.\*} & \textbf{ALL} routes (permit any in AS-path filter) \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[wireOrange]{Community Filter (\cmd{ip community-filter}) Modes}
+  {%
+    \fontsize{7.4}{9.5}\selectfont
+    \setlength{\tabcolsep}{2.8pt}
+    \renewcommand{\arraystretch}{1.38}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{2.47cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Filter Type} & \hdrtext{ID Range, Logic \& VRP CLI} \\
+      \textbf{Basic} (\cmd{1--99}) & Matches exact \cmd{AA:NN} or well-known names (\cmd{no-export}). Multiple values on \textbf{one line = AND}; multiple lines = \textbf{OR}. \\ \tabhline
+      \textbf{Advanced} (\cmd{100--199}) & Supports \textbf{regular expressions} (e.g., \cmd{\^{}100:}). \\ \tabhline
+      \textbf{Whole-Match} & \cmd{if-match community-filter 1 whole-match} requires route's community set to match \textbf{exact} list (no extra communities). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{7pt}
+  \sectitle[ceeViolet]{Route-Policy Evaluation Matrix (Permit/Deny Traps!)}
+  {%
+    \fontsize{7.4}{9.5}\selectfont
+    \setlength{\tabcolsep}{2.6pt}
+    \renewcommand{\arraystretch}{1.38}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{2.18cm} M{2.24cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Node Mode} & \hdrtext{Filter Result} & \hdrtext{Exact Outcome in \cmd{route-policy}} \\
+      \textbf{permit} & \textbf{permit} (Match) & \textcolor{ceeGreen!85!black}{\textbf{PERMIT}} route, execute \cmd{apply} clauses, STOP (unless \cmd{goto next-node}) \\ \tabhline
+      \textbf{permit} & \textbf{deny} / No Match & Skip node $\to$ test \textbf{next node} in ascending node order \\ \tabhline
+      \textbf{deny} & \textbf{permit} (Match) & \textcolor{withdrawnred}{\textbf{DENY}} route immediately, STOP (do NOT execute \cmd{apply}) \\ \tabhline
+      \textbf{deny} & \textbf{deny} / No Match & Skip node $\to$ test \textbf{next node} (does NOT permit!) \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{7pt}
+  \sectitle[ceeBlue]{Route-Policy Logic Rules \& Complete VRP CLI}
+  {%
+    \fontsize{7.4}{9.5}\selectfont
+    \setlength{\tabcolsep}{2.8pt}
+    \renewcommand{\arraystretch}{1.38}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Rule / CLI} & \hdrtext{Behavior \& Syntax} \\
+      \textbf{AND vs OR} & Multiple \textbf{different} \cmd{if-match} clauses in one node = \textbf{AND} (all must match). Multiple items in the \textbf{same} \cmd{if-match} (e.g., \cmd{if-match tag 10 20}) = \textbf{OR}. \\ \tabhline
+      \textbf{Empty Node} & A \cmd{permit} node with \textbf{NO \cmd{if-match}} matches \textbf{ALL} remaining routes (essential as final node!). \\ \tabhline
+      \textbf{VRP Example} & \cmd{ip ip-prefix P1 index 10 permit 10.1.0.0 16 ge 24 le 24}\newline \cmd{route-policy RP permit node 10}\newline \cmd{\ \ if-match ip-prefix P1} $\vert$ \cmd{apply local-preference 200} $\vert$ \cmd{apply community 100:10 additive}\newline \cmd{route-policy RP permit node 20} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox{withdrawnred}{\trap{Community Overwrite Trap:} Running \cmd{apply community 100:10} WITHOUT the \cmd{additive} keyword \textbf{erases all existing communities} on the route! Also: never use \cmd{deny} inside an ACL/prefix-list expecting it to drop a route in a \cmd{route-policy}—a filter \cmd{deny} only means "not matched by this node, move to next node!"}
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 12 [Pol2]: Filter-Policy, Dual-Point Redistribution, PBR & MQC
+% ==============================================================================
+\pageheader[12 Filter, PBR \& MQC]{Route Filtering, Redistribution Loop Prevention, PBR \& MQC}{filter-policy in OSPF/IS-IS/BGP, Dual-Point Redistribution Tagging, Interface/Local PBR \& Modular QoS CLI}
+
+\noindent
+\begin{minipage}[t]{0.555\textwidth}
+  \sectitle[ceeViolet]{Dual-Point Redistribution Anti-Loop \& MQC Pipeline}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzMqcPbrFlow}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{\cmd{filter-policy} Behavior Across OSPF, IS-IS \& BGP}
+  {%
+    \fontsize{6.9}{8.7}\selectfont
+    \setlength{\tabcolsep}{2.6pt}
+    \renewcommand{\arraystretch}{1.22}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{1.71cm} M{2.48cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Protocol} & \hdrtext{Direction / Scope} & \hdrtext{Exact Filtering Effect (Critical Exam Distinction!)} \\
+      \textbf{OSPF} & \cmd{filter-policy ... import} & Filters \textbf{route installation into local IP RIB ONLY!} LSAs STILL enter LSDB and flood to downstream OSPF neighbors! \\ \tabhline
+      \textbf{OSPF} & \cmd{filter-policy ... export} & Works \textbf{ONLY on ASBR} for imported external routes (blocks Type 5/7 LSA generation). Has NO effect on intra/inter-area routes! \\ \tabhline
+      \textbf{OSPF ABR} & \cmd{area X $\to$ filter ... export|import} & Filters \textbf{Type 3 Summary-LSAs} leaving (\cmd{export}) or entering (\cmd{import}) an OSPF area (actually removes LSA from target area!). \\ \tabhline
+      \textbf{IS-IS} & \cmd{filter-policy ... import|export} & \cmd{import}: filters local RIB installation (LSPs still flood!). \cmd{export}: filters imported external routes (only on ASBR). \\ \tabhline
+      \textbf{BGP} & \cmd{filter-policy ... import|export} & Filters routes globally on receipt or advertisement (prefer per-peer \cmd{peer ... ip-prefix|route-policy import|export}). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{5pt}
+  \sectitle[withdrawnred]{Dual-Point Bidirectional Redistribution Traps \& Fixes}
+  {%
+    \fontsize{6.9}{8.7}\selectfont
+    \setlength{\tabcolsep}{2.8pt}
+    \renewcommand{\arraystretch}{1.22}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{2.32cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Problem / Fix} & \hdrtext{Root Cause \& Proven Huawei Engineering Solution} \\
+      \textbf{Sub-Optimal Path} & OSPF external (\cmd{O\_ASE}, Pref \textbf{150}) imported into IS-IS (Pref \textbf{15}) $\to$ second ASBR prefers IS-IS (15 $<$ 150) over direct OSPF path, looping traffic through IS-IS! \\ \tabhline
+      \textbf{Fix 1: Route Tags} & On ASBR1/ASBR2: tag routes OSPF$\to$IS-IS with \textbf{Tag 100} (\cmd{cost-style wide} required in IS-IS for tags!) \& deny Tag 100 on IS-IS$\to$OSPF (and vice-versa with \textbf{Tag 200}). \\ \tabhline
+      \textbf{Fix 2: Preference} & Match specific external prefixes via \cmd{route-policy} and raise IS-IS preference above 150 (\cmd{[isis-1] preference route-policy FIX\_PREF} $\to$ \cmd{apply preference 160}). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.43\textwidth}
+  \sectitle[wireOrange]{Policy-Based Routing (PBR): Interface vs Local PBR}
+  {%
+    \fontsize{7.6}{9.8}\selectfont
+    \setlength{\tabcolsep}{2.8pt}
+    \renewcommand{\arraystretch}{1.46}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{2.18cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{PBR Type} & \hdrtext{Scope, Priority \& VRP Configuration} \\
+      \textbf{Forwarding Priority} & \textbf{PBR ALWAYS overrides normal FIB lookup!} If PBR fails or next-hop is unreachable (tracked via NQA/BFD), traffic falls back to normal FIB routing. \\ \tabhline
+      \textbf{Interface PBR} (Transit Traffic) & Matches forwarded packets entering an interface (by Src IP, Dst IP, Port, DSCP, packet length). Implemented on Huawei via \textbf{MQC} (\cmd{redirect ip-nexthop <ip>}) applied \textbf{inbound} on ingress IF. \\ \tabhline
+      \textbf{Local PBR} (Self-Originated) & Affects ONLY packets generated locally by the router itself (ping, telnet, syslog): \cmd{policy-based-route <name> permit node 10} $\to$ \cmd{if-match acl 3001} $\to$ \cmd{apply ip-address next-hop <ip>} $\to$ \cmd{[sys] ip local policy-based-route <name>}. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{8pt}
+  \sectitle[ceeGreen]{Modular QoS CLI (MQC) — 3-Step Configuration Playbook}
+  {%
+    \fontsize{7.6}{9.8}\selectfont
+    \setlength{\tabcolsep}{2.8pt}
+    \renewcommand{\arraystretch}{1.46}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{2.36cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{MQC Stage} & \hdrtext{Huawei VRP CLI Syntax \& Rules} \\
+      \textbf{1. Classifier} & \cmd{traffic classifier C1 operator or} (default=\textbf{or}; \cmd{and}=all rules must match)\newline \cmd{\ \ if-match acl 3000} $\vert$ \cmd{if-match dscp ef} $\vert$ \cmd{if-match vlan-id 10} \\ \tabhline
+      \textbf{2. Behavior} & \cmd{traffic behavior B1}\newline \cmd{\ \ redirect ip-nexthop 10.1.12.2 [track nqa a b]} (Interface PBR)\newline \cmd{\ \ permit | deny | remark dscp af21 | car cir 10000 | statistic enable} \\ \tabhline
+      \textbf{3. Policy} & \cmd{traffic policy P1}\newline \cmd{\ \ classifier C1 behavior B1 [precedence 5]} \\ \tabhline
+      \textbf{4. Apply} & \cmd{[IF/VLAN/sys] traffic-policy P1 inbound} (PBR \cmd{redirect} = \textbf{inbound} only!) \\ \tabhline
+      \textbf{Verification} & \cmd{display traffic-policy applied-record} $\vert$ \cmd{display traffic policy statistics interface GE0/0/1 inbound} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox{withdrawnred}{\trap{Routing Policy vs PBR vs Traffic-Filter:} \textbf{Routing Policy} (\cmd{route-policy}/\cmd{filter-policy}) controls the \textbf{Control Plane} (RIB/route attributes). \textbf{PBR / MQC} controls the \textbf{Data Plane} (packet forwarding path/QoS) directly! In MQC, \cmd{traffic-filter} default is permit, and \cmd{traffic classifier} default operator is \textbf{OR}.}
+\end{minipage}

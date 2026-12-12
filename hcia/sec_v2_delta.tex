@@ -1,0 +1,218 @@
+% ==============================================================================
+% sec_v2_delta.tex — Pages 21-22 [DCN, V2Ops]: HCIA-Datacom V2.0 Delta & Gaps
+% ==============================================================================
+
+% ==============================================================================
+% PAGE 21: Data Center Network (DCN / VXLAN), YunShan OS, FW Zones & Core Gaps
+% ==============================================================================
+\pageheader[21 DCN, VXLAN \& V2]{Data Center Network (VXLAN), YunShan OS, FW Zones \& Protocol Gaps}{Spine-Leaf Clos, 24-Bit VNI, YunShan Commit Model, Security Zones, TCP 4-Way, ARP \& ICMP}
+
+\noindent
+\begin{minipage}[t]{0.49\textwidth}
+  \sectitle[ceeBlue]{Spine-Leaf (Clos) Fabric \& VXLAN Overlay Encapsulation (RFC\,7348)}
+  \begin{center}
+    \vspace{-3pt}
+    \resizebox{\linewidth}{!}{\tikzSpineLeafVXLAN}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeViolet]{VXLAN vs.\ Traditional IEEE 802.1Q VLAN (DCN Basics -- 5\% Weight)}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.0pt}
+    \renewcommand{\arraystretch}{1.11}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{1.90cm} L L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Feature} & \hdrtext{Traditional VLAN (802.1Q)} & \hdrtext{VXLAN (MAC-in-UDP)} \\
+      \textbf{Tenant Scale} & 12-bit VID $\to$ \textbf{4,094} segments & 24-bit \textbf{VNI} $\to$ \textbf{16.7 Million} segments \\ \tabhline
+      \textbf{Underlay Path} & L2 STP (blocks redundant links!) & L3 \textbf{Spine-Leaf ECMP} (all links active, 2 hops) \\ \tabhline
+      \textbf{Encapsulation} & 4\,B L2 tag (\cmd{0x8100}) & \textbf{UDP Dst 4789} + 8\,B VXLAN (\textbf{+50\,B total}) \\ \tabhline
+      \textbf{Core Entities} & Access / Trunk / Hybrid ports & \textbf{NVE / VTEP} (tunnel ends) + \textbf{BD} (1:1 to VNI) \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{2pt}
+  \sectitle[ceeGreen]{Huawei YunShan OS (CloudEngine / NetEngine) vs.\ Classic VRP}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.1pt}
+    \renewcommand{\arraystretch}{1.11}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{2.10cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{YunShan Concept} & \hdrtext{Behavior \& Mandatory V2.0 CLI} \\
+      \textbf{Two-Stage Config} & Classic VRP activates commands immediately. \textbf{YunShan OS} stages edits in a candidate database---nothing takes effect until \cmd{commit}! \\ \tabhline
+      \textbf{Commit / Rollback} & \cmd{display configuration candidate} (preview) $\vert$ \cmd{commit} (apply) $\vert$ \cmd{clear configuration candidate} $\vert$ \cmd{rollback configuration to commit-id \textit{n}}. \\ \tabhline
+      \textbf{Cloud-Native OS} & Modular microservices, container/virtualization support, native \textbf{YANG / NETCONF / RESTCONF} \& sub-second gRPC Telemetry. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.49\textwidth}
+  \sectitle[withdrawnred]{Huawei Firewall Default Security Zones \& V2.0 NAT Taxonomy}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.0pt}
+    \renewcommand{\arraystretch}{1.11}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{1.55cm} K{1.20cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Default Zone} & \hdrtext{Priority} & \hdrtext{Role \& Interzone Direction Rule} \\
+      \textbf{Local} & \rpbadge{white}{withdrawnred}{100} & Firewall itself (mgmt/routing traffic to/from CPU). \\ \tabhline
+      \textbf{Trust} & \rpbadge{white}{ceeGreen}{85} & Internal corporate LAN (highest user trust). \\ \tabhline
+      \textbf{DMZ} & \rpbadge{white}{wireOrange}{50} & Public-facing internal servers (Web/Mail/FTP). \\ \tabhline
+      \textbf{Untrust} & \rpbadge{white}{ceeBlue}{5} & External Internet / untrusted WAN networks. \\ \grprule
+      \textbf{Direction} & \rpbadge{white}{headerbg}{Policy} & \textbf{Outbound} = High $\to$ Low priority; \textbf{Inbound} = Low $\to$ High. \\ \tabhline
+      \textbf{NAT Classes} & \rpbadge{white}{ceeViolet}{V2.0} & \textbf{Source NAT} (Dynamic/NAPT/Easy IP) $\vert$ \textbf{Destination NAT} (NAT Server) $\vert$ \textbf{Bidirectional NAT} (Static 1:1 / SNAT+DNAT). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{2pt}
+  \sectitle[wireOrange]{High-Frequency Exam Gaps: TCP Teardown, ARP Variants \& ICMP}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.1pt}
+    \renewcommand{\arraystretch}{1.11}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{2.05cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Protocol Detail} & \hdrtext{Exact Exam-Tested Rule} \\
+      \textbf{TCP 4-Way Close} & \cmd{FIN} $\to$ \cmd{ACK} $\to$ \cmd{FIN} $\to$ \cmd{ACK}; active closer waits in \textbf{\cmd{TIME\_WAIT} (2\,MSL)} to absorb delayed packets \& re-ACK lost final ACK. \\ \tabhline
+      \textbf{Seq / Ack \& Win} & $\text{Next Ack} = \text{Peer Seq} + \text{Payload Bytes}$ (SYN/FIN count as 1 byte). \textbf{Sliding Window} dynamically throttles sender to receiver buffer size. \\ \tabhline
+      \textbf{Proxy ARP} & \cmd{arp-proxy enable}: router answers ARP with its own MAC when a host lacks a default gateway or spans split L2 segments. \\ \tabhline
+      \textbf{Gratuitous ARP} & ARP Request with \textbf{Target IP = Sender IP}: detects duplicate IPs (\textbf{DAD}) \& refreshes switch MAC tables after VRRP/NIC failover. \\ \tabhline
+      \textbf{ICMP Types} & \textbf{8/0}: Echo Req/Reply; \textbf{3}: Dst Unreachable; \textbf{5}: Redirect; \textbf{11}: Time Exceeded (\cmd{tracert} sends TTL $= 1,2,3\dots$ to trigger Type 11 per hop). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{2pt}
+  \sectitle[headerbg]{Console Port Defaults, VTY Password CLI \& Minimal DHCPv6 CLI}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.1pt}
+    \renewcommand{\arraystretch}{1.10}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{2.10cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Setup Block} & \hdrtext{Default Parameters / Minimal VRP Commands} \\
+      \textbf{Console RS-232} & \textbf{9600\,bps}, \textbf{8} data bits, \textbf{None} parity, \textbf{1} stop bit (\cmd{9600-8-N-1}), Flow Control = \textbf{None}. \\ \tabhline
+      \textbf{VTY Password} & \cmd{user-interface vty 0 4} $\to$ \cmd{authentication-mode password} $\to$ \cmd{set authentication password cipher \textit{Pwd}} $\to$ \cmd{user privilege level 15}. \\ \tabhline
+      \textbf{DHCPv6 Server} & \cmd{dhcp enable} $\to$ \cmd{dhcpv6 pool p1} $\to$ \cmd{address prefix 2001:db8:1::/64} $\to$ \cmd{int g0/0/0} $\to$ \cmd{dhcpv6 server p1} $\vert$ \cmd{ipv6 nd autoconfig managed-address-flag} (\cmd{M=1}). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 22: SSH/SFTP CLI, RESTCONF, Python paramiko & Troubleshooting Playbook
+% ==============================================================================
+\pageheader[22 SSH, RESTCONF \& Ops]{SSH/SFTP CLI, RESTCONF, Python \texttt{paramiko} \& Troubleshooting}{STelnet/SFTP VRP Config, RESTCONF vs.\ NETCONF, \texttt{paramiko} SSH Template \& Fault Playbook}
+
+\noindent
+\begin{minipage}[t]{0.49\textwidth}
+  \sectitle[headerbg]{Huawei VRP SSH (STelnet) \& SFTP Server CLI (TCP 22)}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.1pt}
+    \renewcommand{\arraystretch}{1.11}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{5.10cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{VRP Command Block (\texttt{[R1]})} & \hdrtext{Mandatory Deployment Step} \\
+      \cmd{rsa local-key-pair create} & Generate RSA host keys (use $\ge 2048$\,bits; required first!). \\ \tabhline
+      \cmd{stelnet server enable} $\vert$ \cmd{sftp server enable} & Activate SSH remote CLI and encrypted SFTP file server. \\ \tabhline
+      \cmd{aaa} $\to$ \cmd{local-user admin password cipher \textit{Pwd}} & Add \cmd{privilege level 15} \& \cmd{service-type ssh} under AAA! \\ \tabhline
+      \cmd{ssh user admin authentication-type password} & Set SSH auth mode (\cmd{password}, \cmd{rsa}, or \cmd{all}). \\ \tabhline
+      \cmd{ssh user admin service-type stelnet} & Use \cmd{sftp} or \cmd{all} (SFTP also needs \cmd{sftp-directory flash:}). \\ \tabhline
+      \cmd{user-interface vty 0 4} $\to$ \cmd{authentication-mode aaa} & Add \textbf{\cmd{protocol inbound ssh}} (disables plaintext Telnet!). \\ \tabhline
+      \cmd{display ssh server status} / \cmd{stelnet \textit{ip}} & Verify SSHv2 status, active users \& test outbound STelnet client. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{2pt}
+  \sectitle[ceeBlue]{V2.0 O\&M Protocols: SNMP vs.\ NETCONF vs.\ RESTCONF vs.\ Telemetry}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{2.9pt}
+    \renewcommand{\arraystretch}{1.11}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{1.50cm} K{1.50cm} K{1.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Protocol} & \hdrtext{Transport} & \hdrtext{Format} & \hdrtext{Model \& V2.0 Exam Role} \\
+      \textbf{SNMP} & UDP 161/162 & ASN.1/BER & MIB/OID polling + Traps; legacy monitoring. \\ \tabhline
+      \textbf{NETCONF} & \rpbadge{white}{ceeBlue}{SSH 830} & XML / RPC & \textbf{YANG}; stateful session, candidate/rollback config. \\ \tabhline
+      \textbf{RESTCONF} & \rpbadge{white}{ceeGreen}{HTTPS 443} & \textbf{JSON} / XML & \textbf{YANG} over stateless HTTP (\cmd{GET/POST/PUT/PATCH/DELETE}); DevOps/Web API friendly! \\ \tabhline
+      \textbf{Telemetry} & gRPC / TCP & GPB / JSON & Device-pushed sub-second streaming for AI O\&M. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{2pt}
+  \sectitle[ceeGreen]{HCIA-Datacom V2.0 Python \texttt{paramiko} SSH Automation Template}
+  \noindent\colorbox{rowalt}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \ttfamily\fontsize{6.2}{7.2}\selectfont
+      \textcolor{ceeViolet}{import} paramiko, time\\
+      ssh = paramiko.SSHClient()\\
+      ssh.set\_missing\_host\_key\_policy(paramiko.AutoAddPolicy()) \textcolor{black!55}{\# accept host key}\\
+      ssh.connect(\textcolor{ceeGreen!75!black}{"192.168.1.1"}, port=\textcolor{wireOrange}{22}, username=\textcolor{ceeGreen!75!black}{"admin"}, password=\textcolor{ceeGreen!75!black}{"Huawei@123"})\\
+      cli = ssh.invoke\_shell() \textcolor{black!55}{\# interactive VRP session}\\
+      cli.send(\textcolor{ceeGreen!75!black}{"screen-length 0 temporary\textbackslash n"})\\
+      cli.send(\textcolor{ceeGreen!75!black}{"system-view\textbackslash n vlan 20\textbackslash n quit\textbackslash n return\textbackslash n display vlan\textbackslash n"})\\
+      time.sleep(\textcolor{wireOrange}{1.5})\\
+      output = cli.recv(\textcolor{wireOrange}{65535}).decode(\textcolor{ceeGreen!75!black}{"utf-8"})\\
+      \textcolor{ceeViolet}{print}(output); ssh.close()
+    }%
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.49\textwidth}
+  \sectitle[ceeViolet]{Structured Network Troubleshooting Workflow (10\% Exam Weight)}
+  \begin{center}
+    \vspace{-3pt}
+    \resizebox{\linewidth}{!}{\tikzTroubleshootFlow}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[wireOrange]{Fault Localization Method Selection Matrix}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.1pt}
+    \renewcommand{\arraystretch}{1.11}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{2.20cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Method} & \hdrtext{Best Scenario \& Execution Rule} \\
+      \textbf{Bottom-Up (L1$\to$L7)} & Check LEDs/cables/transceivers $\to$ VLAN/STP/ARP $\to$ IP/OSPF $\to$ App. Ideal for new installs or suspected physical/L2 faults. \\ \tabhline
+      \textbf{Top-Down (L7$\to$L1)} & Start at browser/DNS/ACL/L4 ports downward. Ideal when \cmd{ping} succeeds or only a single application fails. \\ \tabhline
+      \textbf{Divide-\&-Conquer} & Test \textbf{L3 first} (\cmd{ping} GW \& remote IP): failure $\Rightarrow$ debug L1--L3; success $\Rightarrow$ debug L4--L7. \textbf{Fastest general method!} \\ \tabhline
+      \textbf{Compare / Swap} & Diff working vs.\ broken config (\cmd{display current-configuration}) or substitute known-good patch cord / SFP / port. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{2pt}
+  \sectitle[headerbg]{VRP Diagnostic Toolkit, Ping/Tracert Flags \& Debugging Safety}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.1pt}
+    \renewcommand{\arraystretch}{1.10}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{4.10cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Diagnostic Command} & \hdrtext{Purpose \& High-Value Flags} \\
+      \cmd{ping -a \textit{src} -c 5 -s 1472 -f \textit{dst}} & \cmd{-a} source IP, \cmd{-c} count, \cmd{-s} payload, \cmd{-f} set DF (MTU test). \\ \tabhline
+      \cmd{tracert -a \textit{src} -m 15 \textit{dst}} & Pinpoint exact failing hop (\cmd{* * *} = ICMP filtered or blackhole). \\ \tabhline
+      \cmd{display interface [g0/0/0]} & Check Phy/Proto UP, CRC/input errors, duplex, drops \& load. \\ \tabhline
+      \cmd{display logbuffer} / \cmd{trapbuffer} & Audit link flaps, OSPF/STP state changes \& AAA login failures. \\ \tabhline
+      \cmd{display cpu-usage} / \cmd{memory-usage} & Verify device health before running live protocol debugs. \\ \tabhline
+      \cmd{debugging \textit{proto}} + \cmd{terminal debugging} & Live packet trace (User View); \textbf{always end with \cmd{undo debugging all}}! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \notebox[hybridbg]{withdrawnred}{HCIA-Datacom V2.0 Survival Traps: \normalfont
+    \textbf{1.} \trap{YunShan OS changes do NOTHING until \cmd{commit}} is executed.
+    \textbf{2.} SSH fails silently unless BOTH \cmd{protocol inbound ssh} (VTY) AND \cmd{ssh user \textit{u} service-type stelnet} exist.
+    \textbf{3.} \cmd{paramiko} needs \cmd{AutoAddPolicy()} to avoid unknown host-key exceptions on first connect.
+    \textbf{4.} Never leave \cmd{debugging} active in production---it spikes CPU and can drop OSPF/STP adjacencies!}
+\end{minipage}

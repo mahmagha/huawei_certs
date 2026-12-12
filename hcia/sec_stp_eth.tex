@@ -1,0 +1,199 @@
+% ==============================================================================
+% sec_stp_eth.tex — Pages 11-12 [STP, Trunk]: STP/RSTP, Eth-Trunk LACP, iStack/CSS
+% ==============================================================================
+
+% ==============================================================================
+% PAGE 11: Spanning Tree Protocol (STP / RSTP) Mechanics, Costs & VRP CLI
+% ==============================================================================
+\pageheader[11 STP \& RSTP]{Spanning Tree Protocol (STP 802.1D \& RSTP 802.1w)}{L2 Loops, BID/PID, 802.1t/802.1d/Legacy Costs, 4-Step Election, RSTP P/A \& Edge Ports, VRP CLI}
+
+\noindent
+\begin{minipage}[t]{0.49\textwidth}
+  \sectitle[ceeBlue]{STP Root Bridge, RP, DP \& Blocked Port Election}
+  \begin{center}
+    \vspace{-3pt}
+    \resizebox{\linewidth}{!}{\tikzSTPElection}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[headerbg]{4-Step Election Vector (Smallest Value ALWAYS Wins)}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.2pt}
+    \renewcommand{\arraystretch}{1.11}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{K{0.60cm} M{2.15cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{\#} & \hdrtext{BPDU Vector} & \hdrtext{Format, Range, Step \& Election Role} \\
+      \rpbadge{white}{ceeBlue}{1} & \textbf{Root BID} & 16\,b Priority (\textbf{0--61440}, step \textbf{4096}, def \textbf{32768}) + 48\,b MAC. Smallest BID = \textbf{Root Bridge} (all ports = DP). \\ \tabhline
+      \rpbadge{white}{ceeGreen}{2} & \textbf{RPC (Cost)} & Sum of \textbf{inbound port costs} along path from Root (Root RPC = 0). Elects \textbf{1 Root Port (RP)} per non-root switch. \\ \tabhline
+      \rpbadge{white}{wireOrange}{3} & \textbf{Sender BID} & Upstream switch BID; tie-breaker for RP and elects \textbf{1 Designated Port (DP)} per shared segment. \\ \tabhline
+      \rpbadge{white}{ceeViolet}{4} & \textbf{Sender PID} & 4\,b Port Priority (\textbf{0--240}, step \textbf{16}, def \textbf{128}) + 12\,b Port\# (e.g., \cmd{128.24}). Final tie-breaker (then local PID). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{2pt}
+  \sectitle[wireOrange]{Huawei STP Path Cost Standards (Default: IEEE 802.1t)}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.0pt}
+    \renewcommand{\arraystretch}{1.09}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{L N{1.85cm} N{1.85cm} N{2.10cm}}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Port Rate / Mode} & \hdrtext{802.1d-1998} & \hdrtext{802.1t (Def.)} & \hdrtext{Huawei Legacy} \\
+      100\,Mbit/s Full / Half & 18 / 19 & 199,999 / 200,000 & 199 / 200 \\ \tabhline
+      \textbf{1\,Gbit/s Full (GE)} & \textbf{4} & \textbf{20,000} & \textbf{20} \\ \tabhline
+      1\,Gbit/s (2-Port Trunk) & 3 & 10,000 & 18 \\ \tabhline
+      \textbf{10\,Gbit/s Full (XGE)} & \textbf{2} & \textbf{2,000} & \textbf{2} \\ \tabhline
+      40\,G / 100\,G Full & 1 / 1 & 500 / 200 & 1 / 1 \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \notebox[hybridbg]{withdrawnred}{L2 Loop Hazards \& BPDUs: \normalfont L2 frames have \textbf{no TTL}, causing \textbf{Broadcast Storms} (BUM flooding) \& \textbf{MAC Flapping}. Config BPDU = \cmd{0x00} (Hello \textbf{2\,s}, FD \textbf{15\,s}, MaxAge \textbf{20\,s}); TCN BPDU = \cmd{0x80} (shortens MAC aging from 300\,s $\to$ 15\,s via TC flag).}
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.49\textwidth}
+  \sectitle[ceeGreen]{STP (802.1D) vs.\ RSTP (802.1w) States \& Rapid Convergence}
+  \begin{center}
+    \vspace{-3pt}
+    \resizebox{\linewidth}{!}{\tikzSTPRSTPStates}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeViolet]{Key RSTP (802.1w) Improvements \& STP Advancements}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.2pt}
+    \renewcommand{\arraystretch}{1.11}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{2.15cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{RSTP / Adv.\ Feature} & \hdrtext{Mechanism \& Exam Difference from 802.1D} \\
+      \textbf{4 Port Roles} & Splits Blocked into \textbf{Alternate Port (AP)} (backup for \textbf{RP}, BPDU from another SW) \& \textbf{Backup Port (BP)} (backup for \textbf{DP}, own BPDU via hub/loop). \\ \tabhline
+      \textbf{Edge Port (EP)} & Connects directly to end hosts (PC/server): enters \textbf{Forwarding immediately}, generates no TC on up/down; reverts to normal RSTP port if a BPDU arrives. \\ \tabhline
+      \textbf{P/A Mechanism} & Proposal/Agreement handshake on P2P full-duplex links transitions DP $\to$ Forwarding in \textbf{milliseconds} without waiting 30\,s. \\ \tabhline
+      \textbf{Fast Timeout} & Peer declared dead after \textbf{3 missed Hellos (6\,s)} instead of 20\,s MaxAge. All switches generate RST BPDUs every 2\,s independently. \\ \tabhline
+      \textbf{Advancements} & \textbf{MSTP (802.1s)} (Huawei default mode! Multiple VLAN trees for load-sharing); \textbf{iStack/CSS + Eth-Trunk} (eliminates physical loops); \textbf{Smart Link}. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{2pt}
+  \sectitle[headerbg]{Huawei VRP STP / RSTP Configuration, Guards \& Verify CLI}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.2pt}
+    \renewcommand{\arraystretch}{1.11}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{4.95cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Huawei VRP Command (\texttt{[SW]})} & \hdrtext{Action \& Exam Notes} \\
+      \cmd{stp mode rstp} (default is \cmd{mstp}) & Switch between \cmd{stp}, \cmd{rstp}, and \cmd{mstp}. \\ \tabhline
+      \cmd{stp root primary} / \cmd{stp root secondary} & Auto-sets priority to \textbf{0} (primary) or \textbf{4096} (secondary). \\ \tabhline
+      \cmd{stp priority 4096} & Manual BID priority (multiple of 4096; 0--61440). \\ \tabhline
+      \cmd{stp pathcost-standard dot1t} & Cost standard: \cmd{dot1t} (def), \cmd{dot1d-1998}, or \cmd{legacy} (must match!). \\ \tabhline
+      \cmd{int g0/0/1} $\to$ \cmd{stp cost 2000} / \cmd{stp port priority 64} & Tune interface cost or PID priority (multiple of 16). \\ \tabhline
+      \cmd{stp edged-port enable} + \cmd{stp bpdu-protection} & Fast host access + shuts down edge port if rogue BPDU arrives! \\ \tabhline
+      \cmd{stp root-protection} (on DP) & Blocks superior BPDUs from downstream switches to protect Root. \\ \tabhline
+      \cmd{display stp [brief]} & Verify Root ID, Port Roles (\cmd{ROOT/DESI/ALTE/BACK}), States (\cmd{FORWARDING/DISCARDING}). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 12: Ethernet Link Aggregation (Eth-Trunk LACP) & Switch Stacking (iStack/CSS)
+% ==============================================================================
+\pageheader[12 Eth-Trunk \& Stack]{Ethernet Link Aggregation (Eth-Trunk) \& Switch Stacking (iStack / CSS)}{Manual vs.\ LACP Static Mode, Actor Election, M:N Backup, Load-Balancing, iStack vs.\ CSS \& CLI}
+
+\noindent
+\begin{minipage}[t]{0.49\textwidth}
+  \sectitle[ceeBlue]{Eth-Trunk LACP Static Mode (Active / Backup $M{:}N$ Redundancy)}
+  \begin{center}
+    \vspace{-3pt}
+    \resizebox{\linewidth}{!}{\tikzEthTrunkLACP}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[wireOrange]{Manual Load-Balancing vs.\ LACP Static Mode Comparison}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.2pt}
+    \renewcommand{\arraystretch}{1.12}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{1.90cm} L L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Feature} & \hdrtext{Manual Mode (Default)} & \hdrtext{LACP Static Mode (802.3ad)} \\
+      \textbf{LACPDU Exch.} & None (no protocol negotiation) & Exchanges \textbf{LACPDUs} (detects peer \& link faults) \\ \tabhline
+      \textbf{Link Usage} & \textbf{All up links active} (load-sharing) & Supports \textbf{M Active + N Backup} (\cmd{max active-linknumber}) \\ \tabhline
+      \textbf{Fault Detection} & Only detects direct physical down & Detects indirect faults, miswiring \& unidirectional links \\ \tabhline
+      \textbf{Actor Election} & N/A & Lower \textbf{LACP System Priority} (def \textbf{32768}), then lower MAC \\ \tabhline
+      \textbf{Active Port Pick} & N/A & Actor picks lower \textbf{Port Priority} (def \textbf{32768}), then lower Port\# \\ \tabhline
+      \textbf{Preemption} & N/A & Disabled by default; \cmd{lacp preempt enable} (delay \textbf{30\,s} def) \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{2pt}
+  \sectitle[ceeGreen]{Eth-Trunk Membership Rules \& Per-Flow Load Balancing}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.3pt}
+    \renewcommand{\arraystretch}{1.11}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{2.10cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Rule / Mechanism} & \hdrtext{Requirement \& Field Detail} \\
+      \textbf{Consistency Rules} & Member ports MUST match: \textbf{same speed}, \textbf{same duplex}, \textbf{same number of links} (manual), \textbf{same VLAN/L2-L3 mode}. \\ \tabhline
+      \textbf{Per-Flow Hashing} & Default \textbf{flow-based} load balancing (\cmd{src-dst-ip}, \cmd{src-dst-mac}) preserves packet order within a TCP flow (avoids out-of-order jitter of per-packet!). \\ \tabhline
+      \textbf{L2 vs.\ L3 Trunk} & Default is L2 (\cmd{port link-type trunk}); convert to routed L3 trunk on AR/L3-SW with \cmd{undo portswitch} $\to$ \cmd{ip address ...}. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.49\textwidth}
+  \sectitle[ceeViolet]{Switch Virtualization: iStack (Fixed Box) vs.\ CSS (Modular Chassis)}
+  \begin{center}
+    \vspace{-3pt}
+    \resizebox{\linewidth}{!}{\tikzStackCSS}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[headerbg]{iStack vs.\ CSS Roles, Master Election \& MAD Split-Brain Guard}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.2pt}
+    \renewcommand{\arraystretch}{1.11}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{1.95cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Attribute} & \hdrtext{Huawei iStack / CSS Specification} \\
+      \textbf{Device Scope} & \textbf{iStack}: Fixed box switches (e.g., S5700, 2--9 units). \textbf{CSS}: Modular chassis switches (e.g., S7700/S12700, \textbf{strictly 2 chassis}). \\ \tabhline
+      \textbf{Stack Roles} & \textbf{1 Master} (manages stack) + \textbf{1 Standby} (real-time backup) + \textbf{0--N Slaves} (data forwarding). Single management IP \& single STP BID. \\ \tabhline
+      \textbf{Master Election} & \textbf{1.} Running state (already running beats booting) $\to$ \textbf{2.} \textbf{Highest Stack Priority} (def \textbf{100}, range 1--255) $\to$ \textbf{3.} \textbf{Smallest MAC address}. \\ \tabhline
+      \textbf{Topology \& Links} & \textbf{Ring} (higher reliability than Chain) via dedicated stack cards or service-port stack cables. Pair with \textbf{Inter-Device Eth-Trunk} $\to$ zero blocked STP links! \\ \tabhline
+      \textbf{MAD (Multi-Active)} & Detects split-brain if stack links fail (Direct or Relay via Eth-Trunk/LACP); loser stack shuts down all non-reserved ports to stop IP/MAC conflict. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{2pt}
+  \sectitle[headerbg]{Huawei VRP Eth-Trunk (LACP) Configuration \& Verification CLI}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.2pt}
+    \renewcommand{\arraystretch}{1.11}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{5.00cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Huawei VRP Command (\texttt{[SW]})} & \hdrtext{Purpose \& Order of Execution} \\
+      \cmd{lacp priority 100} & Lower system priority (def 32768) so local SW becomes \textbf{Actor}. \\ \tabhline
+      \cmd{interface Eth-Trunk 1} $\to$ \cmd{mode lacp-static} & \textbf{Set mode BEFORE adding members!} (Default is \cmd{manual load-balance}). \\ \tabhline
+      \cmd{ trunkport GigabitEthernet 0/0/1 to 0/0/3} & Add member ports (or enter physical IF \& run \cmd{eth-trunk 1}). \\ \tabhline
+      \cmd{ max active-linknumber 2} & Cap active links to 2 (3rd becomes hot standby backup). \\ \tabhline
+      \cmd{ lacp preempt enable} $\vert$ \cmd{lacp preempt delay 10} & Allow higher-priority restored port to reclaim Active status. \\ \tabhline
+      \cmd{ load-balance src-dst-ip} & Tune flow hash (\cmd{src-dst-mac}, \cmd{src-ip}, \cmd{dst-ip}, \cmd{src-dst-ip}). \\ \tabhline
+      \cmd{ port link-type trunk} $\vert$ \cmd{allow-pass vlan 10 20} & Apply VLAN/STP config on \cmd{Eth-Trunk 1} (auto-syncs to members). \\ \tabhline
+      \cmd{display eth-trunk 1} / \cmd{display stack} & Verify \cmd{Selected}/\cmd{Unselect} ports, Actor ID, \& stack Master/Standby roles. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}

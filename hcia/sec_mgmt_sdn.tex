@@ -1,0 +1,215 @@
+% ==============================================================================
+% sec_mgmt_sdn.tex — Pages 19-20 [Mgmt, Auto]: SNMP, SDN/NFV, Python & Campus
+% ==============================================================================
+
+% ==============================================================================
+% PAGE 19: Network Management (SNMP / NETCONF / Telemetry), SDN & NFV Basics
+% ==============================================================================
+\pageheader[19 SNMP, SDN \& NFV]{Network Management (SNMP / NETCONF), SDN \& NFV Basics}{SNMP v1/v2c/v3 \& MIB/OID, NETCONF/YANG/Telemetry, Huawei iMaster NCE SDN \& NFV MANO}
+
+\noindent
+\begin{minipage}[t]{0.49\textwidth}
+  \sectitle[ceeBlue]{SNMP Architecture, Versions (v1 / v2c / v3) \& PDUs}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.1pt}
+    \renewcommand{\arraystretch}{1.12}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{1.65cm} K{1.35cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Version} & \hdrtext{Security} & \hdrtext{Key Operations, Ports \& Exam Distinctions} \\
+      \textbf{SNMPv1} & \rpbadge{white}{withdrawnred}{Community} & Plaintext community string (\cmd{RO}/\cmd{RW}); \cmd{Get}, \cmd{GetNext}, \cmd{Set}, \cmd{Response}, \cmd{Trap} (unconfirmed). \\ \tabhline
+      \textbf{SNMPv2c} & \rpbadge{white}{wireOrange}{Community} & Adds \textbf{\cmd{GetBulk}} (fetches large tables efficiently) \& \textbf{\cmd{Inform}} (acknowledged Trap) + 64-bit counters. \\ \tabhline
+      \textbf{SNMPv3} & \rpbadge{white}{ceeGreen}{USM + VACM} & \textbf{User-based auth \& encryption}: \cmd{noAuthNoPriv}, \cmd{authNoPriv} (MD5/SHA), \cmd{authPriv} (AES/DES). \\ \grprule
+      \textbf{Roles \& Ports} & \rpbadge{white}{ceeBlue}{UDP 161/162} & \textbf{NMS} queries \textbf{Agent} on \textbf{UDP 161}; Agent pushes unsolicited \textbf{Traps/Informs} to NMS on \textbf{UDP 162}. \\ \tabhline
+      \textbf{MIB \& OID} & \rpbadge{white}{ceeViolet}{Tree} & \textbf{MIB}: hierarchical database of managed objects; \textbf{OID}: unique dot-decimal path (Huawei enterprise OID: \cmd{1.3.6.1.4.1.2011}). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{2pt}
+  \sectitle[headerbg]{Huawei VRP SNMPv2c / SNMPv3 Configuration \& Verification CLI}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.1pt}
+    \renewcommand{\arraystretch}{1.11}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{5.10cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{VRP Command Block (\texttt{[R1]})} & \hdrtext{Action \& Security Note} \\
+      \cmd{snmp-agent} $\vert$ \cmd{snmp-agent sys-info version v2c v3} & Enable SNMP Agent \& set permitted protocol versions. \\ \tabhline
+      \cmd{snmp-agent community read cipher \textit{Pub123}} & Configure v2c RO string (\cmd{write} for RW; add \cmd{acl 2000}). \\ \tabhline
+      \cmd{snmp-agent group v3 grp1 privacy} & Create v3 group requiring auth + encryption (\cmd{privacy}). \\ \tabhline
+      \cmd{snmp-agent usm-user v3 usr1 group grp1} & Add \cmd{authentication-mode sha} \& \cmd{privacy-mode aes128}. \\ \tabhline
+      \cmd{snmp-agent trap enable} & Enable Trap generation globally. \\ \tabhline
+      \cmd{snmp-agent target-host trap address udp-domain 10.1.1.99 params securityname \textit{Pub123} v2c} & Point Agent Traps to NMS server (\cmd{display snmp-agent sys-info}). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{2pt}
+  \sectitle[ceeGreen]{Modern O\&M Evolution: SNMP vs.\ NETCONF/YANG vs.\ Telemetry}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.0pt}
+    \renewcommand{\arraystretch}{1.11}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{1.75cm} K{1.35cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Protocol} & \hdrtext{Transport} & \hdrtext{Model, Push/Pull \& Use Case} \\
+      \textbf{SNMP} & UDP 161/162 & Pull polling (minute-level) + basic Traps; weak for complex config push. \\ \tabhline
+      \textbf{NETCONF} & \textbf{SSH TCP 830} & \textbf{XML/RPC} over SSH; uses \textbf{YANG} data models for atomic config push, validation \& rollback (\cmd{<edit-config>}). \\ \tabhline
+      \textbf{Telemetry} & gRPC / GPB & \textbf{Device-initiated streaming push} (sub-second / ms granularity) for real-time AI O\&M in iMaster NCE. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.49\textwidth}
+  \sectitle[ceeViolet]{Huawei SDN Architecture (3 Planes + Northbound / Southbound APIs)}
+  \begin{center}
+    \vspace{-3pt}
+    \resizebox{\linewidth}{!}{\tikzSDNArch}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{SDN Core Principles \& Huawei iMaster NCE Capabilities}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.2pt}
+    \renewcommand{\arraystretch}{1.11}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{2.10cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{SDN Feature} & \hdrtext{Architectural Definition \& Exam Focus} \\
+      \textbf{3 Core Traits} & \textbf{(1) Control / Forwarding separation}; \textbf{(2) Centralized control} (global topology view); \textbf{(3) Open programmable APIs}. \\ \tabhline
+      \textbf{OpenFlow} & Classic SDN southbound protocol: controller populates switch \textbf{Flow Tables} (\textbf{Match Fields + Counters + Instructions/Actions}). \\ \tabhline
+      \textbf{iMaster NCE} & Huawei's unified \textbf{Management + Control + Analysis} platform (replaces traditional standalone NMS); supports Campus, WAN, DC \& Cloud. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{2pt}
+  \sectitle[wireOrange]{NFV (Network Functions Virtualization) ETSI Architecture}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.1pt}
+    \renewcommand{\arraystretch}{1.11}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{1.85cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{NFV Component} & \hdrtext{Role (Decouples Network Functions from Dedicated Hardware)} \\
+      \textbf{NFVI} & \textbf{NFV Infrastructure}: COTS x86 servers/storage/NICs + \textbf{Virtualization Layer} (Hypervisor: KVM/VMware) $\to$ virtual compute/storage/network. \\ \tabhline
+      \textbf{VNF} & \textbf{Virtualized Network Function}: software appliance running on VMs/containers (vRouter, vFW, vBRAS, vEPC). \\ \tabhline
+      \textbf{MANO} & \textbf{Management \& Orchestration} (3 modules): \textbf{NFVO} (service orchestrator), \textbf{VNFM} (VNF lifecycle: create/scale/heal), \textbf{VIM} (manages NFVI resources, e.g., OpenStack). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \notebox[hybridbg]{headerbg}{SDN vs.\ NFV Exam Distinction: \normalfont
+    \textbf{SDN} decouples the \textbf{control plane from the data plane} (centralized programmability).
+    \textbf{NFV} decouples \textbf{network software from proprietary hardware} (virtualization on COTS servers).
+    They are \textbf{independent yet complementary}—you can deploy either alone or combine both.}
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 20: Python Network Automation & Enterprise Campus Network Architecture
+% ==============================================================================
+\pageheader[20 Python \& Campus]{Network Programmability (Python) \& Campus Network Architecture}{Python \texttt{telnetlib}/\texttt{paramiko}/\texttt{ncclient}, VRP Script Template, 3-Tier Campus \& Deployment Checklist}
+
+\noindent
+\begin{minipage}[t]{0.49\textwidth}
+  \sectitle[ceeBlue]{Python Network Automation Libraries (HCIA-Datacom Scope)}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.1pt}
+    \renewcommand{\arraystretch}{1.11}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{1.80cm} K{1.35cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Library} & \hdrtext{Protocol} & \hdrtext{Strengths \& Typical VRP Use Case} \\
+      \textbf{\cmd{telnetlib}} & Telnet (23) & Built into Python stdlib (legacy/lab); plaintext screen-scraping CLI. \\ \tabhline
+      \textbf{\cmd{paramiko}} & \textbf{SSH (22)} & Secure encrypted CLI (\cmd{SSHClient}, \cmd{invoke\_shell}); production batch push. \\ \tabhline
+      \textbf{\cmd{ncclient}} & \textbf{NETCONF} & Structured \textbf{XML/YANG} RPC over SSH 830; ideal for Huawei CE/NE devices. \\ \tabhline
+      \textbf{\cmd{requests}} & HTTP/REST & Interacts with iMaster NCE \textbf{RESTful Northbound APIs} (JSON payload). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{2pt}
+  \sectitle[ceeGreen]{Exam-Tested Python \texttt{telnetlib} VRP Automation Script Anatomy}
+  \noindent\colorbox{rowalt}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \ttfamily\fontsize{6.3}{7.3}\selectfont
+      \textcolor{ceeViolet}{import} telnetlib, time\\
+      host, user, pwd = \textcolor{ceeGreen!75!black}{"192.168.1.1"}, \textcolor{ceeGreen!75!black}{"admin"}, \textcolor{ceeGreen!75!black}{"Huawei@123"}\\
+      tn = telnetlib.Telnet(host, port=\textcolor{wireOrange}{23}, timeout=\textcolor{wireOrange}{5})\\
+      tn.read\_until(\textcolor{ceeBlue}{b"Username:"})\\
+      tn.write(user.encode(\textcolor{ceeGreen!75!black}{"ascii"}) + \textcolor{ceeBlue}{b"\textbackslash n"})\\
+      tn.read\_until(\textcolor{ceeBlue}{b"Password:"})\\
+      tn.write(pwd.encode(\textcolor{ceeGreen!75!black}{"ascii"}) + \textcolor{ceeBlue}{b"\textbackslash n"})\\
+      tn.write(\textcolor{ceeBlue}{b"screen-length 0 temporary\textbackslash n"}) \textcolor{black!55}{\# disable ---- More ---- paging}\\
+      tn.write(\textcolor{ceeBlue}{b"system-view\textbackslash n vlan 10\textbackslash n quit\textbackslash n return\textbackslash n"})\\
+      tn.write(\textcolor{ceeBlue}{b"display vlan summary\textbackslash n"})\\
+      time.sleep(\textcolor{wireOrange}{1})\\
+      out = tn.read\_very\_eager().decode(\textcolor{ceeGreen!75!black}{"ascii"})\\
+      \textcolor{ceeViolet}{print}(out); tn.close()
+    }%
+  }
+
+  \vspace{3pt}
+  \sectitle[wireOrange]{Key Python Syntax Traps Tested in HCIA-Datacom}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.1pt}
+    \renewcommand{\arraystretch}{1.10}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Python Detail} & \hdrtext{Exam Rule} \\
+      \textbf{Bytes vs.\ String} & Python 3 \cmd{tn.write()} / \cmd{read\_until()} require \textbf{bytes} (\cmd{b"..."} or \cmd{.encode("ascii")}); decode output with \cmd{.decode()}. \\ \tabhline
+      \textbf{Paging Trap} & Always send \cmd{screen-length 0 temporary} (VRP User View) so long \cmd{display} output does not pause at \cmd{---- More ----}. \\ \tabhline
+      \textbf{Data Types} & \cmd{list} \cmd{[1,2]} (mutable), \cmd{tuple} \cmd{(1,2)} (immutable), \cmd{dict} \cmd{\{"k":"v"\}} (key-value JSON mapping); indentation defines code blocks. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.49\textwidth}
+  \sectitle[ceeViolet]{Typical 3-Tier Enterprise Campus Network Architecture}
+  \begin{center}
+    \vspace{-3pt}
+    \resizebox{\linewidth}{!}{\tikzCampusTopo}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{Campus Hierarchy (3-Tier vs.\ 2-Tier) \& 5-Stage Lifecycle}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.1pt}
+    \renewcommand{\arraystretch}{1.11}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{1.90cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Layer / Stage} & \hdrtext{Engineering Responsibility} \\
+      \textbf{Access Layer} & End-user wired/PoE/AP attachment; VLAN isolation, RSTP \cmd{edged-port} + \cmd{bpdu-protection}, port security / 802.1X. \\ \tabhline
+      \textbf{Aggregation} & Policy boundary: \textbf{Vlanif} L3 gateways, iStack/Eth-Trunk, DHCP Relay, ACL filtering, WLAN AC attachment, STP Root Bridge. \\ \tabhline
+      \textbf{Core Layer} & High-speed backbone forwarding (CSS + 10G/40G/100G); \textbf{OSPF Area 0}, minimal ACLs to keep latency ultra-low. (\textbf{Small campus} collapses Core+Agg into \textbf{2-Tier}.) \\ \tabhline
+      \textbf{Egress Layer} & Firewall (Trust/DMZ/Untrust zones, NAT Server), WAN Router (Easy IP / NAPT, PPP/PPPoE, dual-ISP floating static default). \\ \grprule
+      \textbf{5-Stage Lifecycle} & \textbf{1. Planning} $\to$ \textbf{2. Design} (HLD/LLD) $\to$ \textbf{3. Implementation} $\to$ \textbf{4. Commissioning / Acceptance} $\to$ \textbf{5. O\&M / Optimization}. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{2pt}
+  \sectitle[headerbg]{End-to-End Campus Deployment Verification Checklist (Bottom-Up)}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.0pt}
+    \renewcommand{\arraystretch}{1.09}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{K{1.30cm} M{1.90cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Order} & \hdrtext{Phase} & \hdrtext{Key VRP Verification Commands} \\
+      \rpbadge{white}{wireOrange}{1. L1/L2} & Cabling, Trunk, VLAN & \cmd{display interface brief} $\vert$ \cmd{display eth-trunk} $\vert$ \cmd{display port vlan} \\ \tabhline
+      \rpbadge{white}{wireOrange}{2. Loop} & RSTP / iStack & \cmd{display stp brief} (verify Root, RP/DP/EP) $\vert$ \cmd{display stack} \\ \tabhline
+      \rpbadge{white}{ceeGreen}{3. L3/GW} & IP, DHCP, OSPF & \cmd{display ip pool} $\vert$ \cmd{display ospf peer brief} $\vert$ \cmd{display ip routing-table} \\ \tabhline
+      \rpbadge{white}{withdrawnred}{4. Sec/WAN} & ACL, AAA, NAT, WLAN & \cmd{display acl all} $\vert$ \cmd{display nat session all} $\vert$ \cmd{display ap all} \\ \tabhline
+      \rpbadge{white}{ceeBlue}{5. Ops} & NTP, SNMP, Save & \cmd{display ntp-service status} $\vert$ \cmd{display snmp-agent sys-info} $\vert$ \cmd{save} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}

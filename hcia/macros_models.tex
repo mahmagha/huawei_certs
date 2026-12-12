@@ -1,0 +1,521 @@
+% ==============================================================================
+% macros_models.tex — Cached Vector Diagrams: Models, Headers, Handshakes, VRP
+% Macro names: LETTERS ONLY (no digits). Wrapped in \cachetikz for fast builds.
+% ==============================================================================
+
+% ---- 1. OSI 7-Layer vs Equivalent TCP/IP 5-Layer & PDU Encapsulation --------
+\newcommand{\tikzOSIStack}{%
+\cachetikz{osistack}{%
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  box/.style={draw=shellline, line width=0.5pt, rounded corners=1.2pt,
+              font=\sffamily\fontsize{6.3}{6.8}\selectfont, inner sep=1pt,
+              align=center},
+  hdr/.style={font=\sffamily\bfseries\fontsize{6.6}{7}\selectfont,
+              text=headerbg}
+]
+  % Column titles
+  \node[hdr] at (1.50, 4.02) {OSI 7-Layer};
+  \node[hdr] at (4.75, 4.02) {Equiv. TCP/IP};
+  \node[hdr] at (9.65, 4.02) {Encapsulation \& PDU};
+
+  % OSI 7 Layers (height 0.50 each, y from 0.25 to 3.75)
+  \node[box, fill=ceeBlue!14,    minimum width=2.90cm, minimum height=0.48cm] at (1.50, 3.50) {\textbf{7.} Application};
+  \node[box, fill=ceeBlue!10,    minimum width=2.90cm, minimum height=0.48cm] at (1.50, 2.98) {\textbf{6.} Presentation};
+  \node[box, fill=ceeBlue!7,     minimum width=2.90cm, minimum height=0.48cm] at (1.50, 2.46) {\textbf{5.} Session};
+  \node[box, fill=ceeViolet!14,  minimum width=2.90cm, minimum height=0.48cm] at (1.50, 1.94) {\textbf{4.} Transport};
+  \node[box, fill=ceeGreen!14,   minimum width=2.90cm, minimum height=0.48cm] at (1.50, 1.42) {\textbf{3.} Network};
+  \node[box, fill=wireOrange!15, minimum width=2.90cm, minimum height=0.48cm] at (1.50, 0.90) {\textbf{2.} Data Link};
+  \node[box, fill=shellfill,     minimum width=2.90cm, minimum height=0.48cm] at (1.50, 0.38) {\textbf{1.} Physical};
+
+  % Equivalent TCP/IP 5 Layers
+  \node[box, fill=ceeBlue!18,    minimum width=2.65cm, minimum height=1.52cm] at (4.75, 2.98) {\textbf{Application}\\{\fontsize{5.6}{6.2}\selectfont HTTP, FTP, DNS,}\\[-1pt]{\fontsize{5.6}{6.2}\selectfont Telnet, SSH, DHCP}};
+  \node[box, fill=ceeViolet!18,  minimum width=2.65cm, minimum height=0.48cm] at (4.75, 1.94) {\textbf{Transport} (TCP/UDP)};
+  \node[box, fill=ceeGreen!18,   minimum width=2.65cm, minimum height=0.48cm] at (4.75, 1.42) {\textbf{Network} (IP/ICMP)};
+  \node[box, fill=wireOrange!18, minimum width=2.65cm, minimum height=0.48cm] at (4.75, 0.90) {\textbf{Data Link} (Eth/PPP)};
+  \node[box, fill=shellfill,     minimum width=2.65cm, minimum height=0.48cm] at (4.75, 0.38) {\textbf{Physical} (Media)};
+
+  % Mapping connectors
+  \foreach \y in {3.74, 2.20, 1.68, 1.16, 0.64, 0.14} {
+    \draw[rulegray, dashed, line width=0.45pt] (2.98, \y) -- (3.40, \y);
+  }
+
+  % Encapsulation strips & PDU badges
+  % App: Data
+  \node[box, fill=ceeBlue!22, minimum width=1.60cm, minimum height=0.42cm] at (9.90, 2.98) {\textbf{DATA}};
+  \node[font=\sffamily\bfseries\fontsize{6.0}{6.4}\selectfont, text=ceeBlue, anchor=west] at (11.55, 2.98) {Data};
+
+  % Transport: Segment
+  \node[box, fill=ceeViolet!28, minimum width=0.95cm, minimum height=0.42cm] at (8.62, 1.94) {\textbf{TCP}};
+  \node[box, fill=ceeBlue!16,   minimum width=1.60cm, minimum height=0.42cm] at (9.90, 1.94) {DATA};
+  \node[font=\sffamily\bfseries\fontsize{6.0}{6.4}\selectfont, text=ceeViolet, anchor=west] at (11.55, 1.94) {Segment};
+
+  % Network: Packet
+  \node[box, fill=ceeGreen!28,  minimum width=0.80cm, minimum height=0.42cm] at (7.74, 1.42) {\textbf{IP}};
+  \node[box, fill=ceeViolet!18, minimum width=0.95cm, minimum height=0.42cm] at (8.62, 1.42) {TCP};
+  \node[box, fill=ceeBlue!12,   minimum width=1.60cm, minimum height=0.42cm] at (9.90, 1.42) {DATA};
+  \node[font=\sffamily\bfseries\fontsize{6.0}{6.4}\selectfont, text=ceeGreen!85!black, anchor=west] at (11.55, 1.42) {Packet};
+
+  % Data Link: Frame
+  \node[box, fill=wireOrange!30, minimum width=0.80cm, minimum height=0.42cm] at (6.94, 0.90) {\textbf{Eth}};
+  \node[box, fill=ceeGreen!18,   minimum width=0.80cm, minimum height=0.42cm] at (7.74, 0.90) {IP};
+  \node[box, fill=ceeViolet!14,  minimum width=0.95cm, minimum height=0.42cm] at (8.62, 0.90) {TCP};
+  \node[box, fill=ceeBlue!10,    minimum width=1.60cm, minimum height=0.42cm] at (9.90, 0.90) {DATA};
+  \node[box, fill=wireOrange!30, minimum width=0.72cm, minimum height=0.42cm] at (11.06, 0.90) {\textbf{FCS}};
+  \node[font=\sffamily\bfseries\fontsize{6.0}{6.4}\selectfont, text=wireOrange, anchor=west] at (11.55, 0.90) {Frame};
+
+  % Physical: Bits
+  \node[box, fill=shellfill, minimum width=4.88cm, minimum height=0.42cm,
+        font=\ttfamily\bfseries\fontsize{6.2}{6.6}\selectfont] at (8.98, 0.38) {01011001 10100110 01101010 ...};
+  \node[font=\sffamily\bfseries\fontsize{6.0}{6.4}\selectfont, text=shellline, anchor=west] at (11.55, 0.38) {Bits};
+
+  % Encapsulation direction arrow
+  \draw[-{Stealth[length=3.5pt]}, headerbg, line width=0.7pt] (6.30, 3.20) -- (6.30, 0.45)
+    node[midway, sloped, above, font=\sffamily\bfseries\fontsize{5.4}{5.8}\selectfont, text=headerbg] {Encapsulate};
+\end{tikzpicture}%
+}%
+}
+
+% ---- 2. TCP (20 B) & UDP (8 B) Header Formats (32-bit Ruler) ----------------
+\newcommand{\tikzTCPUDPHeader}{%
+\cachetikz{tcpudpheader}{%
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  fld/.style={draw=shellline, line width=0.45pt,
+              font=\sffamily\fontsize{6.1}{6.5}\selectfont, align=center,
+              inner sep=0.5pt},
+  bit/.style={font=\ttfamily\fontsize{5.4}{5.8}\selectfont, text=black!65}
+]
+  % Bit ruler: 32 bits = 11.84 cm (1 bit = 0.37 cm)
+  \node[font=\sffamily\bfseries\fontsize{6.5}{7}\selectfont, text=headerbg, anchor=west] at (0, 4.42) {TCP Header (20 B fixed + 0--40 B Options)};
+  \foreach \b/\x in {0/0, 4/1.48, 8/2.96, 16/5.92, 24/8.88, 31/11.84} {
+    \node[bit] at (\x, 4.18) {\b};
+  }
+
+  % Row 1 (y=3.56..4.04)
+  \filldraw[fill=ceeBlue!14, draw=shellline, line width=0.45pt] (0, 3.56) rectangle (5.92, 4.04);
+  \node[fld, draw=none] at (2.96, 3.80) {\textbf{Source Port} (16)};
+  \filldraw[fill=ceeBlue!14, draw=shellline, line width=0.45pt] (5.92, 3.56) rectangle (11.84, 4.04);
+  \node[fld, draw=none] at (8.88, 3.80) {\textbf{Destination Port} (16)};
+
+  % Row 2 (y=3.08..3.56)
+  \filldraw[fill=rowalt, draw=shellline, line width=0.45pt] (0, 3.08) rectangle (11.84, 3.56);
+  \node[fld, draw=none] at (5.92, 3.32) {\textbf{Sequence Number} (32)};
+
+  % Row 3 (y=2.60..3.08)
+  \filldraw[fill=white, draw=shellline, line width=0.45pt] (0, 2.60) rectangle (11.84, 3.08);
+  \node[fld, draw=none] at (5.92, 2.84) {\textbf{Acknowledgment Number} (32)};
+
+  % Row 4 (y=2.12..2.60)
+  \filldraw[fill=shellfill, draw=shellline, line width=0.45pt] (0, 2.12) rectangle (1.48, 2.60);
+  \node[fld, draw=none] at (0.74, 2.36) {\textbf{HLen}(4)};
+  \filldraw[fill=shellfill, draw=shellline, line width=0.45pt] (1.48, 2.12) rectangle (2.96, 2.60);
+  \node[fld, draw=none] at (2.22, 2.36) {Res(4)};
+  \filldraw[fill=withdrawnred!16, draw=shellline, line width=0.45pt] (2.96, 2.12) rectangle (5.92, 2.60);
+  \node[fld, draw=none, text=withdrawnred] at (4.44, 2.36) {\textbf{Control Bits (8)}};
+  \filldraw[fill=ceeGreen!14, draw=shellline, line width=0.45pt] (5.92, 2.12) rectangle (11.84, 2.60);
+  \node[fld, draw=none] at (8.88, 2.36) {\textbf{Window Size} (16) -- Flow Control};
+
+  % Row 5 (y=1.64..2.12)
+  \filldraw[fill=rowalt, draw=shellline, line width=0.45pt] (0, 1.64) rectangle (5.92, 2.12);
+  \node[fld, draw=none] at (2.96, 1.88) {\textbf{Checksum} (16, mandatory)};
+  \filldraw[fill=rowalt, draw=shellline, line width=0.45pt] (5.92, 1.64) rectangle (11.84, 2.12);
+  \node[fld, draw=none] at (8.88, 1.88) {\textbf{Urgent Pointer} (16)};
+
+  % Row 6: Options
+  \filldraw[fill=hybridbg, draw=shellline, dashed, line width=0.45pt] (0, 1.24) rectangle (11.84, 1.64);
+  \node[fld, draw=none, text=black!70] at (5.92, 1.44) {Options (0--40 B, e.g., MSS) + Padding \quad|\quad Flags: \texttt{URG ACK PSH RST SYN FIN}};
+
+  % 20 B bracket
+  \draw[decorate, decoration={brace, amplitude=3pt}, headerbg, line width=0.6pt]
+    (11.96, 4.02) -- (11.96, 1.66)
+    node[midway, right=3pt, font=\sffamily\bfseries\fontsize{6.0}{6.4}\selectfont, text=headerbg] {20\,B};
+
+  % UDP Header (y=0.00..0.92)
+  \node[font=\sffamily\bfseries\fontsize{6.5}{7}\selectfont, text=headerbg, anchor=west] at (0, 1.04) {UDP Header (8 B fixed, RFC 768)};
+  \filldraw[fill=ceeViolet!14, draw=shellline, line width=0.45pt] (0, 0.46) rectangle (5.92, 0.90);
+  \node[fld, draw=none] at (2.96, 0.68) {\textbf{Source Port} (16)};
+  \filldraw[fill=ceeViolet!14, draw=shellline, line width=0.45pt] (5.92, 0.46) rectangle (11.84, 0.90);
+  \node[fld, draw=none] at (8.88, 0.68) {\textbf{Destination Port} (16)};
+  \filldraw[fill=rowalt, draw=shellline, line width=0.45pt] (0, 0.02) rectangle (5.92, 0.46);
+  \node[fld, draw=none] at (2.96, 0.24) {\textbf{Length} (16, min 8 B, max 65535 B)};
+  \filldraw[fill=rowalt, draw=shellline, line width=0.45pt] (5.92, 0.02) rectangle (11.84, 0.46);
+  \node[fld, draw=none] at (8.88, 0.24) {\textbf{Checksum} (16, optional in IPv4)};
+  \draw[decorate, decoration={brace, amplitude=3pt}, ceeViolet, line width=0.6pt]
+    (11.96, 0.88) -- (11.96, 0.04)
+    node[midway, right=3pt, font=\sffamily\bfseries\fontsize{6.0}{6.4}\selectfont, text=ceeViolet] {8\,B};
+\end{tikzpicture}%
+}%
+}
+
+% ---- 3. TCP 3-Way Setup & 4-Way Teardown Sequence ---------------------------
+\newcommand{\tikzTCPHandshake}{%
+\cachetikz{tcphandshake}{%
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  host/.style={draw=headerbg, fill=headerbg, text=white, rounded corners=1.2pt,
+               font=\sffamily\bfseries\fontsize{6.2}{6.6}\selectfont,
+               minimum width=1.45cm, minimum height=0.40cm},
+  msg/.style={font=\sffamily\fontsize{5.8}{6.2}\selectfont, fill=white, inner sep=1pt},
+  arr/.style={-{Stealth[length=4pt]}, line width=0.75pt}
+]
+  % Left: 3-Way Handshake
+  \node[font=\sffamily\bfseries\fontsize{6.6}{7}\selectfont, text=ceeBlue] at (3.00, 3.12) {TCP 3-Way Handshake (Setup)};
+  \node[host] (c1) at (0.85, 2.70) {Client};
+  \node[host] (s1) at (5.15, 2.70) {Server};
+  \draw[rulegray, line width=0.9pt] (0.85, 2.48) -- (0.85, 0.15);
+  \draw[rulegray, line width=0.9pt] (5.15, 2.48) -- (5.15, 0.15);
+
+  \draw[arr, ceeBlue] (0.85, 2.20) -- (5.15, 1.72)
+    node[msg, midway, above, sloped] {\textbf{1. SYN}, Seq=$a$, Ack=$0$};
+  \draw[arr, ceeGreen!85!black] (5.15, 1.50) -- (0.85, 1.02)
+    node[msg, midway, above, sloped] {\textbf{2. SYN+ACK}, Seq=$b$, Ack=$a{+}1$};
+  \draw[arr, ceeBlue] (0.85, 0.80) -- (5.15, 0.34)
+    node[msg, midway, above, sloped] {\textbf{3. ACK}, Seq=$a{+}1$, Ack=$b{+}1$};
+  \node[draw=ceeGreen, fill=ceeGreen!14, rounded corners=1.2pt,
+        font=\sffamily\bfseries\fontsize{5.7}{6.1}\selectfont, text=ceeGreen!80!black,
+        inner sep=1.8pt] at (3.00, 0.14) {ESTABLISHED (Full-Duplex)};
+
+  % Divider
+  \draw[rulegray, dashed, line width=0.7pt] (6.35, 3.18) -- (6.35, 0.05);
+
+  % Right: 4-Way Teardown
+  \node[font=\sffamily\bfseries\fontsize{6.6}{7}\selectfont, text=withdrawnred] at (9.65, 3.12) {TCP 4-Way Handshake (Shutdown)};
+  \node[host] (c2) at (7.50, 2.70) {Initiator};
+  \node[host] (s2) at (11.80, 2.70) {Peer};
+  \draw[rulegray, line width=0.9pt] (7.50, 2.48) -- (7.50, 0.15);
+  \draw[rulegray, line width=0.9pt] (11.80, 2.48) -- (11.80, 0.15);
+
+  \draw[arr, withdrawnred] (7.50, 2.28) -- (11.80, 1.90)
+    node[msg, midway, above, sloped] {\textbf{1. FIN+ACK} (Seq=$u$)};
+  \draw[arr, shellline] (11.80, 1.72) -- (7.50, 1.34)
+    node[msg, midway, above, sloped] {\textbf{2. ACK} (Ack=$u{+}1$) [Half-Close]};
+  \draw[arr, withdrawnred] (11.80, 1.16) -- (7.50, 0.78)
+    node[msg, midway, above, sloped] {\textbf{3. FIN+ACK} (Seq=$w$)};
+  \draw[arr, shellline] (7.50, 0.60) -- (11.80, 0.24)
+    node[msg, midway, above, sloped] {\textbf{4. ACK} (Ack=$w{+}1$)};
+  \node[draw=withdrawnred, fill=withdrawnred!12, rounded corners=1.2pt,
+        font=\sffamily\bfseries\fontsize{5.7}{6.1}\selectfont, text=withdrawnred,
+        inner sep=1.8pt] at (9.65, 0.12) {CLOSED (Resources Released)};
+\end{tikzpicture}%
+}%
+}
+
+% ---- 4. ARP Request (Broadcast) & Reply (Unicast) Workflow ------------------
+\newcommand{\tikzARPFlow}{%
+\cachetikz{arpflow}{%
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  dev/.style={draw=headerbg, fill=shellfill, rounded corners=1.5pt,
+              font=\sffamily\fontsize{6.0}{6.6}\selectfont, align=center,
+              minimum width=2.55cm, minimum height=0.68cm, line width=0.6pt},
+  sw/.style={draw=ceeBlue, fill=ceeBlue!14, rounded corners=1.5pt,
+             font=\sffamily\bfseries\fontsize{6.2}{6.6}\selectfont, align=center,
+             minimum width=1.65cm, minimum height=0.58cm, line width=0.65pt}
+]
+  \node[dev] (h1) at (1.35, 2.15) {\textbf{Host 1}\\{\ttfamily\tiny 192.168.1.1}\\{\ttfamily\tiny MAC1 (3C-52..)}};
+  \node[sw]  (sw) at (6.40, 2.15) {L2 Switch\\{\fontsize{5.4}{5.8}\selectfont Floods Req}};
+  \node[dev] (h2) at (11.45, 2.15) {\textbf{Host 2}\\{\ttfamily\tiny 192.168.1.2}\\{\ttfamily\tiny MAC2 (48-A4..)}};
+
+  % Lifelines
+  \draw[rulegray, line width=0.8pt] (1.35, 1.78) -- (1.35, 0.18);
+  \draw[rulegray, line width=0.8pt] (6.40, 1.84) -- (6.40, 0.18);
+  \draw[rulegray, line width=0.8pt] (11.45, 1.78) -- (11.45, 0.18);
+
+  % Step 1: Broadcast Request
+  \draw[-{Stealth[length=4pt]}, wireOrange, dashed, line width=0.85pt] (1.35, 1.42) -- (11.45, 1.42)
+    node[midway, above=1pt, fill=white, inner sep=1.2pt,
+         font=\sffamily\fontsize{5.9}{6.3}\selectfont, text=wireOrange]
+    {\textbf{1. ARP Request (Broadcast):} Eth Dst=\texttt{FF-FF-FF-FF-FF-FF} | Target MAC=\texttt{00-00..} | Who has \texttt{.2}?};
+
+  % Step 2: Unicast Reply
+  \draw[-{Stealth[length=4pt]}, ceeGreen!85!black, line width=0.85pt] (11.45, 0.72) -- (1.35, 0.72)
+    node[midway, above=1pt, fill=white, inner sep=1.2pt,
+         font=\sffamily\fontsize{5.9}{6.3}\selectfont, text=ceeGreen!80!black]
+    {\textbf{2. ARP Reply (Unicast):} Eth Dst=\texttt{MAC1} | Sender=\texttt{192.168.1.2 / MAC2}};
+
+  % Cache annotations
+  \node[fill=hybridbg, draw=rulegray, rounded corners=1pt,
+        font=\sffamily\fontsize{5.6}{6.0}\selectfont, inner sep=2pt] at (3.40, 0.22)
+    {\textbf{H1 caches H2} on Reply (default aging \textbf{180\,s})};
+  \node[fill=hybridbg, draw=rulegray, rounded corners=1pt,
+        font=\sffamily\fontsize{5.6}{6.0}\selectfont, inner sep=2pt] at (9.45, 0.22)
+    {\textbf{H2 caches H1} immediately upon receiving Request};
+\end{tikzpicture}%
+}%
+}
+
+% ---- 5. Huawei VRP CLI Views & Transitions ----------------------------------
+\newcommand{\tikzVRPViews}{%
+\cachetikz{vrpviews}{%
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  vbox/.style={draw=headerbg, rounded corners=1.8pt, line width=0.65pt,
+               font=\sffamily\fontsize{6.0}{6.6}\selectfont, align=center,
+               inner sep=3pt},
+  cmdlbl/.style={font=\ttfamily\bfseries\fontsize{5.7}{6.1}\selectfont,
+                 fill=white, inner sep=1pt}
+]
+  % User View
+  \node[vbox, fill=ceeBlue!12, minimum width=2.70cm, minimum height=1.25cm] (uv) at (1.40, 1.72) {%
+    {\bfseries\color{headerbg}User View}\\
+    {\ttfamily\bfseries\color{ceeBlue}<Huawei>}\\
+    {\fontsize{5.5}{6.0}\selectfont View, ping, tracert,}\\
+    {\fontsize{5.5}{6.0}\selectfont save, reboot, dir}
+  };
+
+  % System View
+  \node[vbox, fill=ceeGreen!12, minimum width=2.85cm, minimum height=1.25cm] (sv) at (5.85, 1.72) {%
+    {\bfseries\color{headerbg}System View}\\
+    {\ttfamily\bfseries\color{ceeGreen!80!black}[Huawei]}\\
+    {\fontsize{5.5}{6.0}\selectfont Global config: sysname,}\\
+    {\fontsize{5.5}{6.0}\selectfont vlan, acl, aaa, routes}
+  };
+
+  % Interface View
+  \node[vbox, fill=wireOrange!14, minimum width=3.15cm, minimum height=0.88cm] (iv) at (10.95, 2.26) {%
+    {\bfseries\color{headerbg}Interface View}\\
+    {\ttfamily\bfseries\color{wireOrange}[Huawei-GE0/0/0]}\\
+    {\fontsize{5.5}{6.0}\selectfont IP, VLAN, shutdown, MTU}
+  };
+
+  % Protocol View
+  \node[vbox, fill=ceeViolet!14, minimum width=3.15cm, minimum height=0.88cm] (pv) at (10.95, 1.14) {%
+    {\bfseries\color{headerbg}Protocol / Service View}\\
+    {\ttfamily\bfseries\color{ceeViolet}[Huawei-ospf-1]}\\
+    {\fontsize{5.5}{6.0}\selectfont OSPF, AAA, VTY, DHCP pool}
+  };
+
+  % Arrows UV <-> SV
+  \draw[-{Stealth[length=4pt]}, headerbg, line width=0.7pt]
+    ($(uv.east)+(0, 0.22)$) -- ($(sv.west)+(0, 0.22)$)
+    node[cmdlbl, midway, above=1pt] {system-view};
+  \draw[-{Stealth[length=4pt]}, shellline, line width=0.7pt]
+    ($(sv.west)+(0,-0.22)$) -- ($(uv.east)+(0,-0.22)$)
+    node[cmdlbl, midway, below=1pt] {quit};
+
+  % Arrows SV <-> IV & PV
+  \draw[-{Stealth[length=4pt]}, wireOrange, line width=0.7pt]
+    ($(sv.east)+(0, 0.30)$) -- ($(iv.west)+(0, 0.14)$)
+    node[cmdlbl, midway, above=1pt, text=wireOrange] {int g0/0/0};
+  \draw[-{Stealth[length=4pt]}, shellline, line width=0.65pt]
+    ($(iv.west)+(0,-0.16)$) -- ($(sv.east)+(0, 0.05)$)
+    node[cmdlbl, midway, below=-1pt] {quit};
+
+  \draw[-{Stealth[length=4pt]}, ceeViolet, line width=0.7pt]
+    ($(sv.east)+(0,-0.08)$) -- ($(pv.west)+(0, 0.16)$)
+    node[cmdlbl, midway, above=-1pt, text=ceeViolet] {ospf 1};
+  \draw[-{Stealth[length=4pt]}, shellline, line width=0.65pt]
+    ($(pv.west)+(0,-0.16)$) -- ($(sv.east)+(0,-0.32)$)
+    node[cmdlbl, midway, below=1pt] {quit};
+
+  % Instant Return / Ctrl+Z from any view back to User View
+  \draw[-{Stealth[length=4pt]}, withdrawnred, dashed, line width=0.8pt, rounded corners=4pt]
+    (pv.south) |- (6.20, 0.28) -| (uv.south);
+  \node[fill=withdrawnred!10, draw=withdrawnred, rounded corners=1.2pt,
+        font=\sffamily\bfseries\fontsize{5.8}{6.2}\selectfont, text=withdrawnred,
+        inner sep=1.8pt] at (6.20, 0.28)
+    {\texttt{return} or \texttt{Ctrl+Z} : Jump directly to User View from any level};
+\end{tikzpicture}%
+}%
+}
+
+% ---- 6. IPv4 20-Byte Header (32-bit Ruler) ----------------------------------
+\newcommand{\tikzIPvFourHeader}{%
+\cachetikz{ipvfourheader}{%
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  fld/.style={font=\sffamily\fontsize{6.1}{6.5}\selectfont, align=center},
+  bit/.style={font=\ttfamily\fontsize{5.4}{5.8}\selectfont, text=black!65}
+]
+  % Bit ruler: 32 bits = 11.84 cm (1 bit = 0.37 cm)
+  \foreach \b/\x in {0/0, 4/1.48, 8/2.96, 16/5.92, 19/7.03, 24/8.88, 31/11.84} {
+    \node[bit] at (\x, 3.24) {\b};
+  }
+
+  % Row 1
+  \filldraw[fill=ceeBlue!14, draw=shellline, line width=0.45pt] (0, 2.60) rectangle (1.48, 3.08);
+  \node[fld] at (0.74, 2.84) {\textbf{Ver}=4};
+  \filldraw[fill=ceeBlue!10, draw=shellline, line width=0.45pt] (1.48, 2.60) rectangle (2.96, 3.08);
+  \node[fld] at (2.22, 2.84) {\textbf{IHL}(4)};
+  \filldraw[fill=shellfill, draw=shellline, line width=0.45pt] (2.96, 2.60) rectangle (5.92, 3.08);
+  \node[fld] at (4.44, 2.84) {\textbf{DSCP / ECN} (ToS, 8)};
+  \filldraw[fill=rowalt, draw=shellline, line width=0.45pt] (5.92, 2.60) rectangle (11.84, 3.08);
+  \node[fld] at (8.88, 2.84) {\textbf{Total Length} (16, max 65535 B)};
+
+  % Row 2 (Fragmentation)
+  \filldraw[fill=wireOrange!12, draw=shellline, line width=0.45pt] (0, 2.12) rectangle (5.92, 2.60);
+  \node[fld] at (2.96, 2.36) {\textbf{Identification} (16)};
+  \filldraw[fill=wireOrange!24, draw=shellline, line width=0.45pt] (5.92, 2.12) rectangle (7.22, 2.60);
+  \node[fld] at (6.57, 2.36) {\textbf{0|DF|MF}};
+  \filldraw[fill=wireOrange!12, draw=shellline, line width=0.45pt] (7.22, 2.12) rectangle (11.84, 2.60);
+  \node[fld] at (9.53, 2.36) {\textbf{Fragment Offset} (13, $\times 8$\,B)};
+
+  % Row 3 (TTL & Protocol)
+  \filldraw[fill=withdrawnred!14, draw=shellline, line width=0.45pt] (0, 1.64) rectangle (2.96, 2.12);
+  \node[fld, text=withdrawnred] at (1.48, 1.88) {\textbf{TTL} (8, loop guard)};
+  \filldraw[fill=ceeGreen!16, draw=shellline, line width=0.45pt] (2.96, 1.64) rectangle (5.92, 2.12);
+  \node[fld] at (4.44, 1.88) {\textbf{Protocol} (8): 1/6/17/89};
+  \filldraw[fill=rowalt, draw=shellline, line width=0.45pt] (5.92, 1.64) rectangle (11.84, 2.12);
+  \node[fld] at (8.88, 1.88) {\textbf{Header Checksum} (16, header only)};
+
+  % Row 4 & 5
+  \filldraw[fill=ceeBlue!10, draw=shellline, line width=0.45pt] (0, 1.16) rectangle (11.84, 1.64);
+  \node[fld] at (5.92, 1.40) {\textbf{Source IPv4 Address} (32 bits)};
+  \filldraw[fill=ceeBlue!16, draw=shellline, line width=0.45pt] (0, 0.68) rectangle (11.84, 1.16);
+  \node[fld] at (5.92, 0.92) {\textbf{Destination IPv4 Address} (32 bits)};
+
+  % Row 6: Options
+  \filldraw[fill=hybridbg, draw=shellline, dashed, line width=0.45pt] (0, 0.24) rectangle (11.84, 0.68);
+  \node[fld, text=black!70] at (5.92, 0.46) {Options (0--40 B, present when IHL $> 5$; max header 60 B) + Padding};
+
+  % 20 B bracket
+  \draw[decorate, decoration={brace, amplitude=3pt}, headerbg, line width=0.6pt]
+    (11.96, 3.06) -- (11.96, 0.70)
+    node[midway, right=3pt, font=\sffamily\bfseries\fontsize{6.0}{6.4}\selectfont, text=headerbg] {20\,B};
+\end{tikzpicture}%
+}%
+}
+
+% ---- 7. Ethernet II vs IEEE 802.3 & 802.1Q 4-Byte Tag Zoom ------------------
+\newcommand{\tikzEthFrame}{%
+\cachetikz{ethframe}{%
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  fld/.style={font=\sffamily\fontsize{5.9}{6.4}\selectfont, align=center}
+]
+  % Ethernet II (y=2.65..3.25)
+  \node[font=\sffamily\bfseries\fontsize{6.2}{6.6}\selectfont, text=headerbg, anchor=west] at (0, 3.42) {Ethernet II (DIX) -- Standard IPv4/IPv6/ARP Frame (64--1518 B)};
+  \filldraw[fill=ceeBlue!18, draw=shellline, line width=0.45pt] (0.00, 2.68) rectangle (2.00, 3.22);
+  \node[fld] at (1.00, 2.95) {\textbf{DMAC}\\6 B};
+  \filldraw[fill=ceeBlue!12, draw=shellline, line width=0.45pt] (2.00, 2.68) rectangle (4.00, 3.22);
+  \node[fld] at (3.00, 2.95) {\textbf{SMAC}\\6 B};
+  \filldraw[fill=wireOrange!22, draw=shellline, line width=0.45pt] (4.00, 2.68) rectangle (6.15, 3.22);
+  \node[fld] at (5.07, 2.95) {\textbf{Type} (2 B)\\$\ge$\texttt{0x0600}};
+  \filldraw[fill=rowalt, draw=shellline, line width=0.45pt] (6.15, 2.68) rectangle (11.15, 3.22);
+  \node[fld] at (8.65, 2.95) {\textbf{Payload (Data)}\\46 -- 1500 B};
+  \filldraw[fill=shellfill, draw=shellline, line width=0.45pt] (11.15, 2.68) rectangle (12.60, 3.22);
+  \node[fld] at (11.87, 2.95) {\textbf{FCS}\\4 B};
+
+  % IEEE 802.3 (y=1.52..2.06)
+  \node[font=\sffamily\bfseries\fontsize{6.2}{6.6}\selectfont, text=headerbg, anchor=west] at (0, 2.24) {IEEE 802.3 (LLC/SNAP) -- STP BPDUs, LLDP, Legacy};
+  \filldraw[fill=ceeBlue!18, draw=shellline, line width=0.45pt] (0.00, 1.52) rectangle (2.00, 2.06);
+  \node[fld] at (1.00, 1.79) {\textbf{DMAC}\\6 B};
+  \filldraw[fill=ceeBlue!12, draw=shellline, line width=0.45pt] (2.00, 1.52) rectangle (4.00, 2.06);
+  \node[fld] at (3.00, 1.79) {\textbf{SMAC}\\6 B};
+  \filldraw[fill=ceeViolet!20, draw=shellline, line width=0.45pt] (4.00, 1.52) rectangle (6.15, 2.06);
+  \node[fld] at (5.07, 1.79) {\textbf{Length} (2 B)\\$\le$\texttt{0x05DC}};
+  \filldraw[fill=ceeGreen!16, draw=shellline, line width=0.45pt] (6.15, 1.52) rectangle (7.30, 2.06);
+  \node[fld] at (6.72, 1.79) {\textbf{LLC}\\3 B};
+  \filldraw[fill=ceeGreen!10, draw=shellline, line width=0.45pt] (7.30, 1.52) rectangle (8.50, 2.06);
+  \node[fld] at (7.90, 1.79) {\textbf{SNAP}\\5 B};
+  \filldraw[fill=rowalt, draw=shellline, line width=0.45pt] (8.50, 1.52) rectangle (11.15, 2.06);
+  \node[fld] at (9.82, 1.79) {\textbf{Data}\\38--1492 B};
+  \filldraw[fill=shellfill, draw=shellline, line width=0.45pt] (11.15, 1.52) rectangle (12.60, 2.06);
+  \node[fld] at (11.87, 1.79) {\textbf{FCS}\\4 B};
+
+  % 802.1Q 4-Byte Tag Zoom (inserted after SMAC)
+  \node[font=\sffamily\bfseries\fontsize{6.2}{6.6}\selectfont, text=ceeGreen!80!black, anchor=west] at (0, 0.96) {IEEE 802.1Q Tag (4 B inserted between SMAC \& Type; max frame 1522 B)};
+  \draw[ceeGreen!80!black, dashed, line width=0.6pt] (4.00, 2.68) -- (0.00, 0.78);
+  \draw[ceeGreen!80!black, dashed, line width=0.6pt] (4.00, 2.68) -- (12.60, 0.78);
+
+  \filldraw[fill=ceeGreen!24, draw=shellline, line width=0.55pt] (0.00, 0.14) rectangle (4.20, 0.78);
+  \node[fld] at (2.10, 0.46) {\textbf{TPID (16 bits)}\\Fixed \texttt{0x8100}};
+  \filldraw[fill=ceeYellow!28, draw=shellline, line width=0.55pt] (4.20, 0.14) rectangle (6.75, 0.78);
+  \node[fld] at (5.47, 0.46) {\textbf{PRI / PCP (3 b)}\\802.1p CoS (0--7)};
+  \filldraw[fill=shellfill, draw=shellline, line width=0.55pt] (6.75, 0.14) rectangle (8.45, 0.78);
+  \node[fld] at (7.60, 0.46) {\textbf{CFI (1 b)}\\0 = Eth};
+  \filldraw[fill=ceeBlue!22, draw=shellline, line width=0.55pt] (8.45, 0.14) rectangle (12.60, 0.78);
+  \node[fld] at (10.52, 0.46) {\textbf{VID (12 bits) -- VLAN ID}\\Usable \textbf{1--4094} (0, 4095 reserved)};
+\end{tikzpicture}%
+}%
+}
+
+% ---- 8. IPv6 40-Byte Fixed Header & Extension Header Chain ------------------
+\newcommand{\tikzIPvSixHeader}{%
+\cachetikz{ipvsixheader}{%
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  fld/.style={font=\sffamily\fontsize{6.0}{6.4}\selectfont, align=center},
+  bit/.style={font=\ttfamily\fontsize{5.4}{5.8}\selectfont, text=black!65},
+  ext/.style={draw=shellline, line width=0.5pt, rounded corners=1.2pt,
+              font=\sffamily\fontsize{5.8}{6.3}\selectfont, align=center,
+              minimum height=0.54cm, inner sep=2pt}
+]
+  % Bit ruler: 32 bits = 11.84 cm (1 bit = 0.37 cm)
+  \foreach \b/\x in {0/0, 4/1.48, 12/4.44, 16/5.92, 24/8.88, 31/11.84} {
+    \node[bit] at (\x, 3.22) {\b};
+  }
+
+  % Row 1
+  \filldraw[fill=ceeBlue!16, draw=shellline, line width=0.45pt] (0, 2.60) rectangle (1.48, 3.06);
+  \node[fld] at (0.74, 2.83) {\textbf{Ver}=6};
+  \filldraw[fill=shellfill, draw=shellline, line width=0.45pt] (1.48, 2.60) rectangle (4.44, 3.06);
+  \node[fld] at (2.96, 2.83) {\textbf{Traffic Class} (8)};
+  \filldraw[fill=fiberAqua!18, draw=shellline, line width=0.45pt] (4.44, 2.60) rectangle (11.84, 3.06);
+  \node[fld] at (8.14, 2.83) {\textbf{Flow Label} (20 bits -- QoS/ECMP flow ID)};
+
+  % Row 2
+  \filldraw[fill=rowalt, draw=shellline, line width=0.45pt] (0, 2.14) rectangle (5.92, 2.60);
+  \node[fld] at (2.96, 2.37) {\textbf{Payload Length} (16, incl. Ext Headers)};
+  \filldraw[fill=ceeGreen!18, draw=shellline, line width=0.45pt] (5.92, 2.14) rectangle (8.88, 2.60);
+  \node[fld] at (7.40, 2.37) {\textbf{Next Header} (8)};
+  \filldraw[fill=withdrawnred!14, draw=shellline, line width=0.45pt] (8.88, 2.14) rectangle (11.84, 2.60);
+  \node[fld, text=withdrawnred] at (10.36, 2.37) {\textbf{Hop Limit} (8)};
+
+  % Row 3 & 4 (128-bit Addresses)
+  \filldraw[fill=ceeBlue!10, draw=shellline, line width=0.45pt] (0, 1.62) rectangle (11.84, 2.14);
+  \node[fld] at (5.92, 1.88) {\textbf{Source IPv6 Address} (128 bits = 16 B)};
+  \filldraw[fill=ceeBlue!16, draw=shellline, line width=0.45pt] (0, 1.10) rectangle (11.84, 1.62);
+  \node[fld] at (5.92, 1.36) {\textbf{Destination IPv6 Address} (128 bits = 16 B)};
+
+  % 40 B fixed bracket
+  \draw[decorate, decoration={brace, amplitude=3pt}, headerbg, line width=0.6pt]
+    (11.96, 3.04) -- (11.96, 1.12)
+    node[midway, right=3pt, font=\sffamily\bfseries\fontsize{6.0}{6.4}\selectfont, text=headerbg] {40\,B};
+
+  % Extension Header Chain (y=0.14..0.72)
+  \node[font=\sffamily\bfseries\fontsize{6.0}{6.4}\selectfont, text=headerbg, anchor=west] at (0, 0.86) {Extension Header Chain (No checksum, no intermediate router fragmentation):};
+  \node[ext, fill=ceeBlue!16, minimum width=2.45cm] (e1) at (1.25, 0.36) {\textbf{IPv6 Base (40 B)}\\NH = \textbf{43} (Routing)};
+  \node[ext, fill=wireOrange!16, minimum width=2.45cm] (e2) at (4.35, 0.36) {\textbf{Routing Ext}\\NH = \textbf{44} (Frag)};
+  \node[ext, fill=ceeViolet!16, minimum width=2.35cm] (e3) at (7.40, 0.36) {\textbf{Fragment Ext}\\NH = \textbf{6} (TCP)};
+  \node[ext, fill=ceeGreen!16, minimum width=2.70cm] (e4) at (10.50, 0.36) {\textbf{Upper-Layer PDU}\\TCP / UDP / ICMPv6 (58)};
+
+  \draw[-{Stealth[length=3.5pt]}, headerbg, line width=0.65pt] (e1.east) -- (e2.west);
+  \draw[-{Stealth[length=3.5pt]}, headerbg, line width=0.65pt] (e2.east) -- (e3.west);
+  \draw[-{Stealth[length=3.5pt]}, headerbg, line width=0.65pt] (e3.east) -- (e4.west);
+\end{tikzpicture}%
+}%
+}
+
+% ---- 9. IPv6 NDP SLAAC & DAD Exchange (ICMPv6 133-136) ----------------------
+\newcommand{\tikzNDPSLAAC}{%
+\cachetikz{ndpslaac}{%
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  nd/.style={draw=headerbg, fill=headerbg, text=white, rounded corners=1.2pt,
+             font=\sffamily\bfseries\fontsize{6.1}{6.5}\selectfont,
+             minimum width=2.15cm, minimum height=0.42cm},
+  lbl/.style={font=\sffamily\fontsize{5.8}{6.2}\selectfont, fill=white, inner sep=1pt}
+]
+  \node[nd] at (1.40, 2.38) {IPv6 Host (STA)};
+  \node[nd] at (11.20, 2.38) {IPv6 Router (GW)};
+  \draw[rulegray, line width=0.85pt] (1.40, 2.15) -- (1.40, 0.14);
+  \draw[rulegray, line width=0.85pt] (11.20, 2.15) -- (11.20, 0.14);
+
+  % 1. RS
+  \draw[-{Stealth[length=4pt]}, ceeBlue, line width=0.75pt] (1.40, 1.84) -- (11.20, 1.84)
+    node[lbl, midway, above=0.5pt, text=ceeBlue] {\textbf{1. RS (Type 133):} Dst=\texttt{FF02::2} (All-Routers) -- Request prefix \& GW};
+  % 2. RA
+  \draw[-{Stealth[length=4pt]}, ceeGreen!85!black, line width=0.75pt] (11.20, 1.32) -- (1.40, 1.32)
+    node[lbl, midway, above=0.5pt, text=ceeGreen!80!black] {\textbf{2. RA (Type 134):} Dst=\texttt{FF02::1} (All-Nodes) -- Prefix \texttt{/64}, M/O flags, MTU};
+  % 3. DAD NS
+  \draw[-{Stealth[length=4pt]}, wireOrange, dashed, line width=0.75pt] (1.40, 0.78) -- (11.20, 0.78)
+    node[lbl, midway, above=0.5pt, text=wireOrange] {\textbf{3. DAD NS (Type 135):} Src=\texttt{::}, Dst=Solicited-Node \texttt{FF02::1:FFxx:xxxx}};
+  % 4. Outcome
+  \node[draw=ceeViolet, fill=ceeViolet!10, rounded corners=1.2pt,
+        font=\sffamily\fontsize{5.8}{6.2}\selectfont, inner sep=2pt] at (6.30, 0.28)
+    {\textbf{4. No NA (Type 136) reply} $\Rightarrow$ Address unique (Tentative $\to$ Preferred); \textbf{NA received} $\Rightarrow$ Duplicate!};
+\end{tikzpicture}%
+}%
+}

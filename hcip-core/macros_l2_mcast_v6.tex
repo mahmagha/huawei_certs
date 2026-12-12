@@ -1,0 +1,171 @@
+% ==============================================================================
+% macros_l2_mcast_v6.tex — Cached TikZ Vector Diagrams for L2SW, Multicast & IPv6
+% ==============================================================================
+
+% ---- P13: RSTP P/A Handshake + iStack Split-Brain & MAD ----------------------
+\newcommand{\tikzRstpStackMad}{%
+  \cachetikz{l2-rstp-mad}{%
+    \begin{tikzpicture}[
+      >=Latex,
+      font=\sffamily,
+      sw/.style={draw=headerbg, fill=white, line width=0.55pt, rounded corners=2pt, minimum width=1.65cm, minimum height=0.68cm, font=\sffamily\bfseries\fontsize{5.2}{5.8}\selectfont, align=center},
+      box/.style={draw=shellline, line width=0.5pt, rounded corners=1.8pt, inner sep=2.4pt, font=\sffamily\fontsize{5.0}{5.8}\selectfont, align=center}
+    ]
+      % Left pane: RSTP Fast P/A Handshake (y = 0.00 .. 2.75)
+      \draw[fill=rowalt, draw=rulegray, rounded corners=2pt] (0.00, 0.00) rectangle (6.60, 2.75);
+      \node[anchor=north west, font=\sffamily\bfseries\fontsize{5.4}{5.9}\selectfont, text=wireOrange]
+        at (0.12, 2.68) {RSTP Fast P/A Handshake (P2P Full-Duplex Only)};
+
+      \node[sw, fill=wireOrange!14, draw=wireOrange, align=center] (up) at (1.35, 1.72) {Upstream SW\\\normalfont\fontsize{4.8}{5.3}\selectfont DP (Discarding)};
+      \node[sw, fill=ceeBlue!12, draw=ceeBlue, align=center] (dn) at (5.25, 1.72) {Downstream SW\\\normalfont\fontsize{4.8}{5.3}\selectfont RP (Syncs Non-Edge)};
+
+      \draw[->, wireOrange, line width=0.75pt] ([yshift=0.14cm]up.east) -- node[above=1.5pt, font=\sffamily\bfseries\fontsize{4.9}{5.4}\selectfont, text=wireOrange] {1. Proposal (P=1)} ([yshift=0.14cm]dn.west);
+      \draw[->, ceeGreen!80!black, line width=0.75pt] ([yshift=-0.14cm]dn.west) -- node[below=1.5pt, font=\sffamily\bfseries\fontsize{4.9}{5.4}\selectfont, text=ceeGreen!80!black] {3. Agreement (A=1)} ([yshift=-0.14cm]up.east);
+
+      % Bounded 2-line Sync callout strictly inside left pane (x = 0.24 .. 6.36)
+      \node[box, fill=ceeGreen!10, draw=ceeGreen!70!black, text width=5.95cm, align=center] at (3.30, 0.52)
+        {\textbf{2. Sync:} Downstream blocks all non-edge DPs first, then sends \textbf{Agreement}\\$\to$ Both DP \& RP jump straight to \textbf{Forwarding} ($<1$\,s)!};
+
+      % Right pane: iStack / CSS Split-Brain & MAD (y = 0.00 .. 2.75)
+      \draw[fill=rowalt, draw=rulegray, rounded corners=2pt] (6.90, 0.00) rectangle (13.90, 2.75);
+      \node[anchor=north west, font=\sffamily\bfseries\fontsize{5.4}{5.9}\selectfont, text=ceeBlue]
+        at (7.02, 2.68) {iStack / CSS Split-Brain \& MAD Recovery};
+
+      \node[sw, fill=ceeGreen!14, draw=ceeGreen!80!black, align=center] (m1) at (8.35, 1.82) {SW1 (Master)\\\normalfont\fontsize{4.8}{5.3}\selectfont Active Stack A};
+      \node[sw, fill=withdrawnred!12, draw=withdrawnred, align=center] (m2) at (12.45, 1.82) {SW2 (New Master)\\\normalfont\fontsize{4.8}{5.3}\selectfont Compete $\to$ Recovery};
+      \node[sw, fill=ceeViolet!10, draw=ceeViolet, minimum width=2.45cm, minimum height=0.54cm, align=center] (rel) at (10.40, 0.52) {Relay Device (Eth-Trunk)\\\normalfont\fontsize{4.7}{5.2}\selectfont Relay MAD via LACP};
+
+      % Broken stack link
+      \draw[withdrawnred, dashed, line width=0.8pt] (m1.east) -- node[above=1.5pt, font=\sffamily\bfseries\fontsize{4.9}{5.4}\selectfont, text=withdrawnred] {Stack Link Fail ($\times$)} (m2.west);
+      % Direct MAD link
+      \draw[<->, wireOrange, line width=0.7pt] ([yshift=-0.20cm]m1.east) -- node[below=1.5pt, font=\sffamily\bfseries\fontsize{4.7}{5.2}\selectfont, text=wireOrange] {Direct MAD (Dedicated Link)} ([yshift=-0.20cm]m2.west);
+      % Relay MAD links
+      \draw[<->, ceeViolet, line width=0.65pt] (m1.south) -- (rel.west);
+      \draw[<->, ceeViolet, line width=0.65pt] (m2.south) -- (rel.east);
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P14: Multicast IPv4-to-MAC 23-Bit Mapping (32:1 Overlap) & RPF ----------
+\newcommand{\tikzMcastMacRpf}{%
+  \cachetikz{mcast-mac-rpf}{%
+    \begin{tikzpicture}[
+      >=Latex,
+      font=\sffamily,
+      seg/.style={draw=headerbg, line width=0.5pt, minimum height=0.50cm, font=\sffamily\bfseries\fontsize{5.2}{5.7}\selectfont, align=center}
+    ]
+      % Top row: 32-bit IPv4 Multicast Address
+      \node[anchor=west, font=\sffamily\bfseries\fontsize{5.4}{5.9}\selectfont, text=headerbg] at (0.0, 2.08) {IPv4 Multicast (32b):};
+      \node[seg, fill=headerbg, text=white, minimum width=1.65cm] (ip1) at (3.65, 2.08) {1110 (4b)};
+      \node[seg, fill=withdrawnred!20, draw=withdrawnred, text=withdrawnred, minimum width=2.25cm] (ip2) at (5.60, 2.08) {5 Bits Lost! (2$^5$=32:1)};
+      \node[seg, fill=ceeGreen!18, draw=ceeGreen!80!black, text=ceeGreen!80!black, minimum width=6.15cm] (ip3) at (9.80, 2.08) {Lower 23 Bits of IPv4 Address (Copied Directly)};
+
+      % Bottom row: 48-bit Ethernet Multicast MAC
+      \node[anchor=west, font=\sffamily\bfseries\fontsize{5.4}{5.9}\selectfont, text=headerbg] at (0.0, 0.85) {Multicast MAC (48b):};
+      \node[seg, fill=ceeBlue!15, draw=ceeBlue, text=ceeBlue, minimum width=3.90cm] (m1) at (4.77, 0.85) {01-00-5E (24b Fixed) + 0 (1b)};
+      \node[seg, fill=ceeGreen!18, draw=ceeGreen!80!black, text=ceeGreen!80!black, minimum width=6.15cm] (m2) at (9.80, 0.85) {Lower 23 Bits Copied $\to$ 01-00-5E-xx-xx-xx};
+
+      % Mapping arrows
+      \draw[->, ceeGreen!80!black, line width=0.85pt] (ip3.south) -- node[right, font=\sffamily\bfseries\fontsize{5.0}{5.5}\selectfont, text=ceeGreen!80!black] {1:1 Copy (23 bits)} (m2.north);
+      \draw[->, withdrawnred, dashed, line width=0.7pt] (ip2.south) -- ++(0,-0.28) node[below, font=\sffamily\bfseries\fontsize{4.9}{5.4}\selectfont, text=withdrawnred, fill=white, inner sep=1pt] {Not mapped $\to$ 32 IPs share 1 MAC!};
+
+      % Example strip at bottom
+      \node[fill=hybridbg, draw=rulegray, rounded corners=1.5pt, inner sep=2.2pt, minimum width=12.85cm, font=\sffamily\fontsize{5.1}{5.7}\selectfont, align=center] at (6.45, 0.12)
+        {\textbf{Example:} \cmd{224.1.1.1}, \cmd{224.129.1.1}, \cmd{225.1.1.1}, \ldots, \cmd{239.129.1.1} ALL map to \cmd{01-00-5E-01-01-01} (Host L3 filters extra 31 groups)};
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P15: PIM-SM Architecture — Register, RPT & RPT-to-SPT Switchover --------
+\newcommand{\tikzPimSmFlow}{%
+  \cachetikz{mcast-pim-sm}{%
+    \begin{tikzpicture}[
+      >=Latex,
+      font=\sffamily,
+      nd/.style={draw=headerbg, fill=white, line width=0.55pt, rounded corners=2pt, minimum width=1.45cm, minimum height=0.66cm, font=\sffamily\bfseries\fontsize{5.2}{5.7}\selectfont, align=center},
+      lbl/.style={font=\sffamily\fontsize{4.9}{5.4}\selectfont, fill=white, inner sep=1pt, align=center}
+    ]
+      % Nodes (RP raised to y = 2.85 for generous diagonal separation)
+      \node[nd, fill=ceeBlue!12, draw=ceeBlue, align=center] (src) at (0.85, 1.32) {Source S\\\normalfont\fontsize{4.7}{5.2}\selectfont 10.1.1.10};
+      \node[nd, fill=wireOrange!14, draw=wireOrange, align=center] (sdr) at (3.55, 1.32) {Src DR\\\normalfont\fontsize{4.7}{5.2}\selectfont First-Hop};
+      \node[nd, fill=ceeViolet!16, draw=ceeViolet, minimum width=1.85cm, align=center] (rp) at (7.35, 2.85) {RP (Root of RPT)\\\normalfont\fontsize{4.7}{5.2}\selectfont Static or BSR/C-RP};
+      \node[nd, fill=ceeGreen!14, draw=ceeGreen!80!black, align=center] (rdr) at (11.15, 1.32) {Rcv DR\\\normalfont\fontsize{4.7}{5.2}\selectfont Last-Hop};
+      \node[nd, fill=ceeBlue!12, draw=ceeBlue, align=center] (rcv) at (13.75, 1.32) {Receiver\\\normalfont\fontsize{4.7}{5.2}\selectfont IGMP Join};
+
+      % Step 0: Source & IGMP
+      \draw[->, headerbg, line width=0.7pt] (src) -- (sdr);
+      \draw[<-, headerbg, line width=0.7pt] (rdr) -- node[above=1.5pt, lbl] {IGMP} (rcv);
+
+      % Left Diagonal: Step 2 (Register up) & Step 3 ((S,G) Join down) well separated
+      \draw[->, wireOrange, dashed, line width=0.8pt]
+        ([xshift=-0.10cm]sdr.north) -- node[above=2pt, sloped, lbl, text=wireOrange] {\textbf{2.} Unicast Register (Encap)} ([yshift=0.14cm]rp.west);
+      \draw[->, ceeViolet, line width=0.75pt]
+        ([yshift=-0.16cm]rp.west) -- node[below=2pt, sloped, lbl, text=ceeViolet] {\textbf{3.} (S,G) Join / Reg-Stop} ([xshift=0.38cm]sdr.north);
+
+      % Right Diagonal: Step 1 ((*,G) Join up) & Step 5 (RPT-Prune up) well separated
+      \draw[->, ceeGreen!80!black, line width=0.8pt]
+        ([xshift=0.10cm]rdr.north) -- node[above=2pt, sloped, lbl, text=ceeGreen!80!black] {\textbf{1.} (*,G) Join $\to$ RPT} ([yshift=0.14cm]rp.east);
+      \draw[->, withdrawnred, dotted, line width=0.8pt]
+        ([xshift=-0.38cm]rdr.north) -- node[below=2pt, sloped, lbl, text=withdrawnred] {\textbf{5.} (S,G) RPT-Prune} ([yshift=-0.16cm]rp.east);
+
+      % Step 4: RPT-to-SPT Switchover (Direct arrow + compact 2-line label BELOW arrow)
+      \draw[->, withdrawnred, line width=1.0pt] (rdr.west) -- (sdr.east);
+      \node[fill=white, draw=withdrawnred!45, rounded corners=1.2pt, inner sep=1.8pt, font=\sffamily\fontsize{4.9}{5.6}\selectfont, text=withdrawnred, align=center] at (7.35, 0.85)
+        {\textbf{4. RPT$\to$SPT Switchover:} Rcv DR sends \textbf{(S,G) Join} directly toward S\\(Huawei default: immediate on 1st pkt, \cmd{spt-switch-threshold 0})};
+
+      % Bottom summary banner cleanly separated below Step 4 box
+      \node[fill=hybridbg, draw=rulegray, rounded corners=1.5pt, inner sep=2.2pt, minimum width=13.5cm, font=\sffamily\fontsize{5.0}{5.5}\selectfont, align=center] at (7.30, 0.18)
+        {\textbf{PIM-SM Summary:} (*,G) RPT connects Receivers to RP $\vert$ (S,G) SPT connects Source to RP, then Rcv DR switches to direct \textbf{(S,G) SPT} and prunes RP!};
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P16: IPv6 40-Byte Fixed Header & Extension Chain ------------------------
+\newcommand{\tikzIpvSixHeaderNdp}{%
+  \cachetikz{ipv6-hdr-chain}{%
+    \begin{tikzpicture}[
+      >=Latex,
+      font=\sffamily,
+      fld/.style={draw=headerbg, fill=white, line width=0.5pt, minimum height=0.48cm, font=\sffamily\fontsize{5.0}{5.5}\selectfont, align=center},
+      ext/.style={draw=ceeBlue, fill=ceeBlue!10, rounded corners=1.5pt, minimum height=0.50cm, font=\sffamily\bfseries\fontsize{5.0}{5.5}\selectfont, align=center}
+    ]
+      % IPv6 40-Byte Fixed Header (left half: x = 0.00 .. 6.36, 4 exact rows of 0.48 cm)
+      \node[anchor=west, font=\sffamily\bfseries\fontsize{5.4}{5.9}\selectfont, text=ceeBlue]
+        at (0.00, 2.46) {IPv6 Fixed 40-Byte Header (No Checksum, No IHL, No Frag!)};
+
+      % Row 1 (y = 1.96): exact widths 1.26 + 1.80 + 3.30 = 6.36 cm
+      \node[fld, fill=ceeBlue!14, minimum width=1.26cm] at (0.63, 1.96) {\textbf{Ver: 6} (4b)};
+      \node[fld, fill=ceeBlue!14, minimum width=1.80cm] at (2.16, 1.96) {\textbf{Traffic Class (8b)}};
+      \node[fld, fill=ceeBlue!14, minimum width=3.30cm] at (4.71, 1.96) {\textbf{Flow Label (20b)}};
+
+      % Row 2 (y = 1.48): exact widths 3.16 + 1.60 + 1.60 = 6.36 cm
+      \node[fld, fill=rowalt, minimum width=3.16cm] at (1.58, 1.48) {\textbf{Payload Length (16b)}};
+      \node[fld, fill=wireOrange!16, draw=wireOrange, minimum width=1.60cm] at (3.96, 1.48) {\textbf{Next Hdr (8b)}};
+      \node[fld, fill=rowalt, minimum width=1.60cm] at (5.56, 1.48) {\textbf{Hop Limit (8b)}};
+
+      % Row 3 & Row 4 (y = 1.00, 0.52): exact width 6.36 cm
+      \node[fld, fill=ceeGreen!10, minimum width=6.36cm] at (3.18, 1.00) {\textbf{Source IPv6 Address (128 bits / 16 Bytes)}};
+      \node[fld, fill=ceeGreen!10, minimum width=6.36cm] at (3.18, 0.52) {\textbf{Destination IPv6 Address (128 bits / 16 Bytes)}};
+
+      % Extension Header Chain (right half)
+      \node[anchor=west, font=\sffamily\bfseries\fontsize{5.4}{5.9}\selectfont, text=ceeViolet]
+        at (6.76, 2.46) {Extension Header Chain (Next Header Pointers)};
+
+      \node[ext, fill=headerbg, draw=headerbg, text=white, minimum width=1.50cm, align=center] (e0) at (7.56, 1.84) {IPv6 Base\\NH=0 / 43};
+      \node[ext, fill=ceeViolet!12, draw=ceeViolet, minimum width=1.56cm, align=center] (e1) at (9.52, 1.84) {Hop-by-Hop\\(0) / Dest (60)};
+      \node[ext, fill=wireOrange!12, draw=wireOrange, minimum width=1.56cm, align=center] (e2) at (11.48, 1.84) {Routing (43)\\/ Frag (44)};
+      \node[ext, fill=ceeGreen!14, draw=ceeGreen!80!black, minimum width=1.58cm, align=center] (e3) at (13.45, 1.84) {AH(51)/ESP(50)\\$\to$ TCP/UDP/58};
+
+      \draw[->, headerbg, line width=0.65pt] (e0) -- (e1);
+      \draw[->, headerbg, line width=0.65pt] (e1) -- (e2);
+      \draw[->, headerbg, line width=0.65pt] (e2) -- (e3);
+
+      % RA M/O Flags Mini-Matrix (bottom right, cleanly aligned with header bottom)
+      \node[fill=hybridbg, draw=rulegray, rounded corners=1.8pt, inner sep=2.8pt, minimum width=7.46cm, font=\sffamily\fontsize{5.0}{5.9}\selectfont, align=left] at (10.50, 0.84)
+        {\textbf{ICMPv6 RA Flags (M / O):}\\
+         $\bullet$ \textbf{M=0, O=0:} Pure \textbf{SLAAC} (Prefix from RA + EUI-64/Random IID)\\
+         $\bullet$ \textbf{M=0, O=1:} \textbf{Stateless DHCPv6} (IP via SLAAC; DNS/NTP via DHCPv6)\\
+         $\bullet$ \textbf{M=1, O=x:} \textbf{Stateful DHCPv6} (IP + DNS + lease from DHCPv6 server)};
+    \end{tikzpicture}%
+  }%
+}

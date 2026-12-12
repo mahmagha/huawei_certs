@@ -1,0 +1,158 @@
+% ==============================================================================
+% sec_reliability.tex — Pages 20-21: BFD Fast Failover & VRRP High Availability
+% ==============================================================================
+
+% ==============================================================================
+% PAGE 20 [Rel1]: BFD (Bidirectional Forwarding Detection) & Protocol Linkage
+% ==============================================================================
+\pageheader[20 BFD Fast Failover]{BFD (Bidirectional Forwarding Detection) \& Protocol Linkage}{Single-Hop vs Multi-Hop, Async/Demand/Echo, 4-State FSM, Discriminators, Detection Math \& IGP/BGP/VRRP CLI}
+
+\noindent
+\begin{minipage}[t]{0.535\textwidth}
+  \sectitle[ceeRed]{BFD Core Architecture, UDP Ports \& Detection Modes}
+  {%
+    \fontsize{7.7}{10.0}\selectfont
+    \setlength{\tabcolsep}{2.8pt}
+    \renewcommand{\arraystretch}{1.50}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{2.47cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{BFD Concept} & \hdrtext{Technical Specification (RFC 5880 / Huawei VRP)} \\
+      \textbf{Purpose} & Uniform, protocol-independent, \textbf{millisecond-level} ($10$--$50$\,ms) bidirectional forwarding fault detection across L2 switches, optical transport, or multi-hop IP paths. \\ \tabhline
+      \textbf{UDP Ports} & \textbf{Single-Hop Control}: UDP \textbf{3784} (TTL=255) $\vert$ \textbf{Multi-Hop Control}: UDP \textbf{4784} $\vert$ \textbf{Single-Hop Echo}: UDP \textbf{3785} (looped back by peer data plane!). \\ \tabhline
+      \textbf{Async Mode} (\textbf{Default}) & Both peers periodically send BFD Control packets at negotiated interval; if \textbf{Multiplier} consecutive packets are missed $\to$ Session \textbf{Down}! \\ \tabhline
+      \textbf{Demand Mode} & After session reaches Up, periodic Control packets stop; device sends short \textbf{Poll} sequence on demand only when verifying connectivity. \\ \tabhline
+      \textbf{Echo Function} & One-arm BFD: local device sends BFD Echo packets (Src=Dst=own IP); remote device does \textbf{NOT} need BFD—just routes packets back in hardware! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{9pt}
+  \sectitle[ceeBlue]{BFD 4-State FSM, Discriminators \& Failover Math}
+  {%
+    \fontsize{7.7}{10.0}\selectfont
+    \setlength{\tabcolsep}{2.8pt}
+    \renewcommand{\arraystretch}{1.50}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{2.47cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Mechanism} & \hdrtext{Exact Session Establishment \& Timer Negotiation} \\
+      \textbf{4-State FSM} & \textbf{AdminDown} (manual shutdown) $\vert$ \textbf{Down} $\to$ \textbf{Init} $\to$ \textbf{Up}. Uses \textbf{3-way handshake} (\cmd{Down} $\to$ \cmd{Init} $\to$ \cmd{Up}) so both sides confirm bidirectional reachability! \\ \tabhline
+      \textbf{Static vs Dynamic} & \textbf{Static BFD}: manually configure \cmd{discriminator local} \& \cmd{remote} (Local on A MUST equal Remote on B!). \textbf{Dynamic BFD}: discriminators auto-allocated by OSPF/IS-IS/BGP/VRRP. \\ \tabhline
+      \textbf{Negotiation Formula} & $\text{Actual TX}_A = \max(\text{Min\_TX}_A,\; \text{Min\_RX}_B)$\newline $\text{Actual RX}_A = \max(\text{Min\_RX}_A,\; \text{Min\_TX}_B)$\newline $\mathbf{\text{Local Detect Time}_A = \text{Remote Multiplier}_B \times \max(\text{Min\_RX}_A,\; \text{Min\_TX}_B)}$ \\ \tabhline
+      \textbf{Default Values} & Default \cmd{min-tx-interval} = \textbf{1000\,ms}, \cmd{min-rx-interval} = \textbf{1000\,ms}, \cmd{detect-multiplier} = \textbf{3} (Huawei; tune down to 10--100\,ms for sub-second failover). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.45\textwidth}
+  \sectitle[ceeGreen]{BFD Linkage Matrix (Static, OSPF, IS-IS, BGP \& VRRP)}
+  {%
+    \fontsize{7.7}{10.0}\selectfont
+    \setlength{\tabcolsep}{2.6pt}
+    \renewcommand{\arraystretch}{1.50}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{2.13cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Client App} & \hdrtext{Failover Benefit \& Huawei VRP Linkage CLI} \\
+      \textbf{Global Enable} & \textbf{Mandatory first step:} \cmd{[sys] bfd} (enables global BFD engine!) \\ \tabhline
+      \textbf{Static Route} & Static routes cannot detect indirect next-hop failures! Bind static BFD session:\newline \cmd{bfd S1 bind peer-ip 10.1.12.2 [interface GE0/0/0]}\newline \cmd{\ \ discriminator local 10} $\vert$ \cmd{discriminator remote 20} $\vert$ \cmd{commit}\newline \cmd{ip route-static 192.168.1.0 24 10.1.12.2 track bfd-session S1} \\ \tabhline
+      \textbf{OSPF} & Replaces 40\,s Dead timer with ms failover (dynamic BFD):\newline \cmd{[ospf-1] bfd all-interfaces enable} (or \cmd{[IF] ospf bfd enable}) \\ \tabhline
+      \textbf{IS-IS} & Replaces 30\,s Hold timer (dynamic BFD):\newline \cmd{[isis-1] bfd all-interfaces enable} (or \cmd{[IF] isis bfd enable}) \\ \tabhline
+      \textbf{BGP} & Replaces 180\,s Hold timer (supports single-hop \& multi-hop Loopback peers):\newline \cmd{[bgp-100] peer 10.0.2.2 bfd enable} \\ \tabhline
+      \textbf{VRRP} & Sub-second Master switchover or uplink tracking:\newline \cmd{[IF] vrrp vrid 1 track bfd-session <local-disc | session-name> reduced 30} \\ \tabhline
+      \textbf{Verification} & \cmd{display bfd session all [verbose]} $\vert$ \cmd{display bfd statistics} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{9pt}
+  \sectitle[withdrawnred]{High-Yield BFD Exam Traps}
+  \begin{itemize}\fontsize{7.7}{10.0}\selectfont\setlength{\itemsep}{2.4pt}
+    \item \textbf{Don't Forget \cmd{commit}:} Static BFD sessions stay inactive until \cmd{commit} is executed inside the \cmd{bfd <name>} view!
+    \item \textbf{Static vs Dynamic Binding:} Static BFD sessions require manual matching \textbf{Local/Remote Discriminators}. \cmd{bfd ... auto} (Auto-negotiated static BFD) negotiates discriminators automatically and binds to VRRP/Static.
+    \item \textbf{One-Arm Echo Restriction:} BFD Echo (\cmd{one-arm-echo}) works ONLY on \textbf{single-hop} directly connected links (remote device MUST NOT disable ICMP redirects / must route dst=src back).
+    \item \textbf{Symmetric Failure Notification:} Because BFD runs independently of control-plane timers, OSPF/BGP/IS-IS immediately tears down the neighbor upon BFD Down without waiting for Hello/Hold expiry.
+  \end{itemize}
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 21 [Rel2]: VRRP (Virtual Router Redundancy Protocol) & High Availability
+% ==============================================================================
+\pageheader[21 VRRP Redundancy]{VRRP (Virtual Router Redundancy Protocol) \& High Availability}{Master/Backup Election, Preempt Delay, Virtual MAC 00-00-5E-00-01-XX, Load Balancing, Track Linkage \& v2 vs v3}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeRed]{VRRP + BFD Uplink Track Fast-Failover Topology}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzBfdVrrpFailover}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{VRRP Core Mechanics, States, Virtual MAC \& Timers}
+  {%
+    \fontsize{7.1}{9.1}\selectfont
+    \setlength{\tabcolsep}{2.8pt}
+    \renewcommand{\arraystretch}{1.32}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{2.44cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{VRRP Parameter} & \hdrtext{Exact Protocol Rules \& Math (RFC 3768 / 5798)} \\
+      \textbf{Encapsulation} & \textbf{IP Protocol 112}; Multicast Dst \cmd{224.0.0.18} (IPv6: \cmd{FF02::12}); \textbf{TTL = 255} (packets with TTL $\neq$ 255 are dropped!). Only Master sends Advertisements! \\ \tabhline
+      \textbf{Virtual MAC} & IPv4: \cmd{00-00-5E-00-01-\{VRID-hex\}} (e.g., VRID 1 $\to$ \cmd{...01-01}; VRID 16 $\to$ \cmd{...01-10}). IPv6: \cmd{00-00-5E-00-02-\{VRID-hex\}}. Master sends \textbf{Gratuitous ARP} on takeover! \\ \tabhline
+      \textbf{3 States} & \textbf{Initialize} (interface down/startup) $\vert$ \textbf{Master} (forwards packets, answers ARP for VIP, sends Adv) $\vert$ \textbf{Backup} (listens for Adv, ready to take over). \\ \tabhline
+      \textbf{Priority Rules} & Configurable: \textbf{1--254} (default \textbf{100}, higher wins; tie $\to$ \textbf{highest interface IP}).\newline $\bullet$ \textbf{255} = \textbf{IP Address Owner} (VIP == physical IF IP; always Master, instant preempt!).\newline $\bullet$ \textbf{0} = Master gracefully resigning (Backup waits only \textbf{Skew\_Time} to take over!). \\ \tabhline
+      \textbf{Timers \& Math} & $\text{Adver\_Interval} = \mathbf{1\,\text{s}}$ (default).\newline $\text{Skew\_Time} = (256 - \text{Priority}) / 256$\,s.\newline $\mathbf{\text{Master\_Down\_Interval} = 3 \times \text{Adver\_Interval} + \text{Skew\_Time}}$ ($\approx \mathbf{3.61\,\text{s}}$ at Pri 100). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[wireOrange]{Preemption, Load Balancing \& Uplink Tracking}
+  {%
+    \fontsize{7.4}{9.6}\selectfont
+    \setlength{\tabcolsep}{2.8pt}
+    \renewcommand{\arraystretch}{1.42}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{2.36cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Design Feature} & \hdrtext{Operational Best Practices} \\
+      \textbf{Preempt Mode} & \textbf{Enabled by default} (\cmd{delay = 0\,s}). On unstable links or BGP/OSPF reboot, configure \cmd{preempt-mode timer delay 20} so routing tables converge before Master reclaims traffic! \\ \tabhline
+      \textbf{Load Balancing} & Configure \textbf{multiple VRIDs} on the same LAN (e.g., VRID 1: R1 Master / R2 Backup; VRID 2: R2 Master / R1 Backup) and split host default gateways across VIP1 \& VIP2. \\ \tabhline
+      \textbf{Track Linkage} & VRRP only sees LAN link state! Always track upstream WAN/Core via \textbf{Track Interface}, \textbf{Track BFD}, or \textbf{Track NQA} and reduce priority (e.g., $120 - 30 = 90 < 100$) to force Backup preemption. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{8pt}
+  \sectitle[ceeViolet]{VRRPv2 vs VRRPv3 Comparison}
+  {%
+    \fontsize{7.4}{9.6}\selectfont
+    \setlength{\tabcolsep}{2.5pt}
+    \renewcommand{\arraystretch}{1.42}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{2.13cm} M{3.05cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Attribute} & \hdrtext{VRRPv2 (RFC 3768)} & \hdrtext{VRRPv3 (RFC 5798)} \\
+      \textbf{IP Support} & IPv4 only & \textbf{Both IPv4 \& IPv6} \\ \tabhline
+      \textbf{Authentication} & Simple / MD5 supported & \textbf{Removed!} (Use IPsec if needed) \\ \tabhline
+      \textbf{Adver Timer} & Seconds (1--255\,s) & \textbf{Centiseconds} (10\,ms granularity!) \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{8pt}
+  \sectitle[ceeGreen]{Huawei VRP VRRP Configuration \& Verification CLI}
+  {%
+    \fontsize{7.4}{9.6}\selectfont
+    \setlength{\tabcolsep}{2.8pt}
+    \renewcommand{\arraystretch}{1.42}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{2.18cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Task} & \hdrtext{VRP Interface View CLI} \\
+      \textbf{Master + Track} & \cmd{int Vlanif10} $\to$ \cmd{ip address 192.168.1.1 24}\newline \cmd{vrrp vrid 1 virtual-ip 192.168.1.254}\newline \cmd{vrrp vrid 1 priority 120}\newline \cmd{vrrp vrid 1 preempt-mode timer delay 20}\newline \cmd{vrrp vrid 1 track interface GE0/0/1 reduced 30} \\ \tabhline
+      \textbf{Auth \& Verify} & \cmd{vrrp vrid 1 authentication-mode md5 Huawei}\newline \cmd{display vrrp [brief]} (check State, VIP, VMAC, Master IP, Track) \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox{withdrawnred}{\trap{VRRP Silent Split-Brain Trap:} If VRID, VIP, Authentication, or Advertisement Interval mismatch between R1 and R2, BOTH routers become \textbf{Master} simultaneously! Always verify \cmd{display vrrp brief} shows 1 Master and 1 Backup.}
+\end{minipage}

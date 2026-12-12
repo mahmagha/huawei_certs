@@ -1,0 +1,195 @@
+% ==============================================================================
+% sec_ospf.tex — Pages 7-8 [OSPF1, OSPF2]: OSPF Mechanics, FSM, Areas, LSAs & CLI
+% ==============================================================================
+
+% ==============================================================================
+% PAGE 7: OSPF Basics, Packets, 8-State FSM, Network Types & DR/BDR Election
+% ==============================================================================
+\pageheader[07 OSPF Mechanics]{OSPFv2 Mechanics: Packets, 8-State FSM, Timers \& DR/BDR}{IP Proto 89, Router ID Election, 5 Packet Types, Neighbor vs.\ Adjacency, Network Types \& DR/BDR}
+
+\noindent
+\begin{minipage}[t]{0.49\textwidth}
+  \sectitle[ceeBlue]{OSPFv2 Core Characteristics \& Three Tables}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.3pt}
+    \renewcommand{\arraystretch}{1.12}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{2.10cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Property / Table} & \hdrtext{Specification \& Huawei Defaults} \\
+      \textbf{Protocol Basics} & Link-State IGP (RFC\,2328), runs directly over \textbf{IP Protocol 89} (no TCP/UDP). Runs \textbf{SPF (Dijkstra)} algorithm $\to$ loop-free tree. \\ \tabhline
+      \textbf{Preferences} & Intra/Inter-area = \textbf{10} $\vert$ External (ASE/NSSA) = \textbf{150}. \\ \tabhline
+      \textbf{Multicast IPs} & \cmd{224.0.0.5} (All OSPF routers) $\vert$ \cmd{224.0.0.6} (DR \& BDR only). \\ \tabhline
+      \textbf{Router ID (32 b)} & \textbf{1.} Manual (\cmd{ospf 1 router-id \textit{x}}) $\to$ \textbf{2.} Highest \textbf{Loopback} IP $\to$ \textbf{3.} Highest active \textbf{Physical} IF IP. \textbf{Non-preemptive} (needs \cmd{reset ospf process}). \\ \grprule
+      \textbf{1. Neighbor Table} & Tracks directly connected OSPF peers (\cmd{display ospf peer [brief]}). \\ \tabhline
+      \textbf{2. LSDB} & Identical link-state map per area (\cmd{display ospf lsdb}). \\ \tabhline
+      \textbf{3. OSPF Routing} & Best SPF routes fed to global RIB (\cmd{display ospf routing}). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{2pt}
+  \sectitle[ceeGreen]{Five OSPF Packet Types (Common 24-Byte OSPF Header)}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.1pt}
+    \renewcommand{\arraystretch}{1.12}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{K{0.65cm} M{1.45cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Type} & \hdrtext{Packet} & \hdrtext{Function \& Key Fields Carried} \\
+      \rpbadge{white}{ceeBlue}{1} & \textbf{Hello} & Discovers \& keeps neighbors alive; elects \textbf{DR/BDR}. Carries Network Mask, Hello/Dead timers, Area ID, Auth, Priority, Neighbor list. \\ \tabhline
+      \rpbadge{white}{wireOrange}{2} & \textbf{DD (DBD)} & \textbf{Database Description}: 1st empty DD elects \textbf{Master/Slave} (higher RID = Master, controls DD Seq\#) via I/M/MS flags; subsequent DDs carry \textbf{LSA headers} only. \\ \tabhline
+      \rpbadge{white}{ceeViolet}{3} & \textbf{LSR} & \textbf{Link State Request}: Requests full details of missing or newer LSAs seen in peer's DD summary. \\ \tabhline
+      \rpbadge{white}{ceeGreen}{4} & \textbf{LSU} & \textbf{Link State Update}: Delivers one or more complete \textbf{LSAs} in response to LSR or on topology change. \\ \tabhline
+      \rpbadge{white}{headerbg}{5} & \textbf{LSAck} & \textbf{Link State Acknowledgment}: Explicitly acknowledges received LSUs for reliable flooding (since OSPF lacks TCP). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{2pt}
+  \sectitle[wireOrange]{Four OSPF Network Types, Timers \& DR Election}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.0pt}
+    \renewcommand{\arraystretch}{1.11}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{1.65cm} M{1.95cm} K{1.35cm} K{0.95cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Net Type} & \hdrtext{Default L2 Link} & \hdrtext{Hello/Dead} & \hdrtext{DR/BDR} & \hdrtext{Discovery} \\
+      \textbf{Broadcast} & Ethernet & \textbf{10\,s / 40\,s} & \rpbadge{white}{ceeGreen}{Yes} & Multicast \cmd{.5/.6} \\ \tabhline
+      \textbf{P2P} & PPP, HDLC & \textbf{10\,s / 40\,s} & \rpbadge{white}{shellline}{No} & Multicast \cmd{.5} \\ \tabhline
+      \textbf{NBMA} & Frame Relay, ATM & \textbf{30\,s / 120\,s} & \rpbadge{white}{ceeGreen}{Yes} & Manual unicast \\ \tabhline
+      \textbf{P2MP} & Manual only & \textbf{30\,s / 120\,s} & \rpbadge{white}{shellline}{No} & Multicast \cmd{.5} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.49\textwidth}
+  \sectitle[ceeBlue]{OSPF 8-State Neighbor \& Adjacency State Machine (FSM)}
+  \begin{center}
+    \vspace{-3pt}
+    \resizebox{\linewidth}{!}{\tikzOSPFFSM}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeViolet]{DR / BDR Role Election \& Adjacency Reduction ($n(n-1)/2 \to 2n-3$)}
+  \begin{center}
+    \vspace{-3pt}
+    \resizebox{\linewidth}{!}{\tikzOSPFDRBDR}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[headerbg]{DR / BDR Election Rules \& Mandatory Hello Match Criteria}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.3pt}
+    \renewcommand{\arraystretch}{1.12}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{2.15cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Rule / Trap} & \hdrtext{Exam-Critical Behavior} \\
+      \textbf{Election Order} & \textbf{1.} Highest \textbf{Interface DR Priority} (range \textbf{0--255}, default \textbf{1}). \textbf{2.} Tie-breaker: highest \textbf{Router ID}. \\ \tabhline
+      \textbf{Priority = 0} & Interface \textbf{never participates} in DR/BDR election (forced permanent DROther). \\ \tabhline
+      \textbf{Non-Preemptive!} & \trap{DR/BDR election is STRICTLY non-preemptive!} Adding a higher-priority router later does NOT displace an existing DR/BDR until \cmd{reset ospf process} or DR/BDR fails. \\ \tabhline
+      \textbf{DR Failure} & If DR fails, \textbf{BDR promotes immediately to DR} and a new BDR is elected among DROthers. \\ \tabhline
+      \textbf{Hello Match Rules} & Neighbors form ONLY if \textbf{Area ID}, \textbf{Hello/Dead timers}, \textbf{Subnet Mask} (on Broadcast/NBMA), \textbf{Auth type/key}, and \textbf{Stub/Option flags} match, AND \textbf{Router IDs are unique}. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 8: OSPF Cost, Multi-Area LSAs, Huawei VRP CLI & Troubleshooting Traps
+% ==============================================================================
+\pageheader[08 OSPF Areas \& CLI]{OSPFv2 Cost, Multi-Area LSAs, Huawei VRP CLI \& Troubleshooting}{Reference Bandwidth Cost, Area 0 Rules, LSA Types 1--5, VRP Config/Auth \& Stuck-State Traps}
+
+\noindent
+\begin{minipage}[t]{0.49\textwidth}
+  \sectitle[ceeBlue]{Multi-Area Topology, Backbone (Area 0) \& Router Roles}
+  \begin{center}
+    \vspace{-3pt}
+    \resizebox{\linewidth}{!}{\tikzOSPFAreas}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeGreen]{OSPF Cost Calculation \& Reference Bandwidth Trap}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.2pt}
+    \renewcommand{\arraystretch}{1.12}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{2.45cm} N{1.35cm} N{1.55cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Interface Speed} & \hdrtext{Default Cost} & \hdrtext{Ref 10\,G} & \hdrtext{Formula \& Rules} \\
+      \textbf{10\,Mbit/s (Eth)} & 10 & 1000 & $\text{Cost} = \lfloor \text{RefBW} / \text{LinkBW} \rfloor$ \\ \tabhline
+      \textbf{100\,Mbit/s (FE)} & \textbf{1} & 100 & Default $\text{RefBW} = \mathbf{100\,\text{Mbit/s}}$ \\ \tabhline
+      \textbf{1\,Gbit/s (GE)} & \textbf{1} & 10 & Minimum cost clamped to \textbf{1} \\ \tabhline
+      \textbf{10\,Gbit/s (XGE)} & \textbf{1} & 1 & \textbf{Path Cost} = sum of \textbf{outbound} IF costs \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{Default RefBW 100\,M treats FE, GE, and 10GE identically as Cost 1!} \normalfont Raise reference bandwidth identically on ALL routers: \cmd{bandwidth-reference 10000} (in Mbit/s), or override per interface with \cmd{ospf cost \textit{val}}.}
+
+  \vspace{2pt}
+  \sectitle[ceeViolet]{Core OSPF LSA Types (1--5 Summary for HCIA)}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.0pt}
+    \renewcommand{\arraystretch}{1.11}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{K{0.75cm} M{1.75cm} M{1.45cm} M{1.65cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{LSA} & \hdrtext{Name} & \hdrtext{Originator} & \hdrtext{Flood Scope} & \hdrtext{Carries} \\
+      \rpbadge{white}{ceeBlue}{T1} & Router LSA & Every router & Single area & Router's own links \& costs \\ \tabhline
+      \rpbadge{white}{fiberAqua}{T2} & Network LSA & \textbf{DR only} & Single area & MA segment routers \& mask \\ \tabhline
+      \rpbadge{white}{ceeGreen}{T3} & Summary LSA & \textbf{ABR} & Adjacent areas & Inter-area subnet routes \\ \tabhline
+      \rpbadge{white}{wireOrange}{T4} & ASBR Summary & \textbf{ABR} & Other areas & Path to reach ASBR \\ \tabhline
+      \rpbadge{white}{withdrawnred}{T5} & AS-External & \textbf{ASBR} & Entire AS & Imported routes (Static/BGP) \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.49\textwidth}
+  \sectitle[headerbg]{Huawei VRP OSPF Configuration \& Tuning CLI}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.3pt}
+    \renewcommand{\arraystretch}{1.12}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{4.95cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{VRP Command Block} & \hdrtext{Action \& Notes} \\
+      \cmd{ospf 1 router-id 1.1.1.1} & Create local Process 1 (process IDs need \textbf{NOT} match peers!). \\ \tabhline
+      \cmd{ area 0} (or \cmd{area 0.0.0.0}) & Enter Backbone Area 0 (mandatory transit between non-0 areas). \\ \tabhline
+      \cmd{  network 10.1.12.0 0.0.0.255} & Enable OSPF using \textbf{wildcard mask} (0=match, 1=ignore). \\ \tabhline
+      \cmd{ silent-interface GigabitEthernet 0/0/1} & Advertise LAN subnet in OSPF without sending/accepting Hellos. \\ \tabhline
+      \cmd{ default-route-advertise [always]} & Inject default route (Type 5) into OSPF (\cmd{always} skips RIB check). \\ \grprule
+      \cmd{int g0/0/0} $\to$ \cmd{ospf dr-priority 100} & Tune DR priority (set \cmd{0} to opt out of DR/BDR election). \\ \tabhline
+      \cmd{ospf network-type p2p} & Override Ethernet Broadcast to P2P (skips DR/BDR, faster). \\ \tabhline
+      \cmd{ospf timer hello 5} / \cmd{dead 20} & Tune timers (changing Hello auto-sets Dead = $4\times$Hello). \\ \tabhline
+      \cmd{ospf authentication-mode md5 1 cipher \textit{k}} & Per-interface MD5 auth (or \cmd{authentication-mode md5} in Area view; IF overrides Area). \\ \tabhline
+      \cmd{reset ospf process} (User View) & Restart OSPF so new Router ID or DR priority takes effect. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{2pt}
+  \sectitle[withdrawnred]{Verification Commands \& Stuck-State Troubleshooting Traps}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.3pt}
+    \renewcommand{\arraystretch}{1.12}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{3.05cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Symptom / Verify CLI} & \hdrtext{Root Cause / Diagnostic Action} \\
+      \textbf{Stuck in \cmd{Down} / Blank} & Area ID, Hello/Dead timer, Subnet Mask, Auth mismatch, \cmd{silent-interface}, or ACL blocking IP Proto 89 / \cmd{224.0.0.5}. \\ \tabhline
+      \textbf{Stuck in \cmd{Init}} & One-way Hello visibility (ACL/firewall blocking return Hellos or unidirectional link fault). \\ \tabhline
+      \textbf{Stuck in \cmd{2-Way}} & \textbf{Normal} between two \textbf{DROthers}! Fault only if ALL peers have \cmd{dr-priority 0} (no DR can be elected). \\ \tabhline
+      \textbf{Stuck in \cmd{ExStart/Exch}} & \textbf{MTU mismatch} (VRP ignores MTU by default unless \cmd{ospf mtu-enable} is configured) or duplicate Router ID. \\ \grprule
+      \cmd{display ospf peer [brief]} & Verify peer Router ID, Interface, State (\cmd{Full}), DR/BDR role. \\ \tabhline
+      \cmd{display ospf interface [g0/0/0]} & Check Area, Cost, Network Type, Priority, Hello/Dead timers. \\ \tabhline
+      \cmd{display ospf lsdb} & Inspect LSDB summary (Type 1--5) \& Age/Seq numbers. \\ \tabhline
+      \cmd{display ospf error} & Pinpoint exact drop counters (bad area, bad mask, auth fail). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}

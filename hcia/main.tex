@@ -1,0 +1,56 @@
+% ==============================================================================
+% main.tex — Huawei HCIA-Datacom V1.0 (H12-811) Field & Exam Reference Binder
+% 20 Pages (10 Duplex A4 Landscape Sheets) | 16 Modular Flat-Folder Files
+%
+% Compile (standard):  pdflatex main.tex  (run 2x for tabs, bookmarks & \totalpages)
+% Compile (extcache):  mkdir -p tikzcache && pdflatex -shell-escape main.tex
+% ==============================================================================
+
+% ---- Top-Level Build Toggles (MUST precede \documentclass and preamble) ------
+\makeatletter
+\@ifundefined{ifdrafttabs}{\newif\ifdrafttabs\drafttabsfalse}{}
+\@ifundefined{ifextcache}{\newif\ifextcache\extcachetrue}{}
+\@ifundefined{ifduplexprint}{\newif\ifduplexprint\duplexprintfalse}{}
+\makeatother
+
+\ifduplexprint
+  \PassOptionsToClass{twoside}{article}
+\fi
+
+\documentclass[10pt,a4paper,landscape]{article}
+
+% ---- Core Preamble & Cached Vector Diagram Libraries -------------------------
+\input{preamble}
+\input{macros_models}
+\input{macros_l2l3}
+\input{macros_secwan}
+\input{macros_v2}
+
+% ---- Modular Sheet Manifest (Comment out any section for partial builds) -----
+\begin{document}
+
+\input{sec_index}         % Pg  1     [Idx]          Directory, abbreviations, exam defaults, build log
+\clearpage
+\input{sec_foundations}   % Pg  2-3   [Model, TCP]   Devices, topologies, OSI/TCP-IP, TCP/UDP, ARP
+\clearpage
+\input{sec_vrp}           % Pg  4     [VRP]          Huawei VRP views, levels, shortcuts, files, VTY/SSH
+\clearpage
+\input{sec_ipv4_route}    % Pg  5-6   [IPv4, Route]  IPv4 header, VLSM/CIDR, ICMP, RIB/FIB, Preferences
+\clearpage
+\input{sec_ospf}          % Pg  7-8   [OSPF1, OSPF2] Packets, 8-state FSM, DR/BDR, Areas, LSAs, CLI
+\clearpage
+\input{sec_l2_vlan}       % Pg  9-10  [L2, VLAN]     Ethernet II/802.3, MAC, 802.1Q, Access/Trunk/Hybrid, ROAS
+\clearpage
+\input{sec_stp_eth}       % Pg 11-12  [STP, Trunk]   STP/RSTP election/costs/states, Eth-Trunk LACP, iStack/CSS
+\clearpage
+\input{sec_sec_nat}       % Pg 13-15  [Sec, NAT, Svc] ACL, AAA, NAT/ALG, DHCP/FTP/TFTP/DNS/NTP
+\clearpage
+\input{sec_wlan_wan}      % Pg 16-17  [WLAN, WAN]    802.11a-ax, CAPWAP, AC CLI, HDLC, PPP/PPPoE, MPLS/SR
+\clearpage
+\input{sec_ipv6}          % Pg 18     [IPv6]         IPv6 header, addressing, ICMPv6/NDP, SLAAC/EUI-64, CLI
+\clearpage
+\input{sec_mgmt_sdn}
+\clearpage
+\input{sec_v2_delta}      % Pg 19-20  [Mgmt, Auto]   SNMP/NETCONF/SDN/NFV, Python automation, Campus design
+
+\end{document}

@@ -1,0 +1,214 @@
+% ==============================================================================
+% sec_svc_wlan.tex — Pages 22-24: DHCP/NetMgmt, Large-Scale WLAN & Solutions
+% ==============================================================================
+
+% ==============================================================================
+% PAGE 22 [SvcOps]: DHCP Advanced & Enterprise Network Management Protocols
+% ==============================================================================
+\pageheader[22 DHCP \& NetMgmt]{DHCP Advanced Services \& Enterprise Network Management}{Global/Interface/Relay Pools, Option 43/82, SNMPv3 USM/VACM, NETCONF/YANG, RESTCONF \& gRPC Telemetry}
+
+\noindent
+\begin{minipage}[t]{0.525\textwidth}
+  \sectitle[ceeViolet]{DHCP Advanced: Pools, Relay (\cmd{giaddr}) \& Options 43 / 82}
+  {%
+    \fontsize{7.6}{9.8}\selectfont
+    \setlength{\tabcolsep}{2.8pt}
+    \renewcommand{\arraystretch}{1.44}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{2.42cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{DHCP Feature} & \hdrtext{Operational Behavior \& Huawei VRP CLI} \\
+      \textbf{Interface vs Global Pool} & \textbf{Interface Pool} (\cmd{dhcp select interface}): serves ONLY local subnet on that IF. \textbf{Global Pool} (\cmd{ip pool P1} + \cmd{dhcp select global}): serves local AND remote relayed subnets via centralized server! \\ \tabhline
+      \textbf{DHCP Relay} (UDP 67/68) & Bridges broadcast Discover across L3 routers: Relay Agent inserts its ingress IF IP into \textbf{\cmd{giaddr}} (Gateway IP) and \textbf{unicasts} to DHCP Server. Server matches pool via \cmd{giaddr} and replies to \cmd{giaddr}. CLI: \cmd{[IF] dhcp select relay} + \cmd{dhcp relay server-ip <srv>}. \\ \tabhline
+      \textbf{Option 43} (Vendor Spec) & Tells Huawei Fit APs the IP address(es) of the \textbf{AC} across L3 networks for CAPWAP discovery! CLI: \cmd{[ip-pool] option 43 sub-option 3 ascii 10.1.100.10} (sub-option 2 = hex, 3 = ASCII). \\ \tabhline
+      \textbf{Option 82} (Relay Agent Info) & Inserted by DHCP Snooping switch/relay to identify exact physical client location: \textbf{Sub-opt 1 (Circuit ID = VLAN/Port)} + \textbf{Sub-opt 2 (Remote ID = Switch MAC)} for precise IP allocation \& auditing. \\ \tabhline
+      \textbf{Lease Renewal} & \textbf{T1 (50\%)}: Unicast Request to original server. \textbf{T2 (87.5\%)}: Broadcast Request to any server. \textbf{100\%}: Release IP \& restart DORA. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{9pt}
+  \sectitle[ceeBlue]{SNMP Evolution: v1 / v2c vs SNMPv3 (USM + VACM)}
+  {%
+    \fontsize{7.6}{9.8}\selectfont
+    \setlength{\tabcolsep}{2.6pt}
+    \renewcommand{\arraystretch}{1.44}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{2.18cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{SNMP Aspect} & \hdrtext{Protocol Details (UDP 161 Query / UDP 162 Trap \& Inform)} \\
+      \textbf{v1 vs v2c} & Cleartext community strings (\cmd{read}/\cmd{write}). \textbf{v2c} adds \textbf{GetBulk} (efficient table fetch), 64-bit counters, and \textbf{Inform} (acknowledged trap; v1 Trap is unacknowledged UDP!). \\ \tabhline
+      \textbf{SNMPv3 USM} & User-Based Security Model — 3 security levels:\newline $\bullet$ \textbf{noAuthNoPriv}: username only (no auth, no enc)\newline $\bullet$ \textbf{authNoPriv}: HMAC-MD5/SHA256 authentication, no encryption\newline $\bullet$ \textbf{authPriv}: HMAC-SHA256 auth + \textbf{AES-128/256} encryption (recommended!) \\ \tabhline
+      \textbf{SNMPv3 VACM} & View-Based Access Control Model — binds \textbf{User $\to$ Group $\to$ MIB View (OID subtree)} with granular Read / Write / Notify permissions. \\ \tabhline
+      \textbf{VRP SNMPv3 CLI} & \cmd{snmp-agent sys-info version v3} $\vert$ \cmd{snmp-agent mib-view included V1 iso}\newline \cmd{snmp-agent group v3 G1 privacy read-view V1 write-view V1}\newline \cmd{snmp-agent usm-user v3 U1 group G1}\newline \cmd{snmp-agent usm-user v3 U1 authentication-mode sha2-256}\newline \cmd{snmp-agent usm-user v3 U1 privacy-mode aes128} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.46\textwidth}
+  \sectitle[ceeGreen]{Modern Model-Driven Management: NETCONF, RESTCONF \& gRPC}
+  {%
+    \fontsize{7.8}{10.2}\selectfont
+    \setlength{\tabcolsep}{2.5pt}
+    \renewcommand{\arraystretch}{1.52}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{1.69cm} M{2.89cm} M{2.89cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Dimension} & \hdrtext{NETCONF (RFC 6241)} & \hdrtext{RESTCONF (RFC 8040)} & \hdrtext{gRPC Telemetry} \\
+      \textbf{Transport} & \textbf{SSH (TCP 830)} & \textbf{HTTPS (TCP 443)} & \textbf{HTTP/2 + TLS (57400)} \\ \tabhline
+      \textbf{Encoding} & \textbf{XML} & \textbf{JSON} / XML & \textbf{GPB} (Binary Protobuf) \\ \tabhline
+      \textbf{Data Model} & \textbf{YANG} (RFC 6020) & \textbf{YANG} & \textbf{YANG} \\ \tabhline
+      \textbf{Mode} & Pull / Config Push & RESTful Pull / Push & \textbf{High-Speed Push} (ms) \\ \tabhline
+      \textbf{Transactions} & \textbf{Candidate / Commit / Rollback}, Locks & Stateless HTTP (GET / POST / PUT / PATCH / DEL) & Streaming real-time KPIs (replaces 5-min SNMP poll) \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{9pt}
+  \sectitle[wireOrange]{NETCONF 4-Layer Architecture, YANG \& gRPC Modes}
+  {%
+    \fontsize{7.8}{10.2}\selectfont
+    \setlength{\tabcolsep}{2.8pt}
+    \renewcommand{\arraystretch}{1.52}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{2.42cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Component} & \hdrtext{Protocol Mechanics \& Huawei VRP/YunShan Notes} \\
+      \textbf{NETCONF 4 Layers} & (1) \textbf{Secure Transport} (SSH 830); (2) \textbf{Messages} (\cmd{<rpc>}, \cmd{<rpc-reply>}, \cmd{<notification>}); (3) \textbf{Operations} (\cmd{<get-config>}, \cmd{<edit-config>}, \cmd{<lock>}, \cmd{<commit>}); (4) \textbf{Content} (YANG-modeled XML data). \\ \tabhline
+      \textbf{YANG Data Model} & Tree-structured schema defining \textbf{Config} (R/W) vs \textbf{State} (R/O) data, RPCs, and Notifications—decouples API from CLI parsing! \\ \tabhline
+      \textbf{gRPC Dial-In vs Dial-Out} & $\bullet$ \textbf{Dial-In}: Collector (NCE) initiates gRPC session to device (good for dynamic config/query).\newline $\bullet$ \textbf{Dial-Out}: \textbf{Device initiates} gRPC stream to Collector (standard for high-scale Telemetry KPI push!). \\ \tabhline
+      \textbf{VRP Enable CLI} & \cmd{[sys] snetconf server enable} $\vert$ \cmd{[sys] telemetry} $\to$ \cmd{sensor-group} + \cmd{destination-group} + \cmd{subscription} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox{withdrawnred}{\trap{SNMP vs Telemetry Exam Distinction:} Traditional \textbf{SNMP} uses periodic \textbf{Pull} polling (minutes scale, high CPU, unstructured OIDs). \textbf{gRPC Telemetry} uses event/interval \textbf{Push} streaming (sub-second, binary GPB over HTTP/2, YANG-modeled) for real-time AI/SDN visibility!}
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 23 [WLAN]: Large-Scale WLAN Architecture, Roaming, HA Backup & NAC
+% ==============================================================================
+\pageheader[23 Large-Scale WLAN]{Large-Scale WLAN Architecture, Roaming, HA Backup \& NAC}{VLAN Pool (Even/Hash), L2 vs L3 Roaming (HAP/FAP/HA), Dual-Link/HSB/N+1 AC Backup \& 802.1X/MAC/Portal NAC}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[fiberAqua]{Large-Scale WLAN Layer 3 Roaming (HAP $\to$ FAP via Home Agent)}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzWlanRoaming}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{VLAN Pool Allocation \& L2 vs L3 WLAN Roaming Rules}
+  {%
+    \fontsize{7.3}{9.4}\selectfont
+    \setlength{\tabcolsep}{2.8pt}
+    \renewcommand{\arraystretch}{1.36}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{2.42cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{WLAN Concept} & \hdrtext{Operational Mechanics \& Design Rules} \\
+      \textbf{VLAN Pool} (Broadcast Control) & Assigns multiple service VLANs to 1 SSID to shrink broadcast domains:\newline $\bullet$ \textbf{Even} (Sequential): assigns next VLAN round-robin (balanced load, but STA may get a different VLAN on reconnect!).\newline $\bullet$ \textbf{Hash} (\textbf{Default for roaming!}): hashes STA MAC $\to$ always maps same STA to same VLAN (keeps IP stable!). \\ \tabhline
+      \textbf{Roaming Prereqs} & Same \textbf{SSID} + same \textbf{Security Profile} (auth/encryption). STA keeps its \textbf{IP address} and active TCP sessions without re-authenticating! \\ \tabhline
+      \textbf{L2 vs L3 Roaming} & Determined by whether HAP and FAP map the STA to the \textbf{SAME service VLAN/subnet} (L2 Roaming) or \textbf{DIFFERENT subnets} (L3 Roaming). \\ \tabhline
+      \textbf{L3 Home Agent (HA)} & In L3 Roaming, STA keeps its Home IP; traffic from FAP MUST tunnel back to the \textbf{Home Agent} (HAC in Tunnel mode; or HAP/HAC in Direct mode) before exiting to the Home subnet gateway! \\ \tabhline
+      \textbf{Inter-AC Roaming} & Requires ACs to join the same \textbf{Mobility Group} (\cmd{mobility-group name G1}) and elect a \textbf{Mobility Server} to build inter-AC CAPWAP mobility tunnels. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[wireOrange]{WLAN AC High Availability: Dual-Link vs VRRP+HSB vs N+1}
+  {%
+    \fontsize{7.6}{9.8}\selectfont
+    \setlength{\tabcolsep}{2.5pt}
+    \renewcommand{\arraystretch}{1.44}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{2.13cm} M{2.59cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{HA Mode} & \hdrtext{Switchover / Sync} & \hdrtext{Architecture \& Key Characteristics} \\
+      \textbf{Dual-Link Cold} & Slow (STA re-auth) & AP maintains \textbf{2 CAPWAP tunnels} (Active + Standby AC); NO STA state sync \\ \tabhline
+      \textbf{Dual-Link Hot} (HSB) & \textbf{Fast} (No STA drop) & AP holds 2 CAPWAP tunnels + \textbf{HSB} syncs AP/STA sessions between ACs; supports L3 WAN separation \\ \tabhline
+      \textbf{VRRP + HSB} (1+1 Hot) & \textbf{Sub-second} (Seamless) & Two ACs share \textbf{1 Virtual IP (VIP)} via VRRP; AP builds \textbf{1 CAPWAP tunnel} to VIP; HSB syncs all state! Requires L2 between ACs \\ \tabhline
+      \textbf{N+1 Backup} (Cold) & Slow (Re-CAPWAP) & 1 Backup AC protects \textbf{N} Active ACs (lowest cost); AP builds new CAPWAP tunnel to Backup AC only after Active fails \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{8pt}
+  \sectitle[ceeViolet]{Campus NAC Access Control: 802.1X vs MAC vs Portal}
+  {%
+    \fontsize{7.6}{9.8}\selectfont
+    \setlength{\tabcolsep}{2.6pt}
+    \renewcommand{\arraystretch}{1.44}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{2.13cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{NAC Method} & \hdrtext{Workflow, Client Needs \& Typical Use Case} \\
+      \textbf{802.1X} (EAP / EAPoL) & \textbf{Highest security!} 3 roles: Supplicant (client), Authenticator (SW/AC), Auth Server (RADIUS/iMaster NCE). \textbf{EAPoL} (L2) between STA \& SW; \textbf{EAP-over-RADIUS} (EAP-PEAP/TLS) to server. Best for corporate PCs/phones. \\ \tabhline
+      \textbf{MAC Auth} & Clientless! Switch/AC uses endpoint's \textbf{MAC address} as username/password against RADIUS. Best for dumb IoT, IP printers, cameras. \\ \tabhline
+      \textbf{Portal Auth} (Web Captive) & Clientless browser redirect (HTTP/HTTPS) to Portal Server login page before full network access. Best for \textbf{Guest / BYOD} Wi-Fi! \\ \tabhline
+      \textbf{VRP WLAN CLI} & \cmd{vlan pool VP1} $\to$ \cmd{vlan 10 20} $\to$ \cmd{assignment hash}\newline \cmd{[wlan-view] vap-profile name CORP} $\to$ \cmd{service-vlan vlan-pool VP1}\newline \cmd{display station roam-track sta-mac <mac>} $\vert$ \cmd{display hsb-service 0} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox{withdrawnred}{\trap{VRRP+HSB vs Dual-Link Exam Distinction:} In \textbf{VRRP+HSB}, each AP builds only \textbf{ONE} CAPWAP tunnel (to the VRRP VIP). In \textbf{Dual-Link}, each AP simultaneously maintains \textbf{TWO} CAPWAP tunnels (one to Primary AC, one to Backup AC)!}
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 24 [Sol]: Enterprise Datacom Solutions & HCIP Troubleshooting Matrix
+% ==============================================================================
+\pageheader[24 Solutions \& Tshoot]{Enterprise Datacom Solutions \& HCIP Troubleshooting Matrix}{CloudCampus VXLAN, DC Spine-Leaf/EVPN, WAN SR-MPLS/SRv6, SD-WAN Underlay/Overlay \& End-to-End Fault Playbook}
+
+\noindent
+\begin{minipage}[t]{0.995\textwidth}
+  \sectitle[ceeGreen]{Huawei Enterprise Datacom 4-Domain SDN Architecture (Unified iMaster NCE + BGP EVPN)}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzEnterpriseSol}
+    \vspace{-4pt}
+  \end{center}
+\end{minipage}
+
+\vspace{2pt}
+\noindent
+\begin{minipage}[t]{0.475\textwidth}
+  \sectitle[ceeBlue]{Core Architectural Highlights Across the 4 Enterprise Solutions}
+  {%
+    \fontsize{6.8}{8.3}\selectfont
+    \setlength{\tabcolsep}{2.8pt}
+    \renewcommand{\arraystretch}{1.18}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{2.36cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Solution Domain} & \hdrtext{Key Exam Concepts, Protocols \& Design Value} \\
+      \textbf{Campus Network} (CloudCampus) & \textbf{Underlay}: automated OSPF/IS-IS IP fabric. \textbf{Overlay}: \textbf{VXLAN} virtual networks (VNs) isolate departments/IoT over 1 physical campus; \textbf{BGP EVPN} control plane; \textbf{Free Mobility} enforces security-group policy regardless of user IP/location! \\ \tabhline
+      \textbf{Data Center} (CloudFabric) & \textbf{Spine-Leaf Clos} topology (fixed 2-hop latency, horizontal ECMP scaling, no STP). \textbf{VXLAN} (24-bit VNI = 16M segments, UDP 4789) + \textbf{BGP EVPN} (Types 2/3/5) + \textbf{Distributed Anycast Gateway} (same GW IP/MAC on every Leaf for live VM vMotion!). \\ \tabhline
+      \textbf{IP WAN} (SR-MPLS / SRv6) & \textbf{Segment Routing (SR)} encodes forwarding path as an ordered \textbf{SID list} in the packet header at ingress—eliminates LDP \& RSVP-TE per-flow core state! \textbf{SRv6} uses native 128-bit IPv6 addresses + \textbf{SRH} (Routing Header Type 4) for cloud-WAN programming \& network slicing. \\ \tabhline
+      \textbf{SD-WAN} (Branch Interconnect) & Decouples \textbf{Underlay} (MPLS + Broadband + 5G) from \textbf{Overlay} (\textbf{BGP EVPN} via RR + \textbf{IPsec} data tunnels). Provides \textbf{ZTP} (Zero-Touch Provisioning), \textbf{Intelligent App-Aware Traffic Steering} (SLA-based loss/latency/jitter switching), and WAN optimization. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[ceeGreen!10]{ceeGreen!85!black}{\textbf{Unified HCIP Design Pattern Across ALL 4 Domains:} IP Underlay (OSPF / IS-IS / BGP) + Automated Control Plane (\textbf{BGP EVPN} + \textbf{iMaster NCE} via NETCONF/gRPC Telemetry) + Programmable Data Plane (\textbf{VXLAN} / \textbf{SRv6} / \textbf{IPsec}).}
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.51\textwidth}
+  \sectitle[withdrawnred]{HCIP-Datacom-Core End-to-End Troubleshooting Matrix}
+  {%
+    \fontsize{6.7}{8.1}\selectfont
+    \setlength{\tabcolsep}{2.5pt}
+    \renewcommand{\arraystretch}{1.16}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{2.03cm} M{3.68cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Symptom} & \hdrtext{High-Probability Root Causes} & \hdrtext{First-Line VRP Diagnostic CLI} \\
+      \textbf{OSPF Stuck Init / ExStart} & Init: unidirectional link / ACL. ExStart: \textbf{MTU mismatch} (\cmd{ospf mtu-enable}) or duplicate RID! & \cmd{display ospf peer} $\vert$ \cmd{display ospf error} $\vert$ \cmd{display ospf interface} \\ \tabhline
+      \textbf{OSPF Ext Route Missing} & Unreachable \textbf{FA} (NSSA/MA), missing Type 4, or \cmd{filter-policy} blocking RIB install & \cmd{display ospf lsdb ase} $\vert$ \cmd{display ospf abr-asbr} $\vert$ \cmd{display ospf routing} \\ \tabhline
+      \textbf{IS-IS Peer Won't Form} & L1 Area ID mismatch, Circuit-Type (P2P vs Bcast) mismatch, MTU/Padding, Level mismatch & \cmd{display isis peer} $\vert$ \cmd{display isis error} $\vert$ \cmd{display isis interface} \\ \tabhline
+      \textbf{BGP Stuck Idle / Active} & Idle: no route to peer. Active: missing \cmd{connect-interface}, missing \cmd{ebgp-max-hop}, TCP 179 blocked & \cmd{display bgp peer} $\vert$ \cmd{display tcp status} $\vert$ \cmd{display ip routing-table <peer>} \\ \tabhline
+      \textbf{BGP Route Not \cmd{*>}} & Next\_Hop unreachable (missing \cmd{next-hop-local}), AS\_Path loop, or lost tie-breaker & \cmd{display bgp routing-table <prefix> <mask>} (read \cmd{not preferred for...}) \\ \tabhline
+      \textbf{Multicast Stream Drops} & \textbf{RPF failure} (asymmetric unicast path), missing \cmd{multicast routing-enable}, wrong RP/BSR & \cmd{display multicast rpf-info <S>} $\vert$ \cmd{display pim routing-table} $\vert$ \cmd{display pim rp-info} \\ \tabhline
+      \textbf{USG FW Drops / FTP Fails} & Missing Security Policy (default deny), post-NAT IP wrong in policy, missing \cmd{firewall detect ftp} (ASPF) & \cmd{display firewall session table} $\vert$ \cmd{display firewall server-map} \\ \tabhline
+      \textbf{Dual VRRP Masters} & VRID/VIP/Auth/Adver-Timer mismatch, or L2 VLAN trunk blocking \cmd{224.0.0.18} & \cmd{display vrrp brief} $\vert$ \cmd{display bfd session all} \\ \tabhline
+      \textbf{IPsec Tunnel Down} & IKE proposal/PSK mismatch, ACL interesting traffic not mirrored, NAT blocking AH/UDP 4500 & \cmd{display ike sa} $\vert$ \cmd{display ipsec sa} $\vert$ \cmd{display ike error-info} \\ \tabhline
+      \textbf{WLAN L3 Roam Breaks} & SSID/Security mismatch, missing Mobility Group, or CAPWAP/Inter-AC tunnel blocked & \cmd{display station roam-track} $\vert$ \cmd{display wlan mobility-group} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}

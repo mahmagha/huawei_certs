@@ -1,0 +1,123 @@
+% ==============================================================================
+% sec_index.tex — Page 1 [Idx]: Clickable Directory, Defaults, Abbreviations & Log
+% ==============================================================================
+
+\pageheader[01 Index \& Directory]{Huawei HCIA-Datacom V2.0 (H12-811) Field \& Exam Reference Binder}{Clickable 22-Sheet Directory, Exam-Critical VRP Defaults, Abbreviations Decoder \& Build Controls}
+
+\noindent
+\begin{minipage}[t]{0.555\textwidth}
+  \sectitle[ceeBlue]{Clickable Sheet Directory (Tap Any Row to Jump)}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.5pt}
+    \renewcommand{\arraystretch}{1.13}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{3.75cm} L K{1.35cm} M{2.05cm}}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Sheet / Jump} & \hdrtext{Core Exam Topics, Defaults \& VRP CLI} & \hdrtext{Domain} & \hdrtext{Source File} \\
+      \idxlink{1}{Master Index} & Clickable directory, abbreviations, defaults cheat-strip, build log & \rpbadge{white}{headerbg}{INDEX} & \cmd{sec\_index} \\ \tabhline
+      \idxlink{2}{Models \& Devices} & Switches, routers, FW, AC/AP, LAN/MAN/WAN, topologies, OSI vs TCP/IP & \rpbadge{white}{ceeBlue}{BASICS} & \cmd{sec\_foundations} \\ \tabhline
+      \idxlink{3}{TCP / UDP \& ARP} & TCP (20\,B) vs UDP (8\,B), 3-way/4-way, Seq/Ack, windowing, ARP (180\,s) & \rpbadge{white}{ceeBlue}{BASICS} & \cmd{sec\_foundations} \\ \tabhline
+      \idxlink{4}{Huawei VRP CLI} & Views, levels 0--15, shortcuts, Flash/Boot, file ops, Console/Telnet/SSH & \rpbadge{white}{ceeBlue}{VRP OS} & \cmd{sec\_vrp} \\ \grprule
+      \idxlink{5}{IPv4 \& VLSM} & IPv4 20\,B header, frag (DF/MF), classes, RFC\,1918, CIDR/VLSM, ICMP & \rpbadge{white}{ceeGreen}{L3 / IP} & \cmd{sec\_ipv4\_route} \\ \tabhline
+      \idxlink{6}{IP Routing Basics} & RIB vs FIB, LPM rule, Huawei route preferences, static/floating/ECMP & \rpbadge{white}{ceeGreen}{L3 / IP} & \cmd{sec\_ipv4\_route} \\ \tabhline
+      \idxlink{7}{OSPF Mechanics} & Router ID, 5 packets, 8-state FSM, network types, timers, DR/BDR & \rpbadge{white}{ceeGreen}{OSPF} & \cmd{sec\_ospf} \\ \tabhline
+      \idxlink{8}{OSPF Areas \& CLI} & Cost formula, Area 0, IR/BR/ABR/ASBR, LSA 1--5, VRP CLI \& traps & \rpbadge{white}{ceeGreen}{OSPF} & \cmd{sec\_ospf} \\ \grprule
+      \idxlink{9}{Ethernet \& MAC} & Eth\,II vs 802.3, EtherTypes, MAC OUI/I-G, learning/flooding, 300\,s aging & \rpbadge{white}{wireOrange}{L2 SW} & \cmd{sec\_l2\_vlan} \\ \tabhline
+      \idxlink{10}{VLAN \& Inter-VLAN} & 802.1Q tag, PVID, Access/Trunk/Hybrid matrix, ROAS vs \cmd{Vlanif} SVI & \rpbadge{white}{wireOrange}{VLAN} & \cmd{sec\_l2\_vlan} \\ \tabhline
+      \idxlink{11}{STP \& RSTP} & Loops, BID/PID, 802.1t/1d/legacy costs, 4-step election, RSTP P/A, CLI & \rpbadge{white}{wireOrange}{STP} & \cmd{sec\_stp\_eth} \\ \tabhline
+      \idxlink{12}{Eth-Trunk \& Stack} & Manual vs LACP static, Actor/Backup M:N, hash load-balance, iStack/CSS & \rpbadge{white}{wireOrange}{TRUNK} & \cmd{sec\_stp\_eth} \\ \grprule
+      \idxlink{13}{ACL \& AAA} & Basic/Adv/L2 ACLs (2000--4999), wildcards, AAA Local/RADIUS/HWTACACS & \rpbadge{white}{withdrawnred}{SEC} & \cmd{sec\_sec\_nat} \\ \tabhline
+      \idxlink{14}{NAT \& ALG} & Static, Dynamic, NAPT, Easy IP, NAT Server, ALG, session table \& CLI & \rpbadge{white}{withdrawnred}{NAT} & \cmd{sec\_sec\_nat} \\ \tabhline
+      \idxlink{15}{Network Services} & DHCP DORA/T1/T2/Relay, FTP Active/Passive, TFTP, Telnet, HTTP, DNS, NTP & \rpbadge{white}{ceeViolet}{SVC} & \cmd{sec\_sec\_nat} \\ \grprule
+      \idxlink{16}{WLAN \& CAPWAP} & 802.11a--ax, Fat/Fit/Cloud AP, CAPWAP 5246/5247, Direct/Tunnel, AC CLI & \rpbadge{white}{fiberAqua}{WLAN} & \cmd{sec\_wlan\_wan} \\ \tabhline
+      \idxlink{17}{WAN, PPP \& MPLS} & HDLC vs PPP (LCP/PAP/CHAP/IPCP), PPPoE discovery, MPLS shim, SR & \rpbadge{white}{wireBrown}{WAN} & \cmd{sec\_wlan\_wan} \\ \tabhline
+      \idxlink{18}{IPv6 \& NDP} & 40\,B header, ext chain, GUA/LLA/ULA, ICMPv6/NDP, EUI-64/SLAAC, CLI & \rpbadge{white}{ceeBlue}{IPv6} & \cmd{sec\_ipv6} \\ \tabhline
+      \idxlink{19}{SNMP, SDN \& NFV} & SNMP v1/v2c/v3, MIB/OID, NETCONF/YANG, iMaster NCE SDN, NFV MANO & \rpbadge{white}{ceeViolet}{MGMT} & \cmd{sec\_mgmt\_sdn} \\ \tabhline
+      \idxlink{20}{Python \& Campus} & Python \cmd{telnetlib}/\cmd{paramiko} VRP script, 3-tier Campus lifecycle \& checklist & \rpbadge{white}{ceeGreen}{AUTO} & \cmd{sec\_mgmt\_sdn} \\ \grprule
+      \idxlink{21}{DCN, VXLAN \& V2} & Spine-Leaf Clos, 24-bit VNI, YunShan \texttt{commit}, FW zones, TCP 4-way, ARP/ICMP & \rpbadge{white}{ceeBlue}{DCN V2} & \cmd{sec\_v2\_delta} \\ \tabhline
+      \idxlink{22}{SSH, RESTCONF \& Ops} & STelnet/SFTP CLI, RESTCONF vs.\ NETCONF, Python \texttt{paramiko}, fault playbook & \rpbadge{white}{ceeViolet}{V2 OPS} & \cmd{sec\_v2\_delta} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{2pt}
+  \sectitle[wireOrange]{Build Commands \& Fast Partial-Compile Workflow}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.12}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{3.0cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Build Mode} & \hdrtext{Command / Toggle in \texttt{main.tex}} \\
+      Standard 2-Pass & \cmd{pdflatex main.tex \&\& pdflatex main.tex} (resolves tabs, bookmarks \& \cmd{\textbackslash totalpages}) \\ \tabhline
+      Fast Draft Pass & Set \cmd{\textbackslash drafttabstrue} to skip TikZ edge-tab overlays during rapid content edits \\ \tabhline
+      TikZ External Cache & \cmd{mkdir -p tikzcache}, set \cmd{\textbackslash extcachetrue}, compile with \cmd{pdflatex -shell-escape main.tex} \\ \tabhline
+      Duplex Print (2-Side) & Set \cmd{\textbackslash duplexprinttrue} to mirror even-page tabs to the left outer edge (11 A4 sheets) \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.43\textwidth}
+  \sectitle[withdrawnred]{Exam-Critical Huawei VRP Defaults (Quick-Glance)}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.5pt}
+    \renewcommand{\arraystretch}{1.12}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{2.65cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Protocol / Feature} & \hdrtext{Huawei Default Values \& Exam Traps} \\
+      Route Preferences & Direct \textbf{0} $\vert$ OSPF \textbf{10} $\vert$ IS-IS \textbf{15} $\vert$ Static \textbf{60} $\vert$ RIP \textbf{100} $\vert$ OSPF ASE \textbf{150} $\vert$ BGP \textbf{255} \\ \tabhline
+      OSPF Timers \& Cost & Hello/Dead: \textbf{10/40\,s} (Bcast/P2P), \textbf{30/120\,s} (NBMA/P2MP); RefBW \textbf{100\,M}; Pri \textbf{1} \\ \tabhline
+      OSPF Multicast & All OSPF: \cmd{224.0.0.5} $\vert$ DR/BDR only: \cmd{224.0.0.6} $\vert$ IP Proto \textbf{89} \\ \tabhline
+      ARP \& MAC Aging & Dynamic ARP cache \textbf{180\,s} (VRP: 20\,min default on some models, exam = \textbf{180\,s}); MAC \textbf{300\,s} \\ \tabhline
+      STP / RSTP Defaults & BID Pri \textbf{32768} (step \textbf{4096}); PID \textbf{128} (step \textbf{16}); Cost \textbf{802.1t} (1G=\textbf{20000}); Hello/FD/MaxAge \textbf{2/15/20\,s} \\ \tabhline
+      LACP / Eth-Trunk & Sys/Port Pri \textbf{32768}; preempt delay \textbf{30\,s}; max 8 active links (typical campus) \\ \tabhline
+      ACL Ranges \& Step & Basic \textbf{2000--2999}, Adv \textbf{3000--3999}, L2 \textbf{4000--4999}; step \textbf{5}; \cmd{traffic-filter} = default \textbf{permit} \\ \tabhline
+      AAA \& Services & RADIUS UDP \textbf{1812/1813}; HWTACACS TCP \textbf{49}; DHCP UDP \textbf{67/68} (T1 \textbf{50\%}, T2 \textbf{87.5\%}) \\ \tabhline
+      WLAN CAPWAP & Control UDP \textbf{5246}, Data UDP \textbf{5247}; default VLAN = \textbf{VLAN 1}; Huawei default port = \textbf{Hybrid} \\ \tabhline
+      IPv6 Multicast & All-Nodes \cmd{FF02::1}, All-Routers \cmd{FF02::2}, Solicited-Node \cmd{FF02::1:FFxx:xxxx} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{2pt}
+  \sectitle[ceeViolet]{Key HCIA-Datacom Abbreviations Decoder}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3pt}
+    \renewcommand{\arraystretch}{1.08}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{1.15cm} L M{1.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Abbr} & \hdrtext{Expansion} & \hdrtext{Abbr} & \hdrtext{Expansion} \\
+      \textbf{VRP} & Versatile Routing Platform & \textbf{PDU} & Protocol Data Unit \\ \tabhline
+      \textbf{ARP} & Address Resolution Protocol & \textbf{BUM} & Bcast, Unknown Unicast, Mcast \\ \tabhline
+      \textbf{RIB/FIB} & Routing / Fwd Info Base & \textbf{LPM} & Longest-Prefix Match \\ \tabhline
+      \textbf{LSDB} & Link-State Database & \textbf{DR/BDR} & Designated / Backup DR \\ \tabhline
+      \textbf{ABR} & Area Border Router & \textbf{ASBR} & AS Boundary Router \\ \tabhline
+      \textbf{PVID} & Port Default VLAN ID & \textbf{TPID} & Tag Protocol ID (\cmd{0x8100}) \\ \tabhline
+      \textbf{BPDU} & Bridge Protocol Data Unit & \textbf{RPC} & Root Path Cost \\ \tabhline
+      \textbf{LACP} & Link Aggregation Ctrl Proto & \textbf{CSS} & Cluster Switch System \\ \tabhline
+      \textbf{ACL} & Access Control List & \textbf{AAA} & Auth, Author \& Accounting \\ \tabhline
+      \textbf{NAPT} & Network Addr Port Transl. & \textbf{CAPWAP} & Ctrl \& Prov. of Wireless APs \\ \tabhline
+      \textbf{LCP/NCP} & Link / Network Ctrl Proto & \textbf{LSR/LER} & Label Switch / Edge Router \\ \tabhline
+      \textbf{NDP} & Neighbor Discovery Proto & \textbf{SLAAC} & Stateless Addr Autoconfig \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{2pt}
+  \sectitle[ceeGreen]{Binder Specification \& Revision Log}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.5pt}
+    \renewcommand{\arraystretch}{1.10}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{K{0.9cm} K{1.35cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Rev} & \hdrtext{Target} & \hdrtext{Scope \& Coverage Notes} \\
+      \textbf{1.0} & H12-811 & Full 22-chapter Huawei HCIA-Datacom V2.0 curriculum mapped to 22 A4 landscape sheets (11 duplex) \\ \tabhline
+      \textbf{CLI} & VRPv5/8 / YunShan & Covers AR routers, S-series switches, AC6005/6605, and iMaster NCE SDN/Python automation \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}

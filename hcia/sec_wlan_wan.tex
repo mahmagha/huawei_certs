@@ -1,0 +1,204 @@
+% ==============================================================================
+% sec_wlan_wan.tex — Pages 16-17 [WLAN, WAN]: 802.11, CAPWAP, PPP, PPPoE & MPLS
+% ==============================================================================
+
+% ==============================================================================
+% PAGE 16: WLAN Overview (802.11a-ax), CAPWAP, Forwarding Modes & AC VRP CLI
+% ==============================================================================
+\pageheader[16 WLAN \& CAPWAP]{WLAN Fundamentals (IEEE 802.11), CAPWAP \& Huawei AC CLI}{802.11a--ax Standards, BSS/ESS/VAP, CAPWAP Discovery \& Forwarding, STA Online Flow \& AC Profile CLI}
+
+\noindent
+\begin{minipage}[t]{0.49\textwidth}
+  \sectitle[fiberAqua]{CAPWAP Tunneling (UDP 5246/5247): Direct vs.\ Tunnel Forwarding}
+  \begin{center}
+    \vspace{-3pt}
+    \resizebox{\linewidth}{!}{\tikzCAPWAPFlow}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{IEEE 802.11 Wi-Fi Standards Evolution \& RF Channels}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.0pt}
+    \renewcommand{\arraystretch}{1.11}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{1.65cm} K{1.35cm} K{1.40cm} N{1.60cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Standard} & \hdrtext{Wi-Fi Gen} & \hdrtext{Band (GHz)} & \hdrtext{Max Rate} & \hdrtext{Key Feature / Tech} \\
+      \textbf{802.11b / a} & Legacy & 2.4 / 5 & 11 / 54\,M & DSSS (b) vs.\ OFDM (a) \\ \tabhline
+      \textbf{802.11g} & Legacy & 2.4 & 54\,M & OFDM; backward-compat with 11b \\ \tabhline
+      \textbf{802.11n} & \rpbadge{white}{ceeBlue}{Wi-Fi 4} & 2.4 \& 5 & 600\,M & MIMO, 40\,MHz channel bonding \\ \tabhline
+      \textbf{802.11ac} & \rpbadge{white}{ceeGreen}{Wi-Fi 5} & \textbf{5 only} & 6.93\,G & MU-MIMO (DL), 256-QAM, 80/160\,MHz \\ \tabhline
+      \textbf{802.11ax} & \rpbadge{white}{ceeViolet}{Wi-Fi 6} & 2.4 \& 5 & 9.6\,G & \textbf{OFDMA}, UL/DL MU-MIMO, 1024-QAM, TWT \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{headerbg}{2.4\,GHz RF Trap: \normalfont 13/14 channels spaced 5\,MHz apart (each 20\,MHz wide) $\Rightarrow$ only \textbf{3 non-overlapping channels: 1, 6, 11}. Use 5\,GHz for high density (20+ non-overlapping channels).}
+
+  \vspace{2pt}
+  \sectitle[wireOrange]{Core WLAN Terminology, AP Discovery \& STA Online Phases}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.2pt}
+    \renewcommand{\arraystretch}{1.11}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{2.05cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Concept / Stage} & \hdrtext{Definition \& Exam Sequence} \\
+      \textbf{BSS / BSSID / ESS} & \textbf{BSS}: 1 AP radio coverage area; \textbf{BSSID}: AP radio MAC (48\,b); \textbf{SSID}: human-readable Wi-Fi name; \textbf{ESS}: multiple BSSs sharing 1 SSID for roaming; \textbf{VAP}: logical AP instance per SSID. \\ \tabhline
+      \textbf{CAPWAP Ports} & \textbf{UDP 5246} = Control tunnel (DTLS-encrypted optional); \textbf{UDP 5247} = Data tunnel. Keepalive ensures tunnel health. \\ \tabhline
+      \textbf{AP Finds AC (L2/L3)} & \textbf{1.} AP gets IP (DHCP/Static) $\to$ \textbf{2.} Discovers AC via \textbf{Broadcast} (L2), \textbf{DHCP Option 43} (L3), \textbf{DNS}, or static AC list $\to$ \textbf{3.} CAPWAP Join + Image check + Config push. \\ \tabhline
+      \textbf{STA Online (6 Steps)} & \textbf{1. Scan} (Passive Beacon / Active Probe) $\to$ \textbf{2. Link Auth} (Open/Shared) $\to$ \textbf{3. Associate} $\to$ \textbf{4. User Auth} (WPA2/WPA3-PSK, 802.1X, Portal) $\to$ \textbf{5. DHCP IP} $\to$ \textbf{6. Data}. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.49\textwidth}
+  \sectitle[ceeViolet]{Huawei AC Profile Binding Hierarchy}
+  \begin{center}
+    \vspace{-3pt}
+    \resizebox{\linewidth}{!}{\tikzWLANProfiles}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeGreen]{Direct Forwarding vs.\ Tunnel Forwarding Comparison}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.1pt}
+    \renewcommand{\arraystretch}{1.11}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{1.85cm} L L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Criterion} & \hdrtext{Direct (Local Forwarding)} & \hdrtext{Tunnel (Central Forwarding)} \\
+      \textbf{Data Path} & AP strips 802.11 $\to$ forwards directly to local switch & AP encapsulates data in \textbf{CAPWAP UDP 5247} $\to$ AC \\ \tabhline
+      \textbf{AC Bottleneck} & Low (AC handles control only) & High (all user traffic traverses AC) \\ \tabhline
+      \textbf{Switch VLANs} & Access SW needs \textbf{Mgmt + Service VLANs} & Access SW needs \textbf{Mgmt VLAN only} (central policy) \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{2pt}
+  \sectitle[headerbg]{Huawei AC End-to-End VRP Configuration \& Verification CLI}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.1pt}
+    \renewcommand{\arraystretch}{1.10}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{5.15cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Huawei AC Command Block (\texttt{[AC]})} & \hdrtext{Deployment Step} \\
+      \cmd{capwap source interface Vlanif 100} & Bind AC CAPWAP tunnel source IP (Mgmt VLAN 100). \\ \tabhline
+      \cmd{wlan} $\to$ \cmd{regulatory-domain-profile name dom1} & \cmd{country-code CN} (or \cmd{SA}/\cmd{EG}; sets legal RF channels/power). \\ \tabhline
+      \cmd{ap-group name apg1} $\to$ \cmd{regulatory-domain-profile dom1} & Create AP group \& attach regulatory profile. \\ \tabhline
+      \cmd{ap-auth-mode mac-auth} (default!) & \cmd{ap-id 0 ap-mac \textit{hhhh-hhhh-hhhh}} $\to$ \cmd{ap-name AP1} $\to$ \cmd{ap-group apg1}. \\ \grprule
+      \cmd{ssid-profile name s1} $\to$ \cmd{ssid Office-WiFi} & Define broadcast SSID name. \\ \tabhline
+      \cmd{security-profile name sec1} $\to$ \cmd{security wpa-wpa2 psk pass-phrase \textit{Pwd123} aes} & Set WPA2/WPA3 encryption (avoid deprecated WEP/TKIP). \\ \tabhline
+      \cmd{vap-profile name vap1} $\to$ \cmd{forward-mode direct-forward} & \cmd{service-vlan vlan-id 101} $\vert$ \cmd{ssid-profile s1} $\vert$ \cmd{security-profile sec1}. \\ \tabhline
+      \cmd{ap-group name apg1} $\to$ \cmd{vap-profile vap1 wlan 1 radio all} & Push VAP to AP radios (\cmd{radio 0}=2.4G, \cmd{radio 1}=5G). \\ \grprule
+      \cmd{display ap all} / \cmd{display station all} & Confirm AP state = \cmd{nor} (normal) \& associated STAs. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \notebox[hybridbg]{withdrawnred}{WLAN Exam Traps: \normalfont
+    \textbf{1.} Switch port facing a Fit AP must be \textbf{Trunk}: \cmd{pvid vlan \textit{mgmt}} + allow Mgmt \& Service VLANs (for Direct mode).
+    \textbf{2.} \trap{Default AP auth is MAC-based}—APs stay \cmd{unauth} until added by MAC/SN or switched to \cmd{no-auth}.}
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 17: WAN Technology Basics (HDLC, PPP, PPPoE, MPLS & Segment Routing)
+% ==============================================================================
+\pageheader[17 WAN, PPP \& MPLS]{WAN Technologies: HDLC, PPP (PAP/CHAP), PPPoE, MPLS \& SR}{HDLC vs.\ PPP State Machine, PAP vs.\ CHAP, PPPoE Discovery, MPLS 32-Bit Shim \& Segment Routing}
+
+\noindent
+\begin{minipage}[t]{0.49\textwidth}
+  \sectitle[wireBrown]{PPP Lifecycle (Dead $\to$ Open) \& CHAP 3-Way MD5 Auth}
+  \begin{center}
+    \vspace{-3pt}
+    \resizebox{\linewidth}{!}{\tikzPPPChap}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{HDLC vs.\ PPP \& PAP vs.\ CHAP Comparison}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.1pt}
+    \renewcommand{\arraystretch}{1.11}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{1.85cm} L L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Attribute} & \hdrtext{HDLC} & \hdrtext{PPP (RFC 1661 -- Serial Def.)} \\
+      \textbf{Interop / Auth} & Bit-oriented; \textbf{no auth}; vendor-specific & \textbf{Open standard}; supports \textbf{PAP/CHAP} \\ \tabhline
+      \textbf{IP Negotiation} & None (manual IP only) & \textbf{IPCP (NCP)} auto-assigns remote IP \\ \tabhline
+      \textbf{LCP Layer} & N/A & Negotiates \textbf{MRU (1500\,B)}, Auth, Magic\# (loop detect) \\ \grprule
+      \textbf{PAP (2-Way)} & \multicolumn{2}{L}{\textbf{Plaintext} user/password sent by Peer $\to$ Authenticator replies Ack/Nak. Low security.} \\ \tabhline
+      \textbf{CHAP (3-Way)} & \multicolumn{2}{L}{Authenticator sends \textbf{Challenge (ID+Random)} $\to$ Peer hashes \cmd{MD5(ID+Pwd+Rand)} $\to$ Success/Fail. \textbf{Password never crosses wire}; resists replay!} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{2pt}
+  \sectitle[wireOrange]{PPPoE Phases (EtherTypes \texttt{0x8863} Discovery / \texttt{0x8864} Session)}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.1pt}
+    \renewcommand{\arraystretch}{1.10}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{K{1.15cm} K{1.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Stage} & \hdrtext{Cast} & \hdrtext{Packet \& Role (Broadband DSL / FTTH Access)} \\
+      \rpbadge{white}{wireOrange}{1. PADI} & Broadcast & Client initiates discovery to locate PPPoE servers. \\ \tabhline
+      \rpbadge{white}{ceeBlue}{2. PADO} & Unicast & Server(s) offer service \& AC-Name to client. \\ \tabhline
+      \rpbadge{white}{ceeBlue}{3. PADR} & Unicast & Client selects one server \& requests a Session ID. \\ \tabhline
+      \rpbadge{white}{ceeGreen}{4. PADS} & Unicast & Server confirms \& assigns unique 16-bit \textbf{Session ID}. \\ \tabhline
+      \rpbadge{white}{headerbg}{5. Session} & Unicast & Standard PPP (LCP $\to$ PAP/CHAP $\to$ IPCP); \textbf{PADT} terminates. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{PPPoE MTU Trap: \normalfont PPPoE (6\,B) + PPP (2\,B) adds \textbf{8\,B overhead} over Ethernet $\Rightarrow$ max payload MTU on \cmd{Dialer} interface is \textbf{1492\,B} (\cmd{mtu 1492}; set TCP MSS $\le 1452$).}
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.49\textwidth}
+  \sectitle[ceeViolet]{MPLS 32-Bit Shim Header \& Label Switching (Push / Swap / Pop)}
+  \begin{center}
+    \vspace{-3pt}
+    \resizebox{\linewidth}{!}{\tikzMPLSLabel}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeGreen]{MPLS Core Concepts \& Segment Routing (SR) Evolution}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.1pt}
+    \renewcommand{\arraystretch}{1.11}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{2.05cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Technology / Term} & \hdrtext{Key Mechanism \& Exam Distinction} \\
+      \textbf{MPLS (Layer 2.5)} & Replaces repeated L3 IP LPM lookups in ISP cores with fast fixed-length \textbf{20-bit label} swaps along unidirectional \textbf{LSPs} per \textbf{FEC}. \\ \tabhline
+      \textbf{LDP \& PHP} & \textbf{LDP} dynamically distributes labels; \textbf{PHP} (Penultimate Hop Popping, label \textbf{3}) pops label 1 hop before Egress LER to save a double lookup. \\ \tabhline
+      \textbf{Segment Routing} & Source-routing SDN paradigm: Ingress encodes explicit path as an ordered stack of \textbf{SIDs} (\textbf{Prefix-SID} = global node, \textbf{Adj-SID} = local link). \\ \tabhline
+      \textbf{Why SR Replaces LDP} & Uses extended \textbf{IGP (OSPF/IS-IS) or BGP} directly to advertise SIDs $\Rightarrow$ \textbf{eliminates LDP \& RSVP-TE}, keeps core routers stateless! Supports \textbf{SR-MPLS} \& \textbf{SRv6}. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{2pt}
+  \sectitle[headerbg]{Huawei VRP PPP (CHAP/IPCP) \& PPPoE Client Configuration CLI}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.1pt}
+    \renewcommand{\arraystretch}{1.10}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{5.15cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Huawei VRP Command Block (\texttt{[R1]})} & \hdrtext{Action \& Role} \\
+      \multicolumn{2}{l}{\textbf{\color{wireBrown}A. PPP CHAP Authentication + IPCP Negotiation (Serial Link)}} \\ \tabhline
+      \cmd{aaa} $\to$ \cmd{local-user huawei password cipher \textit{Pwd}} & Add \cmd{local-user huawei service-type ppp} on Authenticator! \\ \tabhline
+      \cmd{int s1/0/0} $\to$ \cmd{link-protocol ppp} & Enable PPP (default on serial; use \cmd{hdlc} for HDLC). \\ \tabhline
+      \cmd{ ppp authentication-mode chap} & On Authenticator (\cmd{remote address 10.1.1.2} pushes IP via IPCP). \\ \tabhline
+      \cmd{ ppp chap user huawei} $\vert$ \cmd{ppp chap password cipher \textit{Pwd}} & On Peer (\cmd{ip address ppp-negotiate} receives IP via IPCP). \\ \grprule
+      \multicolumn{2}{l}{\textbf{\color{ceeBlue}B. PPPoE Dialer Client (Enterprise Broadband Egress)}} \\ \tabhline
+      \cmd{dialer-rule} $\to$ \cmd{dialer-rule 1 ip permit} & Define interesting traffic to trigger dialer. \\ \tabhline
+      \cmd{interface Dialer 1} $\to$ \cmd{link-protocol ppp} & \cmd{ppp chap user \textit{u}} $\vert$ \cmd{ip address ppp-negotiate} $\vert$ \cmd{dialer user \textit{u}} $\vert$ \cmd{dialer bundle 1} $\vert$ \cmd{mtu 1492}. \\ \tabhline
+      \cmd{int g0/0/1} $\to$ \cmd{pppoe-client dial-bundle-number 1} & Bind Dialer 1 to physical WAN port; add default route \cmd{Dialer 1} + Easy IP! \\ \tabhline
+      \cmd{display interface s1/0/0} / \cmd{display pppoe-client session summary} & Verify \cmd{LCP opened}, \cmd{IPCP opened} \& PPPoE \cmd{UP} state. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}

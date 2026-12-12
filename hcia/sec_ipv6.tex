@@ -1,0 +1,116 @@
+% ==============================================================================
+% sec_ipv6.tex — Page 18 [IPv6]: IPv6 Header, Addressing, ICMPv6/NDP, SLAAC & CLI
+% ==============================================================================
+
+\pageheader[18 IPv6 \& NDP]{IPv6 Fundamentals, Addressing, ICMPv6/NDP \& SLAAC}{40\,B Fixed Header, Extension Chain, Address Types \& Compression, EUI-64, RA M/O Flags \& VRP CLI}
+
+\noindent
+\begin{minipage}[t]{0.49\textwidth}
+  \sectitle[ceeBlue]{IPv6 40-Byte Fixed Header \& Extension Header Chain (RFC 8200)}
+  \begin{center}
+    \vspace{-3pt}
+    \resizebox{\linewidth}{!}{\tikzIPvSixHeader}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[wireOrange]{Key IPv6 Architectural Upgrades vs.\ IPv4}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.2pt}
+    \renewcommand{\arraystretch}{1.11}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{2.05cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Design Change} & \hdrtext{Exam-Critical Rule} \\
+      \textbf{Fixed 40\,B Header} & Drops IHL, ID/Flags/Offset, and \textbf{Header Checksum} (relies on L2 FCS \& mandatory L4 checksum) for faster ASIC forwarding. \\ \tabhline
+      \textbf{No Router Frag.} & Intermediate routers \textbf{NEVER fragment}; source uses \textbf{Path MTU Discovery (PMTUD)} \& Fragment Ext (NH 44). Min IPv6 MTU = \textbf{1280\,B}. \\ \tabhline
+      \textbf{No Broadcast!} & Broadcast is eliminated---replaced by \textbf{Multicast} \& \textbf{Anycast} (nearest node sharing a unicast prefix). \\ \tabhline
+      \textbf{Compression Rules} & 128\,b = 8$\times$16\,b hex groups: \textbf{(1)} strip leading zeros per group; \textbf{(2)} replace consecutive all-0 groups with \cmd{::} \textbf{at most ONCE}. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{2pt}
+  \sectitle[ceeGreen]{IPv6 Address Types, Prefixes \& Reserved Multicast Scopes}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.1pt}
+    \renewcommand{\arraystretch}{1.11}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{1.85cm} M{2.55cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Address Type} & \hdrtext{Prefix / Value} & \hdrtext{Scope \& Operational Role} \\
+      \textbf{GUA} (Global) & \cmd{2000::/3} (\cmd{2000--3FFF}) & Publicly routable unicast (48\,b Global + 16\,b Subnet + 64\,b IID). \\ \tabhline
+      \textbf{ULA} (Unique Loc.) & \cmd{FC00::/7} (\cmd{FD00::/8}) & Private internal IPv6 (IPv4 RFC\,1918 equivalent); not Internet-routed. \\ \tabhline
+      \textbf{LLA} (Link-Local) & \cmd{FE80::/10} & \textbf{Mandatory on every IPv6 IF}; link-only (NDP, OSPFv3 next-hop). \\ \tabhline
+      \textbf{Loopback / Unspec.} & \cmd{::1/128} $\vert$ \cmd{::/128} & Local self-test $\vert$ Unspecified source during DAD (\cmd{0.0.0.0} equiv.). \\ \grprule
+      \textbf{All-Nodes / Routers} & \cmd{FF02::1} $\vert$ \cmd{FF02::2} & Link-local multicast: all IPv6 hosts $\vert$ all IPv6 routers. \\ \tabhline
+      \textbf{Solicited-Node} & \cmd{FF02::1:FF\textit{xx:xxxx}} & Replaces ARP broadcast! Appends last \textbf{24 bits} of unicast IPv6. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \notebox[hybridbg]{headerbg}{EUI-64 Interface ID Math (48\,b MAC $\to$ 64\,b IID): \normalfont
+    \textbf{1.} Split MAC in half \& insert \cmd{FFFE} in middle.
+    \textbf{2.} \textbf{Invert the 7th bit (U/L bit)} of the 1st byte!
+    Example: MAC \cmd{00e0-fc12-3456} $\to$ \cmd{00e0:fc\textbf{ff:fe}12:3456} $\to$ flip bit 7 (\cmd{00}$\to$\cmd{02}) $\Rightarrow$ \cmd{\textbf{02}e0:fcff:fe12:3456}.}
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.49\textwidth}
+  \sectitle[ceeViolet]{ICMPv6 (Next Header 58) \& NDP SLAAC / DAD Workflow}
+  \begin{center}
+    \vspace{-3pt}
+    \resizebox{\linewidth}{!}{\tikzNDPSLAAC}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[headerbg]{NDP Message Types (Replaces IPv4 ARP, ICMP Redirect \& DHCP Discover)}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.1pt}
+    \renewcommand{\arraystretch}{1.11}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{K{0.95cm} M{1.40cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Type} & \hdrtext{Message} & \hdrtext{Core NDP Function (Hop Limit = 255 on all NDP!)} \\
+      \rpbadge{white}{ceeBlue}{133} & \textbf{RS} & Router Solicitation: host queries \cmd{FF02::2} for prefix/gateway at boot. \\ \tabhline
+      \rpbadge{white}{ceeGreen}{134} & \textbf{RA} & Router Advertisement: router sends \cmd{/64} prefix, GW (LLA), MTU \& \textbf{M/O flags} to \cmd{FF02::1}. \\ \tabhline
+      \rpbadge{white}{wireOrange}{135} & \textbf{NS} & Neighbor Solicitation: \textbf{L2 MAC resolution} (to Solicited-Node Mcast), \textbf{DAD} (Src \cmd{::}), \& NUD. \\ \tabhline
+      \rpbadge{white}{ceeViolet}{136} & \textbf{NA} & Neighbor Advertisement: unicast MAC reply to NS (or multicast to \cmd{FF02::1} on DAD conflict). \\ \tabhline
+      \rpbadge{white}{shellline}{137} & \textbf{Redirect} & Notifies host of a better first-hop router on the same link. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{2pt}
+  \sectitle[ceeBlue]{IPv6 Autoconfiguration Matrix: RA \texttt{M} \& \texttt{O} Flags}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.1pt}
+    \renewcommand{\arraystretch}{1.10}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{K{0.75cm} K{0.75cm} M{2.55cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{M} & \hdrtext{O} & \hdrtext{Mode} & \hdrtext{Address \& DNS Assignment} \\
+      \textbf{0} & \textbf{0} & \textbf{SLAAC Only} & Host builds GUA from RA \cmd{/64} + EUI-64/random; no DHCPv6. \\ \tabhline
+      \textbf{0} & \textbf{1} & \textbf{Stateless DHCPv6} & GUA \& GW from RA (SLAAC); DNS/NTP options from DHCPv6. \\ \tabhline
+      \textbf{1} & \textbf{0/1} & \textbf{Stateful DHCPv6} & GUA \& options leased by DHCPv6 server (UDP \textbf{546/547}); GW from RA! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{2pt}
+  \sectitle[headerbg]{Huawei VRP IPv6 Configuration \& Verification CLI}
+  {%
+    \scriptsize
+    \setlength{\tabcolsep}{3.1pt}
+    \renewcommand{\arraystretch}{1.10}
+    \rowcolors{2}{rowalt}{white}
+    \begin{tabularx}{\linewidth}{M{5.10cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Huawei VRP Command (\texttt{[R1]})} & \hdrtext{Action \& Exam Trap} \\
+      \cmd{ipv6} & \textbf{Mandatory global prerequisite} to enable IPv6 forwarding! \\ \tabhline
+      \cmd{int g0/0/0} $\to$ \cmd{ipv6 enable} & Enable IPv6 on IF (auto-generates \cmd{FE80::} LLA via EUI-64). \\ \tabhline
+      \cmd{ ipv6 address 2001:db8:1::1/64} & Assign static GUA (add \cmd{eui-64} for auto-IID, or \cmd{auto global}). \\ \tabhline
+      \cmd{ undo ipv6 nd ra halt} & \textbf{\color{withdrawnred}MANDATORY for SLAAC!} VRP suppresses RAs by default! \\ \tabhline
+      \cmd{ipv6 route-static 2001:db8:2:: 64 2001:db8:12::2} & Static IPv6 route (\cmd{:: 0} = default route; LLA next-hop requires exit IF!). \\ \tabhline
+      \cmd{display ipv6 interface brief} / \cmd{display ipv6 neighbors} & Verify GUA/LLA, NDP MAC cache, \cmd{display ipv6 routing-table}, \cmd{ping ipv6}. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}

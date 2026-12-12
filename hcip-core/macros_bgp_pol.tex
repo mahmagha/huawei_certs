@@ -1,0 +1,211 @@
+% ==============================================================================
+% macros_bgp_pol.tex — Cached TikZ Vector Diagrams for BGP, EVPN, Policy & MQC
+% ==============================================================================
+
+% ---- P08: BGP 6-State Finite State Machine (FSM) -----------------------------
+\newcommand{\tikzBgpFsm}{%
+  \cachetikz{bgp-fsm}{%
+    \begin{tikzpicture}[
+      >=Latex,
+      font=\sffamily,
+      st/.style={draw=headerbg, fill=white, line width=0.6pt, rounded corners=2.2pt, minimum width=1.82cm, minimum height=0.78cm, font=\sffamily\bfseries\fontsize{5.6}{6.2}\selectfont, align=center},
+      lbl/.style={font=\sffamily\fontsize{5.0}{5.5}\selectfont, fill=white, inner sep=1pt, align=center}
+    ]
+      % Main horizontal chain (Idle -> Connect -> OpenSent -> OpenConfirm -> Established)
+      \node[st, fill=shellfill, align=center] (idle) at (0.95, 1.55) {1. Idle\\\normalfont\fontsize{4.9}{5.4}\selectfont Init / No Route};
+      \node[st, fill=ceeBlue!10, draw=ceeBlue, align=center] (conn) at (3.85, 1.55) {2. Connect\\\normalfont\fontsize{4.9}{5.4}\selectfont TCP 3-Way};
+      \node[st, fill=wireOrange!12, draw=wireOrange, align=center] (act) at (3.85, 0.25) {3. Active\\\normalfont\fontsize{4.9}{5.4}\selectfont TCP Retry};
+      \node[st, fill=ceeViolet!10, draw=ceeViolet, align=center] (osent) at (6.95, 1.55) {4. OpenSent\\\normalfont\fontsize{4.9}{5.4}\selectfont Wait Open};
+      \node[st, fill=fiberAqua!12, draw=fiberAqua!80!black, align=center] (oconf) at (10.05, 1.55) {5. OpenConfirm\\\normalfont\fontsize{4.9}{5.4}\selectfont Wait Keepalive};
+      \node[st, fill=ceeGreen!15, draw=ceeGreen!80!black, align=center] (est) at (13.20, 1.55) {6. Established\\\normalfont\fontsize{4.9}{5.4}\selectfont Exch Updates};
+
+      % Forward transitions
+      \draw[->, headerbg, line width=0.7pt] (idle.east) -- node[above, lbl] {Start} (conn.west);
+      \draw[->, ceeBlue, line width=0.75pt] (conn.east) -- node[above, lbl] {TCP Up\\Send Open} (osent.west);
+      \draw[->, ceeViolet, line width=0.75pt] (osent.east) -- node[above, lbl] {Valid Open\\Send KA} (oconf.west);
+      \draw[->, ceeGreen!80!black, line width=0.8pt] (oconf.east) -- node[above, lbl] {Rx Valid\\Keepalive} (est.west);
+
+      % Connect <-> Active
+      \draw[->, wireOrange, line width=0.65pt] ([xshift=-0.22cm]conn.south) -- node[left, lbl] {TCP Fail} ([xshift=-0.22cm]act.north);
+      \draw[->, ceeBlue, line width=0.65pt] ([xshift=0.22cm]act.north) -- node[right, lbl] {Retry\\Timeout} ([xshift=0.22cm]conn.south);
+      \draw[->, ceeBlue, line width=0.7pt] (act.east) -| node[pos=0.35, below, lbl] {TCP Up / Send Open} (osent.south);
+
+      % Error return bus (red dashed at top)
+      \draw[->, withdrawnred, dashed, line width=0.65pt]
+        (est.north) -- ++(0, 0.42) -| node[pos=0.25, above, font=\sffamily\bfseries\fontsize{5.0}{5.5}\selectfont, text=withdrawnred] {Error / Notification / Hold Timeout / TCP Reset $\to$ Return to Idle} (idle.north);
+      \draw[withdrawnred, dashed, line width=0.65pt] (oconf.north) -- ++(0, 0.42);
+      \draw[withdrawnred, dashed, line width=0.65pt] (osent.north) -- ++(0, 0.42);
+      \draw[withdrawnred, dashed, line width=0.65pt] (conn.north) -- ++(0, 0.42);
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P09: Huawei 13-Step BGP Best-Path Selection Funnel ----------------------
+\newcommand{\tikzBgpBestPath}{%
+  \cachetikz{bgp-best-path}{%
+    \begin{tikzpicture}[
+      >=Latex,
+      font=\sffamily,
+      stepbox/.style={draw=shellline, line width=0.5pt, rounded corners=1.8pt, minimum width=2.22cm, minimum height=0.64cm, font=\sffamily\fontsize{5.2}{5.8}\selectfont, align=center},
+      badge/.style={fill=headerbg, text=white, rounded corners=1.2pt, inner sep=1.2pt, font=\sffamily\bfseries\fontsize{4.9}{5.3}\selectfont}
+    ]
+      % Row 1: Steps 0 -> 1 -> 2 -> 3 -> 4
+      \node[stepbox, fill=withdrawnred!12, draw=withdrawnred, align=center] (s0) at (1.15, 2.05) {\textbf{0. Next\_Hop}\\Reachable? (Else Drop)};
+      \node[stepbox, fill=ceeBlue!12, draw=ceeBlue, align=center] (s1) at (3.75, 2.05) {\textbf{1. PrefVal}\\Highest (Huawei, Def 0)};
+      \node[stepbox, fill=ceeBlue!12, draw=ceeBlue, align=center] (s2) at (6.35, 2.05) {\textbf{2. Local\_Pref}\\Highest (IBGP, Def 100)};
+      \node[stepbox, fill=ceeGreen!12, draw=ceeGreen!80!black, align=center] (s3) at (8.95, 2.05) {\textbf{3. Local Orig}\\Agg$>$Auto$>$Net$>$Imp};
+      \node[stepbox, fill=ceeViolet!12, draw=ceeViolet, align=center] (s4) at (11.55, 2.05) {\textbf{4. AS\_Path}\\Shortest (AIGP if cfg)};
+
+      % Row 2: Steps 5 -> 6 -> 7 -> 8 -> ECMP Gate
+      \node[stepbox, fill=ceeViolet!12, draw=ceeViolet, align=center] (s5) at (11.55, 0.98) {\textbf{5. Origin}\\IGP(i) $>$ EGP(e) $>$ ?};
+      \node[stepbox, fill=wireOrange!12, draw=wireOrange, align=center] (s6) at (8.95, 0.98) {\textbf{6. MED}\\Lowest (Same AS, Def 0)};
+      \node[stepbox, fill=wireOrange!12, draw=wireOrange, align=center] (s7) at (6.35, 0.98) {\textbf{7. Peer Type}\\EBGP $>$ IBGP};
+      \node[stepbox, fill=fiberAqua!14, draw=fiberAqua!80!black, align=center] (s8) at (3.75, 0.98) {\textbf{8. IGP Metric}\\Lowest to Next\_Hop};
+      \node[stepbox, fill=ceeYellow!20, draw=wireBrown!80, align=center] (ecmp) at (1.15, 0.98) {\textbf{ECMP Gate}\\If 1--8 + AS\_Path tie};
+
+      % Row 3: Tie-breakers 9 -> 10 -> 11
+      \node[stepbox, fill=rowalt, draw=headerbg, minimum width=3.2cm, align=center] (s9) at (2.80, -0.05) {\textbf{9. Cluster\_List}\\Shortest Length (0 if non-RR)};
+      \node[stepbox, fill=rowalt, draw=headerbg, minimum width=3.4cm, align=center] (s10) at (6.75, -0.05) {\textbf{10. Router\_ID / Originator\_ID}\\Smallest (Originator if RR)};
+      \node[stepbox, fill=ceeGreen!14, draw=ceeGreen!80!black, minimum width=3.4cm, align=center] (s11) at (10.85, -0.05) {\textbf{11. Peer IP Address}\\Smallest (Final Tie-Breaker)};
+
+      % Arrows Row 1
+      \draw[->, headerbg, line width=0.65pt] (s0) -- (s1);
+      \draw[->, headerbg, line width=0.65pt] (s1) -- (s2);
+      \draw[->, headerbg, line width=0.65pt] (s2) -- (s3);
+      \draw[->, headerbg, line width=0.65pt] (s3) -- (s4);
+      % Turn down to Row 2
+      \draw[->, headerbg, line width=0.65pt] (s4) -- (s5);
+      \draw[->, headerbg, line width=0.65pt] (s5) -- (s6);
+      \draw[->, headerbg, line width=0.65pt] (s6) -- (s7);
+      \draw[->, headerbg, line width=0.65pt] (s7) -- (s8);
+      \draw[->, wireBrown!85, line width=0.65pt] (s8) -- (ecmp);
+      % Turn down to Row 3
+      \draw[->, headerbg, line width=0.65pt] (ecmp.south) |- (s9.west);
+      \draw[->, headerbg, line width=0.65pt] (s9) -- (s10);
+      \draw[->, headerbg, line width=0.65pt] (s10) -- (s11);
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P10: BGP Route Reflector Rules & Loop Prevention ------------------------
+\newcommand{\tikzBgpRrLoops}{%
+  \cachetikz{bgp-rr-loops}{%
+    \begin{tikzpicture}[
+      >=Latex,
+      font=\sffamily,
+      rtr/.style={draw=headerbg, fill=white, line width=0.55pt, rounded corners=2pt, minimum width=1.42cm, minimum height=0.62cm, font=\sffamily\bfseries\fontsize{5.2}{5.8}\selectfont, align=center},
+      note/.style={rounded corners=1.5pt, inner sep=2.0pt, font=\sffamily\fontsize{5.0}{5.5}\selectfont, align=center}
+    ]
+      % AS 200 container (y = 0.54 .. 3.22)
+      \draw[fill=ceeBlue!5, draw=ceeBlue!55, dashed, rounded corners=2.5pt, line width=0.55pt]
+        (0.00, 0.54) rectangle (13.40, 3.22);
+      \node[anchor=north west, font=\sffamily\bfseries\fontsize{5.5}{6.0}\selectfont, text=ceeBlue]
+        at (0.14, 3.16) {AS 200 — Route Reflector (RR) Reflection \& Anti-Loop Mechanics};
+
+      % Cluster 1 box (left: x = 0.22 .. 5.75)
+      \draw[fill=ceeViolet!7, draw=ceeViolet!60, rounded corners=2pt, line width=0.5pt]
+        (0.22, 0.70) rectangle (5.75, 2.82);
+      \node[anchor=north west, font=\sffamily\bfseries\fontsize{5.1}{5.6}\selectfont, text=ceeViolet]
+        at (0.32, 2.76) {Cluster 1 (ID: 10.0.1.1)};
+
+      % Cluster 2 box (right: x = 7.65 .. 13.18 -> wide 1.90 cm corridor!)
+      \draw[fill=fiberAqua!8, draw=fiberAqua!70!black, rounded corners=2pt, line width=0.5pt]
+        (7.65, 0.70) rectangle (13.18, 2.82);
+      \node[anchor=north west, font=\sffamily\bfseries\fontsize{5.1}{5.6}\selectfont, text=fiberAqua!75!black]
+        at (7.75, 2.76) {Cluster 2 (ID: 10.0.2.2)};
+
+      % Routers (generous vertical separation 2.12 vs 1.16)
+      \node[rtr, fill=white, align=center] (c1) at (1.22, 2.12) {C1 (Client)\\\normalfont\fontsize{4.7}{5.2}\selectfont 10.0.3.3};
+      \node[rtr, fill=white, align=center] (c2) at (1.22, 1.16) {C2 (Client)\\\normalfont\fontsize{4.7}{5.2}\selectfont 10.0.4.4};
+      \node[rtr, fill=ceeViolet!14, draw=ceeViolet, align=center] (rr1) at (4.72, 1.64) {RR1\\\normalfont\fontsize{4.7}{5.2}\selectfont 10.0.1.1};
+      \node[rtr, fill=fiberAqua!16, draw=fiberAqua!80!black, align=center] (rr2) at (8.68, 1.64) {RR2\\\normalfont\fontsize{4.7}{5.2}\selectfont 10.0.2.2};
+      \node[rtr, fill=white, align=center] (nc) at (12.18, 2.12) {R5 (Non-Cli)\\\normalfont\fontsize{4.7}{5.2}\selectfont 10.0.5.5};
+      \node[rtr, fill=ceeGreen!12, draw=ceeGreen!80!black, align=center] (c3) at (12.18, 1.16) {C3 (Client)\\\normalfont\fontsize{4.7}{5.2}\selectfont 10.0.6.6};
+
+      % IBGP links & arrows
+      \draw[->, ceeGreen!80!black, line width=0.75pt] (c1.east) -- node[above=1.5pt, sloped, font=\sffamily\fontsize{4.7}{5.2}\selectfont, text=ceeGreen!80!black] {1. Prefix} (rr1.west);
+      \draw[->, ceeViolet, line width=0.75pt] (rr1.west) -- node[below=1.5pt, sloped, font=\sffamily\fontsize{4.7}{5.2}\selectfont, text=ceeViolet] {Reflect (Orig=C1)} (c2.east);
+      \draw[<->, ceeBlue, line width=0.8pt] (rr1.east) -- (rr2.west);
+      \node[fill=white, draw=ceeBlue!55, rounded corners=1.2pt, inner sep=1.4pt, font=\sffamily\bfseries\fontsize{4.7}{5.3}\selectfont, text=ceeBlue, align=center] at (6.70, 1.64) {IBGP\\CL:[1.1]};
+      \draw[->, withdrawnred, dashed, line width=0.7pt] (nc.west) -- node[above=1.5pt, sloped, font=\sffamily\fontsize{4.6}{5.1}\selectfont, text=withdrawnred] {Non-Cli $\not\to$ Non-Cli} (rr2.east);
+      \draw[->, fiberAqua!80!black, line width=0.75pt] (rr2.east) -- node[below=1.5pt, sloped, font=\sffamily\fontsize{4.7}{5.2}\selectfont, text=fiberAqua!80!black] {CL:[2.2, 1.1]} (c3.west);
+
+      % Dedicated full-width Anti-Loop bar cleanly BELOW AS 200 box
+      \node[note, fill=withdrawnred!10, draw=withdrawnred, text=withdrawnred, minimum width=13.40cm, align=center] at (6.70, 0.20)
+        {\textbf{Anti-Loop Rules:} Speaker drops update if own RID appears in \textbf{Originator\_ID}; RR drops update if own CID appears in \textbf{Cluster\_List}.};
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P11: Route-Policy Multi-Node Evaluation Flowchart -----------------------
+\newcommand{\tikzRoutePolicyFlow}{%
+  \cachetikz{pol-route-policy}{%
+    \begin{tikzpicture}[
+      >=Latex,
+      font=\sffamily,
+      box/.style={draw=headerbg, fill=white, line width=0.55pt, rounded corners=2pt, inner sep=2.2pt, align=center, font=\sffamily\fontsize{5.4}{6.1}\selectfont},
+      dec/.style={draw=ceeViolet, fill=ceeViolet!10, line width=0.55pt, rounded corners=2pt, inner sep=2.2pt, align=center, font=\sffamily\bfseries\fontsize{5.3}{5.9}\selectfont}
+    ]
+      \node[box, fill=ceeBlue!12, draw=ceeBlue, minimum width=1.45cm, align=center] (in) at (0.85, 1.25) {\textbf{Input}\\Route};
+      \node[dec, minimum width=2.55cm, align=center] (n10) at (3.65, 1.25) {Node 10 (\cmd{permit}/\cmd{deny})\\All \cmd{if-match} (AND)?};
+      \node[box, fill=ceeGreen!14, draw=ceeGreen!80!black, minimum width=2.45cm, align=center] (act10) at (3.65, 0.15) {\textbf{Matched Node 10}\\Permit: run \cmd{apply} \& Pass\\Deny: Reject (Stop)};
+
+      \node[dec, minimum width=2.55cm, align=center] (n20) at (7.35, 1.25) {Node 20 (\cmd{permit}/\cmd{deny})\\All \cmd{if-match} (AND)?};
+      \node[box, fill=ceeGreen!14, draw=ceeGreen!80!black, minimum width=2.45cm, align=center] (act20) at (7.35, 0.15) {\textbf{Matched Node 20}\\Permit: run \cmd{apply} \& Pass\\(\cmd{goto next-node} optional)};
+
+      \node[box, fill=withdrawnred!14, draw=withdrawnred, minimum width=2.55cm, align=center] (imp) at (11.20, 1.25) {\textbf{Implicit Final Deny}\\No Node Matched\\$\to$ Route Rejected!};
+
+      \draw[->, headerbg, line width=0.7pt] (in) -- (n10);
+      \draw[->, ceeGreen!80!black, line width=0.7pt] (n10) -- node[right, font=\sffamily\bfseries\fontsize{5.0}{5.5}\selectfont, text=ceeGreen!80!black] {Yes} (act10);
+      \draw[->, wireOrange, line width=0.7pt] (n10) -- node[above, font=\sffamily\bfseries\fontsize{5.0}{5.5}\selectfont, text=wireOrange] {No} (n20);
+      \draw[->, ceeGreen!80!black, line width=0.7pt] (n20) -- node[right, font=\sffamily\bfseries\fontsize{5.0}{5.5}\selectfont, text=ceeGreen!80!black] {Yes} (act20);
+      \draw[->, withdrawnred, line width=0.7pt] (n20) -- node[above, font=\sffamily\bfseries\fontsize{5.0}{5.5}\selectfont, text=withdrawnred] {No} (imp);
+
+      \node[font=\sffamily\fontsize{5.0}{5.5}\selectfont, text=headerbg, fill=hybridbg, rounded corners=1.2pt, inner sep=1.8pt, align=center] at (11.20, 0.15)
+        {\textbf{Tip:} Add empty trailing\\\cmd{permit node 999} to pass rest};
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P12: Dual-Point Redistribution Loop Fix & MQC Pipeline ------------------
+\newcommand{\tikzMqcPbrFlow}{%
+  \cachetikz{pol-mqc-redist}{%
+    \begin{tikzpicture}[
+      >=Latex,
+      font=\sffamily,
+      box/.style={draw=headerbg, fill=white, line width=0.55pt, rounded corners=2pt, inner sep=2.2pt, align=center, font=\sffamily\fontsize{5.3}{6.0}\selectfont}
+    ]
+      % Left half: Dual-Point Redistribution Tagging (y = 0.00 .. 3.15)
+      \draw[fill=rowalt, draw=rulegray, rounded corners=2pt] (0.00, 0.00) rectangle (6.65, 3.15);
+      \node[anchor=north west, font=\sffamily\bfseries\fontsize{5.5}{6.0}\selectfont, text=withdrawnred]
+        at (0.12, 3.08) {Dual-Point Redistribution: Tagging + Pref Anti-Loop};
+
+      \node[box, fill=ceeGreen!10, draw=ceeGreen!80!black, minimum width=1.15cm, align=center] (os) at (0.95, 1.41) {\textbf{OSPF}\\Pref 10\\ASE 150};
+      \node[box, fill=ceeBlue!12, draw=ceeBlue, minimum width=1.50cm, align=center] (asbr1) at (3.32, 2.26) {\textbf{ASBR1}\\Set Tag 100\\Deny Tag 200};
+      \node[box, fill=ceeBlue!12, draw=ceeBlue, minimum width=1.50cm, align=center] (asbr2) at (3.32, 0.56) {\textbf{ASBR2}\\Set Tag 200\\Deny Tag 100};
+      \node[box, fill=fiberAqua!12, draw=fiberAqua!80!black, minimum width=1.15cm, align=center] (is) at (5.70, 1.41) {\textbf{IS-IS}\\Pref 15\\Wide Cost};
+
+      \draw[<->, ceeGreen!80!black, line width=0.65pt] (os.east) -- (asbr1.west);
+      \draw[<->, ceeGreen!80!black, line width=0.65pt] (os.east) -- (asbr2.west);
+      \draw[<->, fiberAqua!80!black, line width=0.65pt] (asbr1.east) -- (is.west);
+      \draw[<->, fiberAqua!80!black, line width=0.65pt] (asbr2.east) -- (is.west);
+      \node[font=\sffamily\bfseries\fontsize{4.9}{5.4}\selectfont, text=withdrawnred, align=center]
+        at (3.32, 1.41) {Tag Blocks Feedback\\+ Raise IS-IS Pref $>$ 150};
+
+      % Right half: MQC 3-Stage Pipeline (y = 0.00 .. 3.15)
+      \draw[fill=rowalt, draw=rulegray, rounded corners=2pt] (6.95, 0.00) rectangle (13.95, 3.15);
+      \node[anchor=north west, font=\sffamily\bfseries\fontsize{5.5}{6.0}\selectfont, text=ceeViolet]
+        at (7.07, 3.08) {MQC Modular QoS \& Interface PBR Processing Pipeline};
+
+      \node[box, fill=ceeBlue!12, draw=ceeBlue, minimum width=2.05cm, minimum height=1.50cm, align=center] (c) at (8.20, 1.41)
+        {\textbf{1. Classifier}\\(\cmd{operator or/and})\\Match ACL, VLAN,\\DSCP, MAC, 802.1p};
+      \node[box, fill=ceeViolet!12, draw=ceeViolet, minimum width=2.05cm, minimum height=1.50cm, align=center] (b) at (10.55, 1.41)
+        {\textbf{2. Behavior}\\Action: \cmd{permit}/\cmd{deny},\\\cmd{redirect} (PBR),\\CAR, Remark, Mirror};
+      \node[box, fill=ceeGreen!12, draw=ceeGreen!80!black, minimum width=1.85cm, minimum height=1.50cm, align=center] (p) at (12.80, 1.41)
+        {\textbf{3. Policy}\\Bind C $\to$ B\\Apply: IF / VLAN\\/ Global (In/Out)};
+
+      \draw[->, headerbg, line width=0.75pt] (c) -- (b);
+      \draw[->, headerbg, line width=0.75pt] (b) -- (p);
+    \end{tikzpicture}%
+  }%
+}
