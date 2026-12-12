@@ -1,0 +1,172 @@
+% ==============================================================================
+% sec_dc_found.tex — Pages 2-4 [DCArch, DCIT1, DCIT2]: DCN Arch & IT Tech
+% ==============================================================================
+
+% ==============================================================================
+% PAGE 2 [DCArch]: Data Center & Spine-Leaf Network Architecture
+% ==============================================================================
+\pageheader[02 DC Architecture]{Data Center \& Spine-Leaf Network Architecture, Cabling \& Hardware}{DC 3-System Stack, Spine-Leaf Clos Roles, Underlay/Overlay/VPC, ToR/MoR/EoR Cabling, Equipment Modules, PoD \& CloudEngine Series}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeBlue]{Spine-Leaf Clos Architecture, Leaf Roles \& DC Integrated Cabling}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzDcnArch}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeGreen]{Spine-Leaf Fabric Roles \& Underlay / Overlay / VPC Layers}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{DCN Entity} & \hdrtext{Exact Function in Huawei CloudFabric Spine-Leaf} \\
+      \textbf{Spine Node} & Backbone L3 IP forwarding core (acts like SFU of a giant distributed switch); expands to 4+ Spines (limited by Leaf uplink count) or 3-tier Clos! \\ \tabhline
+      \textbf{Server Leaf} & Connects virtualized/bare-metal servers to the VXLAN fabric (ToR access). \\ \tabhline
+      \textbf{Service Leaf} & Connects L4--L7 \textbf{VAS} devices (Firewalls, Load Balancers, IPS) to fabric. \\ \tabhline
+      \textbf{Border Leaf} & Connects DC fabric to external WAN / Internet / DCI routers (often co-deployed with Service Leaf in midsize DCs!). \\ \tabhline
+      \textbf{Underlay vs Overlay} & \textbf{Underlay}: physical IPv4 L3 fabric (OSPF/EBGP, unaware of tenant routes). \textbf{Overlay}: VXLAN logical tunnels carrying isolated tenant \textbf{VPCs} (security domains)! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[wireOrange]{DC Physical Partitioning: Modules, PoD \& Switch Evolution}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.6pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Physical Concept} & \hdrtext{Planning Standard \& Trade-Offs} \\
+      \textbf{Equipment Modules} & Divided by function \& power density (High/Med/Low): \textbf{Network}, \textbf{Storage} (SAN/NAS), \textbf{Open Server}, \textbf{Testing}, and \textbf{Internet / Extranet} (high-security DMZ!). \\ \tabhline
+      \textbf{PoD (Point of Delivery)} & Modular DC building block integrating compute + storage + network (e.g., 4 Spines + 48 ToR Leafs in large DC, or 1--2 rows in midsize DC). \\ \tabhline
+      \textbf{ToR vs MoR vs EoR} & \textbf{ToR} (42U rack top): minimal cable clutter, standard for Cloud DCs. \textbf{EoR}: centralized switch cabinet at row end, heavy cable runs. \textbf{MoR}: compromise at row middle. \\ \tabhline
+      \textbf{DC Switch Phases} & P1 (2000--06): FE/GE $\to$ P2 (06--12): GE/10GE $\to$ P3 (12--20+): 10G/25G/40G access + 100G/400G uplinks! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{7pt}
+  \sectitle[ceeViolet]{Huawei CloudEngine (CE) Data Center Switch Portfolio}
+  {%
+    \hwTabStyle{7.1}{9.1}{1.35}{2.6pt}
+    \begin{tabularx}{\linewidth}{M{2.45cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Switch Series} & \hdrtext{Target Role in CloudFabric DCs} \\
+      \textbf{CE16800 / CE12800} & Modular chassis Spine/Core switches (high-speed AI-ready forwarding). \\ \tabhline
+      \textbf{CE9800 / 8800 / 6800 / 5800} & Fixed high-density Spine/Leaf ToR switches (Lab: CE8861 Spine, CE6857 Leaf!). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 3 [DCIT1]: Server Virtualization — Compute, Memory, I/O, Storage & Net
+% ==============================================================================
+\pageheader[03 Server Virt]{Data Center IT I: Server Virtualization (Compute, Memory, I/O, Storage \& Net)}{Type 1 vs Type 2 Hypervisors, CPU Rings 0--3, VA$\to$PA$\to$MA Memory Mapping, I/O Virtualization Modes, Storage Pools \& vSwitches}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeBlue]{Type 1 vs Type 2 Hypervisors, Memory Translation \& Server vSwitch}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzServerVirt}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeGreen]{Compute Virtualization Mechanics (CPU, Memory \& I/O)}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Resource Layer} & \hdrtext{Technical Mechanism \& Modes} \\
+      \textbf{CPU Rings (0--3)} & Ring 0 = highest privilege (Hypervisor / OS kernel); Ring 3 = user apps. Guest OS \textbf{sensitive instructions} are intercepted and scheduled by the Hypervisor (VMM)! \\ \tabhline
+      \textbf{Memory (VA$\to$PA$\to$MA)} & Guest OS maps VM Virtual Address (\textbf{VA}) $\to$ Guest Physical Address (\textbf{PA}); Hypervisor maps \textbf{PA} $\to$ real Host Machine Address (\textbf{MA}) so every VM sees contiguous RAM starting at 0! \\ \tabhline
+      \textbf{I/O Virtualization} & \textbf{Full Virt}: software emulation (slow). \textbf{Para-Virt}: privileged \textbf{Domain 0} runs drivers (Xen). \textbf{Hardware-Assisted}: mainstream! Guest driver accesses smart NIC (SR-IOV) directly! \\ \tabhline
+      \textbf{Mainstream VMMs} & \textbf{Open-Source}: \textbf{KVM} (Linux kernel + QEMU I/O, dominant!) \& \textbf{Xen} (Dom0/DomU). \textbf{Closed-Source}: \textbf{Huawei FusionSphere}, \textbf{VMware ESXi}, \textbf{MS Hyper-V}. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeViolet]{Storage Virtualization vs Compute Virtualization}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Comparison} & \hdrtext{Key Architectural Difference (Exam Favorite!)} \\
+      \textbf{Compute Virt} & \textbf{Divides} 1 physical server's CPU/RAM into many smaller isolated VMs (raises utilization from 5--30\% $\to$ $>60\%$!). \\ \tabhline
+      \textbf{Storage Virt} & \textbf{Aggregates} disparate HDD/SSD/SAN arrays into ONE unified storage pool, shielding physical disk differences from VMs via SCSI/iSCSI/NFS! \\ \tabhline
+      \textbf{Cluster Mgmt} & Platforms like \textbf{Huawei FusionCompute VRM}, \textbf{VMware vCenter}, and \textbf{MS System Center} manage live VM migration, DRS, and VM HA! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{7pt}
+  \sectitle[wireOrange]{IT vs Network Engineer View of "Network Virtualization"}
+  {%
+    \hwTabStyle{7.1}{9.1}{1.35}{2.6pt}
+    \begin{tabularx}{\linewidth}{M{2.20cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Perspective} & \hdrtext{Technologies Included} \\
+      \textbf{IT Engineer} & In-server \textbf{vSwitch / Open vSwitch (OVS) / DVS}, Bridge, NAT — connects VMs inside/across servers with L2 VLAN, QoS \& port mirroring! \\ \tabhline
+      \textbf{Network Engineer} & Switch/fabric virtualization: \textbf{iStack / CSS}, \textbf{M-LAG}, \textbf{VS / vsys} (virtual systems), and \textbf{VXLAN} overlay fabrics! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 4 [DCIT2]: Cloud Computing, OpenStack, Containers, Storage, HPC & AI
+% ==============================================================================
+\pageheader[04 Cloud / AI / HPC]{Data Center IT II: OpenStack, Containers, Storage Types, HPC \& AI Networks}{OpenStack (Nova/Cinder/Neutron), Containers vs VMs (K8s), Block/File/Object \& Distributed Storage, HPC FLOPS \& AI Network Requirements}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeBlue]{OpenStack Cloud OS Components \& VM vs Container Architecture}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzCloudContainer}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeGreen]{Enterprise Storage Taxonomy (Block vs File vs Object)}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.05cm} M{2.55cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Storage Type} & \hdrtext{Typical Device / Proto} & \hdrtext{Target Enterprise Data Center Scenario} \\
+      \textbf{Block Storage} & Disk arrays / SAN (FC/iSCSI) & Ultra-high I/O structured databases (Oracle, banking core!). \\ \tabhline
+      \textbf{File Storage} & NAS / FTP / NFS / CIFS & LAN file sharing, video editing, animation rendering, HPC parallel FS. \\ \tabhline
+      \textbf{Object Storage} & Distributed x86 servers (HTTP/S3) & Massive unstructured capacity: VOD, surveillance video, static web, archive! \\ \tabhline
+      \textbf{Cent vs Dist} & Mainframe Array (PB) vs Cluster (EB) & Centralized = simple, controller bottleneck; \textbf{Distributed} = scale-out x86 nodes, EB-level elasticity! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeViolet]{HPC Power Measurement \& AI Computing Network Demands}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Domain} & \hdrtext{Key Formulas, Elements \& Network Demands} \\
+      \textbf{HPC Metrics} & Measured in \textbf{FLOPS} ($10^3$ K $\to$ $10^{12}$ T $\to$ $10^{15}$ P $\to$ $10^{18}$ E $\to$ $10^{21}$ Z FLOPS).\\
+      & $\text{HPL Efficiency} = R_{\text{max}} / R_{\text{peak}}$ ($R_{\text{peak}} = \text{Freq} \times \text{FLOP/cycle} \times \text{Cores}$). \\ \tabhline
+      \textbf{AI 4 Elements} & \textbf{Data}, \textbf{Algorithm}, \textbf{Computing Power}, and \textbf{Scenario}. Hierarchy: AI (1950) $\supset$ Machine Learning (1980) $\supset$ Deep Learning (2010). \\ \tabhline
+      \textbf{AI Network Needs} & Model-parallel training exchanges huge gradient shards across 100G/400G clusters $\Rightarrow$ demands \textbf{zero packet loss}, \textbf{incast traffic control}, fast congestion control, and balanced ECMP! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{7pt}
+  \sectitle[wireOrange]{OpenStack + CMP Integration Summary}
+  {%
+    \hwTabStyle{7.1}{9.1}{1.35}{2.6pt}
+    \begin{tabularx}{\linewidth}{M{2.10cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Component} & \hdrtext{Core Function} \\
+      \textbf{OpenStack Core} & \textbf{Nova} (compute), \textbf{Cinder} (block storage), \textbf{Neutron} (network $\to$ integrates with \textbf{iMaster NCE-Fabric} via ML2 plugin!). \\ \tabhline
+      \textbf{Container Orch.} & \textbf{Kubernetes (K8s)} dominates cluster scheduling, auto-scaling, service discovery, and canary/gray upgrades! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}

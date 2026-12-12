@@ -1,0 +1,42 @@
+% ==============================================================================
+% main.tex — Huawei HCIP-Data Center Network V1.0 (H12-881) Field & Exam Binder
+% 20 Pages (10 Duplex A4 Landscape Sheets) | Shared common/ Monorepo Engine
+% ==============================================================================
+
+\makeatletter
+\@ifundefined{ifdrafttabs}{\newif\ifdrafttabs\drafttabsfalse}{}
+\@ifundefined{ifextcache}{\newif\ifextcache\extcachetrue}{}
+\@ifundefined{ifduplexprint}{\newif\ifduplexprint\duplexprintfalse}{}
+\makeatother
+
+\ifduplexprint
+  \PassOptionsToClass{twoside}{article}
+\fi
+
+\documentclass[10pt,a4paper,landscape]{article}
+
+\input{track_config}
+\usepackage{hw_binder}
+\usepackage{hw_tikz}
+
+\input{macros_dc_mlag}
+\input{macros_vxlan_sec}
+\input{macros_fab_ops}
+
+\begin{document}
+
+\input{sec_index}         % Pg 01 [Idx] Clickable 20-sheet directory, CloudEngine stack & defaults
+\clearpage
+\input{sec_dc_found}      % Pg 02-04 [DCArch, DCIT1, DCIT2] Spine-Leaf, Cabling, Virt, Cloud/AI
+\clearpage
+\input{sec_slb_mlag}      % Pg 05-07 [SLB, MLAG1, MLAG2] SLB/GSLB & M-LAG Tech + Lab 1
+\clearpage
+\input{sec_vxlan_dcn}     % Pg 08-10 [VXLAN1-2, EVPN] DCN VXLAN, Anycast VTEP & EVPN (Lab 2)
+\clearpage
+\input{sec_sec_lossless}  % Pg 11-12 [Micro, Lossls] Microsegmentation, SFC & Lossless Network
+\clearpage
+\input{sec_cloudfabric}   % Pg 13-17 [CldFab, Underl, RackLs, CmpInt, DCI] CloudFabric (Lab 3) & DCI
+\clearpage
+\input{sec_dcn_ops}       % Pg 18-20 [FabIns, DCOps, DCPlan] FabricInsight (Lab 4), O&M & Design
+
+\end{document}
