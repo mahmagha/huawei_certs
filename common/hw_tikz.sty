@@ -1,0 +1,119 @@
+% ==============================================================================
+% hw_tikz.sty — Shared Huawei Datacom TikZ Primitives, Styles & Layout Helpers
+% Eliminates redundant boilerplate and prevents recurring visual overlaps.
+% ==============================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{hw_tikz}[2026/12/12 Shared Huawei Datacom TikZ Library]
+
+\RequirePackage{hw_binder}
+
+% ---- Explicit Background Layer (Panes/Zones never cover arrows or text) ------
+\pgfdeclarelayer{hwbg}
+\pgfsetlayers{hwbg,main}
+
+% ---- Unified TikZ Component Styles (NO blank lines inside \tikzset!) ---------
+\tikzset{
+  % Master picture defaults (always use [hw pic] on new diagrams)
+  hw pic/.style={>=Latex, font=\sffamily, x=1cm, y=1cm},
+  % Semantic accent tints (pair with any box/dev/state/step/seg style)
+  hw blue/.style={fill=ceeBlue!12, draw=ceeBlue},
+  hw green/.style={fill=ceeGreen!14, draw=ceeGreen!80!black},
+  hw orange/.style={fill=wireOrange!14, draw=wireOrange},
+  hw violet/.style={fill=ceeViolet!12, draw=ceeViolet},
+  hw aqua/.style={fill=fiberAqua!12, draw=fiberAqua!80!black},
+  hw red/.style={fill=withdrawnred!12, draw=withdrawnred},
+  hw yellow/.style={fill=ceeYellow!18, draw=wireBrown!75},
+  hw muted/.style={fill=shellfill, draw=shellline},
+  hw dark/.style={fill=headerbg, draw=headerbg, text=white},
+  % Core node primitives (all explicitly align=center to satisfy validator #6)
+  hw box/.style={
+    draw=headerbg, fill=white, line width=0.55pt, rounded corners=2pt,
+    inner sep=2.2pt, align=center, font=\sffamily\fontsize{5.3}{6.0}\selectfont
+  },
+  hw dev/.style={
+    draw=headerbg, fill=white, line width=0.55pt, rounded corners=2pt,
+    minimum width=1.48cm, minimum height=0.66cm, inner sep=2pt,
+    align=center, font=\sffamily\bfseries\fontsize{5.3}{5.9}\selectfont
+  },
+  hw state/.style={
+    draw=headerbg, fill=white, line width=0.6pt, rounded corners=2.2pt,
+    minimum width=1.78cm, minimum height=0.72cm, inner sep=2pt,
+    align=center, font=\sffamily\bfseries\fontsize{5.5}{6.1}\selectfont
+  },
+  hw step/.style={
+    draw=shellline, fill=white, line width=0.5pt, rounded corners=1.8pt,
+    minimum width=2.18cm, minimum height=0.64cm, inner sep=2pt,
+    align=center, font=\sffamily\fontsize{5.2}{5.8}\selectfont
+  },
+  hw dec/.style={
+    draw=withdrawnred, fill=withdrawnred!10, line width=0.55pt, rounded corners=2pt,
+    inner sep=2.2pt, align=center, font=\sffamily\bfseries\fontsize{5.2}{5.8}\selectfont
+  },
+  hw seg/.style={
+    draw=headerbg, fill=rowalt, line width=0.5pt, minimum height=0.48cm,
+    inner sep=1.8pt, align=center, font=\sffamily\bfseries\fontsize{5.1}{5.6}\selectfont
+  },
+  hw note/.style={
+    draw=shellline, fill=hybridbg, line width=0.5pt, rounded corners=1.8pt,
+    inner sep=2.4pt, align=center, font=\sffamily\fontsize{5.0}{5.7}\selectfont
+  },
+  % Labels: transparent by default (no white cutouts on tinted panes);
+  % use hw pill ONLY when text intentionally sits on top of a link/wire.
+  hw lbl/.style={
+    font=\sffamily\bfseries\fontsize{4.9}{5.4}\selectfont,
+    inner sep=1.2pt, align=center
+  },
+  hw pill/.style={
+    rounded corners=1.2pt, inner sep=1.4pt, fill=white,
+    draw=rulegray, line width=0.45pt,
+    font=\sffamily\bfseries\fontsize{4.9}{5.4}\selectfont, align=center
+  },
+  % Arrows & links
+  hw arr/.style={->, headerbg, line width=0.72pt},
+  hw biarr/.style={<->, headerbg, line width=0.70pt},
+  hw dasharr/.style={->, headerbg, dashed, line width=0.68pt},
+  hw link/.style={headerbg, line width=0.70pt},
+  hw lifeline/.style={draw=rulegray!90!black, dashed, line width=0.55pt}
+}
+
+% ---- Reusable Macro Helpers (Inside tikzpicture) -----------------------------
+
+% Standardized 2nd-line muted subtitle inside hw dev / hw state / hw box
+\newcommand{\hwSub}[1]{\\{\normalfont\fontsize{4.8}{5.3}\selectfont #1}}
+
+% Tinted pane with safe north-west title (drawn on background layer)
+% Usage: \hwPane{x1,y1}{x2,y2}{titleColor}{Title Text}
+\newcommand{\hwPane}[4]{%
+  \begin{pgfonlayer}{hwbg}%
+    \coordinate (hw@p1) at (#1);%
+    \coordinate (hw@p2) at (#2);%
+    \draw[fill=rowalt, draw=rulegray, rounded corners=2pt, line width=0.55pt] (hw@p1) rectangle (hw@p2);%
+    \node[anchor=north west, font=\sffamily\bfseries\fontsize{5.4}{6.0}\selectfont, text=#3]
+      at ($(hw@p1 |- hw@p2) + (0.12, -0.06)$) {#4};%
+  \end{pgfonlayer}%
+}
+
+% Dashed domain/area/AS zone box with north-west title (drawn on background layer)
+% Usage: \hwZone{color}{x1,y1}{x2,y2}{Title Text}
+\newcommand{\hwZone}[4]{%
+  \begin{pgfonlayer}{hwbg}%
+    \coordinate (hw@z1) at (#2);%
+    \coordinate (hw@z2) at (#3);%
+    \draw[fill=#1!7, draw=#1!65, dashed, rounded corners=2.5pt, line width=0.55pt] (hw@z1) rectangle (hw@z2);%
+    \node[anchor=north west, font=\sffamily\bfseries\fontsize{5.4}{6.0}\selectfont, text=#1!85!black]
+      at ($(hw@z1 |- hw@z2) + (0.12, -0.06)$) {#4};%
+  \end{pgfonlayer}%
+}
+
+% Bounded callout strip (forces explicit text width so it NEVER overflows a pane)
+% Usage: \hwNoteStrip[hw green]{x,y}{5.9cm}{Wrapped text}
+\newcommand{\hwNoteStrip}[4][hw muted]{%
+  \node[hw note, #1, text width=#3, align=center] at (#2) {#4};%
+}
+
+% Sequence-diagram actor box + vertical dashed lifeline
+% Usage: \hwActor[hw blue]{nodeName}{x}{yTop}{yBot}{Label}
+\newcommand{\hwActor}[6][hw blue]{%
+  \node[hw dev, #1, minimum width=1.65cm, minimum height=0.56cm, align=center] (#2) at (#3, #4) {#6};%
+  \draw[hw lifeline] (#2.south) -- (#3, #5);%
+}

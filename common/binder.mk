@@ -1,15 +1,28 @@
-TARGET      := main
-PDF         := $(TARGET).pdf
-DUPLEX_PDF  := $(TARGET)_duplex.pdf
-CACHE_DIR   := tikzcache
+# ==============================================================================
+# common/binder.mk — Shared Makefile Engine for All Huawei Datacom Binders
+# Included by each binder's thin Makefile:
+#   TRACK_NAME     := HCIP-Datacom-Core (H12-821)
+#   EXPECTED_PAGES := 24
+#   include ../../common/binder.mk
+# ==============================================================================
 
-PDFLATEX    := pdflatex
-FLAGS       := -shell-escape -interaction=nonstopmode -halt-on-error
+COMMON_DIR := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
+export TEXINPUTS := $(COMMON_DIR)//:$(TEXINPUTS)
 
-TEX_SRCS    := $(TARGET).tex preamble.tex $(wildcard macros_*.tex) $(wildcard sec_*.tex)
+TARGET     := main
+PDF        := $(TARGET).pdf
+DUPLEX_PDF := $(TARGET)_duplex.pdf
+CACHE_DIR  := tikzcache
+AUDIT_DIR  := audit_png
+
+PDFLATEX   := pdflatex
+FLAGS      := -shell-escape -interaction=nonstopmode -halt-on-error
+
+COMMON_DEPS := $(wildcard $(COMMON_DIR)/*.sty)
+TEX_SRCS    := $(TARGET).tex $(wildcard track_config.tex preamble.tex macros_*.tex sec_*.tex) $(COMMON_DEPS)
 AUX_EXTS    := aux log out fls fdb_latexmk toc synctex.gz
 
-.PHONY: all pdf draft duplex validate clean clean-cache distclean help
+.PHONY: all pdf draft duplex validate verify png-audit clean clean-cache distclean help
 
 all: $(PDF)
 
@@ -18,11 +31,13 @@ pdf: $(PDF)
 $(CACHE_DIR):
 	@mkdir -p $(CACHE_DIR)
 
-# Pre-flight LaTeX hygiene validator
 validate:
-	@python3 validate_tex.py
+	@python3 "$(COMMON_DIR)/tools/validate_tex.py"
 
-# Smart 1-to-3 pass build (runs pass 2+ automatically when aux/out/totalpages change)
+verify:
+	@TRACK_NAME="$(TRACK_NAME)" EXPECTED_PAGES="$(EXPECTED_PAGES)" \
+		bash "$(COMMON_DIR)/tools/build_and_verify.sh"
+
 define RUN_LATEX
 	@pass=1; \
 	while [ $$pass -le 3 ]; do \
@@ -37,7 +52,6 @@ define RUN_LATEX
 	done
 endef
 
-# Standard simplex build with TikZ external cache
 $(PDF): $(TEX_SRCS) | $(CACHE_DIR)
 	$(call RUN_LATEX,simplex cached,$(TARGET).tex)
 	@if grep -q "Page [0-9]* of ??" $(TARGET).log; then \
@@ -45,13 +59,11 @@ $(PDF): $(TEX_SRCS) | $(CACHE_DIR)
 	fi
 	@echo "Built $(PDF) (cache: $(CACHE_DIR)/)"
 
-# Fast single-pass draft (skips edge-tab overlays, keeps TikZ cache)
 draft: | $(CACHE_DIR)
 	$(PDFLATEX) $(FLAGS) -jobname=$(TARGET) '\newif\ifdrafttabs\drafttabstrue\input{$(TARGET).tex}' >/dev/null || \
 		{ tail -n 30 $(TARGET).log; exit 1; }
 	@echo "Built draft $(PDF) (tabs disabled)"
 
-# Two-sided duplex build with mirrored even-page tabs (outputs main_duplex.pdf)
 duplex: $(TEX_SRCS) | $(CACHE_DIR)
 	@rm -f $(TARGET).aux
 	$(call RUN_LATEX,duplex cached,'\newif\ifduplexprint\duplexprinttrue\input{$(TARGET).tex}')
@@ -59,27 +71,23 @@ duplex: $(TEX_SRCS) | $(CACHE_DIR)
 	@rm -f $(TARGET).aux
 	@echo "Built $(DUPLEX_PDF)"
 
-# Remove LaTeX temp files only (preserves tikzcache/ and PDFs)
+png-audit: $(PDF)
+	@mkdir -p $(AUDIT_DIR)
+	@rm -f $(AUDIT_DIR)/page-*.png
+	@pdftoppm -png -r 150 $(PDF) $(AUDIT_DIR)/page
+	@echo "Rendered PNG audit sheets to $(AUDIT_DIR)/"
+
 clean:
 	@rm -f $(foreach ext,$(AUX_EXTS),$(TARGET).$(ext))
 	@echo "Cleaned auxiliary files (kept $(CACHE_DIR)/)"
 
-# Force regeneration of all cached TikZ diagrams
 clean-cache:
 	@rm -rf $(CACHE_DIR)
 	@echo "Cleared $(CACHE_DIR)/"
 
-# Full wipe (aux files, tikzcache/, and PDFs)
 distclean: clean clean-cache
-	@rm -f $(PDF) $(DUPLEX_PDF)
-	@echo "Removed PDFs"
+	@rm -rf $(PDF) $(DUPLEX_PDF) $(AUDIT_DIR)
+	@echo "Removed PDFs and audit PNGs"
 
 help:
-	@echo "Targets:"
-	@echo "  make / make pdf     Build $(PDF) with $(CACHE_DIR)/ externalization"
-	@echo "  make draft          Fast 1-pass preview (skips edge tabs, uses cache)"
-	@echo "  make duplex         Build 2-sided $(DUPLEX_PDF) with mirrored tabs"
-	@echo "  make validate       Run pre-flight LaTeX hygiene validator"
-	@echo "  make clean          Remove temp files (keeps $(CACHE_DIR)/ & PDFs)"
-	@echo "  make clean-cache    Wipe $(CACHE_DIR)/ to force diagram rebuilds"
-	@echo "  make distclean      Remove all generated files, cache, and PDFs"
+	@echo "Targets: all | pdf | draft | duplex | validate | verify | png-audit | clean | clean-cache | distclean"

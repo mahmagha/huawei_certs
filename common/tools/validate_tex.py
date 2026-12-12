@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 r"""
-validate_tex.py — Pre-Flight LaTeX & TikZ Hygiene Validator (v2)
-Checks all .tex files in the current directory for:
+validate_tex.py — Pre-Flight LaTeX & TikZ Hygiene Validator (v3, Monorepo-Aware)
+Checks all .tex files in the current binder directory for:
   1. Balanced braces { } (ignoring escaped \{ \} and comments)
   2. Exact tabularx column counts per row + at least one stretchable L/C/R/X column
   3. Trailing \par immediately after \end{tabularx}
   4. Zero unescaped & outside tabular/matrix/align environments
   5. Zero un-doubled #1..#9 inside zero-argument \newcommand{\tikz...}{...}
   6. Explicit align= option on every multiline TikZ \node containing \\
-  7. Zero stray whitespace inside \tabitems (prevents tab misalignment)
-  8. No trailing \clearpage at end of sec_*.tex files (prevents blank pages)
+  7. Zero stray whitespace inside \tabitems / \hwTabItems
+  8. No trailing \clearpage at end of sec_*.tex files
   9. No direct \tikzifexternalizing wrapping blank lines or \par
  10. Zero digits or non-letter chars in \newcommand / \renewcommand macro names
 """
@@ -39,7 +39,7 @@ def strip_comment(line: str) -> str:
 def count_tabularx_cols(spec: str) -> tuple[int, bool]:
     s = spec.strip()
     while True:
-        m = re.search(r"\*\{(\d+)\}\{([^{}]*)\}", s)
+        m = re.search(r"\\\*\{(\d+)\}\{([^{}]*)\}", s)
         if not m:
             break
         s = s[: m.start()] + (m.group(2) * int(m.group(1))) + s[m.end() :]
@@ -175,7 +175,7 @@ def validate_file(path: Path) -> list[str]:
         rows = re.split(r"\\\\(?:\[[^\]]*\])?", body)
         for row in rows:
             stripped = re.sub(
-                r"\\(rowcolor|tabhline|grprule|tabbottomrule|hline|cline|toprule|midrule|bottomrule|specialrule)(\{[^}]*\})*",
+                r"\\(rowcolor|tabhline|dirhline|grprule|tabbottomrule|hline|cline|toprule|midrule|bottomrule|specialrule)(\{[^}]*\})*",
                 "",
                 row,
             ).strip()
@@ -223,6 +223,12 @@ def validate_file(path: Path) -> list[str]:
             )
 
     # 6. Explicit align= on every multiline TikZ \node containing \\
+    aligned_styles: set[str] = set()
+    for sm in re.finditer(r"([A-Za-z0-9_-]+)\s*/\.style\s*=\s*\{", clean_text):
+        sbody, _ = extract_brace_group(clean_text, sm.end() - 1)
+        if "align=" in sbody:
+            aligned_styles.add(sm.group(1))
+
     for m in re.finditer(r"\\node\b", clean_text):
         scan = m.end()
         opts = ""
@@ -246,21 +252,26 @@ def validate_file(path: Path) -> list[str]:
         if brace_idx == -1:
             continue
         node_body, _ = extract_brace_group(clean_text, brace_idx)
-        if r"\\" in node_body and "align=" not in opts:
+        # Skip if using \hwSub or a built-in hw style that already sets align=center
+        has_hw_style = bool(re.search(r"\bhw\s+(box|dev|state|step|dec|seg|note|lbl|pill)\b", opts))
+        has_local_align = any(
+            re.search(rf"(?<![A-Za-z0-9_-]){re.escape(st)}(?![A-Za-z0-9_-])", opts)
+            for st in aligned_styles
+        )
+        if r"\\" in node_body and "align=" not in opts and not has_hw_style and not has_local_align:
             lineno = clean_text[: m.start()].count("\n") + 1
             errors.append(
                 f"{path.name}:{lineno}: Multiline TikZ \\node (contains \\\\) missing explicit 'align=' option"
             )
 
-    # 7. Zero stray spaces inside \tabitems (preamble.tex)
-    if path.name == "preamble.tex":
+    # 7. Zero stray spaces inside \tabitems or \hwTabItems
+    if path.name in ("preamble.tex", "track_config.tex"):
         raw_text = "\n".join(raw_lines)
-        tm = re.search(r"\\newcommand\{\\tabitems\}\{", raw_text)
-        if tm:
+        for tm in re.finditer(r"\\(?:re)?newcommand\{\\(?:tabitems|hwTabItems)\}\{", raw_text):
             ti_raw, _ = extract_brace_group(raw_text, tm.end() - 1)
             ti_tex = re.sub(r"%[^\n]*\n[ \t]*", "", ti_raw).strip()
             if re.search(r",\s+", ti_tex) or re.search(r"\s+,", ti_tex):
-                errors.append(f"{path.name}: Stray whitespace around commas in \\tabitems")
+                errors.append(f"{path.name}: Stray whitespace around commas in tab manifest")
 
     # 8. No trailing \clearpage at end of sec_*.tex files
     if path.name.startswith("sec_"):
