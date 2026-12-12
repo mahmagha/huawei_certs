@@ -1,1 +1,213 @@
-% macros_ha_sdwcore.tex — Populated in Phase 2 (Pages 08-13)
+% ==============================================================================
+% macros_ha_sdwcore.tex — Shared hw_tikz Diagrams for Pages 08-13 (HQoS/HA/SDW)
+% ==============================================================================
+
+% ---- P08: WRED Drop Curve & 3-Level Nested HQoS Tree (Lab 3.4 & 3.5) ---------
+\newcommand{\tikzWredHqos}{%
+  \cachetikz{sdw-wred-hqos}{%
+    \begin{tikzpicture}[hw pic]
+      % Left Pane: WRED Probabilistic Drop Curve
+      \hwPane{0.00, 0.00}{6.65, 3.05}{wireOrange}{WRED Drop Probability Curve (Avoids TCP Global Sync)}
+
+      % Axes
+      \draw[hw arr, headerbg] (0.85, 0.88) -- (6.20, 0.88) node[hw lbl, below=2pt, pos=0.52, text=headerbg] {Average Queue Depth (\%)};
+      \draw[hw arr, headerbg] (0.85, 0.88) -- (0.85, 2.52) node[hw lbl, right=2pt, text=headerbg] {Drop \%};
+
+      % WRED Curves: AF31 (low 40, high 60, max 40%) vs AF43 (low 60, high 80, max 20%)
+      \draw[withdrawnred, line width=0.95pt] (0.85, 0.88) -- (2.35, 0.88) -- (3.75, 1.82) -- (3.75, 2.38) -- (5.85, 2.38);
+      \draw[ceeBlue, line width=0.95pt] (0.85, 0.88) -- (3.45, 0.88) -- (4.85, 1.56) -- (4.85, 2.38) -- (5.85, 2.38);
+      \draw[rulegray, dashed] (2.35, 0.88) -- (2.35, 2.38);
+      \draw[rulegray, dashed] (3.75, 0.88) -- (3.75, 1.82);
+
+      \node[hw lbl, text=withdrawnred, align=left] at (2.55, 2.15) {AF31 (40--60\%)};
+      \node[hw lbl, text=ceeBlue, align=left] at (5.35, 1.60) {AF43 (60--80\%)};
+      \node[hw lbl, text=headerbg] at (4.90, 2.50) {100\% Tail Drop};
+
+      \hwNoteStrip[hw orange]{3.32, 0.30}{6.15cm}{Below \cmd{low-limit}: 0\% drop $\vert$ Between: linear WRED $\vert$ Above \cmd{high-limit}: 100\%!}
+
+      % Right Pane: 3-Level Nested HQoS Tree (Lab 3.5)
+      \hwPane{6.95, 0.00}{13.80, 3.05}{ceeViolet}{3-Level Nested HQoS Scheduling Tree (Lab 3.5)}
+
+      \node[hw box, hw dark, minimum width=2.25cm, minimum height=0.52cm] (l1) at (10.38, 2.32)
+        {\textbf{L1: Port Queue}\hwSub{GE0/0/3 (\cmd{enterprise})}};
+      \node[hw box, hw blue, minimum width=2.55cm, minimum height=0.52cm] (l2a) at (8.65, 1.52)
+        {\textbf{L2: Subscriber A}\hwSub{VLAN 10 (GTS 20M)}};
+      \node[hw box, hw green, minimum width=2.55cm, minimum height=0.52cm] (l2b) at (12.10, 1.52)
+        {\textbf{L2: Subscriber B}\hwSub{VLAN 20 (GTS 30M)}};
+      \node[hw box, hw orange, minimum width=2.75cm, minimum height=0.46cm] (l3a) at (8.65, 0.78)
+        {\textbf{L3 Flows:} LLQ(15\%) EF(5\%) AF};
+      \node[hw box, hw aqua, minimum width=2.75cm, minimum height=0.46cm] (l3b) at (12.10, 0.78)
+        {\textbf{L3 Flows:} LLQ(15\%) EF(5\%) AF};
+
+      \draw[hw arr, ceeBlue] (l2a.north) -- (l1.south west);
+      \draw[hw arr, ceeGreen!80!black] (l2b.north) -- (l1.south east);
+      \draw[hw arr, wireOrange] (l3a.north) -- (l2a.south);
+      \draw[hw arr, fiberAqua!85!black] (l3b.north) -- (l2b.south);
+
+      \hwNoteStrip[hw violet]{10.38, 0.26}{6.35cm}{Parent policy shapes per VLAN; child policy (\cmd{groupa-sub}) schedules flows!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P09: VRRP Multi-Group Load Balancing & Uplink Track (Lab 4.1) -----------
+\newcommand{\tikzVrrpHa}{%
+  \cachetikz{sdw-vrrp-ha}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeGreen!85!black}{VRRP Dual-Group Load Balancing, Uplink Tracking (\cmd{reduced 30}) \& Preempt Delay (Lab 4.1)}
+
+      \node[hw dev, hw violet, minimum width=2.35cm, minimum height=0.56cm] (r1) at (6.90, 2.34)
+        {R1 (External GW)\hwSub{OSPF Area 0 $\vert$ 1.1.1.1/32}};
+      \node[hw dev, hw blue, minimum width=2.85cm, minimum height=0.66cm] (r2) at (3.20, 1.48)
+        {R2 (192.168.1.2)\hwSub{\textbf{VRID 1 Master} (Pri 120, Trk $-$30)}\hwSub{VRID 2 Backup (Pri 110)}};
+      \node[hw dev, hw green, minimum width=2.85cm, minimum height=0.66cm] (r3) at (10.60, 1.48)
+        {R3 (192.168.1.3)\hwSub{VRID 1 Backup (Pri 110)}\hwSub{\textbf{VRID 2 Master} (Pri 120, Trk $-$30)}};
+      \node[hw box, hw orange, minimum width=2.55cm, minimum height=0.44cm] (h4) at (3.20, 0.62)
+        {\textbf{Host R4} $\to$ GW \cmd{.1.1} (VRID 1)};
+      \node[hw box, hw aqua, minimum width=2.55cm, minimum height=0.44cm] (h5) at (10.60, 0.62)
+        {\textbf{Host R5} $\to$ GW \cmd{.1.254} (VRID 2)};
+
+      \draw[hw link, ceeBlue] (r1.south west) -- node[hw lbl, left=2pt, text=withdrawnred] {Track GE0/0/0} (r2.north);
+      \draw[hw link, ceeGreen!80!black] (r1.south east) -- node[hw lbl, right=2pt, text=withdrawnred] {Track GE0/0/0} (r3.north);
+      \draw[hw biarr, ceeViolet, dashed] (r2.east) -- node[hw lbl, above=1pt, text=ceeViolet] {VRRP Adv (1\,s, 224.0.0.18)} node[hw lbl, below=1pt, text=headerbg] {VMAC: \cmd{0000-5e00-01XX}} (r3.west);
+      \draw[hw arr, wireOrange] (h4.north) -- (r2.south);
+      \draw[hw arr, fiberAqua!85!black] (h5.north) -- (r3.south);
+
+      \hwNoteStrip[hw green]{6.90, 0.22}{13.20cm}{\textbf{Preempt Delay Trap:} Set \cmd{preempt-mode timer delay 10} on R2 so OSPF reconverges BEFORE R2 takes back Master!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P10: BFD + NQA + Interface Backup + SPR Decision Flow (Lab 4.2-4.5) -----
+\newcommand{\tikzHaSprFlow}{%
+  \cachetikz{sdw-ha-spr}{%
+    \begin{tikzpicture}[hw pic]
+      % Left Pane: Traditional HA Failover Triad (BFD / NQA / Floating)
+      \hwPane{0.00, 0.00}{6.65, 3.05}{ceeBlue}{Link Detection (BFD / NQA) $\to$ Failover Triad}
+
+      \node[hw box, hw red, minimum width=2.25cm, minimum height=0.62cm] (bfd) at (1.38, 2.08)
+        {\textbf{BFD (ms Speed)}\hwSub{UDP 3784 / 4784}\hwSub{Fast Down Detect}};
+      \node[hw box, hw aqua, minimum width=2.25cm, minimum height=0.62cm] (nqa) at (1.38, 1.14)
+        {\textbf{NQA (SLA Probe)}\hwSub{ICMP / TCP / HTTP}\hwSub{Delay / Loss / Jitter}};
+      \node[hw box, hw green, minimum width=2.85cm, minimum height=1.55cm] (act) at (4.92, 1.61)
+        {\textbf{Failover Actions}\hwSub{1. Floating Static Route}\hwSub{\quad (Higher Pref Backup)}\hwSub{2. Interface Backup}\hwSub{\quad (\cmd{standby interface})}\hwSub{3. VRRP / OSPF Switch}};
+
+      \draw[hw arr, withdrawnred] (bfd.east) -- (act.west |- bfd.east);
+      \draw[hw arr, fiberAqua!85!black] (nqa.east) -- (act.west |- nqa.east);
+
+      \hwNoteStrip[hw blue]{3.32, 0.34}{6.15cm}{BFD detects physical/L2 blackholes in ms; NQA probes L3--L7 quality!}
+
+      % Right Pane: Smart Policy Routing (SPR — Lab 4.5)
+      \hwPane{6.95, 0.00}{13.80, 3.05}{ceeViolet}{SPR (Smart Policy Routing): SLA-Driven Dynamic Link Switching}
+
+      \node[hw dev, hw violet, minimum width=1.85cm, minimum height=0.66cm] (spr) at (8.18, 1.64)
+        {Branch AR\hwSub{SPR Engine}\hwSub{NQA Probes}};
+      \node[hw box, hw green, minimum width=2.45cm, minimum height=0.52cm] (l1) at (11.95, 2.15)
+        {\textbf{Master Link (MPLS)}\hwSub{Delay 15ms, Loss 0\%}};
+      \node[hw box, hw orange, minimum width=2.45cm, minimum height=0.52cm] (l2) at (11.95, 1.12)
+        {\textbf{Backup Link (Inet)}\hwSub{Auto-Switch if Violated}};
+
+      \draw[hw arr, ceeGreen!80!black, line width=0.90pt] (spr.east) -- node[hw lbl, above=1pt, sloped, text=ceeGreen!80!black] {Meets SLA} (l1.west);
+      \draw[hw dasharr, wireOrange, line width=0.85pt] (spr.east) -- node[hw lbl, below=1pt, sloped, text=wireOrange] {Delay/Loss $>$ Thr} (l2.west);
+
+      \hwNoteStrip[hw violet]{10.38, 0.34}{6.35cm}{\textbf{SPR = Precursor to SD-WAN Steering:} Picks best link by Delay, Jitter, Loss, CMI!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P11: Huawei SD-WAN 4-Component & 3-Plane Architecture -------------------
+\newcommand{\tikzSdwanPlanes}{%
+  \cachetikz{sdw-planes-comp}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{fiberAqua!85!black}{Huawei SD-WAN Core Architecture: Management, Control \& Forwarding Planes}
+
+      % Management Plane
+      \node[hw box, hw blue, minimum width=5.45cm, minimum height=0.62cm] (nce) at (3.25, 2.26)
+        {\textbf{Management Plane: iMaster NCE-WAN}\hwSub{Orchestration, ZTP, Policy, Visual O\&M (NETCONF/YANG)}};
+      % Control Plane
+      \node[hw box, hw violet, minimum width=5.45cm, minimum height=0.62cm] (rr) at (10.55, 2.26)
+        {\textbf{Control Plane: RR / vRR (BGP EVPN + DTLS)}\hwSub{Reflects Overlay Routes, TNP Info \& IPsec Keys (Zero Data!)}};
+
+      % Forwarding Plane Devices
+      \node[hw dev, hw green, minimum width=2.35cm, minimum height=0.64cm] (cpe1) at (1.65, 1.08)
+        {Branch CPE (AR)\hwSub{Hybrid MPLS/Inet/5G}\hwSub{Overlay IPsec/GRE}};
+      \node[hw dev, hw aqua, minimum width=2.35cm, minimum height=0.64cm] (pop) at (5.15, 1.08)
+        {PoP / Hub CPE\hwSub{Regional Aggregation}\hwSub{Multi-Tenant Spine}};
+      \node[hw dev, hw orange, minimum width=2.35cm, minimum height=0.64cm] (iwg) at (8.65, 1.08)
+        {SD-WAN GW (IWG)\hwSub{Bridges SD-WAN $\leftrightarrow$}\hwSub{Legacy MPLS Sites}};
+      \node[hw dev, hw red, minimum width=2.35cm, minimum height=0.64cm] (vcpe) at (12.15, 1.08)
+        {Cloud vCPE (NFV)\hwSub{Public Cloud VPC}\hwSub{AWS / Azure / Huawei}};
+
+      \draw[hw biarr, ceeBlue] (nce.east) -- node[hw lbl, above=1pt, text=ceeBlue] {NETCONF} (rr.west);
+      \draw[hw dasharr, ceeBlue] ([xshift=-1.60cm]nce.south) -- (cpe1.north);
+      \draw[hw dasharr, ceeBlue] ([xshift=1.60cm]nce.south) -- (pop.north);
+      \draw[hw dasharr, ceeViolet] ([xshift=-1.60cm]rr.south) -- (iwg.north);
+      \draw[hw dasharr, ceeViolet] ([xshift=1.60cm]rr.south) -- (vcpe.north);
+      \draw[hw biarr, ceeGreen!80!black, line width=0.90pt] (cpe1.east) -- (pop.west);
+      \draw[hw biarr, wireOrange, line width=0.90pt] (pop.east) -- (iwg.west);
+      \draw[hw biarr, withdrawnred, line width=0.90pt] (iwg.east) -- (vcpe.west);
+
+      \hwNoteStrip[hw aqua]{6.90, 0.28}{13.20cm}{\textbf{TNP (Transport Network Port):} Logical WAN uplink ID exchanged via BGP EVPN + DTLS to build full-mesh/hub-spoke IPsec tunnels automatically!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P12: SD-WAN Multi-Tenancy & 3-Mode ZTP Onboarding Flow (Lab 5.1-5.3) ----
+\newcommand{\tikzSdwanZtp}{%
+  \cachetikz{sdw-ztp-flow}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeBlue}{iMaster NCE-WAN Zero-Touch Provisioning (ZTP) Onboarding Pipeline (Lab 5.1--5.3)}
+
+      \node[hw step, hw violet, minimum width=2.35cm, minimum height=0.96cm] (z1) at (1.45, 1.76)
+        {\textbf{1. Plan Tenancy}\hwSub{System $\to$ MSP $\to$}\hwSub{Tenant Admin}\hwSub{Import CPE ESNs}};
+      \node[hw step, hw blue, minimum width=2.35cm, minimum height=0.96cm] (z2) at (4.18, 1.76)
+        {\textbf{2. Site Design}\hwSub{WAN Links + LAN}\hwSub{Topologies + VNs}\hwSub{Generate ZTP File}};
+      \node[hw step, hw orange, minimum width=2.45cm, minimum height=0.96cm] (z3) at (6.95, 1.76)
+        {\textbf{3. Onsite ZTP}\hwSub{\textbf{Email:} Click URL}\hwSub{\textbf{USB:} Plug Flash}\hwSub{\textbf{DHCP:} Opt 148/RQC}};
+      \node[hw step, hw aqua, minimum width=2.35cm, minimum height=0.96cm] (z4) at (9.72, 1.76)
+        {\textbf{4. Auth \& Cert}\hwSub{ESN Verify + TLS}\hwSub{NETCONF Callhome}\hwSub{DTLS to RR}};
+      \node[hw step, hw green, minimum width=2.30cm, minimum height=0.96cm] (z5) at (12.40, 1.76)
+        {\textbf{5. Auto Service}\hwSub{Push Underlay/VPN}\hwSub{Auto IPsec Tunnels}\hwSub{Site Online!}};
+
+      \draw[hw arr, ceeViolet] (z1.east) -- (z2.west);
+      \draw[hw arr, ceeBlue] (z2.east) -- (z3.west);
+      \draw[hw arr, wireOrange] (z3.east) -- (z4.west);
+      \draw[hw arr, fiberAqua!85!black] (z4.east) -- (z5.west);
+
+      \hwNoteStrip[hw blue]{6.90, 0.40}{13.20cm}{\textbf{ZTP Mode Selection:} \textbf{DHCP/RQC} = zero onsite skill (DHCP WAN); \textbf{Email} = static IP / PPPoE / LTE; \textbf{USB} = batch warehouse pre-staging!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P13: SD-WAN Overlay Topologies & Dual-CPE Interlink (Lab 5.4) -----------
+\newcommand{\tikzSdwanOverlay}{%
+  \cachetikz{sdw-overlay-topo}{%
+    \begin{tikzpicture}[hw pic]
+      % Left Pane: Overlay Topologies (Hub-Spoke / Full-Mesh / Hierarchical)
+      \hwPane{0.00, 0.00}{6.75, 3.05}{ceeViolet}{On-Demand Overlay Topologies (Per-VN Independent!)}
+
+      \node[hw box, hw blue, minimum width=1.95cm, minimum height=1.28cm] (t1) at (1.18, 1.72)
+        {\textbf{Hub-Spoke}\hwSub{Spokes $\to$ Hub}\hwSub{Central FW}\hwSub{Low Tunnel \#}};
+      \node[hw box, hw green, minimum width=1.95cm, minimum height=1.28cm] (t2) at (3.38, 1.72)
+        {\textbf{Full / Partial}\hwSub{Direct Spoke}\hwSub{Lowest Delay}\hwSub{Voice / Video}};
+      \node[hw box, hw orange, minimum width=1.95cm, minimum height=1.28cm] (t3) at (5.58, 1.72)
+        {\textbf{Hierarchical}\hwSub{Region Hubs}\hwSub{Multi-PoP}\hwSub{1000+ Sites!}};
+
+      \hwNoteStrip[hw violet]{3.38, 0.36}{6.25cm}{VN1 (Voice) can be \textbf{Full-Mesh} while VN2 (POS) is \textbf{Hub-Spoke} on the same CPEs!}
+
+      % Right Pane: Dual-CPE Site with Interlink (One Logical CPE)
+      \hwPane{7.05, 0.00}{13.80, 3.05}{ceeGreen!85!black}{Dual-CPE Site Redundancy \& Interlink (One Logical Gateway)}
+
+      \node[hw dev, hw blue, minimum width=2.05cm, minimum height=0.58cm] (c1) at (8.45, 2.05) {CPE-1 (Site A)\hwSub{MPLS Link Only}};
+      \node[hw dev, hw green, minimum width=2.05cm, minimum height=0.58cm] (c2) at (12.40, 2.05) {CPE-2 (Site A)\hwSub{Internet Link Only}};
+      \node[hw box, hw aqua, minimum width=4.45cm, minimum height=0.46cm] (lan) at (10.42, 1.02) {\textbf{Site LAN Switch (VRRP / OSPF / BGP)} — Dual-Homed};
+
+      \draw[hw biarr, withdrawnred, line width=0.95pt] (c1.east) --
+        node[hw lbl, above=1pt, text=withdrawnred] {\textbf{Interlink}}
+        node[hw lbl, below=1pt, text=headerbg] {Cross-WAN Sharing} (c2.west);
+      \draw[hw link, ceeBlue] (c1.south) -- (lan.north west);
+      \draw[hw link, ceeGreen!80!black] (c2.south) -- (lan.north east);
+
+      \hwNoteStrip[hw green]{10.42, 0.34}{6.25cm}{\textbf{Interlink Benefit:} Traffic arriving at CPE-1 can steer across Interlink onto CPE-2's Internet uplink (zero wasted links)!}
+    \end{tikzpicture}%
+  }%
+}

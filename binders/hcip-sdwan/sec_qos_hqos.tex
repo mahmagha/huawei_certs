@@ -66,5 +66,65 @@
 
 \clearpage
 
-\pageheader[08 WRED \& HQoS]{QoS Technology II: Congestion Management, WRED \& 3-Level HQoS (Lab 3.4--3.5)}{Phase 2 Pending}
-\notebox[hybridbg]{ceeBlue}{Phase 2 Placeholder — Page 08: \normalfont Content and \cmd{hw\_tikz} vector diagrams will be populated in Phase 2.}
+% ==============================================================================
+% PAGE 8 [QoS2]: Congestion Management, WRED & 3-Level Nested HQoS (Lab 3.4-3.5)
+% ==============================================================================
+\pageheader[08 WRED \& HQoS]{QoS Technology II: Congestion Management, WRED \& 3-Level HQoS (Labs 3.4--3.5)}{PQ vs WFQ Queue Scheduling, DSCP-Based WRED Drop Profiles, 3-Level HQoS Tree (Flow/Subscriber/Port) \& AR6120 VRP CLI}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[wireOrange]{WRED Drop Probability Curve \& 3-Level Nested HQoS Tree}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzWredHqos}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{Congestion Avoidance (WRED) \& 3-Level HQoS Architecture}
+  {%
+    \hwTabStyle{7.1}{9.1}{1.34}{2.6pt}
+    \begin{tabularx}{\linewidth}{M{2.40cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Mechanism} & \hdrtext{Operational Behavior \& Huawei VRP Rules} \\
+      \textbf{Tail Drop vs WRED} & \textbf{Tail Drop} discards all packets when full $\to$ triggers \textbf{TCP Global Synchronization} (oscillating link utilization). \textbf{WRED} drops lower-DSCP packets early between \cmd{low-limit} \& \cmd{high-limit}! \\ \tabhline
+      \textbf{PQ vs WFQ (Lab 3.4)} & \textbf{PQ (Strict Priority)}: drains voice/control (Q5--Q7) first (minimum jitter). \textbf{WFQ}: shares remaining BW proportionally across video/data queues (Q0--Q4). \\ \tabhline
+      \textbf{Why HQoS? (Lab 3.5)} & Flat QoS cannot separate \textbf{Tenant/VLAN BW} AND \textbf{per-app priorities} simultaneously! HQoS builds a 3-level tree: \textbf{L3 Flow Queue} (leaf) $\to$ \textbf{L2 Subscriber/VLAN Queue} (GTS) $\to$ \textbf{L1 Port Queue} (root)! \\ \tabhline
+      \textbf{Nesting Rule (Quiz)} & Each traffic behavior in a parent policy binds to \textbf{at most ONE} child policy; different parent behaviors can bind to different child policies! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeGreen]{WRED Drop Profile \& Queue Profile CLI (Lab 3.4 — R1)}
+  {%
+    \hwTabStyle{7.0}{8.9}{1.32}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{1.95cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Stage} & \hdrtext{Exact Huawei AR6120 Commands} \\
+      \textbf{1. Trust DSCP} & \cmd{[GE0/0/1] trust dscp} (maps DSCP $\to$ internal queues!) \\ \tabhline
+      \textbf{2. WRED Drop} & \cmd{drop-profile data} $\to$ \cmd{wred dscp}\newline
+        \cmd{dscp af31 low-limit 40 high-limit 60 discard-percentage 40}\newline
+        \cmd{dscp af32 low-limit 50 high-limit 70 discard-percentage 30} \\ \tabhline
+      \textbf{3. Queue Profile} & \cmd{qos queue-profile qp1} $\to$ \cmd{schedule pq 5 wfq 3 to 4}\newline
+        \cmd{queue 3 drop-profile data} $\vert$ \cmd{queue 4 drop-profile video}\newline
+        \cmd{[GE0/0/3] qos queue-profile qp1} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{7pt}
+  \sectitle[ceeViolet]{3-Level Nested HQoS Playbook (Lab 3.5 — Parent/Child)}
+  {%
+    \hwTabStyle{7.0}{8.9}{1.32}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{1.95cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Level} & \hdrtext{Exact Huawei AR6120 Commands} \\
+      \textbf{1. Child (L3 Flow)} & Match \cmd{dscp ef / cs6 / af21 / af11} $\to$ behaviors:\newline
+        \cmd{queue llq bandwidth pct 15} (Voice) $\vert$ \cmd{queue ef bandwidth pct 5} (Ctrl)\newline
+        \cmd{queue af bandwidth pct 30} + \cmd{drop-profile video} $\to$ \cmd{traffic policy groupa-sub} \\ \tabhline
+      \textbf{2. Parent (L2 VLAN)} & Match \cmd{vlan-id 10} $\to$ \cmd{traffic behavior groupa}:\newline
+        \cmd{gts cir 20000 cbs 500000 queue-length 50} $\vert$ \cmd{traffic-policy groupa-sub} \\ \tabhline
+      \textbf{3. Apply (L1 Port)} & \cmd{[GE0/0/3] traffic-policy enterprise outbound}\newline
+        Verify: \cmd{display traffic-policy applied-record enterprise} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}

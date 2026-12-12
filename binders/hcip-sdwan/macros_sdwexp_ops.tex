@@ -1,1 +1,198 @@
-% macros_sdwexp_ops.tex — Populated in Phase 3 (Pages 14-20)
+% ==============================================================================
+% macros_sdwexp_ops.tex — Shared hw_tikz Diagrams for Pages 14-20 (Exp & Ops)
+% ==============================================================================
+
+% ---- P14: 3 App-ID Engines & SLA / Bandwidth Traffic Steering (Lab 5.5) ------
+\newcommand{\tikzSdwanAppSteer}{%
+  \cachetikz{sdw-app-steer}{%
+    \begin{tikzpicture}[hw pic]
+      % Left Pane: 3 Application Identification Engines
+      \hwPane{0.00, 0.00}{6.65, 3.05}{wireBrown}{3 App-ID Engines (L3--L7: 6,000+ Apps Identified)}
+
+      \node[hw box, hw blue, minimum width=1.92cm, minimum height=1.28cm] (a1) at (1.16, 1.72)
+        {\textbf{1. SA Engine}\hwSub{6,000+ Signatures}\hwSub{VoIP, Video, ERP}\hwSub{Deep Packet Insp.}};
+      \node[hw box, hw green, minimum width=1.92cm, minimum height=1.28cm] (a2) at (3.32, 1.72)
+        {\textbf{2. FPI (1st-Pkt)}\hwSub{DNS / TLS SNI}\hwSub{Office 365 / SaaS}\hwSub{Steer on 1st Pkt!}};
+      \node[hw box, hw orange, minimum width=1.92cm, minimum height=1.28cm] (a3) at (5.48, 1.72)
+        {\textbf{3. Custom Rules}\hwSub{5-Tuple / IP / Port}\hwSub{URL / DSCP Match}\hwSub{Private Apps}};
+
+      \hwNoteStrip[hw yellow]{3.32, 0.36}{6.15cm}{Doubles L3--L7 identification accuracy; zero misrouted 1st SaaS flows!}
+
+      % Right Pane: Bandwidth & SLA Threshold Steering (80% / 50%)
+      \hwPane{6.95, 0.00}{13.80, 3.05}{ceeBlue}{Application-Aware Steering: SLA + BW Hysteresis (80\% / 50\%)}
+
+      \node[hw dev, hw blue, minimum width=1.60cm, minimum height=0.66cm] (br) at (8.02, 1.66)
+        {Branch CPE\hwSub{App SLA + BW}\hwSub{Monitoring}};
+      \node[hw box, hw green, minimum width=3.15cm, minimum height=0.56cm] (mp) at (11.88, 2.20)
+        {\textbf{Primary: MPLS (20M)}\hwSub{VIP Voice/Video (Always Primary)}};
+      \node[hw box, hw orange, minimum width=3.15cm, minimum height=0.56cm] (in) at (11.88, 1.12)
+        {\textbf{Backup: Internet (100M)}\hwSub{Overflow Bulk if MPLS $>$ 80\%!}};
+
+      \draw[hw arr, ceeGreen!80!black, line width=0.90pt] (br.east) -- node[hw lbl, above=1pt, sloped, text=ceeGreen!80!black] {VIP + $<$50\% Back} (mp.west);
+      \draw[hw dasharr, wireOrange, line width=0.85pt] (br.east) -- node[hw lbl, below=1pt, sloped, text=wireOrange] {BW $>$80\% / SLA Fail} (in.west);
+
+      \hwNoteStrip[hw blue]{10.38, 0.34}{6.35cm}{\textbf{Hysteresis Anti-Flap:} Offloads low-pri at \textbf{$>80\%$}, switches back at \textbf{$<50\%$}!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P15: Intelligent A-FEC (20% Packet Loss) & Packet Duplication -----------
+\newcommand{\tikzSdwanAfecOpt}{%
+  \cachetikz{sdw-afec-opt}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeGreen!85!black}{Huawei Adaptive FEC (A-FEC): Dynamic Redundancy Coding Recovers Up to 20\% Video Packet Loss}
+
+      \node[hw dev, hw blue, minimum width=2.45cm, minimum height=0.68cm] (tx) at (1.65, 1.72)
+        {Branch 1 CPE (Tx)\hwSub{Built-in WOC / A-FEC}\hwSub{Adds Adaptive Parity Pkts}};
+      \node[hw box, hw red, minimum width=3.65cm, minimum height=0.72cm] (net) at (6.90, 1.72)
+        {\textbf{Lossy Internet WAN}\hwSub{Up to \textbf{20\% Packet Loss} ($\times$)}\hwSub{Real-Time Loss Feedback $\to$ Tunes Window}};
+      \node[hw dev, hw green, minimum width=2.45cm, minimum height=0.68cm] (rx) at (12.15, 1.72)
+        {Branch 2 / HQ CPE (Rx)\hwSub{A-FEC Decoder}\hwSub{Reconstructs Lost Frames!}};
+
+      \draw[hw arr, ceeBlue, line width=0.90pt] (tx.east) -- node[hw lbl, above=1pt, text=ceeBlue] {Data + Parity} (net.west);
+      \draw[hw arr, ceeGreen!80!black, line width=0.90pt] (net.east) -- node[hw lbl, above=1pt, text=ceeGreen!80!black] {0\% App Freeze} (rx.west);
+
+      % Bottom overhead strip
+      \node[hw seg, hw aqua, minimum width=3.95cm] (b1) at (2.40, 0.86) {5\% Loss $\to$ 7\% Overhead\hwSub{HD Video, Zero Freeze}};
+      \node[hw seg, hw orange, minimum width=4.25cm] (b2) at (6.90, 0.86) {10\% Loss $\to$ 11\% Overhead\hwSub{Zero Artifact / Freeze}};
+      \node[hw seg, hw green, minimum width=4.05cm] (b3) at (11.40, 0.86) {20\% Loss $\to$ 22\% Overhead\hwSub{Zero Artifact / Freeze!}};
+
+      \hwNoteStrip[hw green]{6.90, 0.26}{13.20cm}{\textbf{A-FEC vs Static FEC vs Duplication:} A-FEC scales overhead dynamically; \textbf{Multi-Path Packet Duplication} sends copies on 2 links for ultra-critical VoIP!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P16: Cloud Interconnection — Public Cloud IaaS vCPE & SaaS Breakout -----
+\newcommand{\tikzSdwanCloud}{%
+  \cachetikz{sdw-cloud-conn}{%
+    \begin{tikzpicture}[hw pic]
+      % Left Pane: Public Cloud IaaS Integration (vCPE / VPC)
+      \hwPane{0.00, 0.00}{6.70, 3.05}{ceeBlue}{IaaS Public Cloud Access (Automated NFV vCPE)}
+
+      \node[hw dev, hw green, minimum width=1.65cm, minimum height=0.60cm] (br1) at (1.10, 1.48) {Branch CPE\hwSub{Hybrid WAN}};
+      \node[hw dev, hw blue, minimum width=1.78cm, minimum height=0.62cm] (vc) at (3.55, 1.48) {Cloud vCPE\hwSub{Auto-Deployed}\hwSub{by NCE API}};
+      \node[hw box, hw violet, minimum width=1.55cm, minimum height=0.72cm] (vpc) at (5.75, 1.48) {\textbf{Public VPC}\hwSub{AWS / Azure}\hwSub{Huawei Cloud}};
+      \node[hw box, hw aqua, minimum width=3.45cm, minimum height=0.42cm] (nc) at (3.55, 2.38) {\textbf{iMaster NCE-WAN} (Calls Cloud API)};
+
+      \draw[hw biarr, ceeGreen!80!black, line width=0.85pt] (br1.east) -- node[hw lbl, above=1pt, text=ceeGreen!80!black] {IPsec} (vc.west);
+      \draw[hw biarr, ceeViolet] (vc.east) -- (vpc.west);
+      \draw[hw dasharr, fiberAqua!85!black] (nc.south) -- (vc.north);
+
+      \hwNoteStrip[hw blue]{3.35, 0.34}{6.20cm}{Treats Public Cloud VPC as a native SD-WAN site (zero manual vCPE CLI!).}
+
+      % Right Pane: SaaS Access Optimization (3 Paths)
+      \hwPane{7.00, 0.00}{13.80, 3.05}{wireOrange}{SaaS Cloud Access Optimization (Direct Local vs Pop/HQ)}
+
+      \node[hw dev, hw orange, minimum width=1.60cm, minimum height=0.62cm] (br2) at (8.05, 1.56) {Branch CPE\hwSub{FPI + SLA}};
+      \node[hw box, hw green, minimum width=2.45cm, minimum height=0.46cm] (p1) at (11.95, 2.26) {\textbf{1. Local Internet Breakout}\hwSub{Fastest / Saves MPLS BW}};
+      \node[hw box, hw aqua, minimum width=2.45cm, minimum height=0.46cm] (p2) at (11.95, 1.56) {\textbf{2. Nearest PoP / SaaS GW}\hwSub{Cross-Border Acceleration}};
+      \node[hw box, hw muted, minimum width=2.45cm, minimum height=0.46cm] (p3) at (11.95, 0.86) {\textbf{3. HQ Centralized Breakout}\hwSub{Strict Security Audit}};
+
+      \draw[hw arr, ceeGreen!80!black, line width=0.90pt] (br2.east) -- (p1.west);
+      \draw[hw arr, fiberAqua!85!black] (br2.east) -- (p2.west);
+      \draw[hw dasharr, shellline] (br2.east) -- (p3.west);
+
+      \hwNoteStrip[hw orange]{10.40, 0.28}{6.28cm}{Probes real-time HTTP/DNS latency to SaaS (e.g., O365) \& picks best exit!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P17: SD-WAN End-to-End Security & VAS Service Chaining ------------------
+\newcommand{\tikzSdwanSec}{%
+  \cachetikz{sdw-security-vas}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{withdrawnred}{End-to-End SD-WAN Security Architecture: System/Control, Encrypted Overlay \& Branch VAS Service Chain}
+
+      \node[hw box, hw blue, minimum width=3.95cm, minimum height=1.24cm] (s1) at (2.25, 1.72)
+        {\textbf{1. Control \& Mgmt Sec}\hwSub{Device Cert + ESN Auth}\hwSub{NETCONF/TLS + DTLS to RR}\hwSub{RBAC Multi-Tenant Isolation}};
+      \node[hw box, hw green, minimum width=4.05cm, minimum height=1.24cm] (s2) at (6.90, 1.72)
+        {\textbf{2. Data Plane Encryption}\hwSub{IPsec ESP (AES-256 / GCM)}\hwSub{RR Centralized Key Rotation}\hwSub{Strict Per-VN VRF Isolation}};
+      \node[hw box, hw red, minimum width=4.05cm, minimum height=1.24cm] (s3) at (11.55, 1.72)
+        {\textbf{3. Branch Security \& VAS}\hwSub{Built-in CPE FW / IPS / URL / AV}\hwSub{uCPE 3rd-Party VNF Chain}\hwSub{Cloud Security (SASE / FW)}};
+
+      \draw[hw biarr, ceeBlue] (s1.east) -- (s2.west);
+      \draw[hw biarr, withdrawnred] (s2.east) -- (s3.west);
+
+      \hwNoteStrip[hw red]{6.90, 0.36}{13.20cm}{\textbf{VAS Orchestration:} Drag-and-drop service chaining on NCE-WAN steers local-breakout Internet traffic through Firewall/IPS VNFs in minutes!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P18: SD-WAN Visualized Intelligent O&M (45+ Views — Lab 5.6) ------------
+\newcommand{\tikzSdwanOm}{%
+  \cachetikz{sdw-visual-om}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeViolet}{iMaster NCE-WAN Visualized O\&M: Real-Time Telemetry $\to$ 45+ Multi-Dimensional Views (Lab 5.6)}
+
+      \node[hw box, hw blue, minimum width=2.45cm, minimum height=1.24cm] (o1) at (1.55, 1.72)
+        {\textbf{Global GIS Map}\hwSub{Site Health Colors}\hwSub{Link SLA Status}\hwSub{Minute-Level Alarms}};
+      \node[hw box, hw green, minimum width=2.55cm, minimum height=1.24cm] (o2) at (4.70, 1.72)
+        {\textbf{Link \& Tunnel}\hwSub{Delay / Jitter / Loss}\hwSub{BW Utilization \%}\hwSub{Tunnel Up/Down}};
+      \node[hw box, hw orange, minimum width=2.55cm, minimum height=1.24cm] (o3) at (7.95, 1.72)
+        {\textbf{App Visibility}\hwSub{Top-N App Traffic}\hwSub{App Quality Score}\hwSub{Steering Audit Log}};
+      \node[hw box, hw red, minimum width=3.15cm, minimum height=1.24cm] (o4) at (11.65, 1.72)
+        {\textbf{Remote Fault Tools}\hwSub{1-Click Ping / Tracert}\hwSub{Flow Diag \& Pkt Capture}\hwSub{Batch Upgrade / ESN Swap}};
+
+      \draw[hw arr, ceeBlue] (o1.east) -- (o2.west);
+      \draw[hw arr, ceeGreen!80!black] (o2.east) -- (o3.west);
+      \draw[hw arr, wireOrange] (o3.east) -- (o4.west);
+
+      \hwNoteStrip[hw violet]{6.90, 0.36}{13.20cm}{\textbf{45+ Customizable Views:} Filter by \textbf{Site}, \textbf{Link}, \textbf{Application}, \textbf{Device}, or \textbf{User} for rapid root-cause isolation!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P19: SD-WAN Planning & 4-Layer Reliability Design Matrix ----------------
+\newcommand{\tikzSdwanPlan}{%
+  \cachetikz{sdw-plan-ha}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{headerbg}{SD-WAN Engineering Planning Workflow: Sizing $\to$ Addressing $\to$ Topology $\to$ 4-Layer Reliability}
+
+      \node[hw step, hw blue, minimum width=2.85cm, minimum height=1.18cm] (p1) at (1.72, 1.74)
+        {\textbf{1. Site Sizing}\hwSub{Peak BW + IPSec Rate}\hwSub{Tunnel Count \& Apps}\hwSub{Pick AR6120 / 6280 / 6300}};
+      \node[hw step, hw aqua, minimum width=2.85cm, minimum height=1.18cm] (p2) at (5.16, 1.74)
+        {\textbf{2. Resource Plan}\hwSub{Transport Networks}\hwSub{Underlay / Overlay IPs}\hwSub{BGP AS \& VN VRFs}};
+      \node[hw step, hw green, minimum width=2.85cm, minimum height=1.18cm] (p3) at (8.60, 1.74)
+        {\textbf{3. Role Placement}\hwSub{Dual Hubs + Dual RRs}\hwSub{IWG for Legacy MPLS}\hwSub{vCPE in Public Clouds}};
+      \node[hw step, hw orange, minimum width=2.85cm, minimum height=1.18cm] (p4) at (12.04, 1.74)
+        {\textbf{4. 4-Layer HA}\hwSub{Dual CPE + Interlink}\hwSub{Multi-Link (MPLS+Inet)}\hwSub{Dual Hub + NCE Cluster}};
+
+      \draw[hw arr, ceeBlue] (p1.east) -- (p2.west);
+      \draw[hw arr, fiberAqua!85!black] (p2.east) -- (p3.west);
+      \draw[hw arr, ceeGreen!80!black] (p3.east) -- (p4.west);
+
+      \hwNoteStrip[hw muted]{6.90, 0.36}{13.20cm}{\textbf{Sizing Rule:} Always size CPEs for \textbf{IPsec + App-ID + Security (FW/IPS)} throughput — never raw L3 routing throughput!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P20: End-to-End Multi-Branch SD-WAN Enterprise Practice Topology --------
+\newcommand{\tikzSdwanPractice}{%
+  \cachetikz{sdw-practice-e2e}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeBlue}{End-to-End Enterprise Multi-Branch SD-WAN Practice Blueprint (HQ + Branches + Legacy + Cloud)}
+
+      \node[hw box, hw violet, minimum width=4.65cm, minimum height=0.56cm] (ctl) at (6.90, 2.30)
+        {\textbf{iMaster NCE-WAN Cluster + Dual RRs (vRR1 / vRR2)}\hwSub{Centralized Orchestration, ZTP, App-Steering \& Visual O\&M}};
+
+      \node[hw dev, hw blue, minimum width=2.65cm, minimum height=0.64cm] (hq) at (1.78, 1.15)
+        {HQ / DC (Dual Hub)\hwSub{CPE1+CPE2 Interlink}\hwSub{MPLS + Inet + ERP/DC}};
+      \node[hw dev, hw green, minimum width=2.55cm, minimum height=0.64cm] (br) at (5.20, 1.15)
+        {Branch Sites (100+)\hwSub{ZTP (Email/USB/DHCP)}\hwSub{MPLS + Inet + 5G}};
+      \node[hw dev, hw orange, minimum width=2.55cm, minimum height=0.64cm] (leg) at (8.62, 1.15)
+        {Legacy MPLS Sites\hwSub{Connected via IWG}\hwSub{Zero Disrupt Migration}};
+      \node[hw dev, hw aqua, minimum width=2.55cm, minimum height=0.64cm] (cld) at (12.04, 1.15)
+        {IaaS / SaaS Cloud\hwSub{Auto vCPE + Local Exit}\hwSub{A-FEC + FPI Steering}};
+
+      \draw[hw biarr, ceeBlue] (hq.east) -- (br.west);
+      \draw[hw biarr, wireOrange] (br.east) -- (leg.west);
+      \draw[hw biarr, fiberAqua!85!black] (leg.east) -- (cld.west);
+      \draw[hw dasharr, ceeViolet] ([xshift=-1.60cm]ctl.south) -- (hq.north);
+      \draw[hw dasharr, ceeViolet] ([xshift=-0.50cm]ctl.south) -- (br.north);
+      \draw[hw dasharr, ceeViolet] ([xshift=0.50cm]ctl.south) -- (leg.north);
+      \draw[hw dasharr, ceeViolet] ([xshift=1.60cm]ctl.south) -- (cld.north);
+
+      \hwNoteStrip[hw blue]{6.90, 0.28}{13.20cm}{\textbf{Result:} Minutes-level branch rollout, 50\%+ WAN OPEX savings via Internet+MPLS hybrid steering, and deterministic VIP app SLA!}
+    \end{tikzpicture}%
+  }%
+}

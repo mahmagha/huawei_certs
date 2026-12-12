@@ -1,12 +1,170 @@
-\pageheader[14 App-ID \& Steer]{SD-WAN Experience I: 3 App-ID Engines \& Intelligent Traffic Steering (Lab 5.5)}{Phase 3 Pending}
-\notebox[hybridbg]{ceeBlue}{Phase 2/3 Placeholder — Page 14: \normalfont Content and \cmd{hw\_tikz} vector diagrams will be populated in the next build phase.}
+% ==============================================================================
+% sec_sdwan_exp.tex — Pages 14-16 [SDWApp, SDWOpt, Cloud]: App Experience & Cloud
+% ==============================================================================
+
+% ==============================================================================
+% PAGE 14 [SDWApp]: Application Identification & Intelligent Traffic Steering
+% ==============================================================================
+\pageheader[14 App-ID \& Steer]{SD-WAN Experience I: 3 App-ID Engines \& Intelligent Traffic Steering (Lab 5.5)}{SA 6000+ Signatures, First-Packet Identification (FPI), Custom Apps, 4 Steering Modes \& 80\% / 50\% BW Hysteresis}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[wireBrown]{3 App-ID Engines \& SLA / Bandwidth Hysteresis Steering (Lab 5.5)}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzSdwanAppSteer}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{Four Intelligent Traffic Steering Modes in Huawei SD-WAN}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.45cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Steering Mode} & \hdrtext{Decision Logic \& Ideal Application Class} \\
+      \textbf{1. Application Quality (SLA)} & Continuously measures per-link \textbf{Delay, Jitter, and Packet Loss} (via active probes). If primary link breaches app SLA threshold, switches flow in sub-second to a compliant backup link! \\ \tabhline
+      \textbf{2. Bandwidth Utilization} & Monitors primary link group load: when utilization exceeds \textbf{80\%}, overflows low-priority traffic to backup; switches back only when load drops below \textbf{50\%} (prevents route oscillation!). \\ \tabhline
+      \textbf{3. Priority-Based} & Pins VIP apps (voice, ERP, financial transactions) strictly to MPLS primary; pins bulk/guest apps to Internet; uses failover only on total link outage. \\ \tabhline
+      \textbf{4. Load Balancing} & Splits traffic proportionally across multiple active links (e.g., MPLS 20M + Internet 100M) by \textbf{link bandwidth weight} for maximum WAN utilization! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeGreen]{Three Application Identification Engines (Exam Favorite!)}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.6pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{App-ID Engine} & \hdrtext{How It Works \& Problem Solved} \\
+      \textbf{1. SA (Service Awareness)} & Deep Packet Inspection (DPI) with a built-in signature DB of \textbf{6,000+ apps} (VoIP, Zoom, SAP, ERP); regularly updated from Huawei security center! \\ \tabhline
+      \textbf{2. FPI (First-Packet ID)} & Traditional DPI needs 3--5 packets (first packets misrouted!). \textbf{FPI} caches DNS/IP/SNI bindings so \textbf{Office 365 / Salesforce} steer accurately on the \textbf{very first packet}! \\ \tabhline
+      \textbf{3. Custom Rules} & Matches proprietary internal enterprise apps via \textbf{5-tuple, IP/Port, URL/Domain, or DSCP} values! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{7pt}
+  \sectitle[ceeViolet]{Lab 5.5 Policy Management Workflow (NCE-WAN GUI)}
+  {%
+    \hwTabStyle{7.1}{9.1}{1.35}{2.6pt}
+    \begin{tabularx}{\linewidth}{K{0.70cm} M{2.05cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{\#} & \hdrtext{Stage} & \hdrtext{NCE-WAN Configuration Action} \\
+      \textbf{1} & \textbf{App Group} & Group target apps (e.g., \cmd{VIP\_Voice}, \cmd{Office\_Bulk}) using SA / Custom rules. \\ \tabhline
+      \textbf{2} & \textbf{Traffic Policy} & Define SLA thresholds (Delay/Jitter/Loss), Primary vs Backup TNs (MPLS vs Inet), and Switchback policy. \\ \tabhline
+      \textbf{3} & \textbf{Verify} & Inject loss/delay on MPLS $\to$ verify instant switchover to Internet in NCE \textbf{Traffic Steering Monitor}! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
 
 \clearpage
 
-\pageheader[15 WAN Opt \& A-FEC]{SD-WAN Experience II: Adaptive FEC (20\% Loss), Packet Duplication \& HQoS}{Phase 3 Pending}
-\notebox[hybridbg]{ceeBlue}{Phase 2/3 Placeholder — Page 15: \normalfont Content and \cmd{hw\_tikz} vector diagrams will be populated in the next build phase.}
+% ==============================================================================
+% PAGE 15 [SDWOpt]: WAN Optimization — Adaptive FEC, Duplication & SD-WAN HQoS
+% ==============================================================================
+\pageheader[15 WAN Opt \& A-FEC]{SD-WAN Experience II: WAN Optimization, Adaptive FEC \& SD-WAN HQoS}{Packet Loss Concealment, Huawei A-FEC (20\% Loss Recovery), Multi-Path Packet Duplication, TCP/Data Opt \& SD-WAN HQoS}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeGreen]{Huawei Adaptive FEC (A-FEC): Dynamic Overhead for Up to 20\% Loss}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzSdwanAfecOpt}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{WAN Optimization Toolkit (When ALL WAN Links Degrade)}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.40cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Optimization Tech} & \hdrtext{Mechanism, Overhead \& Target Service} \\
+      \textbf{Adaptive FEC (A-FEC)} & Encodes parity redundancy blocks from historical frames; receiver rebuilds lost packets without TCP retransmit! Dynamically tunes redundancy window (7\%/11\%/22\% for 5\%/10\%/20\% loss) to keep \textbf{HD video freeze-free at 20\% loss}! \\ \tabhline
+      \textbf{Multi-Path Duplication} & Clones ultra-critical packets (e.g., executive VoIP / trading) and sends identical copies across \textbf{2 independent WAN links} simultaneously; receiver keeps first arrival \& drops duplicate (100\% overhead, near-0\% loss!). \\ \tabhline
+      \textbf{TCP / Data Opt} & TCP proxy acceleration (window scaling, fast retransmit) + byte-level deduplication \& compression for bulk file/ERP transfers over high-latency cross-border links! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[wireOrange]{A-FEC Performance Benchmark Table (Training Deck)}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} K{1.35cm} M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{WAN Condition} & \hdrtext{A-FEC Ovh} & \hdrtext{Before A-FEC} & \hdrtext{After A-FEC} \\
+      \textbf{30M / 65ms / 5\%} & \textbf{7\%} & Low def & \textbf{HD, zero freeze} \\ \tabhline
+      \textbf{30M / 65ms / 10\%} & \textbf{11\%} & Artifacts/freeze & \textbf{Zero artifact!} \\ \tabhline
+      \textbf{30M / 65ms / 20\%} & \textbf{22\%} & Severe freeze & \textbf{Zero artifact!} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{headerbg}{A-FEC vs Steering: \normalfont Intelligent Steering switches away from bad links when a healthy link exists; \textbf{A-FEC / WAN Opt} rescues app quality when \textbf{every} available link suffers packet loss!}
+
+  \vspace{6pt}
+  \sectitle[ceeViolet]{SD-WAN Overlay HQoS (Bandwidth Guarantee + Policing)}
+  {%
+    \hwTabStyle{7.1}{9.1}{1.35}{2.6pt}
+    \begin{tabularx}{\linewidth}{M{2.20cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{HQoS Layer} & \hdrtext{Role on Hybrid SD-WAN CPEs} \\
+      \textbf{3-Tier Shaping} & Orchestrated via NCE-WAN: shapes per \textbf{WAN Uplink} $\to$ per \textbf{VN / Site} $\to$ per \textbf{App Priority Queue} (PQ for Voice, WFQ for Video/ERP/Bulk)! \\ \tabhline
+      \textbf{Pre-Classification} & Copies inner DSCP to outer IPsec header (\cmd{qos pre-classify}) so underlay ISP MPLS/CPE queues honor app priorities! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
 
 \clearpage
 
-\pageheader[16 Cloud Interconn]{SD-WAN Cloud Interconnection: Public Cloud IaaS vCPE \& SaaS Breakout/Accel}{Phase 3 Pending}
-\notebox[hybridbg]{ceeBlue}{Phase 2/3 Placeholder — Page 16: \normalfont Content and \cmd{hw\_tikz} vector diagrams will be populated in the next build phase.}
+% ==============================================================================
+% PAGE 16 [Cloud]: Cloud Interconnection — Public Cloud IaaS & SaaS Access
+% ==============================================================================
+\pageheader[16 Cloud Interconn]{SD-WAN Cloud Interconnection: Public Cloud IaaS vCPE \& SaaS Acceleration}{NFV Cloud vCPE Automated Orchestration, VPC Integration, 3 SaaS Access Paths, Local Internet Breakout \& SaaS Quality Probing}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeBlue]{Public Cloud IaaS vCPE Automation \& 3 SaaS Access Paths}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzSdwanCloud}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeGreen]{IaaS Public Cloud Interconnection Workflow (vCPE Automation)}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.6pt}
+    \begin{tabularx}{\linewidth}{M{2.35cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Cloud Stage} & \hdrtext{Automated NCE-WAN Operation (AWS / Azure / Huawei)} \\
+      \textbf{1. Cloud Account} & Bind enterprise public cloud API credentials in iMaster NCE-WAN (no manual cloud console routing!). \\ \tabhline
+      \textbf{2. Auto vCPE Spin-Up} & NCE calls public cloud APIs to instantiate HA \textbf{AR1000V vCPE} VMs in a Transit VPC, attach Elastic IPs, and register via ZTP! \\ \tabhline
+      \textbf{3. Overlay Stitch} & vCPE joins the enterprise SD-WAN RR and builds encrypted IPsec overlay tunnels directly to all branches \& HQ! \\ \tabhline
+      \textbf{4. VPC Route Sync} & Auto-updates cloud VPC Route Tables so branch subnets reach cloud workloads seamlessly with full SLA steering! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[wireOrange]{Three SaaS Access Modes Comparison Matrix}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.10cm} M{2.65cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{SaaS Access Path} & \hdrtext{Pros} & \hdrtext{Cons / Best Fit} \\
+      \textbf{1. Local Internet Breakout} & \textbf{Lowest delay}, offloads expensive HQ MPLS BW! & Needs local branch security (CPE FW/URL/IPS or cloud FW)! \\ \tabhline
+      \textbf{2. Nearest PoP / SaaS GW} & Fast backbone to SaaS peering point (cross-border accel!) & Requires MSP PoP or cloud gateway subscription. \\ \tabhline
+      \textbf{3. HQ Centralized Breakout} & Strict unified HQ NGFW / DLP security inspection & High hairpin latency \& wastes HQ MPLS bandwidth! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{7pt}
+  \sectitle[ceeViolet]{SaaS Application Acceleration Mechanics}
+  {%
+    \hwTabStyle{7.1}{9.1}{1.35}{2.6pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Mechanism} & \hdrtext{How CPE Picks the Optimal SaaS Exit} \\
+      \textbf{1. FPI Classification} & Identifies Office 365 / Salesforce / Zoom on packet 1 via DNS/SNI cache. \\ \tabhline
+      \textbf{2. Real-Time Probing} & CPE sends lightweight HTTP/TCP probes to target SaaS URL across Local Inet, PoP, and HQ paths $\to$ dynamically switches to lowest-RTT path! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
