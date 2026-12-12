@@ -1,0 +1,115 @@
+% ==============================================================================
+% sec_wan_arch.tex — Pages 2-3 [WANArch, CldWAN]: Bearer WAN Arch & CloudWAN 3.0
+% ==============================================================================
+
+% ==============================================================================
+% PAGE 2 [WANArch]: Enterprise Bearer WAN Architecture & Evolution
+% ==============================================================================
+\pageheader[02 Bearer WAN Arch]{Enterprise Bearer WAN Architecture, Carrier Links \& Evolution to SRv6}{3 Carrier WAN Connections, 3-Layer Access/Agg/Core Design, Two-City Three-Center Roles \& MPLS $\to$ SR-MPLS $\to$ SRv6 Evolution}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeBlue]{Two-City Three-Center Bearer WAN \& Technology Evolution}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzWanArch}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeGreen]{Three Types of Carrier WAN Connections for Enterprises}
+  {%
+    \hwTabStyle{7.1}{9.1}{1.34}{2.6pt}
+    \begin{tabularx}{\linewidth}{M{2.65cm} M{2.55cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Carrier Connection} & \hdrtext{Typical Technologies} & \hdrtext{Enterprise Use Case \& Trade-Offs} \\
+      \textbf{Internet Access} & xDSL, xPON, Eth, BGP & Lowest cost; best-effort SLA; used for Internet + encrypted IPsec/SD-WAN overlays. \\ \tabhline
+      \textbf{MPLS Private Line} & MPLS L3VPN / L2VPN & Managed carrier VPN with QoS SLA; enterprise does not manage core P routers. \\ \tabhline
+      \textbf{Transmission Line} & SDH, MSTP, WDM/OTN, Bare Fiber & High BW (10G--400G), deterministic latency; large enterprises build \textbf{self-built IP bearer WANs}! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeViolet]{3-Layer Logical Architecture \& Two-City 3-Center Node Roles}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.35cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Layer / Role} & \hdrtext{Responsibility in Enterprise Bearer WAN} \\
+      \textbf{Access (CE--PE)} & Connects DCs, provincial branches, and external services across cities to WAN edge (\textbf{DC-CE/PE}, \textbf{BR-CE/PE}). \\ \tabhline
+      \textbf{Aggregation (PE--P)} & Aggregates regional/provincial PE uplinks by geographic tier (\textbf{WAN-P}; recommend \textbf{dual-plane} deployment!). \\ \tabhline
+      \textbf{Core (P--P)} & High-speed inter-region backbone using \textbf{Full-Mesh + Dual-Plane} (\textbf{DC-P} intra-city via WDM/fiber, remote via MSTP/OTN). \\ \tabhline
+      \textbf{Route Reflector} & Dedicated \textbf{RR} reflects regional MP-BGP VPNv4/v6, EVPN, and SR Policy routes (eliminates full-mesh IBGP!). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{7pt}
+  \sectitle[wireOrange]{Cloud-Era WAN Drivers \& Deterministic Production SLAs}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.35}{2.6pt}
+    \begin{tabularx}{\linewidth}{M{2.35cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Driver / Challenge} & \hdrtext{Concrete Target Metrics (CloudWAN V1.0)} \\
+      \textbf{Multi-Cloud Agility} & Cut cross-domain service deployment from \textbf{dozens of days $\to$ $<1$ hour} across hybrid/industry clouds. \\ \tabhline
+      \textbf{Power Relay Prot.} & Delay \textbf{$<5$--$10$\,ms}, two-way jitter \textbf{$<200\,\mu$s}, clock precision \textbf{$<3\,\mu$s} (replaces siloed TDM lines!). \\ \tabhline
+      \textbf{Train Control} & \textbf{10\,ms} one-way delay, \textbf{50\,ms} failover, 0 frame freezing, 24/7 online. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 3 [CldWAN]: Huawei CloudWAN 3.0 Solution & iMaster NCE-IP Platform
+% ==============================================================================
+\pageheader[03 CloudWAN 3.0]{Huawei CloudWAN 3.0 Solution Architecture \& iMaster NCE-IP Platform}{4 CloudWAN Core Pillars, iMaster NCE-IP (Manage/Control/Analyze), Intelligent Cloud-Map, FlexE Slicing \& Industry Scenarios}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeBlue]{CloudWAN 3.0: iMaster NCE-IP 3-in-1 Engine \& 4 Solution Pillars}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzCloudWan}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeGreen]{Four Core CloudWAN 3.0 Capabilities (Exam High-Yield)}
+  {%
+    \hwTabStyle{7.1}{9.1}{1.34}{2.6pt}
+    \begin{tabularx}{\linewidth}{M{2.65cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{CloudWAN Pillar} & \hdrtext{Enabling Technology \& Operational Value} \\
+      \textbf{1. One-Hop Cloud Access} & \textbf{SRv6 + IGP/BGP} eliminates LDP/RSVP-TE/BGP-LU silos; builds E2E cross-AS tunnels natively over IPv6 in minutes! \\ \tabhline
+      \textbf{2. One-Fiber Multipurpose} & \textbf{Hierarchical FlexE Slicing} replaces 10+ physical private networks with $N$ hard-isolated slices (\textbf{100\% guaranteed bandwidth!}). \\ \tabhline
+      \textbf{3. One-Click Scheduling} & \textbf{SDN + Intelligent Cloud-Map} combines \textbf{cloud factors} (compute, storage) + \textbf{network factors} (BW, delay, cost, reliability) to pick optimal DC! \\ \tabhline
+      \textbf{4. One-Network Visual} & \textbf{iFIT (RFC 8321) + gRPC Telemetry}: hop-by-hop real-flow SLA visualization ($10^{-6}$ packet-loss precision), minute-level fault locating! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeViolet]{iMaster NCE-IP Platform \& Huawei Router Portfolio}
+  {%
+    \hwTabStyle{7.3}{9.4}{1.38}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Component} & \hdrtext{Role in CloudWAN 3.0} \\
+      \textbf{iMaster NCE-IP} & Unifies legacy \textbf{U2000} (Management) + \textbf{Agile Controller} (Control) + \textbf{uTraffic} (Analysis) on one platform using NETCONF/YANG, BGP-LS, PCEP/BGP SR Policy, Telemetry! \\ \tabhline
+      \textbf{NetEngine 8000} & Intelligent cloud-era universal service routers (\textbf{M1A/M1C, M6, M8, F1A}) supporting native SRv6, FlexE slicing, and iFIT (Lab uses \textbf{NE8000 M6}!). \\ \tabhline
+      \textbf{NE40E / NE9000} & \textbf{NE40E (X8A/X16A)} metro/aggregation routers; \textbf{NE9000-20} ultra-high-capacity core backbone routers. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{7pt}
+  \sectitle[wireOrange]{Typical Industry Deployment Cases (Training Deck)}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.35}{2.6pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Industry Case} & \hdrtext{CloudWAN Problem Solved} \\
+      \textbf{e-Government Extranet} & Replaces siloed health/policing/HRSS networks with SDN + SRv6 multi-cloud access (cuts cloudification from weeks $\to$ hours!). \\ \tabhline
+      \textbf{Enterprise WAN Opt} & Replaces manual hop-by-hop PBR with auto SRv6 Policy traffic steering (lifts private-line utilization from 25\% $\to$ 60\%+ during night DC sync!). \\ \tabhline
+      \textbf{Electric Power Grid} & \textbf{FlexE hard slices} carry relay protection, WAMS, dispatch, surveillance \& office on one physical optical backbone! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}

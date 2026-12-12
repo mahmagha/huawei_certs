@@ -1,0 +1,46 @@
+% ==============================================================================
+% main.tex — Huawei HCIP-Datacom-WAN V1.0 (H12-871) Field & Exam Binder
+% 20 Pages (10 Duplex A4 Landscape Sheets) | Shared common/ Monorepo Engine
+% ==============================================================================
+
+\makeatletter
+\@ifundefined{ifdrafttabs}{\newif\ifdrafttabs\drafttabsfalse}{}
+\@ifundefined{ifextcache}{\newif\ifextcache\extcachetrue}{}
+\@ifundefined{ifduplexprint}{\newif\ifduplexprint\duplexprintfalse}{}
+\makeatother
+
+\ifduplexprint
+  \PassOptionsToClass{twoside}{article}
+\fi
+
+\documentclass[10pt,a4paper,landscape]{article}
+
+\input{track_config}
+\usepackage{hw_binder}
+\usepackage{hw_tikz}
+
+\input{macros_wan_te}
+\input{macros_sr_srv6}
+\input{macros_qos_nce}
+
+\begin{document}
+
+\input{sec_index}       % Pg 01 [Idx] Clickable 20-sheet directory, H12-871 labs & defaults
+\clearpage
+\input{sec_wan_arch}    % Pg 02-03 [WANArch, CldWAN] Bearer WAN Arch & CloudWAN 3.0
+\clearpage
+\input{sec_wan_vpn}     % Pg 04-05 [WANVPN, TNLM] WAN L2/L3/EVPN & Tunnel Management
+\clearpage
+\input{sec_mpls_te}     % Pg 06-07 [MPLSTE1-2] MPLS TE Core, RSVP-TE, CSPF & Protection
+\clearpage
+\input{sec_sr_mpls}     % Pg 08-10 [SRM1-2, SRMPol] SR-MPLS BE, TE & Policy (Lab 1.1-1.3)
+\clearpage
+\input{sec_srv6}        % Pg 11-13 [SRv6A, SRv6BE, SRv6Pol] SRv6 Core, BE & Policy (Lab 2.1-2.2)
+\clearpage
+\input{sec_qos_slice}   % Pg 14-15 [QoS, Slice] DiffServ QoS & FlexE / Channelized Slicing
+\clearpage
+\input{sec_nce_ifit}    % Pg 16-18 [NCEIP, OptCtrl, iFIT] iMaster NCE-IP (Lab 3), Opt & iFIT
+\clearpage
+\input{sec_ops_design}  % Pg 19-20 [WANOps, FinDes] CloudWAN O&M, Tshoot & Financial Design
+
+\end{document}

@@ -1,0 +1,84 @@
+% ==============================================================================
+% sec_index.tex — Page 1 [Idx]: Clickable 20-Sheet Directory & H12-871 Defaults
+% ==============================================================================
+
+\pageheader[01 Index \& Directory]{Huawei HCIP-Datacom-WAN V1.0 (H12-871) Field \& Exam Reference Binder}{Clickable 20-Sheet Directory, CloudWAN 3.0 \& SR/SRv6 Lab Stack (NE8000 M6), Key Defaults \& Monorepo Controls}
+
+\noindent
+\begin{minipage}[t]{0.565\textwidth}
+  \sectitle[ceeBlue]{Clickable 20-Sheet Directory (Tap Any Row to Jump)}
+  {%
+    \hwTabStyle{6.8}{8.5}{1.44}{3.0pt}
+    \begin{tabularx}{\linewidth}{M{3.35cm} L K{1.36cm} M{2.20cm}}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Sheet / Jump} & \hdrtext{Core H12-871 Topics, Protocols \& NE8000 VRP CLI} & \hdrtext{Domain} & \hdrtext{Source File} \\
+      \dirlink{1}{Master Index} & Clickable 20-sheet directory, H12-871 lab stack, WAN defaults, Make & \dombadge{headerbg}{INDEX} & \cmd{sec\_index} \\ \grprule
+      \dirlink{2}{Bearer WAN Arch} & 3 carrier links, Access/Agg/Core, Two-City 3-Center, MPLS$\to$SRv6 & \dombadge{ceeBlue}{ARCH} & \cmd{sec\_wan\_arch} \\ \dirhline
+      \dirlink{3}{CloudWAN 3.0} & 4 pillars (SRv6, FlexE, Cloud-Map, iFIT), iMaster NCE-IP, NE8000 & \dombadge{ceeBlue}{CLDWAN} & \cmd{sec\_wan\_arch} \\ \grprule
+      \dirlink{4}{WAN VPN Suite} & VPWS/VPLS (AC/VC/Tunnel), BGP/MPLS L3VPN, Unified EVPN L2/L3 & \dombadge{ceeViolet}{VPN} & \cmd{sec\_wan\_vpn} \\ \dirhline
+      \dirlink{5}{Tunnel Mgmt} & TNLM \cmd{tunnel-policy}, \cmd{select-seq}, \cmd{binding}, SR Color diversion & \dombadge{ceeViolet}{TNLM} & \cmd{sec\_wan\_vpn} \\ \grprule
+      \dirlink{6}{MPLS TE Core} & TEDB, IGP TE (Opaque/TLV 22), CSPF, RSVP-TE Path/Resv, Affinity & \dombadge{wireBrown}{MPLS TE} & \cmd{sec\_mpls\_te} \\ \dirhline
+      \dirlink{7}{MPLS TE Prot} & Priority/Preemption, Auto-Bandwidth, Hot-Standby, TE FRR, CLI & \dombadge{wireBrown}{MPLS TE} & \cmd{sec\_mpls\_te} \\ \grprule
+      \dirlink{8}{SR-MPLS Core} & Source routing, SRGB/SRLB, Prefix/Adj SID, L3VPNv4/SR-BE (Lab 1.1) & \dombadge{ceeGreen}{SR-MPLS} & \cmd{sec\_sr\_mpls} \\ \dirhline
+      \dirlink{9}{SR-MPLS TE} & Explicit SID stacks, EVPN L3VPNv4 over SR-MPLS TE (Lab 1.2) & \dombadge{ceeGreen}{SR-MPLS} & \cmd{sec\_sr\_mpls} \\ \dirhline
+      \dirlink{10}{SR-MPLS Policy} & \cmd{<Headend,Color,Endpoint>}, Candidate Paths, DSCP-Color (Lab 1.3) & \dombadge{ceeGreen}{SR-MPLS} & \cmd{sec\_sr\_mpls} \\ \grprule
+      \dirlink{11}{SRv6 Header/SID} & SRH (Type 4, SL), 128b Locator:Func:Args, End/End.X/DT4/PSP & \dombadge{fiberAqua}{SRv6} & \cmd{sec\_srv6} \\ \dirhline
+      \dirlink{12}{SRv6 BE VPN} & 1-SID L3VPNv4 over SRv6 BE, Locator adv, \cmd{End.DT4} (Lab 2.1) & \dombadge{fiberAqua}{SRv6} & \cmd{sec\_srv6} \\ \dirhline
+      \dirlink{13}{SRv6 TE Policy} & Color ext-comm, Manual End/DT4 SIDs, SRH stack \& \cmd{p1} (Lab 2.2) & \dombadge{fiberAqua}{SRv6} & \cmd{sec\_srv6} \\ \grprule
+      \dirlink{14}{WAN DiffServ} & PFE/TM pipeline, BA/MF, DSCP/EXP/802.1p map, CAR/Shaping/WRED & \dombadge{wireOrange}{QoS} & \cmd{sec\_qos\_slice} \\ \dirhline
+      \dirlink{15}{WAN Slicing} & Hard vs Soft isolation: FlexE TDM vs Channelized Sub-IF vs HQoS & \dombadge{wireOrange}{SLICE} & \cmd{sec\_qos\_slice} \\ \grprule
+      \dirlink{16}{NCE-IP Delivery} & BGP-LS + BGP SR Policy + NETCONF, Lab 3.1 (SR-MPLS) \& 3.2 (SRv6) & \dombadge{withdrawnred}{NCE-IP} & \cmd{sec\_nce\_ifit} \\ \dirhline
+      \dirlink{17}{Traffic Opt} & TWAMP delay, Telemetry, Global path constraints, PCEP/Cloud-Map & \dombadge{withdrawnred}{OPT} & \cmd{sec\_nce\_ifit} \\ \dirhline
+      \dirlink{18}{iFIT \& Telemetry} & RFC 8321 in-band coloring ($10^{-6}$ loss), Hop-by-hop SLA, gRPC & \dombadge{withdrawnred}{iFIT} & \cmd{sec\_nce\_ifit} \\ \grprule
+      \dirlink{19}{CloudWAN O\&M} & SR-MPLS/SRv6/BGP-LS fault trees, \cmd{capture-packet} \& LSP Ping & \dombadge{headerbg}{O\&M} & \cmd{sec\_ops\_design} \\ \dirhline
+      \dirlink{20}{Financial Design} & Two-City 3-Center dual-plane design practice \& H12-871 exam traps & \dombadge{headerbg}{DESIGN} & \cmd{sec\_ops\_design} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.420\textwidth}
+  \sectitle[ceeGreen]{H12-871 V1.0 Lab Architecture \& Device Stack}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.38}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{3.00cm} K{1.35cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Lab Module} & \hdrtext{Mode} & \hdrtext{Core Experimental Tasks} \\
+      \textbf{Lab 1.1 SR-MPLS BE} & CLI & IS-IS SRGB (16000--17000) + L3VPNv4 \\ \tabhline
+      \textbf{Lab 1.2 SR-MPLS TE} & CLI & Explicit Prefix/Adj SIDs + EVPN L3VPNv4 \\ \tabhline
+      \textbf{Lab 1.3 SR Policy} & CLI & Candidate Paths + DSCP-to-Color Group \\ \tabhline
+      \textbf{Lab 2.1 SRv6 BE} & CLI & Locator \cmd{/96}, auto \cmd{End.DT4}, 1-SID VPN \\ \tabhline
+      \textbf{Lab 2.2 SRv6 Policy} & CLI & Static \cmd{End}/\cmd{End.DT4}, Color \cmd{0:100}, SRH \\ \tabhline
+      \textbf{Lab 3.1/3.2 NCE-IP} & NCE+CLI & BGP-LS + BGP SR Policy controller push \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{headerbg}{Lab Platform: \normalfont \textbf{NetEngine 8000 M6 (V800R012C10+)} — uses two-stage commit unless \cmd{system-view immediately} is entered; disable \cmd{undo dcn} on lab ports.}
+
+  \vspace{6pt}
+  \sectitle[wireOrange]{Bearer WAN High-Frequency Numbers \& Standards}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.38}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{3.10cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Protocol / Metric} & \hdrtext{Exact Value / Standard} \\
+      \textbf{SR Policy 3-Tuple} & \textbf{\cmd{<Headend, Color, Endpoint>}} (RFC 9256) \\ \tabhline
+      \textbf{SRv6 SRH Header} & IPv6 Next Header = \textbf{43}, Routing Type = \textbf{4} (RFC 8754) \\ \tabhline
+      \textbf{iFIT Precision} & RFC 8321 in-band flow coloring; packet loss precision \textbf{$10^{-6}$} \\ \tabhline
+      \textbf{Production SLAs} & Power relay: $<5$--$10$\,ms delay, $<3\,\mu$s clock; Train: 50\,ms failover \\ \tabhline
+      \textbf{FlexE Hard Slicing} & TDM calendar slots (64B/66B blocks): \textbf{100\% hard BW isolation} \\ \tabhline
+      \textbf{DSCP / EXP Map} & CS7/6 (56--63/48--55), EF (40--47, EXP 5), AF4--1, BE (0--7) \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{6pt}
+  \sectitle[headerbg]{Shared Monorepo Build Controls (\cmd{common/binder.mk})}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.35}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.65cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Command} & \hdrtext{Action} \\
+      \cmd{make verify} & Lint (\cmd{validate\_tex.py}) + build duplex \& simplex + audit log/pages \\ \tabhline
+      \cmd{make} / \cmd{make duplex} & Fast cached simplex (\cmd{main.pdf}) or mirrored duplex (\cmd{main\_duplex.pdf}) \\ \tabhline
+      \cmd{make png-audit} & Render 150\,DPI PNGs into \cmd{audit\_png/} for visual inspection \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}

@@ -1,0 +1,220 @@
+% ==============================================================================
+% macros_wan_te.tex — Shared hw_tikz Diagrams for Pages 02-07 (WAN, VPN, TE)
+% ==============================================================================
+
+% ---- P02: Bearer WAN 3-Layer & Two-City Three-Center Architecture ------------
+\newcommand{\tikzWanArch}{%
+  \cachetikz{wan-arch-topo}{%
+    \begin{tikzpicture}[hw pic]
+      % Left Pane: Two-City Three-Center Bearer WAN Topology
+      \hwPane{0.00, 0.00}{7.15, 3.05}{ceeBlue}{Enterprise Bearer WAN: Two-City Three-Center Architecture}
+
+      \node[hw dev, hw blue, minimum width=1.45cm, minimum height=0.54cm] (dcp1) at (1.35, 2.28) {DC-P (City A)\hwSub{WDM / Fiber}};
+      \node[hw dev, hw blue, minimum width=1.45cm, minimum height=0.54cm] (dcp2) at (5.80, 2.28) {DC-P (City B)\hwSub{Remote DR DC}};
+      \node[hw dev, hw violet, minimum width=1.22cm, minimum height=0.52cm] (rr) at (3.58, 2.28) {RR\hwSub{VPN / SR}};
+      \node[hw dev, hw green, minimum width=1.50cm, minimum height=0.54cm] (wp1) at (2.15, 1.24) {WAN-P (Plane A)\hwSub{Dual-Plane Core}};
+      \node[hw dev, hw green, minimum width=1.50cm, minimum height=0.54cm] (wp2) at (5.00, 1.24) {WAN-P (Plane B)\hwSub{Agg Branches}};
+      \node[hw box, hw orange, minimum width=2.40cm, minimum height=0.40cm] (br1) at (1.55, 0.36) {\textbf{BR-PE / BR-CE} (Branches)};
+      \node[hw box, hw aqua, minimum width=2.40cm, minimum height=0.40cm] (dc1) at (5.60, 0.36) {\textbf{DC-PE / DC-CE} (3 DCs)};
+
+      \draw[hw link, ceeBlue, line width=0.85pt] (dcp1.east) -- (rr.west);
+      \draw[hw link, ceeBlue, line width=0.85pt] (rr.east) -- (dcp2.west);
+      \draw[hw link, ceeGreen!80!black] (dcp1.south) -- (wp1.north);
+      \draw[hw link, ceeGreen!80!black] (dcp2.south) -- (wp2.north);
+      \draw[hw link, ceeGreen!80!black] (wp1.east) -- (wp2.west);
+      \draw[hw link, wireOrange] (wp1.south) -- (br1.north);
+      \draw[hw link, fiberAqua!85!black] (wp2.south) -- (dc1.north);
+
+      % Right Pane: Control & Forwarding Plane Evolution (MPLS -> SR-MPLS -> SRv6)
+      \hwPane{7.45, 0.00}{13.80, 3.05}{ceeViolet}{WAN Technology Evolution: MPLS $\to$ SR-MPLS $\to$ SRv6}
+
+      \node[hw box, hw muted, minimum width=1.78cm, minimum height=1.50cm] (e1) at (8.52, 1.66)
+        {\textbf{MPLS}\hwSub{BGP VPN}\hwSub{LDP + RSVP-TE}\hwSub{BGP-LU + IGP}\hwSub{\textbf{MPLS Labels}}};
+      \node[hw box, hw blue, minimum width=1.82cm, minimum height=1.50cm] (e2) at (10.62, 1.66)
+        {\textbf{SR-MPLS}\hwSub{BGP VPN/EVPN}\hwSub{IGP + SR Ext}\hwSub{(No LDP/RSVP!)}\hwSub{\textbf{MPLS Labels}}};
+      \node[hw box, hw green, minimum width=1.82cm, minimum height=1.50cm] (e3) at (12.72, 1.66)
+        {\textbf{SRv6}\hwSub{BGP VPN/EVPN}\hwSub{IGP + SRv6 Ext}\hwSub{(Native IPv6!)}\hwSub{\textbf{IPv6 + SRH}}};
+
+      \draw[hw arr, ceeBlue] (e1.east) -- (e2.west);
+      \draw[hw arr, ceeGreen!80!black] (e2.east) -- (e3.west);
+
+      \hwNoteStrip[hw violet]{10.62, 0.36}{5.85cm}{\textbf{Trend:} Continuous control-plane simplification into \textbf{IPv6+}.}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P03: Huawei CloudWAN 3.0 Architecture & 4 Core Pillars ------------------
+\newcommand{\tikzCloudWan}{%
+  \cachetikz{wan-cloudwan-arch}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeBlue}{Huawei CloudWAN 3.0: iMaster NCE-IP (Manage + Control + Analyze) \& 4 Solution Pillars}
+
+      % Top: iMaster NCE-IP 3-in-1 Engine
+      \node[hw box, hw blue, minimum width=3.95cm, minimum height=0.66cm] (m1) at (2.25, 2.24)
+        {\textbf{Management (ex-U2000)}\hwSub{NE Topology, Alarm, Config \& VPN}};
+      \node[hw box, hw violet, minimum width=4.15cm, minimum height=0.66cm] (m2) at (6.90, 2.24)
+        {\textbf{Control (SDN Controller)}\hwSub{Global Path Comp (Cost/Delay/BW) + SR}};
+      \node[hw box, hw green, minimum width=3.95cm, minimum height=0.66cm] (m3) at (11.55, 2.24)
+        {\textbf{Analysis (ex-uTraffic)}\hwSub{iFIT SLA, Traffic Visual \& AI Prediction}};
+
+      \draw[hw biarr, ceeBlue] (m1.east) -- (m2.west);
+      \draw[hw biarr, ceeViolet] (m2.east) -- (m3.west);
+
+      % Bottom: 4 CloudWAN 3.0 Pillars
+      \node[hw box, hw aqua, minimum width=3.05cm, minimum height=0.80cm] (p1) at (1.82, 1.10)
+        {\textbf{1. One-Hop Cloud}\hwSub{E2E SRv6 Provisioning}\hwSub{Minutes vs Weeks}};
+      \node[hw box, hw orange, minimum width=3.05cm, minimum height=0.80cm] (p2) at (5.20, 1.10)
+        {\textbf{2. One-Fiber Multi}\hwSub{FlexE Hard Slicing}\hwSub{Deterministic SLA}};
+      \node[hw box, hw violet, minimum width=3.05cm, minimum height=0.80cm] (p3) at (8.60, 1.10)
+        {\textbf{3. One-Click Sched}\hwSub{Cloud-Map Algorithm}\hwSub{Cloud + Net Synergy}};
+      \node[hw box, hw red, minimum width=3.05cm, minimum height=0.80cm] (p4) at (11.98, 1.10)
+        {\textbf{4. One-Net Visual}\hwSub{iFIT ($10^{-6}$) + Telemetry}\hwSub{Hop-by-Hop Demarc.}};
+
+      \draw[hw dasharr, headerbg] (m2.south) -- (p1.north);
+      \draw[hw dasharr, headerbg] (m2.south) -- (p2.north);
+      \draw[hw dasharr, headerbg] (m2.south) -- (p3.north);
+      \draw[hw dasharr, headerbg] (m3.south) -- (p4.north);
+
+      \hwNoteStrip[hw blue]{6.90, 0.28}{13.20cm}{\textbf{Router Portfolio:} NetEngine 8000 (M1A/M6/M8/F1A) + NetEngine 40E (X8A/X16A) + NetEngine 9000 Backbone.}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P04: WAN VPN Unification (Traditional L2/L3VPN vs Unified EVPN) ---------
+\newcommand{\tikzWanVpn}{%
+  \cachetikz{wan-vpn-unify}{%
+    \begin{tikzpicture}[hw pic]
+      % Left Pane: Traditional L2VPN (AC + VC + Tunnel)
+      \hwPane{0.00, 0.00}{6.65, 3.05}{wireBrown}{Traditional MPLS L2VPN Architecture (VPWS / VPLS)}
+
+      \node[hw dev, hw orange, minimum width=1.18cm, minimum height=0.56cm] (cea) at (0.85, 1.65) {CE-A\hwSub{Site 1}};
+      \node[hw dev, hw blue, minimum width=1.30cm, minimum height=0.58cm] (pea) at (2.42, 1.65) {PE-A\hwSub{LDP/BGP}};
+      \node[hw dev, hw blue, minimum width=1.30cm, minimum height=0.58cm] (peb) at (4.25, 1.65) {PE-B\hwSub{LDP/BGP}};
+      \node[hw dev, hw orange, minimum width=1.18cm, minimum height=0.56cm] (ceb) at (5.82, 1.65) {CE-B\hwSub{Site 2}};
+
+      \draw[hw link, wireOrange] (cea.east) -- node[hw lbl, above=1pt, text=wireOrange] {AC} (pea.west);
+      \draw[hw link, wireOrange] (peb.east) -- node[hw lbl, above=1pt, text=wireOrange] {AC} (ceb.west);
+      \draw[hw biarr, ceeBlue, line width=0.90pt] ([yshift=0.14cm]pea.east) -- node[hw lbl, above=1pt, text=ceeBlue] {VC / PW} ([yshift=0.14cm]peb.west);
+      \draw[hw biarr, ceeGreen!80!black, dashed, line width=0.80pt] ([yshift=-0.14cm]pea.east) -- node[hw lbl, below=1pt, text=ceeGreen!80!black] {MPLS Tunnel} ([yshift=-0.14cm]peb.west);
+
+      \hwNoteStrip[hw yellow]{3.32, 0.44}{6.15cm}{\textbf{VPWS} = P2P L2 wire $\vert$ \textbf{VPLS} = P2MP emulated LAN (data-plane MAC learn).}
+
+      % Right Pane: Unified EVPN Control Plane Over All WAN Tunnels
+      \hwPane{6.95, 0.00}{13.80, 3.05}{ceeViolet}{Unified WAN EVPN Control Plane (\cmd{l2vpn-family evpn})}
+
+      \node[hw box, hw violet, minimum width=6.25cm, minimum height=0.52cm] (ev) at (10.38, 2.28)
+        {\textbf{Single Control Plane: MP-BGP EVPN}\hwSub{EVPN VPWS (RFC 8214) $\vert$ EVPN VPLS (RFC 7432) $\vert$ EVPN L3VPNv4/v6}};
+      \node[hw box, hw blue, minimum width=1.42cm, minimum height=0.66cm] (t1) at (7.92, 1.18) {\textbf{MPLS}\hwSub{LDP}};
+      \node[hw box, hw aqua, minimum width=1.42cm, minimum height=0.66cm] (t2) at (9.56, 1.18) {\textbf{MPLS}\hwSub{RSVP-TE}};
+      \node[hw box, hw green, minimum width=1.42cm, minimum height=0.66cm] (t3) at (11.20, 1.18) {\textbf{SR-MPLS}\hwSub{BE / Policy}};
+      \node[hw box, hw orange, minimum width=1.42cm, minimum height=0.66cm] (t4) at (12.84, 1.18) {\textbf{SRv6}\hwSub{BE / Policy}};
+
+      \draw[hw arr, ceeViolet] (ev.south) -- (t1.north);
+      \draw[hw arr, ceeViolet] (ev.south) -- (t2.north);
+      \draw[hw arr, ceeViolet] (ev.south) -- (t3.north);
+      \draw[hw arr, ceeViolet] (ev.south) -- (t4.north);
+
+      \hwNoteStrip[hw violet]{10.38, 0.34}{6.35cm}{\textbf{Benefit:} Replaces separate LDP-PW, BGP-AD, and VPNv4/v6 with ONE family!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P05: TNLM Tunnel Policy vs SR Policy Color-Based Traffic Diversion ------
+\newcommand{\tikzWanTnlm}{%
+  \cachetikz{wan-tnlm-color}{%
+    \begin{tikzpicture}[hw pic]
+      % Left Pane: Traditional TNLM Tunnel Policy
+      \hwPane{0.00, 0.00}{6.65, 3.05}{ceeBlue}{Huawei TNLM Tunnel Policy (MPLS Era Decoupling)}
+
+      \node[hw box, hw blue, minimum width=1.45cm, minimum height=0.58cm] (v1) at (1.02, 2.02) {\textbf{VPN 1}\hwSub{Voice/Crit}};
+      \node[hw box, hw muted, minimum width=1.45cm, minimum height=0.58cm] (v2) at (1.02, 1.14) {\textbf{VPN 2}\hwSub{Bulk Data}};
+      \node[hw box, hw violet, minimum width=1.82cm, minimum height=1.35cm] (tp) at (3.32, 1.58)
+        {\textbf{TNLM Policy}\hwSub{\cmd{select-seq}}\hwSub{CR-LSP $\to$ LSP}\hwSub{ECMP = N}};
+      \node[hw box, hw green, minimum width=1.48cm, minimum height=0.54cm] (tn1) at (5.60, 2.02) {\textbf{CR-LSP}\hwSub{MPLS TE}};
+      \node[hw box, hw orange, minimum width=1.48cm, minimum height=0.54cm] (tn2) at (5.60, 1.14) {\textbf{LSP}\hwSub{MPLS LDP}};
+
+      \draw[hw arr, ceeBlue] (v1.east) -- (tp.west |- v1.east);
+      \draw[hw arr, shellline] (v2.east) -- (tp.west |- v2.east);
+      \draw[hw arr, ceeGreen!80!black] (tp.east |- tn1.west) -- (tn1.west);
+      \draw[hw arr, wireOrange] (tp.east |- tn2.west) -- (tn2.west);
+
+      \hwNoteStrip[hw blue]{3.32, 0.34}{6.15cm}{Default VPN recurses to \textbf{1 LDP LSP} unless \cmd{tnl-policy} is bound.}
+
+      % Right Pane: SR Policy Color-Based Steering
+      \hwPane{6.95, 0.00}{13.80, 3.05}{ceeGreen!85!black}{SR Policy Color-Based Traffic Steering (Integrated Intent)}
+
+      \node[hw dev, hw blue, minimum width=1.82cm, minimum height=0.68cm] (h1) at (8.18, 1.65)
+        {PE1 (Headend)\hwSub{VPN Route carries}\hwSub{Color Ext-Comm}};
+      \node[hw dev, hw green, minimum width=1.62cm, minimum height=0.68cm] (h2) at (12.68, 1.65)
+        {PE4 (Endpoint)\hwSub{Sets Color via}\hwSub{\cmd{route-policy}}};
+
+      \draw[hw arr, ceeBlue, line width=1.0pt] ([yshift=0.22cm]h1.east) --
+        node[hw lbl, above=1pt, text=ceeBlue] {\cmd{<PE1, Color 100 (Low Delay), PE4>}} ([yshift=0.22cm]h2.west);
+      \draw[hw arr, ceeGreen!80!black, line width=1.0pt] ([yshift=-0.22cm]h1.east) --
+        node[hw lbl, below=1pt, text=ceeGreen!80!black] {\cmd{<PE1, Color 200 (High BW), PE4>}} ([yshift=-0.22cm]h2.west);
+
+      \hwNoteStrip[hw green]{10.38, 0.34}{6.35cm}{\textbf{3 Diversion Modes:} Color (default), Binding SID (BSID), or DSCP Group!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P06: MPLS TE 4-Component Pipeline (IGP TE -> TEDB -> CSPF -> RSVP-TE) ---
+\newcommand{\tikzMplsTeCore}{%
+  \cachetikz{wan-mplste-core}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{wireBrown}{MPLS Traffic Engineering (MPLS TE) 4-Stage CR-LSP Establishment Architecture}
+
+      \node[hw step, hw blue, minimum width=2.85cm, minimum height=1.22cm] (c1) at (1.72, 1.74)
+        {\textbf{1. Info Release}\hwSub{OSPF Opaque LSA (T10)}\hwSub{IS-IS TLV 22 / 135}\hwSub{BW, Affinity, TE Metric}};
+      \node[hw step, hw aqua, minimum width=2.85cm, minimum height=1.22cm] (c2) at (5.16, 1.74)
+        {\textbf{2. TEDB + CSPF}\hwSub{Prunes links failing}\hwSub{BW / Affinity / Hop}\hwSub{Computes Explicit Path}};
+      \node[hw step, hw orange, minimum width=2.85cm, minimum height=1.22cm] (c3) at (8.60, 1.74)
+        {\textbf{3. RSVP-TE Signalling}\hwSub{\cmd{Path} (Ing$\to$Egr: ERO)}\hwSub{\cmd{Resv} (Egr$\to$Ing: Label)}\hwSub{Soft-State Refresh}};
+      \node[hw step, hw green, minimum width=2.85cm, minimum height=1.22cm] (c4) at (12.04, 1.74)
+        {\textbf{4. Traffic Steering}\hwSub{Static / Auto-Route}\hwSub{\cmd{Tunnel} IF + \cmd{tnl-policy}}\hwSub{Forwards on CR-LSP}};
+
+      \draw[hw arr, ceeBlue] (c1.east) -- (c2.west);
+      \draw[hw arr, fiberAqua!85!black] (c2.east) -- (c3.west);
+      \draw[hw arr, wireOrange] (c3.east) -- (c4.west);
+
+      \hwNoteStrip[hw yellow]{6.90, 0.36}{13.20cm}{\textbf{RSVP-TE Limitation:} Soft-state periodic refresh on EVERY transit LSR $\to$ poor scaling \& no native ECMP (solved by SR-MPLS/SRv6)!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P07: MPLS TE Protection (Hot-Standby vs TE FRR Link/Node) ---------------
+\newcommand{\tikzMplsTeProt}{%
+  \cachetikz{wan-mplste-prot}{%
+    \begin{tikzpicture}[hw pic]
+      % Left Pane: CR-LSP Hot-Standby (E2E)
+      \hwPane{0.00, 0.00}{6.70, 3.05}{ceeBlue}{End-to-End CR-LSP Hot-Standby (Ingress Switchover)}
+
+      \node[hw dev, hw blue, minimum width=1.18cm, minimum height=0.52cm] (i1) at (0.88, 1.66) {Ingress\hwSub{R1}};
+      \node[hw dev, hw red, minimum width=1.18cm, minimum height=0.48cm] (p1) at (3.35, 2.24) {Primary\hwSub{R2 ($\times$)}};
+      \node[hw dev, hw green, minimum width=1.18cm, minimum height=0.48cm] (b1) at (3.35, 1.08) {Hot-Stby\hwSub{R3 (Pre-Up)}};
+      \node[hw dev, hw blue, minimum width=1.18cm, minimum height=0.52cm] (e1) at (5.82, 1.66) {Egress\hwSub{R4}};
+
+      \draw[hw dasharr, withdrawnred] (i1.east) -- (p1.west);
+      \draw[hw dasharr, withdrawnred] (p1.east) -- (e1.west);
+      \draw[hw arr, ceeGreen!80!black, line width=0.90pt] (i1.east) -- (b1.west);
+      \draw[hw arr, ceeGreen!80!black, line width=0.90pt] (b1.east) -- (e1.west);
+
+      \hwNoteStrip[hw blue]{3.35, 0.34}{6.20cm}{Backup CR-LSP pre-established E2E (disjoint path); switchover at Ingress.}
+
+      % Right Pane: MPLS TE FRR (Local PLR -> MP <50ms)
+      \hwPane{7.00, 0.00}{13.80, 3.05}{ceeGreen!85!black}{MPLS TE FRR (Local Protection: PLR $\to$ MP in $<$50 ms)}
+
+      \node[hw dev, hw orange, minimum width=1.36cm, minimum height=0.54cm] (plr) at (8.05, 1.88) {PLR (R2)\hwSub{Repair Node}};
+      \node[hw dev, hw red, minimum width=1.22cm, minimum height=0.50cm] (flt) at (10.40, 2.26) {Fault\hwSub{Link/Node}};
+      \node[hw dev, hw green, minimum width=1.36cm, minimum height=0.54cm] (mp) at (12.75, 1.88) {MP (R4)\hwSub{Merge Point}};
+      \node[hw box, hw violet, minimum width=2.40cm, minimum height=0.44cm] (byp) at (10.40, 1.06) {\textbf{Bypass Tunnel} (Push Outer)};
+
+      \draw[hw dasharr, withdrawnred] (plr.east) -- (flt.west);
+      \draw[hw dasharr, withdrawnred] (flt.east) -- (mp.west);
+      \draw[hw arr, ceeViolet, line width=0.95pt] (plr.south) |- (byp.west);
+      \draw[hw arr, ceeViolet, line width=0.95pt] (byp.east) -| (mp.south);
+
+      \hwNoteStrip[hw green]{10.40, 0.34}{6.28cm}{\textbf{Facility (N:1)} shares 1 Bypass tunnel $\vert$ \textbf{1-to-1 Detour} = per-LSP backup.}
+    \end{tikzpicture}%
+  }%
+}

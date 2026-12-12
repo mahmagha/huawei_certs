@@ -1,0 +1,119 @@
+% ==============================================================================
+% sec_mpls_te.tex — Pages 6-7 [MPLSTE1-2]: MPLS TE Core & Protection
+% ==============================================================================
+
+% ==============================================================================
+% PAGE 6 [MPLSTE1]: MPLS TE Fundamentals — IGP TE, TEDB, CSPF & RSVP-TE
+% ==============================================================================
+\pageheader[06 MPLS TE Core]{MPLS TE Fundamentals I: Info Release, TEDB, CSPF \& RSVP-TE Signaling}{IGP TE Extensions (OSPF Opaque Type 10 / IS-IS TLV 22), CSPF Constraints (Bandwidth/Affinity/Hop), RSVP-TE Path/Resv \& Soft-State Limits}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[wireBrown]{MPLS TE 4-Stage CR-LSP Establishment Pipeline}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzMplsTeCore}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{IGP TE Extensions \& CSPF Constraint Computation}
+  {%
+    \hwTabStyle{7.1}{9.1}{1.34}{2.6pt}
+    \begin{tabularx}{\linewidth}{M{2.45cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{MPLS TE Module} & \hdrtext{Technical Mechanism \& Standards} \\
+      \textbf{OSPF TE (RFC 3630)} & Uses \textbf{Type 10 Opaque LSA} (area-local scope) to flood link max BW, max reservable BW, unreserved BW (8 priority levels), TE metric, and admin group (affinity). \\ \tabhline
+      \textbf{IS-IS TE (RFC 5305)} & Uses \textbf{TLV 22} (Extended IS Reachability, sub-TLVs) + \textbf{TLV 135}; requires \cmd{cost-style wide}! \\ \tabhline
+      \textbf{TEDB} & Traffic Engineering Database built on Ingress LER from IGP TE floods (separate from standard LSDB!). \\ \tabhline
+      \textbf{CSPF Algorithm} & Prunes all TEDB links violating tunnel constraints (BW, Affinity \cmd{include-all/any/exclude}, explicit hops, hop limit) $\to$ runs SPF on remaining graph $\to$ outputs \textbf{ERO} (Explicit Route Object)! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[wireOrange]{RSVP-TE Signaling Messages \& Reservation Styles}
+  {%
+    \hwTabStyle{7.3}{9.4}{1.38}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{RSVP-TE Element} & \hdrtext{Direction, Role \& Key Objects} \\
+      \textbf{\cmd{Path} Message} & \textbf{Ingress $\to$ Egress}: carries \textbf{ERO} (hop list), \textbf{LABEL\_REQUEST}, \textbf{SENDER\_TSPEC} (BW), and \textbf{SESSION\_ATTRIBUTE} (setup/hold priority, FRR flags). \\ \tabhline
+      \textbf{\cmd{Resv} Message} & \textbf{Egress $\to$ Ingress}: follows exact reverse Path state; reserves link bandwidth hop-by-hop and distributes upstream \textbf{LABEL} + \textbf{RRO} (Record Route)! \\ \tabhline
+      \textbf{Teardown / Error} & \cmd{PathTear}/\cmd{ResvTear} release state immediately; \cmd{PathErr}/\cmd{ResvErr} report admission failure. \\ \tabhline
+      \textbf{SE vs FF Style} & \textbf{SE (Shared Explicit, Default)}: backup/modified LSP shares BW with primary on common links (essential for \textbf{Make-Before-Break}!). \textbf{FF (Fixed Filter)}: separate BW per LSP. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{7pt}
+  \sectitle[ceeViolet]{RSVP-TE Priority, Preemption \& Make-Before-Break (MBB)}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.35}{2.6pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Mechanism} & \hdrtext{Exact Rule (0 = Highest, 7 = Lowest!)} \\
+      \textbf{Setup vs Holding} & \textbf{Setup Priority} (def 7) vs \textbf{Holding Priority} (def 7). Tunnel A preempts Tunnel B ONLY if $\text{Setup}_A < \text{Holding}_B$. Rule: $\text{Setup} \ge \text{Holding}$ (prevents preemption loops!). \\ \tabhline
+      \textbf{MBB (Hitless)} & Builds new modified CR-LSP first using \textbf{SE style} (no double BW count!), switches traffic, then tears down old CR-LSP! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 7 [MPLSTE2]: MPLS TE Protection (Hot-Standby, FRR), Steering & VRP CLI
+% ==============================================================================
+\pageheader[07 MPLS TE Prot]{MPLS TE Fundamentals II: Protection (Hot-Standby / FRR), Steering \& CLI}{CR-LSP Hot-Standby vs Ordinary Backup, MPLS TE FRR (PLR/MP, Bypass vs Detour), Traffic Steering Modes \& VRP Configuration}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeBlue]{End-to-End CR-LSP Hot-Standby vs Local MPLS TE FRR ($<50$\,ms)}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzMplsTeProt}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeGreen]{MPLS TE Protection Hierarchy (Comparison Matrix)}
+  {%
+    \hwTabStyle{7.1}{9.1}{1.34}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.35cm} M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Protection Mode} & \hdrtext{Scope / Speed} & \hdrtext{Behavior \& Best Practice} \\
+      \textbf{Ordinary Backup} & E2E / Slow (sec) & Backup CR-LSP is signaled ONLY AFTER primary fails (saves BW, slow switchover). \\ \tabhline
+      \textbf{Hot-Standby} & E2E / Fast & Disjoint backup CR-LSP is \textbf{pre-established} and kept Up; Ingress switches traffic upon primary failure! \\ \tabhline
+      \textbf{TE FRR (Facility)} & Local / \textbf{$<50$\,ms} & \textbf{N:1 Bypass Tunnel} protects link or node between \textbf{PLR} and \textbf{MP} by pushing a 2nd bypass label! \\ \tabhline
+      \textbf{Best-Practice Combo} & Local + E2E & Deploy \textbf{TE FRR} (immediate $<50$\,ms local patch) + \textbf{Hot-Standby} (optimal E2E reroute once Ingress learns fault!). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[wireOrange]{Four Ways to Steer IP / VPN Traffic Into MPLS TE Tunnels}
+  {%
+    \hwTabStyle{7.3}{9.4}{1.38}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.35cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Steering Method} & \hdrtext{Mechanism \& Configuration} \\
+      \textbf{1. Static Route} & \cmd{ip route-static <dst> <mask> Tunnel10} (simple, non-dynamic). \\ \tabhline
+      \textbf{2. PBR} & Matches ACL/DSCP via traffic-policy $\to$ \cmd{redirect interface Tunnel10}. \\ \tabhline
+      \textbf{3. Auto-Route} & \textbf{IGP Shortcut} (\cmd{mpls te igp shortcut}): local router uses TE in SPF (not advertised to peers). \textbf{Forwarding Adjacency} (\cmd{advertise}): floods TE as IGP link to ALL peers! \\ \tabhline
+      \textbf{4. VPN Tunnel Policy} & Binds L3VPN / L2VPN / EVPN to TE via \cmd{tnl-policy} (\cmd{select-seq cr-lsp} or \cmd{tunnel binding}) — most common on Bearer WAN! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{7pt}
+  \sectitle[ceeViolet]{Classic MPLS RSVP-TE Configuration Playbook (VRP)}
+  {%
+    \hwTabStyle{7.1}{9.1}{1.34}{2.6pt}
+    \begin{tabularx}{\linewidth}{M{1.95cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Stage} & \hdrtext{Huawei VRP Commands} \\
+      \textbf{1. Global/IF} & \cmd{mpls} $\to$ \cmd{mpls te} $\vert$ \cmd{mpls rsvp-te} $\vert$ \cmd{mpls te cspf}\newline
+        \cmd{[GE0/0/1] mpls} $\vert$ \cmd{mpls te} $\vert$ \cmd{mpls rsvp-te} $\vert$ \cmd{mpls te bandwidth max-reservable-bandwidth 100000} \\ \tabhline
+      \textbf{2. IGP TE} & \cmd{[ospf-1] opaque-capability enable} + \cmd{[area-0] mpls-te enable} (IS-IS: \cmd{traffic-eng level-2}) \\ \tabhline
+      \textbf{3. TE Tunnel} & \cmd{int Tunnel10} $\to$ \cmd{ip address unnumbered interface LoopBack0}\newline
+        \cmd{tunnel-protocol mpls te} $\vert$ \cmd{destination 1.0.0.4} $\vert$ \cmd{mpls te tunnel-id 10}\newline
+        \cmd{mpls te bandwidth ct0 50000} $\vert$ \cmd{mpls te backup hot-standby} $\vert$ \cmd{mpls te fast-reroute} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}

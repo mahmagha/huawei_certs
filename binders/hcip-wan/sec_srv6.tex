@@ -1,0 +1,167 @@
+% ==============================================================================
+% sec_srv6.tex — Pages 11-13 [SRv6A, SRv6BE, SRv6Pol]: SRv6 (Lab 2.1-2.2)
+% ==============================================================================
+
+% ==============================================================================
+% PAGE 11 [SRv6A]: SRv6 Architecture, SRH Extension Header & SID Functions
+% ==============================================================================
+\pageheader[11 SRv6 Header/SID]{SRv6 I: SRH Extension Header, 128-Bit SID Anatomy \& Network Programming}{RFC 8754 SRH (NH 43 / Type 4 / SL), Locator:Function:Args Encoding, Core End/End.X/DT4/DT6 Behaviors \& PSP/USP/USD Flavors}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[fiberAqua]{128-Bit SRv6 SID Anatomy \& IPv6 SRH Extension Header (RFC 8754)}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzSrvSixSrhSid}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{Core SRv6 Endpoint Behaviors (Network Programming — RFC 8986)}
+  {%
+    \hwTabStyle{7.1}{9.1}{1.34}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.10cm} M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{SRv6 Behavior} & \hdrtext{MPLS Equivalent} & \hdrtext{Exact Forwarding Action on Receiving Node} \\
+      \textbf{\cmd{End}} & Node SID & Decrement \cmd{SL}, copy \cmd{Segment List[SL]} into IPv6 DA, lookup IPv6 FIB \& forward! \\ \tabhline
+      \textbf{\cmd{End.X}} & Adjacency SID & Decrement \cmd{SL}, update IPv6 DA, and forward out a \textbf{specific Layer 3 adjacency link}! \\ \tabhline
+      \textbf{\cmd{End.DT4} / \cmd{DT6}} & L3VPNv4/v6 Label & \textbf{Decapsulate} outer IPv6+SRH and perform IPv4 (\cmd{DT4}) or IPv6 (\cmd{DT6}) lookup in target \textbf{VRF}! \\ \tabhline
+      \textbf{\cmd{End.DT2U} / \cmd{M}} & EVPN L2 Label & Decapsulate and forward in L2 Bridge Domain (Unicast / BUM Multicast). \\ \tabhline
+      \textbf{\cmd{End.B6.Encaps}} & Binding SID & Encapsulates packet into a new SRv6 Policy (cross-domain / H-Encaps!). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[wireOrange]{SRv6 Headend Modes (H.Encaps vs H.Insert) \& Flavors}
+  {%
+    \hwTabStyle{7.3}{9.4}{1.38}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Mode / Flavor} & \hdrtext{Packet Transformation \& Huawei Default} \\
+      \textbf{\cmd{H.Encaps} (Standard)} & Adds a \textbf{NEW outer IPv6 header + SRH} around original IPv4/IPv6/L2 packet (preserves original packet intact — used in VPNs!). \\ \tabhline
+      \textbf{\cmd{H.Insert}} & Inserts SRH directly inside an existing IPv6 packet (saves 40B outer IPv6 header, used only in native IPv6 domains). \\ \tabhline
+      \textbf{PSP (Default!)} & \textbf{Penultimate Segment Pop}: when \cmd{SL} decrements from $1 \to 0$ on penultimate SRv6 node, removes SRH before sending to egress (SRv6 equiv of MPLS PHP!). \\ \tabhline
+      \textbf{USP / USD} & \textbf{USP}: Ultimate Segment Pop (egress removes SRH when \cmd{SL=0}). \textbf{USD}: Ultimate Segment Decapsulation (strips outer IPv6+SRH). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{7pt}
+  \sectitle[ceeGreen]{Why SRv6 Beats SR-MPLS on Next-Gen CloudWAN}
+  {%
+    \hwTabStyle{7.1}{9.1}{1.35}{2.6pt}
+    \begin{tabularx}{\linewidth}{M{2.15cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Advantage} & \hdrtext{Operational Impact} \\
+      \textbf{Native IPv6 Core} & Legacy IPv6-only P routers forward SRv6 packets natively without SRv6 upgrades (incremental deployment!). \\ \tabhline
+      \textbf{Zero MPLS State} & Eliminates MPLS forwarding plane, LDP, RSVP-TE, and cross-AS Option B/C stitching! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 12 [SRv6BE]: L3VPNv4 over SRv6 BE (Lab 2.1)
+% ==============================================================================
+\pageheader[12 SRv6 BE VPN]{SRv6 II: L3VPNv4 over SRv6 BE, Locator Routing \& End.DT4 (Lab 2.1)}{SRv6 Locator Planning (/96 + Static 16), IS-IS Locator Flooding, Auto End.DT4 SID Allocation, 1-SID Packet Proof \& Lab 2.1 CLI}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeGreen]{L3VPNv4 over SRv6 BE: Single-SID Forwarding Without SRH (Lab 2.1)}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzSrvSixBeVpn}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{SRv6 BE Control Plane \& Forwarding Mechanics (Lab 2.1)}
+  {%
+    \hwTabStyle{7.1}{9.1}{1.34}{2.6pt}
+    \begin{tabularx}{\linewidth}{M{2.45cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{SRv6 BE Mechanism} & \hdrtext{Exact Behavior on Huawei NE8000} \\
+      \textbf{Locator Planning} & \cmd{locator SRv6 ipv6-prefix FC00:2:: 96 static 16}: first \textbf{96 bits} = routable Locator, next \textbf{16 bits} = static opcode block, last \textbf{16 bits} = dynamic auto-allocated SIDs (e.g., \cmd{FC00:2::1:9D})! \\ \tabhline
+      \textbf{IS-IS Locator Adv} & \cmd{[isis-1] segment-routing ipv6 locator SRv6} floods \cmd{FC00:2::/96} into IS-IS IPv6 MT so P2 builds standard IPv6 routes to ALL SIDs under that locator! \\ \tabhline
+      \textbf{BGP Prefix-SID} & Enable \cmd{peer FC01::6 prefix-sid} under \cmd{ipv4-family vpnv4} on PE2, RR (P2), and PE4 so BGP Update messages carry the \cmd{End.DT4} SID! \\ \tabhline
+      \textbf{Zero SRH Overhead} & In SRv6 BE, ONLY 1 SID (\cmd{End.DT4}) is needed $\to$ placed directly in outer IPv6 DA (\cmd{Next Header = 4 (IPIP)}, NO SRH header added!). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeViolet]{L3VPNv4 over SRv6 BE Configuration Playbook (Lab 2.1 — PE2)}
+  {%
+    \hwTabStyle{7.0}{8.9}{1.32}{2.6pt}
+    \begin{tabularx}{\linewidth}{M{1.95cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Stage} & \hdrtext{Exact Huawei NE8000 Commands} \\
+      \textbf{1. IS-IS IPv6 MT} & \cmd{isis 1} $\to$ \cmd{is-level level-2} $\vert$ \cmd{cost-style wide}\newline
+        \cmd{ipv6 enable topology ipv6} $\vert$ \cmd{segment-routing ipv6 locator SRv6} \\ \tabhline
+      \textbf{2. SRv6 Locator} & \cmd{segment-routing ipv6}\newline
+        \cmd{encapsulation source-address FC01::2}\newline
+        \cmd{locator SRv6 ipv6-prefix FC00:2:: 96 static 16} \\ \tabhline
+      \textbf{3. BGP VPNv4} & \cmd{bgp 65001} $\to$ \cmd{ipv4-family vpnv4} $\to$ \cmd{peer FC01::6 prefix-sid}\newline
+        (\textbf{MUST enable} \cmd{prefix-sid} on RR P2 too!) \\ \tabhline
+      \textbf{4. Bind VRF BE} & \cmd{ipv4-family vpn-instance vpna}\newline
+        \cmd{segment-routing ipv6 best-effort}\newline
+        \cmd{segment-routing ipv6 locator SRv6} \\ \tabhline
+      \textbf{5. Verify} & \cmd{display segment-routing ipv6 local-sid end-dt4 forwarding}\newline
+        \cmd{display bgp vpnv4 all routing-table 10.2.2.2} (check \cmd{Prefix-sid}) \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{headerbg}{Lab 2.1 Quiz Answer: \normalfont For \textbf{L3VPNv4} over SRv6 BE, BGP allocates \textbf{\cmd{End.DT4}}; for \textbf{L3VPNv6} over SRv6 BE, BGP allocates \textbf{\cmd{End.DT6}}!}
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 13 [SRv6Pol]: L3VPNv4 over SRv6 TE Policy (Lab 2.2)
+% ==============================================================================
+\pageheader[13 SRv6 TE Policy]{SRv6 III: L3VPNv4 over SRv6 TE Policy, Color Steering \& SRH Flow (Lab 2.2)}{Manual End/End.DT4 SIDs, BGP Color Extended Community, SRv6 Candidate Paths, Tunnel Policy Recursion \& SRH Packet Capture}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeViolet]{SRv6 TE Policy Color Steering \& SRH \cmd{SL} Decrement (Lab 2.2)}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzSrvSixPolicy}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{Step-by-Step SRv6 TE Policy Packet Processing (Lab 2.2 Trace)}
+  {%
+    \hwTabStyle{7.1}{9.1}{1.34}{2.6pt}
+    \begin{tabularx}{\linewidth}{M{2.15cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Router Hop} & \hdrtext{Outer IPv6 DA, SRH \cmd{SL} Value \& Local Action} \\
+      \textbf{1. PE2 (Headend)} & VPN route \cmd{10.4.4.4/32} carries \cmd{Color 0:100} + \cmd{End.DT4 FC00:4::44} $\to$ matches Policy \cmd{p1} (\cmd{endpoint FC01::4 color 100}). Encapsulates IPv6 (\cmd{DA=FC00:6::1}) + SRH (\cmd{SL=2}, List: \cmd{[4::44, 4::1, 6::1]}). \\ \tabhline
+      \textbf{2. P2 (Midpoint)} & DA matches local \cmd{End} SID \cmd{FC00:6::1} $\to$ decrements \cmd{SL} ($2 \to 1$), copies \cmd{List[1]} (\cmd{FC00:4::1}) into DA, forwards to PE4! \\ \tabhline
+      \textbf{3. PE4 (Endpoint)} & DA hits local \cmd{End} (\cmd{4::1}, PSP) $\to$ \cmd{SL} ($1 \to 0$), updates DA to \cmd{4::44}, strips SRH $\to$ hits local \cmd{End.DT4} (\cmd{4::44}) $\to$ strips IPv6 \& forwards IPv4 in \cmd{vpna}! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[wireOrange]{L3VPNv4 over SRv6 TE Policy CLI Playbook (Lab 2.2 — PE2)}
+  {%
+    \hwTabStyle{7.0}{8.9}{1.31}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{1.95cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Stage} & \hdrtext{Exact Huawei NE8000 Commands} \\
+      \textbf{1. Color Policy} & \cmd{route-policy Color permit node 10} $\to$ \cmd{apply extcommunity color 0:100}\newline
+        \cmd{[bgp-af-vpnv4] peer FC01::6 route-policy Color export} \\ \tabhline
+      \textbf{2. Static SIDs} & \cmd{segment-routing ipv6} $\to$ \cmd{locator SRv6 ipv6-prefix FC00:2:: 96 static 16}\newline
+        \cmd{opcode ::1 end} $\vert$ \cmd{opcode ::22 end-dt4 vpn-instance vpna} \\ \tabhline
+      \textbf{3. Disable Auto} & \cmd{[isis-1] segment-routing ipv6 locator SRv6 auto-sid-disable}\newline
+        \cmd{[bgp-vpna] segment-routing ipv6 traffic-engineer best-effort}\newline
+        \cmd{[bgp-vpna] segment-routing ipv6 locator SRv6 auto-sid-disable} \\ \tabhline
+      \textbf{4. SRv6 Policy} & \cmd{segment-routing ipv6} $\to$ \cmd{segment-list PE2\_PE4}\newline
+        \cmd{index 5 sid ipv6 FC00:6::1} $\vert$ \cmd{index 10 sid ipv6 FC00:4::1}\newline
+        \cmd{srv6-te policy p1 endpoint FC01::4 color 100}\newline
+        \cmd{candidate-path preference 100} $\to$ \cmd{segment-list PE2\_PE4} \\ \tabhline
+      \textbf{5. Tunnel Policy} & \cmd{tunnel-policy p1} $\to$ \cmd{tunnel select-seq ipv6 srv6-te-policy load-balance-number 1}\newline
+        \cmd{[vpn-vpna] tnl-policy p1} \\ \tabhline
+      \textbf{6. Verify} & \cmd{display tunnel-info all} (\cmd{srv6tepolicy}) $\vert$ \cmd{display segment-routing ipv6 local-sid end forwarding} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
