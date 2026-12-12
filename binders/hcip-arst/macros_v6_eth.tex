@@ -203,27 +203,27 @@
     \begin{tikzpicture}[hw pic]
       \hwPane{0.00, 0.00}{13.80, 3.05}{ceeGreen!85!black}{Unified L2 Access Defense: DHCP Snooping $\to$ Binding Table $\to$ DAI \& IPSG}
 
-      \node[hw dev, hw orange, minimum width=1.62cm, minimum height=0.62cm] (cli) at (1.05, 1.85) {Client / Rogue\hwSub{Untrusted Port}};
-      \node[hw dev, hw blue, minimum width=2.15cm, minimum height=0.68cm] (sw) at (4.15, 1.85) {Access Switch\hwSub{DHCP Snooping Enabled}};
-      \node[hw dev, hw green, minimum width=1.78cm, minimum height=0.62cm] (srv) at (7.35, 1.85) {Valid DHCP Srv\hwSub{Trusted Uplink}};
+      \node[hw dev, hw orange, minimum width=1.60cm, minimum height=0.62cm] (cli) at (1.02, 1.92) {Client / Rogue\hwSub{Untrusted Port}};
+      \node[hw dev, hw blue, minimum width=2.05cm, minimum height=0.66cm] (sw) at (3.95, 1.92) {Access Switch\hwSub{DHCP Snooping}};
+      \node[hw dev, hw green, minimum width=1.70cm, minimum height=0.62cm] (srv) at (6.90, 1.92) {Valid DHCP Srv\hwSub{Trusted Uplink}};
 
-      % Binding Table Core
-      \node[hw box, hw violet, minimum width=4.05cm, minimum height=0.82cm] (bind) at (11.45, 2.08)
+      % Binding Table Core (x = 8.70 .. 13.50)
+      \node[hw box, hw violet, minimum width=4.70cm, minimum height=0.80cm] (bind) at (11.10, 2.12)
         {\textbf{DHCP Snooping Binding Table}\hwSub{IP $\vert$ MAC $\vert$ VLAN $\vert$ Port $\vert$ Lease}\hwSub{(+ Static \cmd{user-bind static} entries)}};
 
-      % Consumers: DAI & IPSG
-      \node[hw box, hw red, minimum width=2.75cm, minimum height=0.62cm] (dai) at (9.80, 0.92)
-        {\textbf{DAI (ARP Inspect)}\hwSub{Drops spoofed ARP pkts}};
-      \node[hw box, hw aqua, minimum width=2.75cm, minimum height=0.62cm] (ipsg) at (12.22, 0.92)
-        {\textbf{IPSG (Source Guard)}\hwSub{Drops spoofed IP/MAC data}};
+      % Consumers: DAI & IPSG (clean 0.30 cm separation)
+      \node[hw box, hw red, minimum width=2.22cm, minimum height=0.62cm] (dai) at (9.86, 0.92)
+        {\textbf{DAI (ARP Inspect)}\hwSub{Drops spoofed ARP}};
+      \node[hw box, hw aqua, minimum width=2.22cm, minimum height=0.62cm] (ipsg) at (12.34, 0.92)
+        {\textbf{IPSG (Source Guard)}\hwSub{Drops spoofed IP/MAC}};
 
-      \draw[hw biarr, wireOrange] (cli.east) -- node[hw lbl, above=1pt, text=wireOrange] {Discover/Req} node[hw lbl, below=1pt, text=withdrawnred] {Drop Offer!} (sw.west);
+      \draw[hw biarr, wireOrange] (cli.east) -- node[hw lbl, above=1pt, text=wireOrange] {Disc/Req} node[hw lbl, below=1pt, text=withdrawnred] {Drop Offer!} (sw.west);
       \draw[hw biarr, ceeGreen!80!black] (sw.east) -- node[hw lbl, above=1pt, text=ceeGreen!80!black] {Trusted} (srv.west);
-      \draw[hw dasharr, ceeViolet, line width=0.80pt] (sw.south) -- (4.15, 0.92) -- node[hw lbl, above=1pt, text=ceeViolet] {Snoops ACK $\to$ Builds Table} (dai.west);
-      \draw[hw arr, ceeViolet] (bind.south) -- (dai.north);
-      \draw[hw arr, ceeViolet] (bind.south) -- (ipsg.north);
+      \draw[hw dasharr, ceeViolet, line width=0.80pt] (sw.south) -- (3.95, 0.92) -- node[hw lbl, above=1pt, text=ceeViolet] {Snoops ACK $\to$ Builds Table} (dai.west);
+      \draw[hw arr, ceeViolet] ([xshift=-1.24cm]bind.south) -- (dai.north);
+      \draw[hw arr, ceeViolet] ([xshift=1.24cm]bind.south) -- (ipsg.north);
 
-      \hwNoteStrip[hw green]{3.85, 0.34}{7.15cm}{\textbf{Golden Rule:} Untrusted ports DROP DHCP Offer/ACK/NAK; DAI validates ARP; IPSG validates IPv4/v6 data!}
+      \hwNoteStrip[hw green]{4.10, 0.34}{7.70cm}{\textbf{Golden Rule:} Untrusted ports DROP DHCP Offer/ACK/NAK; DAI validates ARP; IPSG validates IPv4/v6 data!}
     \end{tikzpicture}%
   }%
 }

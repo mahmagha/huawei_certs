@@ -222,7 +222,7 @@
       \textbf{Explicit AF Enable} & Unlike IPv4 unicast (auto-enabled by default on classic VRP), IPv6 peers are \textbf{NOT active} until \cmd{peer <v6> enable} is configured under \cmd{ipv6-family unicast}! \\ \tabhline
       \textbf{Router ID Required} & BGP4+ still uses a \textbf{32-bit Router ID}. If no IPv4 address exists on the router, you \textbf{MUST} configure \cmd{router-id x.x.x.x} manually or BGP won't start! \\ \tabhline
       \textbf{IBGP Next-Hop} & Just like IPv4 BGP, EBGP-learned IPv6 routes keep the external Next-Hop inside IBGP $\to$ configure \cmd{peer <RR> next-hop-local} under \cmd{ipv6-family unicast}! \\ \tabhline
-      \textbf{Dual-Stack Peer Group} & One \cmd{group IBGP internal} can hold BOTH IPv4 (\cmd{10.10.10.x}) and IPv6 (\cmd{x::x}) LoopBack0 peers—enable & set \cmd{reflect-client} inside \textbf{each} address family! \\ \tabbottomrule
+      \textbf{Dual-Stack Peer Group} & One \cmd{group IBGP internal} can hold BOTH IPv4 (\cmd{10.10.10.x}) and IPv6 (\cmd{x::x}) LoopBack0 peers—enable \& set \cmd{reflect-client} inside \textbf{each} address family! \\ \tabbottomrule
     \end{tabularx}\par
   }
 
