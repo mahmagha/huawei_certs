@@ -1,0 +1,172 @@
+% ==============================================================================
+% macros_campus_nac.tex — Shared hw_tikz Diagrams for Pages 02-06 (Arch & NAC)
+% ==============================================================================
+
+% ---- P02: Physical 5-Layer Campus vs CloudCampus Autonomous Architecture -----
+\newcommand{\tikzCampusArch}{%
+  \cachetikz{camp-arch-cloud}{%
+    \begin{tikzpicture}[hw pic]
+      % Left Pane: Typical 5-Layer Physical Campus Architecture
+      \hwPane{0.00, 0.00}{6.65, 3.05}{ceeBlue}{Typical Physical Campus Architecture (5 Layers + Side Zones)}
+
+      \node[hw box, hw red, minimum width=2.85cm, minimum height=0.40cm] (egr) at (2.10, 2.42) {\textbf{Egress Area} (FW / AR $\to$ WAN)};
+      \node[hw box, hw blue, minimum width=2.85cm, minimum height=0.40cm] (cor) at (2.10, 1.90) {\textbf{Core Layer} (CSS / High-Speed)};
+      \node[hw box, hw green, minimum width=2.85cm, minimum height=0.40cm] (agg) at (2.10, 1.38) {\textbf{Aggregation} (VRRP / Policy / VTEP)};
+      \node[hw box, hw orange, minimum width=2.85cm, minimum height=0.40cm] (acc) at (2.10, 0.86) {\textbf{Access Layer} (iStack / PoE / AP)};
+      \node[hw box, hw muted, minimum width=2.85cm, minimum height=0.34cm] (trm) at (2.10, 0.36) {\textbf{Terminals} (PC, Phone, IoT, Cam)};
+
+      \node[hw box, hw violet, minimum width=2.15cm, minimum height=0.58cm] (dc) at (5.38, 2.15) {\textbf{Data Center}\hwSub{App \& DB Servers}};
+      \node[hw box, hw aqua, minimum width=2.15cm, minimum height=0.58cm] (om) at (5.38, 1.25) {\textbf{O\&M Area}\hwSub{NCE / Auth / NMS}};
+
+      \draw[hw link, headerbg] (egr.south) -- (cor.north);
+      \draw[hw link, headerbg] (cor.south) -- (agg.north);
+      \draw[hw link, headerbg] (agg.south) -- (acc.north);
+      \draw[hw link, headerbg] (acc.south) -- (trm.north);
+      \draw[hw link, ceeViolet] (cor.east) -- (dc.west);
+      \draw[hw link, fiberAqua!85!black] (cor.east) -- (om.west);
+
+      % Right Pane: Huawei CloudCampus Autonomous Driving Architecture
+      \hwPane{6.95, 0.00}{13.80, 3.05}{ceeGreen!85!black}{Huawei CloudCampus Autonomous Driving Architecture}
+
+      \node[hw box, hw violet, minimum width=6.25cm, minimum height=0.48cm] (app) at (10.38, 2.38) {\textbf{Analysis \& Apps (CampusInsight + Open APIs)}\hwSub{AI Experience Visibility $\vert$ Fault Demarcation $\vert$ Predictive RF}};
+      \node[hw box, hw blue, minimum width=6.25cm, minimum height=0.54cm] (ctl) at (10.38, 1.64) {\textbf{One-Stop Management \& Control (iMaster NCE-Campus)}\hwSub{Design (Day 0) $\vert$ Auto-Deploy (Day 1--2) $\vert$ Policy / NAC / Free Mobility}};
+      \node[hw box, hw green, minimum width=2.95cm, minimum height=0.52cm] (lan) at (8.72, 0.88) {\textbf{Multi-Purpose LAN}\hwSub{VXLAN VNs + Wi-Fi + IoT}};
+      \node[hw box, hw orange, minimum width=2.95cm, minimum height=0.52cm] (wan) at (12.04, 0.88) {\textbf{Converged WAN}\hwSub{SD-WAN / IPsec / EVPN}};
+
+      \draw[hw biarr, ceeViolet] (app.south) -- (ctl.north);
+      \draw[hw biarr, ceeBlue] ([xshift=-1.65cm]ctl.south) -- node[hw lbl, left=1pt, text=ceeBlue] {NETCONF/gRPC} (lan.north);
+      \draw[hw biarr, wireOrange] ([xshift=1.65cm]ctl.south) -- node[hw lbl, right=1pt, text=wireOrange] {NETCONF/EVPN} (wan.north);
+
+      \hwNoteStrip[hw green]{10.38, 0.30}{6.35cm}{\textbf{3 Pillars:} Full Scenarios $\vert$ Full Lifecycle (Day 0--N) $\vert$ Full LAN-WAN Convergence.}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P03: Voice VLAN + MSTP/VRRP + NQA/Telemetry Closed Loop -----------------
+\newcommand{\tikzTradCampusTech}{%
+  \cachetikz{camp-trad-tech}{%
+    \begin{tikzpicture}[hw pic]
+      % Left Pane: Voice VLAN + MSTP/VRRP Convergence
+      \hwPane{0.00, 0.00}{6.70, 3.05}{wireOrange}{Voice VLAN Identification \& MSTP + VRRP Gateway Redundancy}
+
+      \node[hw dev, hw blue, minimum width=1.45cm, minimum height=0.58cm] (ag1) at (1.55, 2.26) {AGG-1\hwSub{V11--20 Master}\hwSub{MSTI 10 Root}};
+      \node[hw dev, hw green, minimum width=1.45cm, minimum height=0.58cm] (ag2) at (5.15, 2.26) {AGG-2\hwSub{V21--30 Master}\hwSub{MSTI 20 Root}};
+      \node[hw dev, hw orange, minimum width=1.65cm, minimum height=0.52cm] (acc) at (3.35, 1.32) {Access SW\hwSub{Voice VLAN + LLDP}};
+      \node[hw box, hw muted, minimum width=2.75cm, minimum height=0.40cm] (phn) at (3.35, 0.62) {\textbf{IP Phone} (Voice Tag) $\leftrightarrow$ \textbf{PC} (PVID)};
+
+      \draw[hw biarr, ceeBlue] (ag1.east) -- node[hw lbl, above=1pt, text=ceeBlue] {VRRP + BFD} (ag2.west);
+      \draw[hw link, ceeBlue] (ag1.south) -- (acc.north west);
+      \draw[hw link, ceeGreen!80!black] (ag2.south) -- (acc.north east);
+      \draw[hw link, wireOrange] (acc.south) -- (phn.north);
+
+      \hwNoteStrip[hw orange]{3.35, 0.22}{6.20cm}{OUI Mode = Untagged/VLAN 0 Voice $\vert$ VLAN-ID Mode = Tagged Voice via LLDP.}
+
+      % Right Pane: NQA Association & Telemetry + NETCONF Loop
+      \hwPane{7.00, 0.00}{13.80, 3.05}{ceeBlue}{NQA Track Association \& Telemetry-Driven Closed-Loop O\&M}
+
+      \node[hw box, hw aqua, minimum width=1.62cm, minimum height=0.64cm] (mon) at (8.05, 2.15) {\textbf{NQA Monitor}\hwSub{ICMP/TCP/HTTP}\hwSub{Delay/Jitter/Loss}};
+      \node[hw box, hw orange, minimum width=1.42cm, minimum height=0.64cm] (trk) at (10.12, 2.15) {\textbf{Track}\hwSub{Status Change}\hwSub{Trigger}};
+      \node[hw box, hw green, minimum width=2.12cm, minimum height=0.64cm] (app) at (12.48, 2.15) {\textbf{Client Modules}\hwSub{VRRP / Static / PBR}\hwSub{IF-Backup / DNS}};
+
+      \draw[hw arr, fiberAqua!85!black] (mon.east) -- (trk.west);
+      \draw[hw arr, wireOrange] (trk.east) -- (app.west);
+
+      % Bottom loop: Device -> Telemetry -> Analyzer -> Controller -> NETCONF -> Device
+      \node[hw box, hw muted, minimum width=1.80cm, minimum height=0.58cm] (dev) at (8.20, 1.02) {\textbf{Campus NE}\hwSub{Opt 148 + LLDP}};
+      \node[hw box, hw violet, minimum width=2.00cm, minimum height=0.58cm] (col) at (10.50, 1.02) {\textbf{Analyzer}\hwSub{Collector + AI}};
+      \node[hw box, hw blue, minimum width=1.85cm, minimum height=0.58cm] (ctl) at (12.68, 1.02) {\textbf{Controller}\hwSub{iMaster NCE}};
+
+      \draw[hw arr, ceeViolet] (dev.east) -- node[hw lbl, above=1pt, text=ceeViolet] {gRPC} (col.west);
+      \draw[hw arr, ceeBlue] (col.east) -- (ctl.west);
+      \draw[hw dasharr, ceeGreen!80!black] (ctl.south) -- (12.68, 0.56) -- (8.20, 0.56) -- (dev.south);
+      \node[hw lbl, text=ceeGreen!80!black] at (10.44, 0.36) {NETCONF Config Push (Closed-Loop Optimization)};
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P04: 802.1X Architecture (EAP Relay vs Termination + RADIUS Attrs) ------
+\newcommand{\tikzNacDotOneX}{%
+  \cachetikz{camp-nac-dot1x}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{withdrawnred}{IEEE 802.1X Architecture: EAPoL $\to$ EAP Relay (EAPoR) vs EAP Termination \& RADIUS Authorization}
+
+      \hwActor[hw orange]{sup}{1.75}{2.36}{0.66}{Supplicant (Client)\hwSub{802.1X NIC / PC}}
+      \hwActor[hw blue]{nas}{6.65}{2.36}{0.66}{Authenticator (NAS)\hwSub{Switch / AR / AC}}
+      \hwActor[hw green]{rad}{11.95}{2.36}{0.66}{Auth Server (RADIUS)\hwSub{iMaster NCE (1812/1813)}}
+
+      \draw[hw biarr, wireOrange, line width=0.80pt] (1.75, 1.88) --
+        node[hw lbl, above=1.2pt, text=wireOrange] {1. EAPoL-Start / Identity (L2: \cmd{01-80-C2-00-00-03})} (6.65, 1.88);
+      \draw[hw arr, ceeBlue, line width=0.80pt] (6.65, 1.50) --
+        node[hw lbl, above=1.2pt, text=ceeBlue] {2. Access-Request (Relay: EAPoR $\vert$ Term: PAP/CHAP)} (11.95, 1.50);
+      \draw[hw arr, ceeGreen!80!black, line width=0.85pt] (11.95, 1.12) --
+        node[hw lbl, above=1.2pt, text=ceeGreen!80!black] {3. Access-Accept: \cmd{Filter-Id (ACL)} + \cmd{Tunnel-Type=13 / Med=6 / VLAN}} (6.65, 1.12);
+      \draw[hw arr, ceeViolet, line width=0.85pt] (6.65, 0.78) --
+        node[hw lbl, above=1.2pt, text=ceeViolet] {4. EAP-Success $\to$ Port Authorized (Controlled Port Open!)} (1.75, 0.78);
+
+      \hwNoteStrip[hw red]{6.90, 0.28}{13.20cm}{\textbf{CoA (UDP 3799):} RADIUS server pushes dynamic re-auth / disconnect / ACL update to online users on NAS!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P05: Portal Auth (2.0 vs HACA) & Hybrid 802.1X + MAC Bypass Flow --------
+\newcommand{\tikzNacPortalBypass}{%
+  \cachetikz{camp-nac-portal-hyb}{%
+    \begin{tikzpicture}[hw pic]
+      % Left Pane: Portal Auth Flow (Portal 2.0 vs HACA)
+      \hwPane{0.00, 0.00}{6.70, 3.05}{ceeBlue}{Portal Authentication (Web Auth: Portal 2.0 vs HACA)}
+
+      \node[hw dev, hw orange, minimum width=1.42cm, minimum height=0.56cm] (pc) at (0.98, 1.85) {Guest PC\hwSub{HTTP Req}};
+      \node[hw dev, hw blue, minimum width=1.62cm, minimum height=0.56cm] (gw) at (3.35, 1.85) {NAS (GW)\hwSub{HTTP Redirect}};
+      \node[hw dev, hw green, minimum width=1.55cm, minimum height=0.56cm] (ps) at (5.72, 1.85) {Portal / NCE\hwSub{Login Page}};
+
+      \draw[hw biarr, wireOrange] (pc.east) -- node[hw lbl, above=1pt, text=wireOrange] {1. HTTP} node[hw lbl, below=1pt, text=ceeBlue] {2. 302 Redir} (gw.west);
+      \draw[hw biarr, ceeGreen!80!black] (gw.east) -- node[hw lbl, above=1pt, text=ceeGreen!80!black] {Portal 2.0} node[hw lbl, below=1pt, text=ceeViolet] {(UDP 2000)} (ps.west);
+      \draw[hw dasharr, ceeViolet] (pc.north) -- (0.98, 2.50) -- (5.72, 2.50) -- (ps.north);
+      \node[hw lbl, text=ceeViolet] at (3.35, 2.64) {3. HTTPS Credentials Submit to Portal Server};
+
+      \hwNoteStrip[hw blue]{3.35, 0.56}{6.20cm}{\textbf{Portal 2.0 Trap:} Needs UDP 2000 NAT mapping for server challenge!\\\textbf{HACA (Huawei):} Device-initiated HTTPS — NAT-friendly!}
+
+      % Right Pane: Hybrid Auth (dot1x-mac-bypass) Decision Flow
+      \hwPane{7.00, 0.00}{13.80, 3.05}{ceeViolet}{Hybrid Auth: \cmd{authentication dot1x-mac-bypass} (Lab 1)}
+
+      \node[hw box, hw muted, minimum width=1.48cm, minimum height=0.56cm] (trm) at (7.95, 1.98) {\textbf{Terminal}\hwSub{Link Up}};
+      \node[hw dec, minimum width=1.95cm, minimum height=0.62cm] (d1x) at (10.18, 1.98) {1. Try 802.1X\hwSub{EAP Reply?}};
+      \node[hw box, hw green, minimum width=1.82cm, minimum height=0.56cm] (ok1) at (12.68, 2.26) {\textbf{802.1X Auth}\hwSub{PC / Employee}};
+      \node[hw box, hw aqua, minimum width=2.25cm, minimum height=0.56cm] (mac) at (12.46, 1.18) {\textbf{2. Fallback MAC Auth}\hwSub{Printer / IP Phone / IoT}};
+
+      \draw[hw arr] (trm.east) -- (d1x.west);
+      \draw[hw arr, ceeGreen!80!black] (d1x.east) -- node[hw lbl, above=1pt, text=ceeGreen!80!black] {Yes} (ok1.west);
+      \draw[hw arr, fiberAqua!85!black] (d1x.south) |- node[hw lbl, pos=0.72, above=1pt, text=fiberAqua!85!black] {Timeout (No)} (mac.west);
+
+      \hwNoteStrip[hw violet]{10.40, 0.36}{6.28cm}{\textbf{Auth States:} Pre-Auth (DNS/DHCP/Portal) $\to$ Auth (Full) $\vert$ Escape (Server Down).}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P06: Free Mobility Architecture (Security Groups + IP-Group + PEP) ------
+\newcommand{\tikzFreeMobility}{%
+  \cachetikz{camp-free-mobility}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeGreen!85!black}{Huawei Free Mobility: Identity-Based Policy Matrix (Consistent Rights Regardless of IP / Location)}
+
+      % Top Controller Box
+      \node[hw box, hw blue, minimum width=7.55cm, minimum height=0.62cm] (nce) at (6.90, 2.24)
+        {\textbf{iMaster NCE-Campus (Policy Controller \& Auth Server)}\hwSub{1. Auth maps User $\to$ \textbf{Security Group (SG)} \quad $\vert$ \quad 2. Global \textbf{SG-to-SG Policy Matrix} (Permit/Deny/QoS)}};
+
+      % Bottom Devices
+      \node[hw dev, hw orange, minimum width=1.55cm, minimum height=0.58cm] (u1) at (1.02, 1.14) {R\&D User\hwSub{SG: R\&D (Any IP)}};
+      \node[hw dev, hw green, minimum width=2.15cm, minimum height=0.62cm] (p1) at (4.15, 1.14) {Auth Point / PEP\hwSub{Receives SG via RADIUS}\hwSub{Enforces Src$\to$Dst Matrix}};
+      \node[hw dev, hw aqua, minimum width=2.15cm, minimum height=0.62cm] (p2) at (9.65, 1.14) {Remote PEP / Border\hwSub{Subscribes IP-Group Map}\hwSub{Consistent Enforcement}};
+      \node[hw dev, hw violet, minimum width=1.65cm, minimum height=0.58cm] (u2) at (12.75, 1.14) {Server / Guest\hwSub{SG: DC / Guest}};
+
+      \draw[hw arr, wireOrange] (u1.east) -- (p1.west);
+      \draw[hw biarr, ceeGreen!80!black, line width=0.90pt] (p1.east) -- node[hw lbl, above=1pt, text=ceeGreen!80!black] {Campus Fabric (VXLAN / L3)} (p2.west);
+      \draw[hw arr, ceeViolet] (p2.east) -- (u2.west);
+
+      \draw[hw dasharr, ceeBlue] ([xshift=-2.75cm]nce.south) -- node[hw lbl, left=1pt, text=ceeBlue] {Push Policy + IP-Group} (p1.north);
+      \draw[hw dasharr, ceeBlue] ([xshift=2.75cm]nce.south) -- node[hw lbl, right=1pt, text=ceeBlue] {Subscribe IP-Group Table} (p2.north);
+
+      \hwNoteStrip[hw green]{6.90, 0.30}{13.20cm}{\textbf{Key Innovation:} Decouples policy from IP/VLAN! When R\&D user roams from HQ to Branch Wi-Fi, identical SG permissions follow automatically!}
+    \end{tikzpicture}%
+  }%
+}

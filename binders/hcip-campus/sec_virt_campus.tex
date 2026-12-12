@@ -1,0 +1,174 @@
+% ==============================================================================
+% sec_virt_campus.tex — Pages 11-13 [Virt1, Virt2, LMCamp]: Campus Virtualization
+% ==============================================================================
+
+% ==============================================================================
+% PAGE 11 [Virt1]: Campus Virtualization Architecture & Device Roles
+% ==============================================================================
+\pageheader[11 Virt Campus Arch]{Campus Virtualization I: Underlay, VXLAN Fabric, Overlay VNs \& Device Roles}{Multi-Purpose Campus Network Architecture, Border / Edge / Transparent / Extended Node Roles \& Gateway Placement Models}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeGreen]{Virtualized Campus Fabric: Underlay + Fabric + Multi-VN Overlay}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzVirtFabric}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{Virtualized Campus Device Roles Matrix (Exam Favorite!)}
+  {%
+    \hwTabStyle{7.1}{9.1}{1.34}{2.6pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} M{2.10cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Fabric Role} & \hdrtext{Typical Hardware} & \hdrtext{Exact Responsibilities in CloudCampus} \\
+      \textbf{Border Node} & Core Switch (S12700E / S5731) & VXLAN Fabric gateway to \textbf{external WAN / DC / Firewall}; typically acts as \textbf{BGP EVPN RR} and \textbf{Native AC} for Fit APs! \\ \tabhline
+      \textbf{Edge Node} & Agg or Access SW (VXLAN-capable) & \textbf{VTEP + Distributed L2/L3 Gateway}; serves as \textbf{NAC Authentication Point} \& \textbf{Free Mobility PEP} (terminates user subnets). \\ \tabhline
+      \textbf{Transparent Node} & Intermediate Core / Agg SW & Pure L3 IP underlay transit router between Border \& Edge; \textbf{zero VXLAN/EVPN state} (needs IP reachability + jumbo MTU only!). \\ \tabhline
+      \textbf{Extended Node} & Access SW (Non-VXLAN / PoE) & Connects downstream of an Edge Node via L2 Trunk (transparent VLAN pass-through + PoE for APs/cameras/PCs). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[wireOrange]{Fabric Deployment Models: Edge at Access vs Edge at Aggregation}
+  {%
+    \hwTabStyle{7.3}{9.4}{1.38}{2.6pt}
+    \begin{tabularx}{\linewidth}{M{2.15cm} M{2.85cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Design Aspect} & \hdrtext{Edge at Aggregation (Lab 4)} & \hdrtext{Edge at Access (Full Fabric)} \\
+      \textbf{Access Switch} & \textbf{Extended Node} (legacy/low-cost L2 switches OK!) & Full VXLAN-capable \textbf{Edge Node} (higher hardware spec) \\ \tabhline
+      \textbf{L2 Loop Scope} & Small L2 access domain (STP/Eth-Trunk between Acc \& Agg) & \textbf{Zero STP} above Access port (full L3 ECMP everywhere!) \\ \tabhline
+      \textbf{Auth / PEP Point} & Centralized on Agg Edge (or Auth on Acc, GW on Agg) & Closest to user at Access port (earliest threat blocking!) \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{7pt}
+  \sectitle[ceeViolet]{Underlay vs Overlay Design Requirements}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.20cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Layer} & \hdrtext{Mandatory Planning Rules} \\
+      \textbf{Underlay (Physical)} & L3 routed OSPF (Area 0) or IS-IS; \textbf{MTU $\ge 1550$ B} (recommend 1600+ / Jumbo) to carry +50B VXLAN without fragmentation; LoopBack0 \cmd{/32} for VTEP \& EVPN peering! \\ \tabhline
+      \textbf{Overlay (Virtual)} & Each business service = 1 \textbf{Virtual Network (VN)} (VRF + L3 VNI + BDs + Subnets); completely isolated by default (inter-VN traffic MUST pass through Firewall or Border!). \\ \tabhline
+      \textbf{Default VN} & Reserved for \textbf{device management} (switches, APs, NCE-Campus communication) — isolated from user service VNs! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 12 [Virt2]: Automated Deployment — PnP, Underlay & VN Interworking
+% ==============================================================================
+\pageheader[12 Auto Deploy]{Campus Virtualization II: PnP Onboarding, Auto-Underlay \& VN Interworking}{Option 148 / RQC / CLI Onboarding, Auto-Underlay Resource Pools, Fabric Automation, VN-to-External \& Inter-VN Firewall Steering}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeBlue]{iMaster NCE-Campus Automated Provisioning Pipeline (Day 1--2)}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzVirtDeploy}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeGreen]{Three Ways Campus Devices Discover iMaster NCE-Campus (PnP)}
+  {%
+    \hwTabStyle{7.1}{9.1}{1.34}{2.6pt}
+    \begin{tabularx}{\linewidth}{M{2.45cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Onboarding Method} & \hdrtext{Mechanism \& Exact Configuration Details} \\
+      \textbf{1. DHCP Option 148} & Most common in enterprise campuses: DHCP server delivers ASCII string \cmd{agilemode=tradition-fit;agilemanage-mode=ip;agilemanage-domain=172.21.4.253;agilemanage-port=10020;} to enable NETCONF \& point switch to NCE! \\ \tabhline
+      \textbf{2. Registration Query Center (RQC)} & For cloud/Internet-connected devices: device queries Huawei RQC URL via DNS $\to$ RQC maps device \textbf{ESN} to tenant's NCE-Campus IP/port! \\ \tabhline
+      \textbf{3. Manual CLI / Web} & Pre-configure management IP, default route, and \cmd{netconf} $\to$ \cmd{source ip} + \cmd{callhome} controller IP/port 10020 (used in Lab 4 pre-config!). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[wireOrange]{Auto-Underlay Resource Pools \& Fabric Automation}
+  {%
+    \hwTabStyle{7.3}{9.4}{1.38}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Automation Pool} & \hdrtext{What iMaster NCE-Campus Auto-Allocates} \\
+      \textbf{Fabric Global Pool} & Reserves VLAN IDs, BD IDs, L2/L3 VNI ranges, RD/RT pools, and BGP AS number (e.g., AS 65001) for all Overlay VNs. \\ \tabhline
+      \textbf{Underlay Auto Pool} & Reserves interconnect \textbf{VLANs} (e.g., 4000--4090), \textbf{P2P \cmd{/30} subnets}, and \textbf{LoopBack0 \cmd{/32} IPs}; reads LLDP topology to push OSPF Area 0 + Vlanifs automatically! \\ \tabhline
+      \textbf{Management VLAN} & Dedicated PnP management VLAN (e.g., VLAN 4094/100) kept untouched during underlay automation so NCE never loses NETCONF control! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{7pt}
+  \sectitle[ceeViolet]{External Network Access \& Inter-VN Communication Models}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Interworking Mode} & \hdrtext{Routing Path \& Security Enforcement} \\
+      \textbf{VN $\to$ External (WAN/DC)} & Border Node peers with egress AR/Firewall per VN (dedicated sub-IF / VLANIF bound to each VRF) using Static, OSPF, or EBGP; advertises \cmd{0/0} into Fabric via \textbf{EVPN Type 5}! \\ \tabhline
+      \textbf{Inter-VN via Firewall} & \textbf{Recommended (Secure):} VN-A and VN-B remain isolated inside Fabric; Border sends traffic to external USG Firewall (separate security zones) for L4--L7 inspection! \\ \tabhline
+      \textbf{Inter-VN Direct (Border)} & \textbf{VN Interworking Policy} on NCE-Campus leaks routes between VN-A and VN-B VRFs via RT import/export on Border (fast, no FW inspection). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 13 [LMCamp]: Large & Medium Virtualized Campus Playbook (Lab 4)
+% ==============================================================================
+\pageheader[13 Large/Mid Lab 4]{Large \& Medium Virtualized Campus End-to-End Playbook (Lab 4)}{Complete Lab 4 Deployment Sequence: Pre-Config, Onboarding, Fabric/Underlay Auto, Overlay VNs, Free Mobility, WLAN \& Verification}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeGreen]{Lab 4 Virtualized Campus Topology (Border + Edge + Extended + AC)}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzLabFourFlow}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{Lab 4 End-to-End 7-Stage Deployment Checklist (NCE-Campus GUI)}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.32}{2.6pt}
+    \begin{tabularx}{\linewidth}{K{0.85cm} M{2.55cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Step} & \hdrtext{NCE-Campus Stage} & \hdrtext{Key Actions Performed (Lab 4.2.2--4.2.8)} \\
+      \textbf{1} & \textbf{Pre-Config \& Site} & Pre-configure management VLAN/IP + NETCONF callhome on CORE1, AGG1/2, ACC1/2; create Site \& onboard devices by ESN/model. \\ \tabhline
+      \textbf{2} & \textbf{Fabric \& Underlay} & Configure Fabric Global Pool + Underlay Auto Pool; create VXLAN Fabric (CORE1 = Border/RR, AGG1/2 = Edge, ACC1/2 = Extended); run \textbf{Underlay Automation} (OSPF + LoopBack0). \\ \tabhline
+      \textbf{3} & \textbf{External Network} & Bind CORE1 egress interface to AR1; configure shared/dedicated external network (OSPF/Static + DHCP Relay for user pools). \\ \tabhline
+      \textbf{4} & \textbf{Overlay VNs} & Create VNs (e.g., \cmd{VN\_Office}, \cmd{VN\_Guest}), user subnets (auto-generates BD + L2/L3 VNI + Anycast \cmd{Vbdif} + EVPN), and bind ACC access ports! \\ \tabhline
+      \textbf{5} & \textbf{Free Mobility} & Create Security Groups, Policy Control Matrix rules, and deploy Policy Enforcement on Edge/Border nodes. \\ \tabhline
+      \textbf{6} & \textbf{Access Auth (NAC)} & Configure RADIUS/Portal templates, users, Auth/Authorization Rules (return SG + VN), and bind Auth Templates to Edge/Access ports. \\ \tabhline
+      \textbf{7} & \textbf{Native AC WLAN} & Enable Native AC on CORE1, onboard Fit AP on ACC2 PoE, bind SSID to VN + Security Group + CAPWAP management VLAN! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[wireOrange]{What NCE-Campus Auto-Delivers to Switches (Lab 4.5 Audit)}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.6pt}
+    \begin{tabularx}{\linewidth}{M{2.15cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Switch Role} & \hdrtext{Auto-Generated VRP Config Blocks} \\
+      \textbf{CORE1 (Border)} & OSPF underlay, \cmd{interface Nve1}, BGP EVPN RR (\cmd{reflect-client}), VRF + L3 VNI, external \cmd{Vlanif} to AR1, and \cmd{wlan} AC profiles + CAPWAP source! \\ \tabhline
+      \textbf{AGG1 / AGG2 (Edge)} & OSPF underlay, \cmd{bridge-domain} + L2 VNI, \cmd{evpn vpn-instance}, \cmd{ip vpn-instance} + L3 VNI, Anycast \cmd{Vbdif} + \cmd{dhcp select relay}, \cmd{ucl-group} + RADIUS/Portal! \\ \tabhline
+      \textbf{ACC1 / ACC2 (Ext)} & Access/Trunk VLANs, PoE power to AP, LLDP enabled, and optional Edge-port NAC auth pass-through / authentication profile! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{7pt}
+  \sectitle[withdrawnred]{Lab 4 Verification \& Clean Teardown Order (Exam Trap!)}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.6pt}
+    \begin{tabularx}{\linewidth}{M{2.15cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Check / Order} & \hdrtext{Mandatory Commands \& Dependency Sequence} \\
+      \textbf{Verify Auth} & \cmd{display access-user} (check Dynamic VN / Security Group) + NCE \textbf{Terminal Authentication Logs}. \\ \tabhline
+      \textbf{Verify Fabric} & \cmd{display vxlan tunnel} (State: \cmd{up}, Type: \cmd{dynamic}) $\vert$ \cmd{display bgp evpn all peer} $\vert$ \cmd{display ip routing-table vpn-instance <VN>}. \\ \tabhline
+      \textbf{Reverse Teardown} & \trap{NCE enforces strict reverse dependency order when deleting:} Auth Rules $\to$ Log out Users $\to$ Policy Matrix/SGs $\to$ VN Interwork/VNs $\to$ Access Mgmt $\to$ External Net $\to$ Fabric $\to$ Resource Pools $\to$ Devices $\to$ Site! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}

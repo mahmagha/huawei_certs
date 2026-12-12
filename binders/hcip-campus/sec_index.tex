@@ -1,0 +1,85 @@
+% ==============================================================================
+% sec_index.tex — Page 1 [Idx]: Clickable 20-Sheet Directory & H12-841 Defaults
+% ==============================================================================
+
+\pageheader[01 Index \& Directory]{Huawei HCIP-Datacom-Campus V1.5 (H12-841) Field \& Exam Reference Binder}{Clickable 20-Sheet Directory, CloudCampus V1.5 Architecture Scope, Key Ports/Defaults \& Monorepo Controls}
+
+\noindent
+\begin{minipage}[t]{0.565\textwidth}
+  \sectitle[ceeBlue]{Clickable 20-Sheet Directory (Tap Any Row to Jump)}
+  {%
+    \hwTabStyle{6.8}{8.5}{1.44}{3.2pt}
+    \begin{tabularx}{\linewidth}{M{3.35cm} L K{1.34cm} M{2.25cm}}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Sheet / Jump} & \hdrtext{Core H12-841 V1.5 Topics, Solutions \& VRP CLI} & \hdrtext{Domain} & \hdrtext{Source File} \\
+      \dirlink{1}{Master Index} & Clickable 20-sheet directory, exam domains, CloudCampus ports \& Make & \dombadge{headerbg}{INDEX} & \cmd{sec\_index} \\ \grprule
+      \dirlink{2}{Campus Arch} & Small/Mid/Large tiers, 5-layer physical arch, CloudCampus 3 pillars & \dombadge{ceeBlue}{ARCH} & \cmd{sec\_campus\_core} \\ \dirhline
+      \dirlink{3}{Traditional Tech} & Voice VLAN (OUI/LLDP), 6 WLAN archs, MSTP+VRRP, NQA, Opt 43/148 & \dombadge{ceeBlue}{TRAD} & \cmd{sec\_campus\_core} \\ \grprule
+      \dirlink{4}{NAC \& 802.1X} & EAPoL, EAP Relay vs Term, RADIUS 1812/1813/CoA, VLAN/ACL attrs & \dombadge{withdrawnred}{NAC} & \cmd{sec\_nac\_mob} \\ \dirhline
+      \dirlink{5}{MAC/Portal/Hyb} & MAC auth format, Portal 2.0 (UDP 2000) vs HACA, \cmd{dot1x-mac-bypass} & \dombadge{withdrawnred}{NAC} & \cmd{sec\_nac\_mob} \\ \dirhline
+      \dirlink{6}{Free Mobility} & Security Groups (UCL), IP-Group subscribe, Policy Matrix \& PEP modes & \dombadge{withdrawnred}{MOBIL} & \cmd{sec\_nac\_mob} \\ \grprule
+      \dirlink{7}{VXLAN Basics} & RFC 7348 +50B encap, 24b VNI, BD/NVE, L2 sub-IFs \& Static Tunnel & \dombadge{ceeViolet}{VXLAN} & \cmd{sec\_vxlan\_evpn} \\ \dirhline
+      \dirlink{8}{VXLAN Gateways} & Centralized vs Distributed GW, \cmd{Vbdif}, Anycast MAC, L2VNI vs L3VNI & \dombadge{ceeViolet}{VXLAN} & \cmd{sec\_vxlan\_evpn} \\ \dirhline
+      \dirlink{9}{BGP EVPN Ctrl} & EVPN Type 2 (MAC/IRB), Type 3 (IMET), Type 5 (IP), RD/RT binding & \dombadge{ceeViolet}{EVPN} & \cmd{sec\_vxlan\_evpn} \\ \dirhline
+      \dirlink{10}{EVPN Forward} & Intra/Inter-subnet Symmetric IRB flows, ARP suppression, Lab 2.3 CLI & \dombadge{ceeViolet}{EVPN} & \cmd{sec\_vxlan\_evpn} \\ \grprule
+      \dirlink{11}{Virt Campus Arch} & Underlay/Fabric/Overlay, VNs, Border/Edge/Transparent/Extended roles & \dombadge{ceeGreen}{VIRT} & \cmd{sec\_virt\_campus} \\ \dirhline
+      \dirlink{12}{Auto Deploy} & Option 148/RQC PnP, Auto-Underlay, VN \& External Network interwork & \dombadge{ceeGreen}{VIRT} & \cmd{sec\_virt\_campus} \\ \dirhline
+      \dirlink{13}{Large/Mid Lab 4} & End-to-End VXLAN Campus Deployment: Site $\to$ Fabric $\to$ VN $\to$ WLAN & \dombadge{ceeGreen}{LAB 4} & \cmd{sec\_virt\_campus} \\ \grprule
+      \dirlink{14}{Small/Mid Lab 5} & Cloud-Managed Campus: ZTP onboarding, MSP multi-tenancy, Templates & \dombadge{wireOrange}{CLOUD} & \cmd{sec\_sm\_branch\_wlan} \\ \dirhline
+      \dirlink{15}{Multi-Branch} & Lab 3: GRE, IPsec, DSVPN/NHRP Hub-Spoke \& Direct Spoke Shortcuts & \dombadge{wireOrange}{WAN} & \cmd{sec\_sm\_branch\_wlan} \\ \dirhline
+      \dirlink{16}{Campus WLAN+} & Native AC vs Indep AC, WLAN Planner, 802.11k/v/r roaming, Smart RF & \dombadge{fiberAqua}{WLAN} & \cmd{sec\_sm\_branch\_wlan} \\ \grprule
+      \dirlink{17}{NCE-Campus O\&M} & NETCONF/gRPC/SNMP/REST, Upgrades, Config consistency \& Alarms & \dombadge{wireBrown}{O\&M} & \cmd{sec\_om\_design} \\ \dirhline
+      \dirlink{18}{CampusInsight} & Telemetry/eMDI collection, 7-dim AI scoring, User journey playback & \dombadge{wireBrown}{AI O\&M} & \cmd{sec\_om\_design} \\ \dirhline
+      \dirlink{19}{AI Fault Locating} & Proactive root-cause trees (Auth/DHCP/Roaming/RF), Predictive RF & \dombadge{wireBrown}{FAULT} & \cmd{sec\_om\_design} \\ \dirhline
+      \dirlink{20}{Campus Design} & Small/Mid/Large selection matrix, GW/Auth placement \& Exam Traps & \dombadge{headerbg}{DESIGN} & \cmd{sec\_om\_design} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.420\textwidth}
+  \sectitle[ceeGreen]{H12-841 V1.5 Lab \& Technology Pillars}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.38}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{3.05cm} K{1.35cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Core Module} & \hdrtext{Lab Map} & \hdrtext{Primary Exam \& Field Focus} \\
+      \textbf{Campus Arch \& Trad} & Foundation & Scale tiers, CloudCampus, Voice VLAN, NQA \\ \tabhline
+      \textbf{NAC \& Free Mobility} & \textbf{Lab 1} & 802.1X/MAC/Portal/Bypass, RADIUS attrs, SGs \\ \tabhline
+      \textbf{VXLAN \& BGP EVPN} & \textbf{Lab 2.1--3} & Static/Cent/Dist GW, Type 2/3/5, IRB/RT \\ \tabhline
+      \textbf{Multi-Branch WAN} & \textbf{Lab 3} & GRE, IPsec, DSVPN/NHRP dynamic tunnels \\ \tabhline
+      \textbf{Virtualized Campus} & \textbf{Lab 4} & NCE-Campus Fabric, Underlay/VN/WLAN auto \\ \tabhline
+      \textbf{Cloud SM Campus} & \textbf{Lab 5} & Plug-and-play ZTP, MSP tenancy, Cloud AP \\ \tabhline
+      \textbf{Intelligent O\&M} & Ops / AI & NCE-Campus O\&M + CampusInsight Telemetry \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{headerbg}{V1.5 Lab Stack: \normalfont \textbf{iMaster NCE-Campus V300R022C00} $\vert$ CloudEngine S5731-H (V200R022) $\vert$ AirEngine 5760-51 $\vert$ NetEngine AR6120 (V300R022).}
+
+  \vspace{6pt}
+  \sectitle[wireOrange]{CloudCampus V1.5 Key Ports, Options \& Defaults}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.38}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{3.15cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Protocol / Feature} & \hdrtext{Port / Value / Exam Trap} \\
+      \textbf{RADIUS Auth / Acct / CoA} & UDP \textbf{1812} (Auth) $\vert$ UDP \textbf{1813} (Acct) $\vert$ UDP \textbf{3799} (CoA) \\ \tabhline
+      \textbf{Portal 2.0 vs HACA} & Portal 2.0 = \textbf{UDP 2000} (needs NAT map!) $\vert$ HACA = TCP/HTTPS \\ \tabhline
+      \textbf{DHCP PnP Options} & \textbf{Option 43} (Fit AP $\to$ AC) $\vert$ \textbf{Option 148} (Device $\to$ NCE-Campus) \\ \tabhline
+      \textbf{RADIUS VLAN Attrs} & \cmd{Tunnel-Type=13} + \cmd{Tunnel-Medium-Type=6} + \cmd{Tunnel-Private-Group-ID} \\ \tabhline
+      \textbf{VXLAN / NETCONF / gRPC} & VXLAN \textbf{UDP 4789} $\vert$ NETCONF \textbf{TCP 830} (or 10020) $\vert$ gRPC Telemetry \\ \tabhline
+      \textbf{Campus Scale Tiers} & Small: $<200$ users/$<25$ NEs $\vert$ Mid: $200$--$2000$ $\vert$ Large: $>2000$ \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{6pt}
+  \sectitle[headerbg]{Shared Monorepo Build Controls (\cmd{common/binder.mk})}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.35}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.65cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Command} & \hdrtext{Action} \\
+      \cmd{make verify} & Lint (\cmd{validate\_tex.py}) + build duplex \& simplex + audit log/pages \\ \tabhline
+      \cmd{make} / \cmd{make duplex} & Fast cached simplex (\cmd{main.pdf}) or mirrored duplex (\cmd{main\_duplex.pdf}) \\ \tabhline
+      \cmd{make png-audit} & Render 150\,DPI PNGs into \cmd{audit\_png/} for visual inspection \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}

@@ -1,0 +1,212 @@
+% ==============================================================================
+% macros_vxlan_virt.tex — Shared hw_tikz Diagrams for Pages 07-13 (VXLAN & Virt)
+% ==============================================================================
+
+% ---- P07: VXLAN RFC 7348 Frame (+50B) & Static Tunnel Topology (Lab 2.1) -----
+\newcommand{\tikzVxlanStatic}{%
+  \cachetikz{camp-vxlan-static}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeViolet}{VXLAN MAC-in-UDP Encapsulation (+50 Bytes, UDP 4789) \& Static Tunnel (Lab 2.1)}
+
+      % Top Strip: VXLAN +50B Encapsulation Header
+      \node[hw seg, hw blue, minimum width=1.42cm] (h1) at (0.88, 2.28) {Outer Eth\hwSub{14 B}};
+      \node[hw seg, hw blue, minimum width=1.42cm] (h2) at (2.30, 2.28) {Outer IP\hwSub{20 B (VTEP)}};
+      \node[hw seg, hw aqua, minimum width=1.55cm] (h3) at (3.78, 2.28) {Outer UDP\hwSub{8 B (Dst 4789)}};
+      \node[hw seg, hw violet, minimum width=2.45cm] (h4) at (5.78, 2.28) {VXLAN Hdr (8 B)\hwSub{Flags(8b) $\vert$ 24-bit VNI}};
+      \node[hw seg, hw green, minimum width=1.65cm] (h5) at (7.83, 2.28) {Inner Eth\hwSub{Orig L2 Frame}};
+      \node[hw seg, hw orange, minimum width=2.45cm] (h6) at (9.88, 2.28) {Inner IP + Payload\hwSub{Original User Data}};
+      \node[hw seg, hw muted, minimum width=1.35cm] (h7) at (11.78, 2.28) {Outer FCS\hwSub{4 B}};
+      \node[hw lbl, text=withdrawnred, anchor=west] at (12.52, 2.28) {+50B!};
+
+      % Bottom: Lab 2.1 Static VXLAN L2 Tunnel
+      \node[hw dev, hw muted, minimum width=1.20cm, minimum height=0.54cm] (pc1) at (0.85, 1.15) {PC1\hwSub{VLAN 100}};
+      \node[hw dev, hw orange, minimum width=1.22cm, minimum height=0.54cm] (ac1) at (2.55, 1.15) {ACC1\hwSub{Trunk V100}};
+      \node[hw dev, hw blue, minimum width=1.78cm, minimum height=0.58cm] (ag1) at (4.70, 1.15) {AGG1 (VTEP1)\hwSub{Nve1: 10.0.1.1}\hwSub{BD 20 $\leftrightarrow$ VNI 1000}};
+      \node[hw dev, hw muted, minimum width=1.42cm, minimum height=0.54cm] (cr1) at (6.95, 1.15) {CORE1\hwSub{OSPF Underlay}};
+      \node[hw dev, hw blue, minimum width=1.78cm, minimum height=0.58cm] (ag2) at (9.20, 1.15) {AGG2 (VTEP2)\hwSub{Nve1: 10.0.3.3}\hwSub{BD 20 $\leftrightarrow$ VNI 1000}};
+      \node[hw dev, hw orange, minimum width=1.22cm, minimum height=0.54cm] (ac2) at (11.35, 1.15) {ACC2\hwSub{Trunk V100}};
+      \node[hw dev, hw muted, minimum width=1.18cm, minimum height=0.54cm] (pc2) at (13.00, 1.15) {PC2\hwSub{VLAN 100}};
+
+      \draw[hw link] (pc1.east) -- (ac1.west);
+      \draw[hw link, wireOrange] (ac1.east) -- (ag1.west);
+      \draw[hw link, ceeBlue] (ag1.east) -- (cr1.west);
+      \draw[hw link, ceeBlue] (cr1.east) -- (ag2.west);
+      \draw[hw link, wireOrange] (ag2.east) -- (ac2.west);
+      \draw[hw link] (ac2.east) -- (pc2.west);
+
+      \draw[hw biarr, ceeViolet, dashed, line width=0.90pt] (ag1.north) -- (4.70, 1.72) -- (9.20, 1.72) -- (ag2.north);
+      \node[hw pill, draw=ceeViolet, text=ceeViolet] at (6.95, 1.72) {Static VXLAN Tunnel (Head-End Replication)};
+
+      \hwNoteStrip[hw violet]{6.90, 0.30}{13.20cm}{\textbf{Key Rule:} CORE1 needs ONLY IP reachability between VTEP LoopBack0s (no VXLAN awareness); L2 sub-IF requires \cmd{vcmp role silent}!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P08: Centralized VXLAN GW vs Distributed VXLAN GW (Lab 2.2 vs 2.3) ------
+\newcommand{\tikzVxlanGw}{%
+  \cachetikz{camp-vxlan-gw}{%
+    \begin{tikzpicture}[hw pic]
+      % Left Pane: Centralized VXLAN Gateway
+      \hwPane{0.00, 0.00}{6.70, 3.05}{wireOrange}{Centralized VXLAN Gateway (L3 Vbdif on CORE1 Only)}
+
+      \node[hw dev, hw orange, minimum width=2.20cm, minimum height=0.60cm] (cc) at (3.35, 2.24) {CORE1 (L3 GW)\hwSub{Vbdif10 + Vbdif20}\hwSub{All Inter-Subnet Hairpin}};
+      \node[hw dev, hw blue, minimum width=1.65cm, minimum height=0.56cm] (ca1) at (1.35, 1.18) {AGG1 (L2 VTEP)\hwSub{BD 10 / VNI 1000}};
+      \node[hw dev, hw blue, minimum width=1.65cm, minimum height=0.56cm] (ca2) at (5.35, 1.18) {AGG2 (L2 VTEP)\hwSub{BD 20 / VNI 2000}};
+
+      \draw[hw arr, wireOrange, line width=0.85pt] (ca1.north) -- node[hw lbl, left=1pt, text=wireOrange] {VNI 1000} (cc.south west);
+      \draw[hw arr, wireOrange, line width=0.85pt] (cc.south east) -- node[hw lbl, right=1pt, text=wireOrange] {VNI 2000} (ca2.north);
+
+      \hwNoteStrip[hw orange]{3.35, 0.36}{6.20cm}{\textbf{Pros:} Central policy/mgmt. \textbf{Cons:} Suboptimal hairpin path + Core ARP bottleneck!}
+
+      % Right Pane: Distributed VXLAN Gateway
+      \hwPane{7.00, 0.00}{13.80, 3.05}{ceeGreen!85!black}{Distributed VXLAN Gateway (Anycast Vbdif on Every Edge)}
+
+      \node[hw dev, hw muted, minimum width=1.95cm, minimum height=0.52cm] (dc) at (10.40, 2.30) {CORE1 (Transit Spine)\hwSub{Pure L3 IP Forwarding}};
+      \node[hw dev, hw green, minimum width=2.25cm, minimum height=0.60cm] (da1) at (8.45, 1.20) {AGG1 (L2+L3 GW)\hwSub{Vbdif10/20 (Anycast MAC)}\hwSub{L3 VNI 1020}};
+      \node[hw dev, hw green, minimum width=2.25cm, minimum height=0.60cm] (da2) at (12.35, 1.20) {AGG2 (L2+L3 GW)\hwSub{Vbdif10/20 (Anycast MAC)}\hwSub{L3 VNI 1020}};
+
+      \draw[hw link, shellline] (da1.north) -- (dc.south west);
+      \draw[hw link, shellline] (da2.north) -- (dc.south east);
+      \draw[hw biarr, ceeGreen!80!black, dashed, line width=0.95pt] (da1.east) -- node[hw lbl, above=1pt, text=ceeGreen!80!black] {Direct L3} node[hw lbl, below=1pt, text=ceeViolet] {EVPN IRB} (da2.west);
+
+      \hwNoteStrip[hw green]{10.40, 0.36}{6.28cm}{\textbf{Pros:} Optimal East-West routing, distributed ARP scale, seamless roaming!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P09: BGP EVPN Control Plane — EVPN Instance <-> IP VPN Instance RT Map --
+\newcommand{\tikzEvpnRoutes}{%
+  \cachetikz{camp-evpn-rt}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeViolet}{BGP EVPN Control Plane: L2 EVPN Instance $\leftrightarrow$ L3 IP VPN Instance RT Binding (Lab 2.3)}
+
+      % Left: AGG1 Instances
+      \node[hw box, hw blue, minimum width=2.65cm, minimum height=0.68cm] (e1) at (1.68, 2.15)
+        {\textbf{AGG1 EVPN (BD 10)}\hwSub{RD \cmd{21:10} $\vert$ L2VNI 1000}\hwSub{Exp: \cmd{213:10, 313:12}}};
+      \node[hw box, hw green, minimum width=2.65cm, minimum height=0.68cm] (v1) at (1.68, 1.12)
+        {\textbf{AGG1 IP VPN (VRF)}\hwSub{RD \cmd{31:12} $\vert$ L3VNI 1020}\hwSub{Imp EVPN: \cmd{313:12}}};
+
+      % Center: MP-IBGP EVPN Route Exchange
+      \node[hw box, hw violet, minimum width=4.35cm, minimum height=1.55cm] (bgp) at (6.90, 1.64)
+        {\textbf{MP-IBGP \cmd{l2vpn-family evpn}}\hwSub{\textbf{Type 3 (IMET):} Auto VXLAN Tunnel + BUM List}\hwSub{\textbf{Type 2 (MAC):} Remote MAC Table (RT \cmd{213:10})}\hwSub{\textbf{Type 2 (IRB):} MAC+IP+/32 Host Route (RT \cmd{313:12})}\hwSub{\textbf{Type 5 (IP Prefix):} External Subnet Routes}};
+
+      % Right: AGG2 Instances
+      \node[hw box, hw blue, minimum width=2.65cm, minimum height=0.68cm] (e2) at (12.12, 2.15)
+        {\textbf{AGG2 EVPN (BD 20)}\hwSub{RD \cmd{23:20} $\vert$ L2VNI 2000}\hwSub{Exp: \cmd{213:20, 313:12}}};
+      \node[hw box, hw green, minimum width=2.65cm, minimum height=0.68cm] (v2) at (12.12, 1.12)
+        {\textbf{AGG2 IP VPN (VRF)}\hwSub{RD \cmd{33:12} $\vert$ L3VNI 1020}\hwSub{Imp EVPN: \cmd{313:12}}};
+
+      \draw[hw biarr, ceeBlue] (e1.east) -- node[hw lbl, above=1pt, text=ceeBlue] {T2/T3} (bgp.west |- e1.east);
+      \draw[hw biarr, ceeGreen!80!black] (v1.east) -- node[hw lbl, below=1pt, text=ceeGreen!80!black] {RT 313:12} (bgp.west |- v1.east);
+      \draw[hw biarr, ceeBlue] (bgp.east |- e2.west) -- node[hw lbl, above=1pt, text=ceeBlue] {T2/T3} (e2.west);
+      \draw[hw biarr, ceeGreen!80!black] (bgp.east |- v2.west) -- node[hw lbl, below=1pt, text=ceeGreen!80!black] {RT 313:12} (v2.west);
+
+      \hwNoteStrip[hw violet]{6.90, 0.30}{13.20cm}{\textbf{Mandatory Lab 2.3 Rule:} EVPN \cmd{export-extcommunity} (\cmd{313:12}) MUST match IP VPN \cmd{import-extcommunity evpn} (\cmd{313:12})!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P10: Distributed GW Symmetric IRB Packet Forwarding Flow ----------------
+\newcommand{\tikzEvpnIrb}{%
+  \cachetikz{camp-evpn-irb}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeBlue}{Symmetric IRB Inter-Subnet Forwarding: PC1 (BD 10, 172.16.1.1) $\to$ PC3 (BD 20, 172.16.2.2)}
+
+      \node[hw box, hw orange, minimum width=1.80cm, minimum height=1.18cm] (s1) at (1.12, 1.72) {\textbf{1. PC1 Tx}\hwSub{Dst IP: .2.2}\hwSub{DMAC: Vbdif10}\hwSub{(Anycast GW)}};
+      \node[hw box, hw blue, minimum width=2.45cm, minimum height=1.18cm] (s2) at (3.72, 1.72) {\textbf{2. AGG1 Ingress}\hwSub{L3 Lookup in VRF}\hwSub{Hit /32 IRB Route}\hwSub{DMAC$\to$AGG2 SysMAC}};
+      \node[hw box, hw violet, minimum width=2.35cm, minimum height=1.18cm] (s3) at (6.65, 1.72) {\textbf{3. VXLAN Transit}\hwSub{Encap \textbf{L3 VNI 1020}}\hwSub{Outer IP: .1.1$\to$.3.3}\hwSub{CORE1 Routes IP}};
+      \node[hw box, hw green, minimum width=2.45cm, minimum height=1.18cm] (s4) at (9.58, 1.72) {\textbf{4. AGG2 Egress}\hwSub{Decap L3 VNI 1020}\hwSub{L3 Lookup in VRF}\hwSub{ARP$\to$DMAC PC3}};
+      \node[hw box, hw aqua, minimum width=1.85cm, minimum height=1.18cm] (s5) at (12.48, 1.72) {\textbf{5. PC3 Rx}\hwSub{SMAC: Vbdif20}\hwSub{DMAC: PC3 MAC}\hwSub{TTL $-$ 2}};
+
+      \draw[hw arr, wireOrange] (s1.east) -- (s2.west);
+      \draw[hw arr, ceeBlue] (s2.east) -- (s3.west);
+      \draw[hw arr, ceeViolet] (s3.east) -- (s4.west);
+      \draw[hw arr, ceeGreen!80!black] (s4.east) -- (s5.west);
+
+      \hwNoteStrip[hw blue]{6.90, 0.38}{13.20cm}{\textbf{Symmetric IRB Key:} BOTH Ingress \& Egress VTEPs perform L3 routing using a shared \textbf{L3 VNI (1020)} + \textbf{Router's MAC} ext-community!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P11: Virtualized Campus 3-Layer Fabric & Device Roles -------------------
+\newcommand{\tikzVirtFabric}{%
+  \cachetikz{camp-virt-fabric}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeGreen!85!black}{Huawei Virtualized Campus Fabric: Underlay + VXLAN Fabric + Multi-VN Overlay Roles}
+
+      % Top: Virtual Overlay VNs
+      \node[hw box, hw blue, minimum width=3.55cm, minimum height=0.50cm] (vn1) at (2.25, 2.34) {\textbf{VN 1: Office (OA)}\hwSub{L3VNI + VBDIF + SG Matrix}};
+      \node[hw box, hw green, minimum width=3.55cm, minimum height=0.50cm] (vn2) at (6.90, 2.34) {\textbf{VN 2: R\&D / Finance}\hwSub{Isolated VRF + Strict NAC}};
+      \node[hw box, hw orange, minimum width=3.55cm, minimum height=0.50cm] (vn3) at (11.55, 2.34) {\textbf{VN 3: IoT / Guest}\hwSub{Portal / MAC Auth + DMZ}};
+
+      % Bottom: Physical Fabric Roles
+      \node[hw dev, hw red, minimum width=2.25cm, minimum height=0.66cm] (bd) at (1.55, 1.15) {Border Node (Core)\hwSub{VXLAN$\leftrightarrow$WAN/DC/FW}\hwSub{BGP EVPN RR}};
+      \node[hw dev, hw muted, minimum width=2.10cm, minimum height=0.66cm] (tr) at (4.55, 1.15) {Transparent Node\hwSub{Pure L3 IP Underlay}\hwSub{Zero VXLAN State}};
+      \node[hw dev, hw blue, minimum width=2.25cm, minimum height=0.66cm] (ed) at (7.65, 1.15) {Edge Node (Agg/Acc)\hwSub{VTEP + Dist GW}\hwSub{Auth Point + PEP}};
+      \node[hw dev, hw aqua, minimum width=2.25cm, minimum height=0.66cm] (ex) at (10.75, 1.15) {Extended Node (Acc)\hwSub{L2 Extension / PoE}\hwSub{Trunk to Edge}};
+      \node[hw dev, hw violet, minimum width=1.45cm, minimum height=0.66cm] (ap) at (12.90, 1.15) {Fit AP\hwSub{Native AC}};
+
+      \draw[hw biarr, headerbg] (bd.east) -- (tr.west);
+      \draw[hw biarr, headerbg] (tr.east) -- (ed.west);
+      \draw[hw link, fiberAqua!85!black] (ed.east) -- (ex.west);
+      \draw[hw link, ceeViolet] (ex.east) -- (ap.west);
+
+      \draw[hw dasharr, ceeViolet] (bd.north) -- (1.55, 1.82) -- (7.65, 1.82) -- (ed.north);
+      \node[hw pill, draw=ceeViolet, text=ceeViolet] at (4.60, 1.82) {VXLAN Fabric Overlay (BGP EVPN)};
+
+      \hwNoteStrip[hw green]{6.90, 0.28}{13.20cm}{\textbf{One Physical Network, Multiple Virtual Networks (VNs):} Each VN maps 1:1 to a VRF + L3 VNI with independent routing \& security!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P12: Device PnP Onboarding (Option 148) & Auto-Underlay / Overlay Flow --
+\newcommand{\tikzVirtDeploy}{%
+  \cachetikz{camp-virt-deploy}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeBlue}{iMaster NCE-Campus Automated Provisioning: PnP Onboarding $\to$ Underlay $\to$ Fabric $\to$ VN}
+
+      \node[hw step, hw orange, minimum width=2.28cm, minimum height=0.95cm] (p1) at (1.42, 1.76)
+        {\textbf{1. Site \& PnP}\hwSub{DHCP Opt 148 / RQC}\hwSub{Device Connects}\hwSub{NETCONF (TCP 10020)}};
+      \node[hw step, hw blue, minimum width=2.28cm, minimum height=0.95cm] (p2) at (4.16, 1.76)
+        {\textbf{2. Auto-Underlay}\hwSub{LLDP Topology}\hwSub{Auto Vlanif + Loop0}\hwSub{Auto OSPF Area 0}};
+      \node[hw step, hw violet, minimum width=2.28cm, minimum height=0.95cm] (p3) at (6.90, 1.76)
+        {\textbf{3. Fabric Roles}\hwSub{Assign Border / Edge}\hwSub{Auto IBGP EVPN}\hwSub{Auto NVE Tunnels}};
+      \node[hw step, hw green, minimum width=2.28cm, minimum height=0.95cm] (p4) at (9.64, 1.76)
+        {\textbf{4. Overlay VNs}\hwSub{Create VNs + Subnets}\hwSub{External GW / FW}\hwSub{Bind Access Ports}};
+      \node[hw step, hw aqua, minimum width=2.28cm, minimum height=0.95cm] (p5) at (12.38, 1.76)
+        {\textbf{5. Auth \& WLAN}\hwSub{Free Mobility Matrix}\hwSub{802.1X/MAC/Portal}\hwSub{Native AC + SSID}};
+
+      \draw[hw arr, wireOrange] (p1.east) -- (p2.west);
+      \draw[hw arr, ceeBlue] (p2.east) -- (p3.west);
+      \draw[hw arr, ceeViolet] (p3.east) -- (p4.west);
+      \draw[hw arr, ceeGreen!80!black] (p4.east) -- (p5.west);
+
+      \hwNoteStrip[hw blue]{6.90, 0.42}{13.20cm}{\textbf{Zero-Touch Rule:} Switches boot with factory config $\to$ pull IP + Option 148 (\cmd{agilemode=tradition-fit} / NCE IP) $\to$ auto-register via ESN!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P13: Lab 4 End-to-End Virtualized Campus Topology & Roles ---------------
+\newcommand{\tikzLabFourFlow}{%
+  \cachetikz{camp-lab4-topo}{%
+    \begin{tikzpicture}[hw pic]
+      \hwZone{ceeGreen}{0.15, 0.62}{10.55, 3.05}{Lab 4 VXLAN Campus Fabric (CORE1 = Border + Native AC + RR $\vert$ AGG1/2 = Edge)}
+
+      \node[hw dev, hw blue, minimum width=2.25cm, minimum height=0.62cm] (nce) at (12.35, 2.38) {iMaster NCE\hwSub{172.21.4.253 (NAT)}\hwSub{NETCONF + RADIUS}};
+      \node[hw dev, hw red, minimum width=2.25cm, minimum height=0.62cm] (ar1) at (12.35, 1.15) {AR1 (Egress)\hwSub{External GW / NAT}\hwSub{OSPF / BGP to Core}};
+
+      \node[hw dev, hw violet, minimum width=2.65cm, minimum height=0.64cm] (core) at (5.35, 2.28) {CORE1 (Border + RR + AC)\hwSub{Underlay OSPF + EVPN RR}\hwSub{External Net $\to$ AR1}};
+      \node[hw dev, hw green, minimum width=2.10cm, minimum height=0.60cm] (agg1) at (2.45, 1.24) {AGG1 (Edge VTEP)\hwSub{Dist GW + Auth + PEP}};
+      \node[hw dev, hw green, minimum width=2.10cm, minimum height=0.60cm] (agg2) at (8.25, 1.24) {AGG2 (Edge VTEP)\hwSub{Dist GW + Auth + PEP}};
+      \node[hw box, hw aqua, minimum width=2.10cm, minimum height=0.40cm] (acc1) at (2.45, 0.24) {\textbf{ACC1} (Ext) $\to$ Wired PC};
+      \node[hw box, hw aqua, minimum width=2.10cm, minimum height=0.40cm] (acc2) at (8.25, 0.24) {\textbf{ACC2} (PoE) $\to$ AP + STA};
+
+      \draw[hw biarr, ceeViolet] (core.south west) -- node[hw lbl, left=2pt, text=ceeViolet] {EVPN} (agg1.north);
+      \draw[hw biarr, ceeViolet] (core.south east) -- node[hw lbl, right=2pt, text=ceeViolet] {EVPN} (agg2.north);
+      \draw[hw link, fiberAqua!85!black] (agg1.south) -- (acc1.north);
+      \draw[hw link, fiberAqua!85!black] (agg2.south) -- (acc2.north);
+      \draw[hw biarr, withdrawnred] (core.east) -- (ar1.west);
+      \draw[hw dasharr, ceeBlue] (nce.south) -- (ar1.north);
+    \end{tikzpicture}%
+  }%
+}

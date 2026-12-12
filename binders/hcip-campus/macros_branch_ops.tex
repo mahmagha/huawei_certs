@@ -1,0 +1,207 @@
+% ==============================================================================
+% macros_branch_ops.tex — Shared hw_tikz Diagrams for Pages 14-20 (Cloud & Ops)
+% ==============================================================================
+
+% ---- P14: Small & Medium Cloud-Managed Campus ZTP & MSP Architecture (Lab 5) -
+\newcommand{\tikzSmCloudCampus}{%
+  \cachetikz{camp-sm-cloud}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{wireOrange}{Small \& Medium Cloud-Managed Campus: Multi-Tenant MSP Hierarchy \& Zero-Touch Provisioning (Lab 5)}
+
+      % Top Cloud Management Tier
+      \node[hw box, hw violet, minimum width=2.95cm, minimum height=0.60cm] (msp) at (2.05, 2.24)
+        {\textbf{MSP Admin (Tier 1)}\hwSub{Manages Multiple Tenants}};
+      \node[hw box, hw blue, minimum width=3.35cm, minimum height=0.60cm] (ten) at (6.90, 2.24)
+        {\textbf{Tenant Admin (Tier 2)}\hwSub{Site Templates + Policy + Auth}};
+      \node[hw box, hw aqua, minimum width=3.10cm, minimum height=0.60cm] (rqc) at (11.75, 2.24)
+        {\textbf{Huawei RQC / Opt 148}\hwSub{ESN $\to$ NCE URL / IP Lookup}};
+
+      \draw[hw arr, ceeViolet] (msp.east) -- node[hw lbl, above=1pt, text=ceeViolet] {Creates} (ten.west);
+      \draw[hw biarr, ceeBlue] (ten.east) -- node[hw lbl, above=1pt, text=ceeBlue] {Sync ESN} (rqc.west);
+
+      % Bottom Branch Site Devices
+      \node[hw dev, hw orange, minimum width=2.35cm, minimum height=0.60cm] (ar) at (2.35, 1.08)
+        {AR / FW Egress\hwSub{PPPoE / DHCP + NAT}\hwSub{Cloud Mode (NETCONF)}};
+      \node[hw dev, hw green, minimum width=2.35cm, minimum height=0.60cm] (sw) at (6.90, 1.08)
+        {PoE Access SW\hwSub{Cloud Mode + VLANs}\hwSub{PnP via Opt 148 / RQC}};
+      \node[hw dev, hw blue, minimum width=2.35cm, minimum height=0.60cm] (ap) at (11.45, 1.08)
+        {Cloud AP (AirEngine)\hwSub{Managed Directly by NCE}\hwSub{No Local AC Needed!}};
+
+      \draw[hw link, wireOrange] (ar.east) -- (sw.west);
+      \draw[hw link, ceeGreen!80!black] (sw.east) -- (ap.west);
+      \draw[hw dasharr, ceeBlue] ([xshift=-1.10cm]ten.south) -- (ar.north);
+      \draw[hw dasharr, ceeBlue] (ten.south) -- (sw.north);
+      \draw[hw dasharr, ceeBlue] ([xshift=1.10cm]ten.south) -- (ap.north);
+
+      \hwNoteStrip[hw orange]{6.90, 0.28}{13.20cm}{\textbf{Lab 5 Workflow:} Import ESNs $\to$ Create Site $\to$ Switch Devices to Cloud Mode $\to$ Push Site Template (AR + SW + Cloud AP SSID) in minutes!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P15: Multi-Branch Interconnection: DSVPN (mGRE + NHRP + IPsec) (Lab 3) --
+\newcommand{\tikzMultiBranchDsvpn}{%
+  \cachetikz{camp-branch-dsvpn}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{wireOrange}{Multi-Branch Interconnection: DSVPN (mGRE + NHRP + IPsec) Dynamic Spoke-to-Spoke Shortcut (Lab 3)}
+
+      % Hub at top center
+      \node[hw dev, hw blue, minimum width=3.15cm, minimum height=0.64cm] (hub) at (6.90, 2.26)
+        {HQ Hub (AR1 — NHRP NHS)\hwSub{mGRE Tunnel0/0/0 $\vert$ Static Public IP}\hwSub{Maintains Dynamic NHRP Mapping Table}};
+
+      % Spokes at bottom left & right
+      \node[hw dev, hw green, minimum width=2.85cm, minimum height=0.64cm] (sp1) at (2.15, 1.12)
+        {Branch 1 (Spoke AR2)\hwSub{Dynamic Public IP (NAT/PPPoE)}\hwSub{Tunnel: 10.1.1.2 $\vert$ LAN .10.0/24}};
+      \node[hw dev, hw green, minimum width=2.85cm, minimum height=0.64cm] (sp2) at (11.65, 1.12)
+        {Branch 2 (Spoke AR3)\hwSub{Dynamic Public IP (NAT/PPPoE)}\hwSub{Tunnel: 10.1.1.3 $\vert$ LAN .20.0/24}};
+
+      % Hub-Spoke Registration
+      \draw[hw biarr, ceeBlue, line width=0.80pt] (sp1.north) -- node[hw lbl, left=3pt, text=ceeBlue, align=right] {1. NHRP Reg\\(IPsec/mGRE)} (hub.south west);
+      \draw[hw biarr, ceeBlue, line width=0.80pt] (sp2.north) -- node[hw lbl, right=3pt, text=ceeBlue, align=left] {1. NHRP Reg\\(IPsec/mGRE)} (hub.south east);
+
+      % Direct Spoke-to-Spoke Shortcut
+      \draw[hw biarr, ceeGreen!80!black, dashed, line width=1.05pt] (sp1.east) --
+        node[hw lbl, above=1.5pt, text=ceeGreen!80!black] {2. NHRP Resolution Req/Reply $\to$ Direct Spoke-to-Spoke Tunnel!}
+        node[hw lbl, below=1.5pt, text=ceeViolet] {(Shortcut Mode: Bypasses Hub for Data Traffic!)} (sp2.west);
+
+      \hwNoteStrip[hw orange]{6.90, 0.28}{13.20cm}{\textbf{DSVPN Key:} \textbf{Normal Mode} (Spoke learns peer subnet via IGP) vs \textbf{Shortcut Mode} (Hub summarizes $\to$ triggers NHRP Redirect!).}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P16: Campus WLAN+ — Native AC, 802.11k/v/r Fast Roaming & Smart RF ------
+\newcommand{\tikzCampusWlanPlus}{%
+  \cachetikz{camp-wlan-plus}{%
+    \begin{tikzpicture}[hw pic]
+      % Left Pane: Native AC Wired-Wireless Convergence
+      \hwPane{0.00, 0.00}{6.70, 3.05}{fiberAqua!85!black}{Native AC Convergence (Wired + Wireless Unified Policy)}
+
+      \node[hw dev, hw blue, minimum width=2.85cm, minimum height=0.64cm] (nac) at (3.35, 2.22)
+        {CORE / AGG Switch (Native AC)\hwSub{CAPWAP Control + Local Forward}\hwSub{Single Auth / Free Mobility PEP}};
+      \node[hw dev, hw aqua, minimum width=1.65cm, minimum height=0.56cm] (ap1) at (1.35, 1.15)
+        {AirEngine AP1\hwSub{5 GHz Ch 36}};
+      \node[hw dev, hw aqua, minimum width=1.65cm, minimum height=0.56cm] (ap2) at (5.35, 1.15)
+        {AirEngine AP2\hwSub{5 GHz Ch 149}};
+
+      \draw[hw biarr, ceeBlue] (nac.south west) -- node[hw lbl, left=2pt, text=ceeBlue] {CAPWAP} (ap1.north);
+      \draw[hw biarr, ceeBlue] (nac.south east) -- node[hw lbl, right=2pt, text=ceeBlue] {CAPWAP} (ap2.north);
+      \draw[hw arr, ceeGreen!80!black, dashed, line width=0.90pt] (ap1.east) --
+        node[hw lbl, above=1pt, text=ceeGreen!80!black] {802.11k/v/r Roam}
+        node[hw lbl, below=1pt, text=ceeViolet] {($<$50ms Fast BSS)} (ap2.west);
+
+      \hwNoteStrip[hw aqua]{3.35, 0.34}{6.20cm}{No dedicated AC appliance; consistent wired/Wi-Fi SG policies!}
+
+      % Right Pane: Smart Roaming & AI Radio Calibration Loop
+      \hwPane{7.00, 0.00}{13.80, 3.05}{ceeGreen!85!black}{802.11k / v / r Standards \& Predictive RF Calibration}
+
+      \node[hw box, hw blue, minimum width=1.82cm, minimum height=0.88cm] (k) at (8.12, 1.85)
+        {\textbf{802.11k}\hwSub{Neighbor Report}\hwSub{Fast AP Scan}};
+      \node[hw box, hw violet, minimum width=1.82cm, minimum height=0.88cm] (v) at (10.40, 1.85)
+        {\textbf{802.11v}\hwSub{BSS Transition}\hwSub{Steer Sticky STA}};
+      \node[hw box, hw green, minimum width=1.82cm, minimum height=0.88cm] (r) at (12.68, 1.85)
+        {\textbf{802.11r}\hwSub{Fast Transition}\hwSub{Pre-Auth Keys}};
+
+      \draw[hw arr, ceeBlue] (k.east) -- (v.west);
+      \draw[hw arr, ceeViolet] (v.east) -- (r.west);
+
+      \hwNoteStrip[hw green]{10.40, 0.56}{6.28cm}{\textbf{RF Calibration:} Auto-tunes Channel, Bandwidth (20/40/80 MHz) \& Tx Power to eliminate co-channel interference \& coverage holes!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P17: iMaster NCE-Campus O&M Protocol Bus & Config Consistency -----------
+\newcommand{\tikzNceOmArch}{%
+  \cachetikz{camp-nce-om}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{wireBrown}{iMaster NCE-Campus O\&M Architecture: Northbound APIs, Southbound Protocols \& Config Consistency}
+
+      \node[hw box, hw violet, minimum width=2.45cm, minimum height=1.28cm] (nbi) at (1.55, 1.72)
+        {\textbf{Northbound Apps}\hwSub{OSS / ITSM / BI}\hwSub{RESTful (HTTPS)}\hwSub{Open APIs}};
+      \node[hw box, hw blue, minimum width=3.95cm, minimum height=1.28cm] (nce) at (5.65, 1.72)
+        {\textbf{iMaster NCE-Campus Core}\hwSub{Topology \& Asset Inventory}\hwSub{Batch Upgrade \& Patch Mgmt}\hwSub{Alarm Correlation \& Config Audit}};
+      \node[hw box, hw green, minimum width=4.65cm, minimum height=1.28cm] (sbi) at (11.15, 1.72)
+        {\textbf{Southbound Device Channels}\hwSub{\textbf{NETCONF (TCP 10020/830):} Config Push}\hwSub{\textbf{gRPC Telemetry:} Sub-Second KPIs}\hwSub{\textbf{SNMP / Syslog / RADIUS / Portal}}};
+
+      \draw[hw biarr, ceeViolet] (nbi.east) -- node[hw lbl, above=1pt, text=ceeViolet] {REST} (nce.west);
+      \draw[hw biarr, ceeGreen!80!black] (nce.east) -- (sbi.west);
+
+      \hwNoteStrip[hw yellow]{6.90, 0.36}{13.20cm}{\textbf{Config Consistency Audit:} Detects manual CLI drift against NCE intent $\to$ supports \textbf{Sync from Device} or \textbf{Reconcile (Overwrite from NCE)}!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P18: CampusInsight Telemetry Pipeline & 7-Dim AI Experience Model -------
+\newcommand{\tikzCampusInsightAi}{%
+  \cachetikz{camp-insight-ai}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeViolet}{CampusInsight Intelligent O\&M: Telemetry Collection $\to$ AI Baseline Engine $\to$ 7-Dimension Experience Scoring}
+
+      \node[hw box, hw blue, minimum width=2.60cm, minimum height=1.26cm] (col) at (1.62, 1.74)
+        {\textbf{Data Collection}\hwSub{gRPC Telemetry (s/ms)}\hwSub{eMDI (Audio/Video)}\hwSub{Syslog / NetStream}};
+      \node[hw box, hw violet, minimum width=2.85cm, minimum height=1.26cm] (eng) at (5.05, 1.74)
+        {\textbf{AI Analytics Engine}\hwSub{Dynamic KPI Baseline}\hwSub{Anomaly Detection}\hwSub{Protocol Replay DB}};
+      \node[hw box, hw green, minimum width=3.15cm, minimum height=1.26cm] (sc7) at (8.75, 1.74)
+        {\textbf{7-Dim Scoring (0--100)}\hwSub{1. Connection Success}\hwSub{2. Time to Connect}\hwSub{3. Coverage / 4. Capacity}\hwSub{5. Throughput / 6. Roam / 7. Avail}};
+      \node[hw box, hw orange, minimum width=2.35cm, minimum height=1.26cm] (act) at (12.25, 1.74)
+        {\textbf{Closed-Loop Ops}\hwSub{User Journey Replay}\hwSub{Root-Cause Advice}\hwSub{Push Fix via NCE}};
+
+      \draw[hw arr, ceeBlue] (col.east) -- (eng.west);
+      \draw[hw arr, ceeViolet] (eng.east) -- (sc7.west);
+      \draw[hw arr, ceeGreen!80!black] (sc7.east) -- (act.west);
+
+      \hwNoteStrip[hw violet]{6.90, 0.36}{13.20cm}{\textbf{Core Shift:} Moves O\&M from \textbf{Device-Centric} (interface Up/Down) to \textbf{User-Centric} (every user, every moment, every application)!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P19: CampusInsight Proactive Fault Demarcation & Predictive RF ----------
+\newcommand{\tikzAiFaultTree}{%
+  \cachetikz{camp-ai-fault}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{withdrawnred}{CampusInsight Protocol Trace Playback: Instant Root-Cause Demarcation Across the 4 Access Stages}
+
+      \node[hw step, hw blue, minimum width=2.85cm, minimum height=1.18cm] (f1) at (1.72, 1.74)
+        {\textbf{1. 802.11 Assoc}\hwSub{Weak RSSI ($<-75$ dBm)}\hwSub{AP Overload / Co-Ch}\hwSub{Driver / Radio Mismatch}};
+      \node[hw step, hw red, minimum width=2.85cm, minimum height=1.18cm] (f2) at (5.16, 1.74)
+        {\textbf{2. Auth (802.1X/Prt)}\hwSub{Wrong Creds / Cert}\hwSub{RADIUS Timeout (1812)}\hwSub{Shared Key / ACL Err}};
+      \node[hw step, hw orange, minimum width=2.85cm, minimum height=1.18cm] (f3) at (8.60, 1.74)
+        {\textbf{3. DHCP IP Alloc}\hwSub{Address Pool Full}\hwSub{Missing Relay / Opt 82}\hwSub{VLAN / Snooping Drop}};
+      \node[hw step, hw green, minimum width=2.85cm, minimum height=1.18cm] (f4) at (12.04, 1.74)
+        {\textbf{4. Roam \& App SLA}\hwSub{Sticky Client / Ping-Pong}\hwSub{eMDI Voice/Video Loss}\hwSub{Backhaul Congestion}};
+
+      \draw[hw arr, ceeBlue] (f1.east) -- (f2.west);
+      \draw[hw arr, withdrawnred] (f2.east) -- (f3.west);
+      \draw[hw arr, wireOrange] (f3.east) -- (f4.west);
+
+      \hwNoteStrip[hw red]{6.90, 0.36}{13.20cm}{\textbf{1-3-5 Target:} Detect faults in \textbf{1 min}, locate root cause in \textbf{3 min}, rectify in \textbf{5 min} via packet trace playback + AI knowledge base!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P20: End-to-End Campus Solution Selection Matrix ------------------------
+\newcommand{\tikzCampusDesignMatrix}{%
+  \cachetikz{camp-design-matrix}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{headerbg}{Huawei CloudCampus Architecture Selection Decision Flow (Day 0 Planning Blueprint)}
+
+      \node[hw box, hw dark, minimum width=2.55cm, minimum height=0.88cm] (in) at (1.58, 1.76)
+        {\textbf{Campus Requirements}\hwSub{Users / NEs / Sites}\hwSub{Multi-Service Isolation?}};
+
+      \node[hw box, hw orange, minimum width=3.15cm, minimum height=0.72cm] (sm) at (5.65, 2.28)
+        {\textbf{Small / Multi-Branch}\hwSub{$<200$ Users $\vert$ Cloud AP + ZTP}\hwSub{Traditional VLAN + MSP NCE}};
+      \node[hw box, hw blue, minimum width=3.15cm, minimum height=0.72cm] (md) at (5.65, 1.24)
+        {\textbf{Mid / Large Multi-Service}\hwSub{$>200$ Users $\vert$ VXLAN + EVPN}\hwSub{Multi-VN + Native AC + FreeMob}};
+
+      \node[hw box, hw aqua, minimum width=3.95cm, minimum height=0.72cm] (sm2) at (10.95, 2.28)
+        {\textbf{WAN \& Security (SM)}\hwSub{AR/FW + DSVPN/IPsec or SD-WAN}\hwSub{Cloud Portal / MAC / 802.1X}};
+      \node[hw box, hw green, minimum width=3.95cm, minimum height=0.72cm] (md2) at (10.95, 1.24)
+        {\textbf{Gateway \& AI O\&M (Large)}\hwSub{Dist GW (Edge at Agg/Acc) + FW Inter-VN}\hwSub{iMaster NCE-Campus + CampusInsight}};
+
+      \draw[hw arr, wireOrange] (in.east) -- (3.35, 1.76) |- (sm.west);
+      \draw[hw arr, ceeBlue] (in.east) -- (3.35, 1.76) |- (md.west);
+      \draw[hw arr, wireOrange] (sm.east) -- (sm2.west);
+      \draw[hw arr, ceeGreen!80!black] (md.east) -- (md2.west);
+
+      \hwNoteStrip[hw muted]{6.90, 0.34}{13.20cm}{\textbf{Golden Planning Rule:} Match gateway model to scale, place Auth/PEP as close to edge as hardware allows, and reserve Jumbo MTU on Underlay!}
+    \end{tikzpicture}%
+  }%
+}

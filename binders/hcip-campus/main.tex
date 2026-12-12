@@ -1,0 +1,42 @@
+% ==============================================================================
+% main.tex — Huawei HCIP-Datacom-Campus V1.5 (H12-841) Field & Exam Binder
+% 20 Pages (10 Duplex A4 Landscape Sheets) | Shared common/ Monorepo Engine
+% ==============================================================================
+
+\makeatletter
+\@ifundefined{ifdrafttabs}{\newif\ifdrafttabs\drafttabsfalse}{}
+\@ifundefined{ifextcache}{\newif\ifextcache\extcachetrue}{}
+\@ifundefined{ifduplexprint}{\newif\ifduplexprint\duplexprintfalse}{}
+\makeatother
+
+\ifduplexprint
+  \PassOptionsToClass{twoside}{article}
+\fi
+
+\documentclass[10pt,a4paper,landscape]{article}
+
+\input{track_config}
+\usepackage{hw_binder}
+\usepackage{hw_tikz}
+
+\input{macros_campus_nac}
+\input{macros_vxlan_virt}
+\input{macros_branch_ops}
+
+\begin{document}
+
+\input{sec_index}           % Pg 01 [Idx] Clickable 20-sheet directory, V1.5 scope & defaults
+\clearpage
+\input{sec_campus_core}     % Pg 02-03 [Arch, Trad] Campus Arch, CloudCampus & Trad Tech
+\clearpage
+\input{sec_nac_mob}         % Pg 04-06 [NAC1, NAC2, FreeMob] 802.1X, MAC/Portal/Hybrid & Free Mobility
+\clearpage
+\input{sec_vxlan_evpn}      % Pg 07-10 [VXLAN1-2, EVPN1-2] VXLAN Gateways & BGP EVPN
+\clearpage
+\input{sec_virt_campus}     % Pg 11-13 [Virt1-2, LMCamp] Campus Virtualization & Large/Mid Lab 4
+\clearpage
+\input{sec_sm_branch_wlan}  % Pg 14-16 [SMCamp, Branch, WLAN+] Cloud Campus Lab 5, Multi-Branch & WLAN
+\clearpage
+\input{sec_om_design}       % Pg 17-20 [NCEOM, Insght, Fault, Design] NCE O&M, CampusInsight & Design
+
+\end{document}
