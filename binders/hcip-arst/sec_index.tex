@@ -1,0 +1,85 @@
+% ==============================================================================
+% sec_index.tex — Page 1 [Idx]: Clickable 20-Sheet Directory & H12-831 Defaults
+% ==============================================================================
+
+\pageheader[01 Index \& Directory]{Huawei HCIP-Datacom-ARST V1.0 (H12-831) Field \& Exam Reference Binder}{Clickable 20-Sheet Directory, Exam Domain Weights, VRP Advanced Defaults \& Shared Monorepo Controls}
+
+\noindent
+\begin{minipage}[t]{0.565\textwidth}
+  \sectitle[ceeBlue]{Clickable 20-Sheet Directory (Tap Any Row to Jump)}
+  {%
+    \hwTabStyle{6.8}{8.5}{1.44}{3.2pt}
+    \begin{tabularx}{\linewidth}{M{3.35cm} L K{1.34cm} M{2.10cm}}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Sheet / Jump} & \hdrtext{Core H12-831 Topics, Mechanisms \& VRP CLI} & \hdrtext{Domain} & \hdrtext{Source File} \\
+      \dirlink{1}{Master Index} & Clickable 20-sheet directory, exam weights, VRP defaults, Make targets & \dombadge{headerbg}{INDEX} & \cmd{sec\_index} \\ \grprule
+      \dirlink{2}{OSPF Fast Conv} & PRC, Intelligent Timer math, IP FRR LFA (Link/Node), BFD + \cmd{frr-binding} & \dombadge{ceeGreen}{IGP 17\%} & \cmd{sec\_igp\_adv} \\ \dirhline
+      \dirlink{3}{OSPF Ctrl \& FA} & ECMP tie-breaks, Default Route matrix, LSA-out/T3 filter, Overflow, FA/P-bit & \dombadge{ceeGreen}{IGP 17\%} & \cmd{sec\_igp\_adv} \\ \dirhline
+      \dirlink{4}{IS-IS Advanced} & I-SPF, Flash-Flood, \cmd{nexthop weight}, ATT-bit, Multi-Inst, TLV 24 Mode 1/2 & \dombadge{fiberAqua}{IGP 17\%} & \cmd{sec\_igp\_adv} \\ \grprule
+      \dirlink{5}{BGP Policy \& ORF} & Regex Type 1--3, AS\_Path \& Comm filters, BGP ORF, Active Adv, 4B ASN & \dombadge{ceeBlue}{BGP 10\%} & \cmd{sec\_bgp\_adv} \\ \dirhline
+      \dirlink{6}{BGP Scale \& Sec} & IBGP/EBGP Peer Groups, MD5/Keychain, GTSM TTL, Hierarchical/Backup RR & \dombadge{ceeBlue}{BGP 10\%} & \cmd{sec\_bgp\_adv} \\ \grprule
+      \dirlink{7}{IPv6 Static \& v3} & IPv6 Static+BFD, OSPFv3 vs v2, Link-Local, Instance ID, LSA 0x2001--0x2009 & \dombadge{ceeViolet}{IPv6 20\%} & \cmd{sec\_ipv6\_rt} \\ \dirhline
+      \dirlink{8}{OSPFv3 Deep Dive} & Link/Area/AS flooding scopes, Link-LSA (8) \& Intra-Prefix (9), VRP CLI & \dombadge{ceeViolet}{IPv6 20\%} & \cmd{sec\_ipv6\_rt} \\ \dirhline
+      \dirlink{9}{IS-IS IPv6 \& MT} & NLPID 0x8E, TLV 232/236, Single vs Multi-Topology (\cmd{topology ipv6}), CLI & \dombadge{ceeViolet}{IPv6 20\%} & \cmd{sec\_ipv6\_rt} \\ \dirhline
+      \dirlink{10}{BGP4+ Dual-Stack} & \cmd{MP\_REACH\_NLRI} (14), GUA+LLA Next-Hop, Dual-Stack RR \& Redist Lab 3 & \dombadge{ceeViolet}{IPv6 20\%} & \cmd{sec\_ipv6\_rt} \\ \grprule
+      \dirlink{11}{Adv VLAN \& QinQ} & VLAN Aggregation (Super/Sub + Proxy ARP), MUX VLAN, Basic/Selective QinQ & \dombadge{wireOrange}{ETH 10\%} & \cmd{sec\_eth\_adv} \\ \dirhline
+      \dirlink{12}{L2 Security I} & Port Isolation (L2/All), MAC Limit/Blackhole, Port-Sec, MAC Flap, MACsec & \dombadge{wireOrange}{ETH 10\%} & \cmd{sec\_eth\_adv} \\ \dirhline
+      \dirlink{13}{L2 Security II} & Traffic Suppression vs Storm Control, DHCP Snooping, DAI, IPSG Binding CLI & \dombadge{wireOrange}{ETH 10\%} & \cmd{sec\_eth\_adv} \\ \grprule
+      \dirlink{14}{MPLS Core \& LSP} & 32-bit Shim (Label/EXP/S/TTL), Special 0--3, FTN/NHLFE/ILM, Static LSP & \dombadge{wireBrown}{MPLS 19\%} & \cmd{sec\_mpls\_vpn} \\ \dirhline
+      \dirlink{15}{MPLS LDP Engine} & UDP/TCP 646, Discovery/Session, DU/DoD, Ordered/Indep, Liberal/Cons, PHP & \dombadge{wireBrown}{MPLS 19\%} & \cmd{sec\_mpls\_vpn} \\ \dirhline
+      \dirlink{16}{MPLS VPN Core} & PE/P/CE, VRF, RD vs RT, 96b VPNv4, Two-Label Data Plane (Outer+Inner) & \dombadge{wireBrown}{MPLS 19\%} & \cmd{sec\_mpls\_vpn} \\ \dirhline
+      \dirlink{17}{VPN Deploy/OSPF} & Intranet, Extranet, Hub \& Spoke, OSPF Sham-Link, Domain-ID, DN-Bit/Tag & \dombadge{wireBrown}{MPLS 19\%} & \cmd{sec\_mpls\_vpn} \\ \grprule
+      \dirlink{18}{Network O\&M} & Routine inspection KPIs, Info-Center (10 channels, Sev 0--7), NQA/Mirroring & \dombadge{withdrawnred}{O\&M 7\%} & \cmd{sec\_ops\_mig} \\ \dirhline
+      \dirlink{19}{Troubleshooting} & 7-step process, Top-Down/Bottom-Up/Divide-Conquer, IGP/BGP/MPLS playbooks & \dombadge{withdrawnred}{TSH 10\%} & \cmd{sec\_ops\_mig} \\ \dirhline
+      \dirlink{20}{Network Cutover} & Cutover concepts, Pre-Cutover prep/risk, Execution/Verify, Rollback \& Close & \dombadge{withdrawnred}{CUT 7\%} & \cmd{sec\_ops\_mig} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.420\textwidth}
+  \sectitle[ceeGreen]{H12-831 Exam Blueprint \& Companion Path}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.38}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{3.05cm} K{1.35cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Exam Domain} & \hdrtext{Weight} & \hdrtext{High-Yield Exam Focus} \\
+      \textbf{IPv6 Routing} & \textbf{20\%} & OSPFv3 LSAs (8/9), IS-IS MT, BGP4+ \\ \tabhline
+      \textbf{MPLS Technology} & \textbf{19\%} & Label ops, LDP PHP, BGP/MPLS VPN, DN-bit \\ \tabhline
+      \textbf{Advanced IGP} & \textbf{17\%} & LFA FRR, Int-Timer, FA rules, IS-IS TLV 24 \\ \tabhline
+      \textbf{Advanced BGP} & \textbf{10\%} & Regex, ORF, GTSM, Hierarchical RR loops \\ \tabhline
+      \textbf{Advanced Ethernet} & \textbf{10\%} & Super/MUX VLAN, QinQ, Port-Sec, IPSG \\ \tabhline
+      \textbf{Troubleshooting} & \textbf{10\%} & Structured process, neighbor/route fault trees \\ \tabhline
+      \textbf{O\&M + Cutover} & \textbf{7\% + 7\%} & Info-Center levels, Cutover Pre/Mid/Post \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{headerbg}{Exam Format: \normalfont Code \textbf{H12-831 V1.0} $\vert$ 90\,min $\vert$ Pass \textbf{600/1000} $\vert$ Pairs with \textbf{H12-821 (Core)} to earn full HCIP-Datacom-ARST certification.}
+
+  \vspace{6pt}
+  \sectitle[wireOrange]{ARST High-Frequency VRP Defaults \& Numbers}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.38}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{3.20cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Protocol / Feature} & \hdrtext{Default Value / Exam Trap} \\
+      \textbf{OSPF Int-Timer} & Orig: \cmd{500/1000/5000\,ms}; Arr: \cmd{500/500/1000\,ms}; SPF: \cmd{500/1000/10000\,ms} \\ \tabhline
+      \textbf{OSPF Overflow / Stub} & Overflow exit timer = \textbf{5\,s}; \cmd{stub-router on-startup} = \textbf{500\,s} (metric 65535) \\ \tabhline
+      \textbf{IS-IS Flash / Ext} & \cmd{flash-flood}: \textbf{5} LSPs / \textbf{10\,ms}; Max \textbf{50} virtual sys = \textbf{13,056} LSPs \\ \tabhline
+      \textbf{BGP GTSM} & Valid TTL range: $[255 - \text{hops} + 1,\; 255]$ (e.g., \cmd{hops 1} $\to$ TTL 255 only!) \\ \tabhline
+      \textbf{MPLS / LDP} & Reserved labels \textbf{0--15} (Impl-Null = \textbf{3}); LDP UDP/TCP \textbf{646}; DU+Ordered+Liberal \\ \tabhline
+      \textbf{OSPFv3 / IS-IS v6} & OSPFv3 Proto \textbf{89} (\cmd{FF02::5/.6}); IS-IS NLPID \textbf{0x8E}, MT requires \cmd{wide} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{6pt}
+  \sectitle[headerbg]{Shared Monorepo Build Controls (\cmd{common/binder.mk})}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.35}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.65cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Command} & \hdrtext{Action} \\
+      \cmd{make verify} & Lint (\cmd{validate\_tex.py}) + build duplex \& simplex + audit log/pages \\ \tabhline
+      \cmd{make} / \cmd{make duplex} & Fast cached simplex (\cmd{main.pdf}) or mirrored duplex (\cmd{main\_duplex.pdf}) \\ \tabhline
+      \cmd{make png-audit} & Render 150\,DPI PNGs into \cmd{audit\_png/} for visual inspection \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}

@@ -1,0 +1,42 @@
+% ==============================================================================
+% main.tex — Huawei HCIP-Datacom-ARST V1.0 (H12-831) Field & Exam Binder
+% 20 Pages (10 Duplex A4 Landscape Sheets) | Shared common/ Monorepo Engine
+% ==============================================================================
+
+\makeatletter
+\@ifundefined{ifdrafttabs}{\newif\ifdrafttabs\drafttabsfalse}{}
+\@ifundefined{ifextcache}{\newif\ifextcache\extcachetrue}{}
+\@ifundefined{ifduplexprint}{\newif\ifduplexprint\duplexprintfalse}{}
+\makeatother
+
+\ifduplexprint
+  \PassOptionsToClass{twoside}{article}
+\fi
+
+\documentclass[10pt,a4paper,landscape]{article}
+
+\input{track_config}
+\usepackage{hw_binder}
+\usepackage{hw_tikz}
+
+\input{macros_igp_bgp}
+\input{macros_v6_eth}
+\input{macros_mpls_ops}
+
+\begin{document}
+
+\input{sec_index}     % Pg 01 [Idx] Clickable 20-sheet directory, exam weights & defaults
+\clearpage
+\input{sec_igp_adv}   % Pg 02-04 [IGP1-3] OSPF Fast Conv, Route Control, FA/Overflow, IS-IS Adv
+\clearpage
+\input{sec_bgp_adv}   % Pg 05-06 [BGP1-2] Regex, AS-Path/Comm, ORF, Peer Group, GTSM & RR Design
+\clearpage
+\input{sec_ipv6_rt}   % Pg 07-10 [V6Stat, OSPFv3, ISISv6, BGP4+] IPv6 Routing & Dual-Stack
+\clearpage
+\input{sec_eth_adv}   % Pg 11-13 [VLAN+, L2Sec1-2] Super/MUX VLAN, QinQ & L2 Switch Security
+\clearpage
+\input{sec_mpls_vpn}  % Pg 14-17 [MPLS, LDP, VPN1-2] MPLS, LDP, BGP/MPLS IP VPN & OSPF VPN
+\clearpage
+\input{sec_ops_mig}   % Pg 18-20 [NetOM, Tshoot, Cutover] Network O&M, Troubleshooting & Cutover
+
+\end{document}

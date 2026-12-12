@@ -1,0 +1,147 @@
+% ==============================================================================
+% sec_bgp_adv.tex — Pages 5-6 [BGP1-2]: Regex, Filters, ORF, Groups, GTSM & RR
+% ==============================================================================
+
+% ==============================================================================
+% PAGE 5 [BGP1]: BGP Route Control, Regex Engine, Community & ORF
+% ==============================================================================
+\pageheader[05 BGP Policy \& ORF]{Advanced BGP Features I: Regex Engine, AS\_Path / Community Filters \& BGP ORF}{Regular Expression Special Characters (Types 1--3), Basic/Advanced Filters, Outbound Route Filtering, Active Adv \& 4-Byte ASN}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeBlue]{BGP Outbound Route Filtering (ORF) — Prefix-Based Flow}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzBgpOrfFilter}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeViolet]{Huawei BGP Regular Expression Reference (Types 1, 2 \& 3)}
+  {%
+    \hwTabStyle{7.1}{9.1}{1.33}{2.6pt}
+    \begin{tabularx}{\linewidth}{K{1.15cm} M{2.55cm} M{2.10cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Token} & \hdrtext{Meaning (Type 1--3)} & \hdrtext{Example Regex} & \hdrtext{Exact Strings Matched} \\
+      \cmd{\^{}} / \cmd{\$} & Start / End of string (T1) & \cmd{\^{}\$} $\vert$ \cmd{\^{}100\$} & Local AS only (empty) $\vert$ Only \cmd{100} \\ \tabhline
+      \cmd{\_} & Delimiter: space, \cmd{\^{}}, \cmd{\$}, \cmd{,}, \cmd{\{\}}, \cmd{()} & \cmd{\^{}100\_} $\vert$ \cmd{\_200\$} & Directly from AS 100 $\vert$ Originated in AS 200 \\ \tabhline
+      \cmd{.} / \cmd{|} / \cmd{\textbackslash} & Any 1 char / OR / Escape (T1) & \cmd{100\$|400\$} & Ends in 100 or 400 (\cmd{\textbackslash(65000\textbackslash)} literal) \\ \tabhline
+      \cmd{*} / \cmd{+} / \cmd{?} & 0+ / 1+ / 0 or 1 repeat (T2) & \cmd{abc*d} $\vert$ \cmd{a(bc)?d} & \cmd{abd, abcd, abccd} $\vert$ \cmd{ad, abcd} \\ \tabhline
+      \cmd{[]} / \cmd{[\^{}]} & Char set / Negated set (T3) & \cmd{[0-9]} $\vert$ \cmd{[\^{}123]} & Any digit $\vert$ Any char except 1, 2, 3 \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{6pt}
+  \sectitle[ceeGreen]{AS\_Path Filter \& Community Filter Rules (Implicit Deny!)}
+  {%
+    \hwTabStyle{7.1}{9.1}{1.33}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.45cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Filter Tool} & \hdrtext{ID Ranges, Matching Logic \& Traps} \\
+      \textbf{AS\_Path Filter} & \cmd{ip as-path-filter <name|1-256> permit|deny <regex>}. Implicit \textbf{deny} at end! Always add \cmd{permit .*} if using as blacklist. \\ \tabhline
+      \textbf{Community Filter} & \textbf{Basic (1--99)}: exact \cmd{AA:NN} or well-known (\cmd{no-export}); \textbf{same line = AND}, \textbf{different lines = OR}. \textbf{Advanced (100--199)}: regex. \textbf{MUST enable} \cmd{peer <ip> advertise-community}! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[wireOrange]{BGP ORF (Outbound Route Filtering) VRP CLI}
+  {%
+    \hwTabStyle{7.4}{9.5}{1.38}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.15cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Role / Config} & \hdrtext{Huawei VRP Configuration (\cmd{[bgp-65100]})} \\
+      \textbf{Receiver (R2)} & \cmd{ip ip-prefix P1 index 10 permit 10.1.0.0 16 ge 24 le 24}\\
+      & \cmd{peer 10.0.12.1 ip-prefix P1 import}\\
+      & \cmd{peer 10.0.12.1 capability-advertise orf ip-prefix send} \\ \tabhline
+      \textbf{Sender (R1)} & \cmd{peer 10.0.12.2 capability-advertise orf ip-prefix receive} (or \cmd{both} for bidirectional ORF!) \\ \tabhline
+      \textbf{Verify ORF} & \cmd{display bgp peer <ip> verbose} (check \cmd{ORF ip-prefix: advertised and received}) $\vert$ \cmd{display bgp peer <ip> orf ip-prefix} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{7pt}
+  \sectitle[ceeBlue]{Additional Advanced BGP Features (Active Adv \& 4-Byte ASN)}
+  {%
+    \hwTabStyle{7.4}{9.5}{1.38}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.35cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{BGP Feature} & \hdrtext{Operational Behavior \& Huawei VRP CLI} \\
+      \textbf{Active Route Adv} & By default, BGP advertises best BGP routes even if a better IGP/Static route won the IP RIB!\\
+      & \cmd{[bgp-af] active-route-advertise} restricts BGP to advertise ONLY routes active in the \textbf{IP RIB} (prevents traffic blackholes/asymmetry). \\ \tabhline
+      \textbf{4-Byte ASN} & Expands 16-bit (65,535) to 32-bit (4.29B; private \cmd{4200000000--4294967294}). Formats: \cmd{asplain} (def, e.g., \cmd{65536}) vs \cmd{asdot} (\cmd{1.0}).\\
+      & Uses \textbf{AS\_TRANS = 23456} + optional transitive \textbf{AS4\_Path} / \textbf{AS4\_Aggregator} for 2-byte legacy peers! \\ \tabhline
+      \textbf{Route Limit} & \cmd{peer <ip> route-limit <max> [pct] [alert-only | idle-forever | idle-timeout <min>]} prevents memory exhaustion from peer route leaks. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 6 [BGP2]: BGP Peer Groups, Security (MD5/GTSM) & Hierarchical RR Design
+% ==============================================================================
+\pageheader[06 BGP Scale \& Sec]{Advanced BGP Features II: Peer Groups, Security (MD5 / GTSM) \& RR Networking}{IBGP/EBGP Peer Groups, MD5 vs Keychain, GTSM TTL Math, Multi-Cluster / Hierarchical / Backup RRs \& Lab 2 Policy Playbook}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeViolet]{Hierarchical RR, Same-Cluster Redundancy \& EBGP GTSM (Lab 2)}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzBgpRrHierarchy}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{BGP Peer Group Architecture \& Configuration Rules}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.34}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Peer Group Aspect} & \hdrtext{Operational Benefits \& VRP Rules} \\
+      \textbf{Dual Benefit} & (1) Simplifies bulk config (apply \cmd{connect-interface}, \cmd{reflect-client}, \cmd{advertise-community} once); (2) \textbf{Packs Update messages once} for all members sharing identical export policy (huge CPU savings!). \\ \tabhline
+      \textbf{Internal vs External} & \cmd{group IBGP internal} (same local AS; auto-inherits AS) vs \cmd{group EBGP external} (peers may have same or different remote ASs; set AS on group or per peer). \\ \tabhline
+      \textbf{Override Rule} & Per-peer settings override group settings; remember to activate \cmd{peer IBGP enable} inside \cmd{ipv4-family unicast}! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{6pt}
+  \sectitle[withdrawnred]{BGP Security: MD5 / Keychain Auth \& GTSM (RFC 5082)}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.34}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Security Control} & \hdrtext{Protection Scope, Formula \& VRP CLI} \\
+      \textbf{MD5 / Keychain} & Protects TCP 179 against spoofed RST/Update injection: \cmd{peer <ip> password cipher Huawei@123} (single static key) or \cmd{peer <ip> keychain <name>} (hitless key rollover!). \\ \tabhline
+      \textbf{GTSM TTL Math} & Blocks remote CPU DoS by checking IP TTL on incoming BGP packets: valid range $= [255 - \text{hops} + 1,\; 255]$.\\
+      & CLI: \cmd{peer <ip> valid-ttl-hops <1-255>}. \textbf{Default action = drop} if TTL fails! \trap{GTSM is mutually exclusive with \cmd{ebgp-max-hop}!} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeGreen]{BGP Route Reflector (RR) Networking Topologies}
+  {%
+    \hwTabStyle{7.4}{9.5}{1.38}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{RR Topology} & \hdrtext{Design Pattern \& Anti-Loop Rules} \\
+      \textbf{Backup RR (Same Cluster)} & Two RRs serve the same clients with \textbf{identical \cmd{reflector cluster-id}} (e.g., \cmd{24.24.24.24}). When RR1 reflects to RR2, RR2 sees its own Cluster-ID in \cmd{Cluster\_List} $\to$ drops immediately (saves memory; needs client link redundancy!). \\ \tabhline
+      \textbf{Backup RR (Diff Cluster)} & Distinct Cluster-IDs: RRs store each other's routes as backup paths (higher resilience if a client's single uplink fails, slightly higher RAM). \\ \tabhline
+      \textbf{Hierarchical RR} & Backbone divided into \textbf{Level-1 RRs} (full-mesh IBGP at top) and \textbf{Level-2 RRs} (clients of L1 RRs, reflecting to edge routers) — scales to thousands of routers! \\ \tabhline
+      \textbf{Single-Router Loops} & \textbf{Originator\_ID} (intra-cluster: originating client drops own ID); \textbf{Cluster\_List} (inter-cluster: RR drops own Cluster-ID). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{7pt}
+  \sectitle[wireOrange]{Lab 2 Playbook: Hierarchical RR + OA/Finance Filtering}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.34}{2.6pt}
+    \begin{tabularx}{\linewidth}{M{1.95cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Device / Role} & \hdrtext{Key VRP Configuration Block} \\
+      \textbf{R2 / R4 (L2 RR)} & \cmd{group IBGP internal} $\vert$ \cmd{peer IBGP connect-interface LoopBack0}\\
+      & \cmd{reflector cluster-id 24.24.24.24} $\vert$ \cmd{peer IBGP reflect-client}\\
+      & \cmd{peer IBGP advertise-community} \\ \tabhline
+      \textbf{R3 (L1 RR)} & \cmd{peer IBGP reflect-client} (members R2, R4) + \cmd{peer IBGP next-hop-local} \\ \tabhline
+      \textbf{R1 Edge Policy} & Tag OA (\cmd{65002:1}) on S2; on R1 allow OA via Community FIRST, then deny Finance by AS\_Path (\cmd{65002\$}), then \cmd{permit node 100} for HQ! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}

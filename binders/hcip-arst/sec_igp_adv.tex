@@ -1,0 +1,206 @@
+% ==============================================================================
+% sec_igp_adv.tex — Pages 2-4 [IGP1-3]: OSPF Fast Conv, Ctrl, FA & IS-IS Adv
+% ==============================================================================
+
+% ==============================================================================
+% PAGE 2 [IGP1]: OSPF Fast Convergence — PRC, Intelligent Timer, IP FRR & BFD
+% ==============================================================================
+\pageheader[02 OSPF Fast Conv]{Advanced IGP Features I: OSPF Fast Convergence (PRC, Timers, IP FRR \& BFD)}{Partial Route Calculation, Exponential Intelligent Timers, LFA Link/Node-and-Link Inequalities \& BFD FRR Binding}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeGreen]{OSPF IP FRR (LFA) Inequalities \& Intelligent Timer Backoff}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzOspfFrrTimer}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{PRC \& Three OSPF Intelligent Timers (Huawei Defaults)}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.35}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.45cm} M{2.55cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Mechanism} & \hdrtext{Default (Start/Hold/Max)} & \hdrtext{Behavior \& Huawei VRP Command (\cmd{[ospf-1]})} \\
+      \textbf{PRC} (Default On) & Automatic (No CLI) & Recalculates \textbf{leaves (routes) ONLY} on existing SPT when a stub/prefix changes (no full node SPF). \\ \tabhline
+      \textbf{LSA Originate} & \textbf{500 / 1000 / 5000\,ms} & \cmd{lsa-originate-interval intelligent-timer <max> <start> <hold>} (Router/Net LSAs; \cmd{0} cancels 5\,s wait; \cmd{other-type} def 5\,s). \\ \tabhline
+      \textbf{LSA Arrival} & \textbf{500 / 500 / 1000\,ms} & \cmd{lsa-arrival-interval intelligent-timer <max> <start> <hold>} (throttles incoming LSA floods). \\ \tabhline
+      \textbf{SPF Schedule} & \textbf{500 / 1000 / 10000\,ms} & \cmd{spf-schedule-interval intelligent-timer <max> <start> <hold>} (protects CPU during link flaps). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{headerbg}{Backoff Cycle Trap: \normalfont First trigger waits \cmd{start}. Subsequent triggers wait $\text{hold}\times 2^{n-2}$ until hitting \cmd{max}. After \textbf{3 consecutive} runs at \cmd{max}, timer resets back to \cmd{start}!}
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[wireOrange]{OSPF IP FRR (Loop-Free Alternate) Rules \& Priority}
+  {%
+    \hwTabStyle{7.4}{9.5}{1.40}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{FRR Aspect} & \hdrtext{Mechanism \& Exam Rules ($<50$\,ms Switchover)} \\
+      \textbf{Pre-Calculation} & Runs SPF from each neighbor $N$ as root; pre-installs loop-free backup next-hop into \textbf{FIB} before any failure! \\ \tabhline
+      \textbf{Link Protection} & $D_{\text{opt}}(N,D) < D_{\text{opt}}(N,S) + D_{\text{opt}}(S,D)$ $\Rightarrow$ $N$ will not loop traffic back through $S$. \\ \tabhline
+      \textbf{Node-and-Link} & Must satisfy \textbf{BOTH} Link inequality AND $D_{\text{opt}}(N,D) < D_{\text{opt}}(N,E) + D_{\text{opt}}(E,D)$ (avoids faulty node $E$). \textbf{Takes precedence} over Link protection! \\ \tabhline
+      \textbf{Block Backup} & \cmd{[IF] ospf frr block} excludes a critical/low-BW link from being selected as an FRR backup transit path. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{7pt}
+  \sectitle[ceeViolet]{OSPF IP FRR + BFD Linkage VRP Playbook (Lab 1)}
+  {%
+    \hwTabStyle{7.3}{9.4}{1.38}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.05cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Stage} & \hdrtext{Huawei VRP Configuration \& Verification} \\
+      \textbf{1. Enable FRR} & \cmd{[ospf-1] frr} $\to$ \cmd{loop-free-alternate} \\ \tabhline
+      \textbf{2. Global BFD} & \cmd{[sys] bfd} $\to$ \cmd{[ospf-1] bfd all-interfaces enable}\\
+      & \cmd{bfd all-interfaces min-tx-interval 500 min-rx-interval 500 detect-multiplier 4 frr-binding} \\ \tabhline
+      \textbf{3. IF Override} & \cmd{[GE0/0/1] ospf bfd enable} (IF params override process params! \cmd{frr-binding} forces IF down on BFD down $\to$ instant FRR trigger). \\ \tabhline
+      \textbf{4. Verify} & \cmd{display ospf routing 10.0.4.4 32} (shows \cmd{Backup Type: LFA LINK}) $\vert$ \cmd{display ospf bfd session all} $\vert$ \cmd{display ospf peer last-nbr-down} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 3 [IGP2]: OSPF Route Control, LSA Filtering, Overflow, Stub-Router & FA
+% ==============================================================================
+\pageheader[03 OSPF Ctrl \& FA]{Advanced IGP Features II: OSPF Route Control, Overflow, Stub-Router \& FA}{ECMP Tie-Breakers, Default Route Matrix, Outgoing/Type-3 LSA Filtering, LSDB Overflow FSM, OSPF-BGP Sync \& Forwarding Address}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[wireOrange]{OSPF Forwarding Address (FA) Path Fix \& LSDB Overflow FSM}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzOspfFaOverflow}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeGreen]{OSPF Default Route Advertisement Matrix Across Area Types}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.32}{2.6pt}
+    \begin{tabularx}{\linewidth}{M{2.15cm} M{1.35cm} M{1.40cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Area Type} & \hdrtext{By / LSA} & \hdrtext{Scope} & \hdrtext{Trigger Condition \& Exam Nuance} \\
+      \textbf{Common Area} & ASBR / \textbf{T5} & Normal areas & \cmd{default-route-advertise [always | permit-calculate-other | route-policy P [match-any]]}. Without \cmd{always}, needs active non-OSPF default! \\ \tabhline
+      \textbf{Stub / Tot-Stub} & ABR / \textbf{T3} & Local area & \textbf{Automatically generated} by ABR (Type 3 default beats T5/T7!). \\ \tabhline
+      \textbf{NSSA} & ABR / \textbf{T7} & Local NSSA & ABR auto-generates T7 default (even without 0/0). ASBR needs \cmd{nssa default-route-advertise} (+ active 0/0). \textbf{T7 default is NEVER translated to T5!} \\ \tabhline
+      \textbf{Totally NSSA} & ABR / \textbf{T3} & Local NSSA & ABR auto-generates T3 default; ASBR does not unless configured. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{6pt}
+  \sectitle[ceeBlue]{OSPF Equal-Cost Tie-Breaks \& Outgoing / ABR LSA Filtering}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.32}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Control Tool} & \hdrtext{Exact Rule \& Huawei VRP CLI} \\
+      \textbf{ECMP Tie-Break} & \cmd{[ospf-1] maximum load-balancing <N>}. If ECMP count $> N$, pick by: \textbf{1.} Lowest weight (highest priority) $\to$ \textbf{2.} \textbf{Largest IF index} $\to$ \textbf{3.} \textbf{Largest Next-Hop IP}. \\ \tabhline
+      \textbf{Interface LSA-Out} & \cmd{[IF] ospf filter-lsa-out \{all | summary/ase/nssa [acl]\}}. Filters ALL except Grace LSA; already-sent LSAs age out (3600\,s). \\ \tabhline
+      \textbf{ABR Type 3 Filter} & \cmd{[area-1] filter ip-prefix P export|import} (filters T3 LSAs leaving/entering area; \textbf{cannot} filter intra-area T1/T2 LSAs!). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeViolet]{OSPF Multi-Process, BGP Sync (Stub-Router) \& Type 2 Control}
+  {%
+    \hwTabStyle{7.4}{9.5}{1.38}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.35cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Feature} & \hdrtext{Operational Purpose \& VRP CLI} \\
+      \textbf{Multi-Process} & Independent OSPF processes on one router (1 IF belongs to ONLY 1 process). Typical PE-CE VPN isolation: \cmd{ospf 100 vpn-instance VPN1}. \\ \tabhline
+      \textbf{OSPF-BGP Sync} & Prevents traffic blackhole on router reboot (IGP converges faster than BGP!). Sets transit link cost to \textbf{65535} so peers route around it during BGP convergence:\\
+      & \cmd{[ospf-1] stub-router [on-startup [interval]]} (def \textbf{500\,s}; without \cmd{on-startup}, permanent stub!). \\ \tabhline
+      \textbf{Egress Control} & Import external routes as \textbf{Type 2} (ignores internal IGP cost!) with Cost 100 on Border-1 vs Cost 200 on Border-2 $\to$ deterministic egress + internal cost tuning. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{7pt}
+  \sectitle[withdrawnred]{Forwarding Address (FA) \& NSSA Type 7$\to$5 Translation}
+  {%
+    \hwTabStyle{7.4}{9.5}{1.38}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{FA Condition} & \hdrtext{Exact RFC / Huawei OSPF Logic} \\
+      \textbf{FA = 0.0.0.0} & Packets for external prefix are sent to the originating \textbf{ASBR}. \\ \tabhline
+      \textbf{FA $\ne$ 0.0.0.0} & Packets are sent directly to the \textbf{FA IP} (avoids suboptimal extra hop on shared LANs \& NSSA multi-ABR topologies). Route to FA MUST be OSPF intra- or inter-area! \\ \tabhline
+      \textbf{4 Mandatory Checks} & Non-zero FA is set ONLY if ALL 4 hold on ASBR's egress IF: (1) OSPF active; (2) NOT \cmd{silent-interface}; (3) Broadcast or NBMA; (4) IP covered by OSPF \cmd{network}. \\ \tabhline
+      \textbf{NSSA P-Bit Rule} & Highest-RID ABR translates T7$\to$T5 ONLY when Options \textbf{P-bit = 1} AND \textbf{FA $\ne$ 0}. ABR-originated T7 LSAs have P-bit = 0. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 4 [IGP3]: Advanced IS-IS Features — I-SPF, Flash-Flood, ATT & LSP Ext
+% ==============================================================================
+\pageheader[04 IS-IS Advanced]{Advanced IGP Features III: Advanced IS-IS Convergence, Control \& LSP Extension}{Incremental SPF (I-SPF), LSP Fast Flooding, Equal-Cost Weights, ATT-Bit Control, Multi-Instance \& TLV 24 Fragment Extension}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[fiberAqua]{IS-IS LSP Fragment Extension (TLV 24): Mode-1 vs Mode-2}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzIsisLspExt}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{IS-IS Fast Convergence Toolkit (I-SPF, PRC \& Flash-Flood)}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.35}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.35cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Feature} & \hdrtext{Mechanism, Defaults \& Huawei VRP CLI} \\
+      \textbf{I-SPF + PRC} & \textbf{I-SPF} recalculates ONLY affected topology nodes (routers) on change, producing the identical SPT with minimal CPU. \textbf{PRC} then updates only changed leaves (prefixes). \\ \tabhline
+      \textbf{LSP Fast Flooding} & Floods newly received LSPs \textbf{BEFORE} running SPF to accelerate domain-wide LSDB sync!\\
+      & \cmd{[isis-1] flash-flood [<1-15> | max-timer-interval <ms> | level-1|2]} (Def: \textbf{5 LSPs}, \textbf{10\,ms}). \\ \tabhline
+      \textbf{Auto FRR \& BFD} & Uses LFA algorithm identical to OSPF (\cmd{frr} $\to$ \cmd{loop-free-alternate}) + \cmd{bfd all-interfaces enable}. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{6pt}
+  \sectitle[ceeGreen]{IS-IS Equal-Cost Routes \& Tie-Break Order (Exam Trap vs OSPF!)}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.35}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.35cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{IS-IS ECMP Rule} & \hdrtext{Exact Selection Criteria \& VRP CLI} \\
+      \textbf{CLI Controls} & \cmd{maximum load-balancing <N>} $\vert$ \cmd{nexthop <ip> weight <1-254>} (\textbf{smaller weight = higher preference}; disables ECMP for non-best weights!). \\ \tabhline
+      \textbf{Tie-Break Order} & If ECMP paths $> N$: \textbf{1.} \textbf{Smallest weight} $\to$ \textbf{2.} \textbf{Smallest Next-Hop System ID} $\to$ \textbf{3.} \textbf{Smallest local outbound IF index} (\trap{OSPF picks LARGEST IF index!}). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[wireOrange]{IS-IS Default Route Control (ATT-Bit vs \cmd{default-route-advertise})}
+  {%
+    \hwTabStyle{7.4}{9.5}{1.38}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.35cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Control Method} & \hdrtext{Scope, Behavior \& VRP CLI (\cmd{[isis-1]})} \\
+      \textbf{ATT-Bit (L1-2)} & Default: L1-2 sets ATT=1 in L1 LSPs if it reaches other areas via L2 $\to$ L1 routers auto-install default route to nearest L1-2.\\
+      & Override: \cmd{attached-bit advertise \{always | never\}} (L1-2 only!). \\ \tabhline
+      \textbf{L1 Ignore ATT} & \cmd{attached-bit avoid-learning} (on specific L1 router only: ignores ATT=1, installs no default). \\ \tabhline
+      \textbf{Explicit Default} & \cmd{default-route-advertise [always | match default | route-policy P] [cost C] [level-1|1-2|2] [avoid-learning]}.\\
+      & \textbf{Default level = Level-2} (on L1 router, floods L1 only). \cmd{avoid-learning} stops local process from learning peer defaults! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{7pt}
+  \sectitle[ceeViolet]{Multi-Process/Instance \& LSP Fragment Extension CLI}
+  {%
+    \hwTabStyle{7.4}{9.5}{1.38}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Mechanism} & \hdrtext{Technical Limits \& Huawei VRP CLI} \\
+      \textbf{Multi-Process vs Multi-Instance} & \textbf{Multi-Process}: multiple IS-IS processes share global RIB (isolated IF sets). \textbf{Multi-Instance}: each process binds a VRF (\cmd{isis 100 vpn-instance VPN1}). \\ \tabhline
+      \textbf{256 LSP Limit} & 1-byte LSP Number (`0x00`--`0xFF`) caps 1 System ID at \textbf{256} fragments. Virtual systems add up to \textbf{50} extra IDs $\to$ \textbf{13,056} LSPs! \\ \tabhline
+      \textbf{TLV 24 Alias} & Both Originating \& Virtual systems carry \textbf{TLV 24} (IS Alias ID = Normal System ID) in Fragment 0. \\ \tabhline
+      \textbf{LSP Ext CLI} & \cmd{[isis-1] lsp-fragments-extend [level-1|2|1-2] [mode-1|mode-2]} (def: \textbf{mode-1, L1-2}) $\to$ \cmd{virtual-system <XXXX.XXXX.XXXX>} $\to$ \textbf{MUST run} \cmd{reset isis all}! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
