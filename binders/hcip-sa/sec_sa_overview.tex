@@ -1,0 +1,88 @@
+% ==============================================================================
+% sec_sa_overview.tex — Pages 2-3 [NetOv, IndMap]: Overview & Industry Map
+% ==============================================================================
+
+% ==============================================================================
+% PAGE 2 [NetOv]: Enterprise Network Overview — Digital "Power Grid"
+% ==============================================================================
+\pageheader[02 Net Overview]{Enterprise Network Overview: The Digital "Power Grid" \& 4 Domains}{Cloudification Drivers, 4 Enterprise Network Types (Campus, DCN, WAN, WAN Interconnection) \& Architect Responsibilities}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeBlue]{The Digital "Power Grid": Connecting Cloud Compute to Endpoints}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzSaNetOv}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeGreen]{Four Enterprise Network Domains Comparison}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.35cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Network Type} & \hdrtext{Scope, Characteristics \& Solution Focus} \\
+      \textbf{Campus Network} & Internal enterprise LAN/WLAN where 90\% of daily work happens; prioritizes wireless experience, NAC security \& easy O\&M. \\ \tabhline
+      \textbf{Data Center (DCN)} & Interconnects servers, storage \& AI clusters inside DC and to external networks; prioritizes non-blocking BW, VXLAN \& zero loss! \\ \tabhline
+      \textbf{WAN Backbone} & Carrier or large-enterprise long-distance backbone (city/country/global); prioritizes deterministic SLA, FlexE slicing \& $<50$\,ms HA. \\ \tabhline
+      \textbf{WAN Interconn} & Private enterprise network linking HQ, DCs, branches \& mobile offices over leased/Internet links (SD-WAN target!). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeViolet]{Solution Architect Core Value Proposition}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{SA Pillar} & \hdrtext{What Distinguishes an Architect from an Installer} \\
+      \textbf{Business Alignment} & Maps CIO goals (TCO reduction, AI readiness, zero downtime) directly to network capabilities! \\ \tabhline
+      \textbf{E2E Architecture} & Designs cohesive Campus + WAN + DCN + Security blueprints without domain silos or hidden SPOFs! \\ \tabhline
+      \textbf{Commercial Fit} & Balances performance, future 5-year scalability, licensing, and budget into a winning BoQ! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 3 [IndMap]: Vertical Industry Scenarios & Solution Mapping
+% ==============================================================================
+\pageheader[03 Industry Map]{Vertical Industry Scenarios: Pain Points to Huawei Solution Mapping}{Education, Finance, Government, Healthcare, Manufacturing \& Retail Requirements, Compliance Constraints \& Winning Designs}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeViolet]{Six Core Vertical Industries: Pain Points $\to$ Huawei Solutions}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzSaIndMap}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{Industry-Specific Mandatory Technical Requirements}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.20cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Industry} & \hdrtext{Non-Negotiable Architecture Requirement} \\
+      \textbf{Education} & High-density auditorium Wi-Fi 6/7, dorm Agile Distributed RUs, CERNET+ISP dual egress, Teaching vs Student VN isolation! \\ \tabhline
+      \textbf{Finance} & Two-City 3-Center DCN (RPO=0 intra-city), strict Prod vs OA isolation, NGFW cross-zone inspection, dual-plane WAN! \\ \tabhline
+      \textbf{Healthcare} & Zero-packet-loss Wi-Fi roaming for mobile nursing carts, IoT RFID/infusion pump convergence, PACS high-BW imaging! \\ \tabhline
+      \textbf{Manufacturing} & Industrial switches (wide temp/IP40), low-latency AGV wireless roaming, IT/OT security isolation! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[wireOrange]{Government \& Retail / Multi-Branch Highlights}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Vertical} & \hdrtext{Winning Huawei Pitch} \\
+      \textbf{e-Government} & SRv6 One-Hop Multi-Cloud cuts agency cloud onboarding from weeks to hours; strict Intranet vs Extranet isolation! \\ \tabhline
+      \textbf{Retail / Chain} & Cloud-managed APs + SD-WAN ZTP deploy 1,000+ stores with zero onsite IT staff and centralized cloud O\&M! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}

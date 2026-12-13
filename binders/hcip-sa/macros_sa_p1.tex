@@ -1,0 +1,163 @@
+% ==============================================================================
+% macros_sa_p1.tex — Shared hw_tikz Diagrams for Pages 02-08 (SA Phase 1)
+% ==============================================================================
+
+% ---- P02: Digital "Power Grid" — 4 Enterprise Network Types ------------------
+\newcommand{\tikzSaNetOv}{%
+  \cachetikz{sa-net-overview}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeBlue}{The ``Power Grid'' of the Digital World: Connecting Computing Power to Every Enterprise Endpoint}
+
+      \node[hw box, hw violet, minimum width=2.85cm, minimum height=1.24cm] (dc) at (1.72, 1.72)
+        {\textbf{1. Data Center (DCN)}\hwSub{Private / Public Cloud}\hwSub{Compute + Storage}\hwSub{Spine-Leaf + AI}};
+      \node[hw box, hw orange, minimum width=2.85cm, minimum height=1.24cm] (wn) at (5.16, 1.72)
+        {\textbf{2. WAN Backbone}\hwSub{Cross-City / Global}\hwSub{SRv6 / FlexE / MPLS}\hwSub{High-SLA Bearer}};
+      \node[hw box, hw aqua, minimum width=2.85cm, minimum height=1.24cm] (wi) at (8.60, 1.72)
+        {\textbf{3. WAN Interconn}\hwSub{HQ $\leftrightarrow$ Branches}\hwSub{SD-WAN Hybrid Links}\hwSub{Cloud Access}};
+      \node[hw box, hw green, minimum width=2.85cm, minimum height=1.24cm] (cm) at (12.04, 1.72)
+        {\textbf{4. Campus Network}\hwSub{90\% City Activity!}\hwSub{Office / Mfg / Edu}\hwSub{Wi-Fi 7 + IoT}};
+
+      \draw[hw biarr, ceeViolet, line width=0.90pt] (dc.east) -- (wn.west);
+      \draw[hw biarr, wireOrange, line width=0.90pt] (wn.east) -- (wi.west);
+      \draw[hw biarr, ceeGreen!80!black, line width=0.90pt] (wi.east) -- (cm.west);
+
+      \hwNoteStrip[hw blue]{6.90, 0.34}{13.20cm}{\textbf{Analogy:} Electricity flows over the Power Grid; \textbf{Cloud Computing Power} flows over the Data Communications Network!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P03: Vertical Industry Solution Mapping (6 Core Industries) -------------
+\newcommand{\tikzSaIndMap}{%
+  \cachetikz{sa-ind-map}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeViolet}{Vertical Industry Pain Points $\to$ Huawei Datacom Solution Mapping (6 Core Industries)}
+
+      \node[hw box, hw blue, minimum width=4.15cm, minimum height=0.86cm] (i1) at (2.35, 2.12)
+        {\textbf{Education:} CERNET + Dorm RUs\hwSub{Wi-Fi 7 Classrooms + Multi-VN}};
+      \node[hw box, hw green, minimum width=4.15cm, minimum height=0.86cm] (i2) at (6.90, 2.12)
+        {\textbf{Finance:} Two-City 3-Center\hwSub{Zero-Loss DCN + Dual-Plane WAN}};
+      \node[hw box, hw orange, minimum width=4.15cm, minimum height=0.86cm] (i3) at (11.45, 2.12)
+        {\textbf{Government:} e-Gov Cloud\hwSub{SRv6 One-Hop + Strict Isolation}};
+
+      \node[hw box, hw aqua, minimum width=4.15cm, minimum height=0.86cm] (i4) at (2.35, 1.06)
+        {\textbf{Healthcare:} Mobile Ward\hwSub{Zero-Roaming Wi-Fi + IoT Converg.}};
+      \node[hw box, hw red, minimum width=4.15cm, minimum height=0.86cm] (i5) at (6.90, 1.06)
+        {\textbf{Manufacturing:} Smart Factory\hwSub{Industrial PoE + Low-Latency AGV}};
+      \node[hw box, hw violet, minimum width=4.15cm, minimum height=0.86cm] (i6) at (11.45, 1.06)
+        {\textbf{Retail / Branch:} 1,000+ Stores\hwSub{Cloud-Managed AP + SD-WAN ZTP}};
+
+      \hwNoteStrip[hw violet]{6.90, 0.30}{13.20cm}{\textbf{SA Rule:} Always lead with the customer's \textbf{industry business outcome} (uptime, roaming, rollout speed) before naming protocols!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P04: High-Quality 10 Gbps CloudCampus Solution Architecture -------------
+\newcommand{\tikzSaCampus}{%
+  \cachetikz{sa-campus-10g}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeGreen!85!black}{Huawei High-Quality 10\,Gbps CloudCampus: Experience-Centric Architecture (3 Core Upgrades)}
+
+      \node[hw box, hw green, minimum width=3.95cm, minimum height=1.24cm] (c1) at (2.25, 1.72)
+        {\textbf{1. Wireless Experience}\hwSub{AirEngine \textbf{Wi-Fi 7} (10G)}\hwSub{Converged Scheduling}\hwSub{\textbf{Wi-Fi Shield} Anti-Eavesdrop}};
+      \node[hw box, hw blue, minimum width=4.05cm, minimum height=1.24cm] (c2) at (6.90, 1.72)
+        {\textbf{2. App Experience}\hwSub{VIP Fast-Track (Video/Voice)}\hwSub{Multi-VN VXLAN + Native AC}\hwSub{Free Mobility SG Matrix}};
+      \node[hw box, hw violet, minimum width=3.95cm, minimum height=1.24cm] (c3) at (11.55, 1.72)
+        {\textbf{3. O\&M Experience}\hwSub{iMaster NCE-Campus}\hwSub{\textbf{Digital Map} (4-Layer)}\hwSub{1-Person Manages 10k Users!}};
+
+      \draw[hw biarr, ceeGreen!80!black] (c1.east) -- (c2.west);
+      \draw[hw biarr, ceeBlue] (c2.east) -- (c3.west);
+
+      \hwNoteStrip[hw green]{6.90, 0.34}{13.20cm}{\textbf{Simplified Architecture:} Optical-Electrical PoE (Hybrid Cable) powers remote RUs/APs up to \textbf{300\,m+} with zero ELV room!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P05: Wi-Fi 7 (802.11be) Key Innovations & AirEngine Selection -----------
+\newcommand{\tikzSaWifiSeven}{%
+  \cachetikz{sa-wifi7-tech}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeGreen!85!black}{Wi-Fi 7 (IEEE 802.11be) Core Innovations: 320\,MHz, 4K-QAM, MLO \& Multi-RU}
+
+      \node[hw box, hw blue, minimum width=2.95cm, minimum height=1.24cm] (w1) at (1.82, 1.72)
+        {\textbf{320\,MHz Channel}\hwSub{2$\times$ Wi-Fi 6 (160\,MHz)}\hwSub{6\,GHz Spectrum}\hwSub{Doubles Peak Rate!}};
+      \node[hw box, hw violet, minimum width=2.95cm, minimum height=1.24cm] (w2) at (5.20, 1.72)
+        {\textbf{4K-QAM (4096)}\hwSub{12 bits/symbol}\hwSub{+20\% over 1024-QAM}\hwSub{Higher Short-Range BW}};
+      \node[hw box, hw orange, minimum width=2.95cm, minimum height=1.24cm] (w3) at (8.60, 1.72)
+        {\textbf{MLO (Multi-Link)}\hwSub{2.4+5+6\,GHz Parallel}\hwSub{Aggregates BW +}\hwSub{Ultra-Low Latency!}};
+      \node[hw box, hw red, minimum width=2.95cm, minimum height=1.24cm] (w4) at (11.98, 1.72)
+        {\textbf{Wi-Fi Shield}\hwSub{Huawei Physical-Layer}\hwSub{Scrambles Signal Outside}\hwSub{Target User Angle!}};
+
+      \draw[hw arr, ceeBlue] (w1.east) -- (w2.west);
+      \draw[hw arr, ceeViolet] (w2.east) -- (w3.west);
+      \draw[hw arr, wireOrange] (w3.east) -- (w4.west);
+
+      \hwNoteStrip[hw green]{6.90, 0.34}{13.20cm}{\textbf{Uplink Sizing Trap:} Wi-Fi 7 APs require \textbf{Multi-GE (2.5G / 5G / 10GE)} PoE++ switch ports to avoid bottlenecking air throughput!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P06: Converged Intelligent IP WAN Solution (Xinghe WAN) -----------------
+\newcommand{\tikzSaIpWan}{%
+  \cachetikz{sa-ipwan-sol}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{wireOrange}{Huawei Intelligent IP WAN Solution (NetEngine 8000 + iMaster NCE-IP): SRv6 + FlexE + iFIT}
+
+      \node[hw box, hw blue, minimum width=2.95cm, minimum height=1.24cm] (w1) at (1.82, 1.72)
+        {\textbf{SRv6 / G-SRv6}\hwSub{One-Hop Multi-Cloud}\hwSub{Simplifies MPLS}\hwSub{32b C-SID Ready}};
+      \node[hw box, hw orange, minimum width=2.95cm, minimum height=1.24cm] (w2) at (5.20, 1.72)
+        {\textbf{FlexE Hard Slice}\hwSub{5G TDM Calendar Slots}\hwSub{100\% Isolated BW}\hwSub{Finance / Power SLA}};
+      \node[hw box, hw violet, minimum width=2.95cm, minimum height=1.24cm] (w3) at (8.60, 1.72)
+        {\textbf{PCE Path Nav}\hwSub{BGP-LS + SR Policy}\hwSub{Global Load Balance}\hwSub{TI-LFA $<$50\,ms}};
+      \node[hw box, hw green, minimum width=2.95cm, minimum height=1.24cm] (w4) at (11.98, 1.72)
+        {\textbf{iFIT Closed-Loop}\hwSub{$10^{-6}$ Real-Flow Loss}\hwSub{Hop-by-Hop Pinpoint}\hwSub{Auto Self-Healing}};
+
+      \draw[hw arr, ceeBlue] (w1.east) -- (w2.west);
+      \draw[hw arr, wireOrange] (w2.east) -- (w3.west);
+      \draw[hw arr, ceeViolet] (w3.east) -- (w4.west);
+
+      \hwNoteStrip[hw orange]{6.90, 0.34}{13.20cm}{\textbf{Value Pitch:} Cuts WAN OPEX via multi-service convergence (1 backbone for Prod + OA + Video) while guaranteeing 99.99\%+ SLA!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P07: Enterprise SD-WAN Multi-Branch Solution ----------------------------
+\newcommand{\tikzSaSdwan}{%
+  \cachetikz{sa-sdwan-sol}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{wireOrange}{Huawei SD-WAN Solution (NetEngine AR6000 + NCE-WAN): Hybrid Links, App-ID \& SASE Security}
+
+      \node[hw dev, hw green, minimum width=2.45cm, minimum height=0.66cm] (b) at (1.60, 1.72) {Branch AR6000\hwSub{CPU+NP Acceleration}\hwSub{ZTP Plug-and-Play}};
+      \node[hw box, hw blue, minimum width=3.85cm, minimum height=1.24cm] (o) at (5.85, 1.72)
+        {\textbf{Hybrid EVPN IPsec Overlay}\hwSub{MPLS + Internet + 5G Active-Active}\hwSub{6,000+ App-ID + SLA Steering}\hwSub{A-FEC (20\% Video Loss Recovery)}};
+      \node[hw dev, hw violet, minimum width=2.35cm, minimum height=0.66cm] (h) at (9.95, 1.72) {HQ Hub / RR\hwSub{Dual-CPE Interlink}\hwSub{IWG $\to$ Legacy}};
+      \node[hw dev, hw aqua, minimum width=2.05cm, minimum height=0.66cm] (c) at (12.65, 1.72) {Multi-Cloud\hwSub{Auto vCPE}\hwSub{SaaS Local}};
+
+      \draw[hw biarr, ceeGreen!80!black] (b.east) -- (o.west);
+      \draw[hw biarr, ceeViolet] (o.east) -- (h.west);
+      \draw[hw biarr, fiberAqua!85!black] (h.east) -- (c.west);
+
+      \hwNoteStrip[hw orange]{6.90, 0.34}{13.20cm}{\textbf{Business Value:} Slashes expensive MPLS private-line costs by up to 50\%+ while deploying new branches in minutes via ZTP!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P08: CloudFabric Intelligent DCN Solution -------------------------------
+\newcommand{\tikzSaDcn}{%
+  \cachetikz{sa-dcn-sol}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{fiberAqua!85!black}{Huawei CloudFabric DCN Solution: Spine-Leaf VXLAN/EVPN, iLossless AI Ethernet \& Digital Twin}
+
+      \node[hw box, hw blue, minimum width=3.95cm, minimum height=1.24cm] (d1) at (2.25, 1.72)
+        {\textbf{1. Ultra-Broadband}\hwSub{CloudEngine 16800 / 6800}\hwSub{100G / 400G / 800G Clos}\hwSub{M-LAG Hitless ISSU}};
+      \node[hw box, hw red, minimum width=4.05cm, minimum height=1.24cm] (d2) at (6.90, 1.72)
+        {\textbf{2. Zero-Loss AI / SAN}\hwSub{iLossless (PFC + AI ECN)}\hwSub{RoCEv2 Replaces FC / IB}\hwSub{+20\% AI Training Eff.!}};
+      \node[hw box, hw green, minimum width=3.95cm, minimum height=1.24cm] (d3) at (11.55, 1.72)
+        {\textbf{3. Autonomous O\&M}\hwSub{NCE-Fabric + MDC}\hwSub{Digital Twin Pre-Verify}\hwSub{FabricInsight 1-3-5 AI}};
+
+      \draw[hw biarr, ceeBlue] (d1.east) -- (d2.west);
+      \draw[hw biarr, withdrawnred] (d2.east) -- (d3.west);
+
+      \hwNoteStrip[hw aqua]{6.90, 0.34}{13.20cm}{\textbf{Key Pitch:} Converges General Cloud, AI/HPC Training, and All-Flash Storage onto one Full-Ethernet architecture!}
+    \end{tikzpicture}%
+  }%
+}

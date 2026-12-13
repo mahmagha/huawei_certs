@@ -1,0 +1,41 @@
+% ==============================================================================
+% main.tex — Huawei HCIP-Datacom Solution Architect V1.0 Reference Binder
+% 16 Pages (8 Duplex A4 Landscape Sheets) | Shared common/ Monorepo Engine
+% ==============================================================================
+
+\makeatletter
+\@ifundefined{ifdrafttabs}{\newif\ifdrafttabs\drafttabsfalse}{}
+\@ifundefined{ifextcache}{\newif\ifextcache\extcachetrue}{}
+\@ifundefined{ifduplexprint}{\newif\ifduplexprint\duplexprintfalse}{}
+\makeatother
+
+\ifduplexprint
+  \PassOptionsToClass{twoside}{article}
+\fi
+
+\documentclass[10pt,a4paper,landscape]{article}
+
+\input{track_config}
+\usepackage{hw_binder}
+\usepackage{hw_tikz}
+
+\input{macros_sa_p1}
+\input{macros_sa_p2}
+
+\begin{document}
+
+\input{sec_index}        % Pg 01 [Idx] Clickable 16-sheet directory, Portfolio & Make
+\clearpage
+\input{sec_sa_overview}  % Pg 02-03 [NetOv, IndMap] Enterprise Overview & Industry Map
+\clearpage
+\input{sec_sa_campus}    % Pg 04-05 [CampSA, WiFi7] CloudCampus 10G & Wi-Fi 7 Design
+\clearpage
+\input{sec_sa_wandcn}    % Pg 06-08 [WANSA, SDWSA, DCNSA] WAN, SD-WAN & DCN Solutions
+\clearpage
+\input{sec_sa_port}      % Pg 09-11 [SecSA, ProdHW, NCEAI] Security, Portfolio & NCE AI
+\clearpage
+\input{sec_sa_method}    % Pg 12-14 [Survey, HLDLLD, BoQ] Presales Method, HLD/LLD & BoQ
+\clearpage
+\input{sec_sa_exam}      % Pg 15-16 [Cases, Traps] Integrated Cases & SA Exam Traps
+
+\end{document}

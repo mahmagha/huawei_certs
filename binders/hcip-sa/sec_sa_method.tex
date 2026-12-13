@@ -1,0 +1,126 @@
+% ==============================================================================
+% sec_sa_method.tex — Pages 12-14 [Survey, HLDLLD, BoQ]: Presales Method
+% ==============================================================================
+
+% ==============================================================================
+% PAGE 12 [Survey]: Presales Discovery & Pain-Point-to-Value Mapping
+% ==============================================================================
+\pageheader[12 Survey \& Val]{Presales Discovery: Requirement Survey \& Pain-Point-to-Value Mapping}{Structured Customer Discovery Framework, Stakeholder Alignment (CIO vs IT Ops), Pain-to-Value Translation \& PoC Design}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[wireBrown]{Presales Solution Discovery: Business Goals $\to$ Winning Value Pitch}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzSaSurvey}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{Stakeholder-Specific Value Messaging Matrix}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.20cm} M{2.55cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Stakeholder} & \hdrtext{Primary Care-About} & \hdrtext{Winning Solution Architect Pitch} \\
+      \textbf{CIO / CFO} & ROI, TCO, business agility & 50\% lower WAN OPEX (SD-WAN), 5-yr investment protection, AI readiness! \\ \tabhline
+      \textbf{CISO / SecOps} & Zero-trust, compliance & Xinghe SASE, Wi-Fi Shield, EPG Microseg, automated threat quarantine! \\ \tabhline
+      \textbf{NetOps / IT} & Uptime, fast O\&M & ZTP rollout, Digital Twin pre-verify, 1-3-5 AI fault locating! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeGreen]{Mandatory Site Survey Checklist}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Survey Area} & \hdrtext{Data to Capture Before Designing} \\
+      \textbf{Scale \& Growth} & Current + 5-yr projected users, APs, servers, branches, and peak bandwidth! \\ \tabhline
+      \textbf{Physical \& Legacy} & Fiber type (SMF/MMF), rack power/cooling, existing multi-vendor gear \& migration window! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 13 [HLDLLD]: Architecture Blueprinting (HLD vs LLD & Cutover)
+% ==============================================================================
+\pageheader[13 HLD \& LLD]{Architecture Blueprinting: HLD vs LLD, Redundancy \& Cutover}{HLD Architecture Scope vs LLD Implementation Spec, 4-Layer SPOF Audit, Parallel Migration \& Mandatory Rollback Plans}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[wireBrown]{Architecture Delivery Lifecycle: HLD $\to$ LLD $\to$ Phased Cutover}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzSaHldLld}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{HLD vs LLD Deliverable Boundary}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.10cm} M{3.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Item} & \hdrtext{HLD (Presales / Architect)} & \hdrtext{LLD (Delivery Engineer)} \\
+      \textbf{Focus} & Architecture, redundancy, security zones, product selection & Exact IP/VLAN/VNI tables, port cabling, ASNs, CLI/NCE templates \\ \tabhline
+      \textbf{Approval} & Signed off before contract / staging & Signed off before production cutover \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeGreen]{Zero-Downtime Migration Principles}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Principle} & \hdrtext{Risk-Control Practice} \\
+      \textbf{Parallel Build} & Stage and burn-in new core/fabric alongside legacy network before shifting user traffic! \\ \tabhline
+      \textbf{Phased Cutover} & Migrate non-critical pilot groups first during maintenance windows with a verified rollback trigger! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 14 [BoQ]: Commercial Sizing, Licensing (N1) & TCO/ROI
+% ==============================================================================
+\pageheader[14 BoQ \& Lic.]{Commercial Sizing: BoQ, Optics / PoE, N1 Licensing \& TCO / ROI}{Complete BoQ Anatomy, 20--30\% Growth Buffer, Huawei N1 Software Licensing Model, SnS Support \& 5-Year TCO Analysis}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeBlue]{Commercial BoQ Anatomy: Hardware + Optics + N1 Licensing + Services}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzSaBoq}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeGreen]{Huawei N1 Software Licensing Model (Simplified Quoting)}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{N1 License Tier} & \hdrtext{Included Capabilities \& Value} \\
+      \textbf{Foundation} & Basic device management, ZTP deployment, standard routing/switching \& topology visualization. \\ \tabhline
+      \textbf{Advanced} & Full SDN overlay (VXLAN/EVPN/SRv6), AI O\&M (CampusInsight / FabricInsight), Free Mobility \& Digital Map! \\ \tabhline
+      \textbf{SnS (Support)} & Annual Software Subscription \& Support — required for ongoing version upgrades, security patches \& AI model updates! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[wireOrange]{5-Year TCO (Total Cost of Ownership) Drivers}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.20cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{TCO Component} & \hdrtext{How Huawei Lowers 5-Year Cost} \\
+      \textbf{CAPEX} & Converged FMC/Full-Ethernet eliminates separate FC SAN, InfiniBand \& legacy AC appliances! \\ \tabhline
+      \textbf{OPEX (60\%+)} & SD-WAN cuts leased-line bills; AI O\&M + ZTP slashes onsite IT labor \& power/rack footprint! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}

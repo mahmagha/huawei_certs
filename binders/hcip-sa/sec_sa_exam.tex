@@ -1,0 +1,84 @@
+% ==============================================================================
+% sec_sa_exam.tex — Pages 15-16 [Cases, Traps]: Integrated Cases & SA Traps
+% ==============================================================================
+
+% ==============================================================================
+% PAGE 15 [Cases]: Integrated Multi-Domain Enterprise Architecture Cases
+% ==============================================================================
+\pageheader[15 SA Cases]{Integrated Multi-Domain Enterprise Solution Architecture Cases}{Combining CloudCampus (Wi-Fi 7), SD-WAN (200 Branches), CloudWAN (SRv6/FlexE) \& CloudFabric (Dual-DC MDC) into One Proposal}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[headerbg]{End-to-End Multi-Domain Enterprise Solution Architecture Case}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzSaCases}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{Cross-Domain Integration Checklist (Zero-Gap Architecture)}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Domain Boundary} & \hdrtext{Clean Handoff Design} \\
+      \textbf{Campus $\leftrightarrow$ WAN} & Terminate Campus VXLAN at Border + USG6000F perimeter; hand off clean L3 VRFs to SD-WAN / IP WAN! \\ \tabhline
+      \textbf{WAN $\leftrightarrow$ Dual DC} & Terminate SRv6 / SD-WAN on dual Border Leafs; inject \textbf{EVPN /32} + \textbf{GSLB} to prevent cross-DC tromboning! \\ \tabhline
+      \textbf{Unified Security} & Share user/EPG identity across NAC, SASE, USG \cmd{vsys} \& HiSec Insight for end-to-end Zero-Trust! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeGreen]{Executive Proposal Summary Structure}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{K{0.65cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{\#} & \hdrtext{Winning Solution Proposal Sections} \\
+      \textbf{1} & Executive Summary (Business Pain $\to$ Quantified Value) \\ \tabhline
+      \textbf{2} & Target HLD Architecture (Campus + WAN + DCN + Sec) \\ \tabhline
+      \textbf{3} & Hardware BoQ, N1 Licensing, 5-Yr TCO \& Phased Cutover Plan \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 16 [Traps]: Top 10 HCIP-Datacom Solution Architect Exam Traps
+% ==============================================================================
+\pageheader[16 SA Traps]{Top 10 HCIP-Datacom Solution Architect V1.0 Exam Traps}{Rapid-Fire Presales, Portfolio, Sizing, Wi-Fi 7, SD-WAN, CloudFabric, SASE \& Licensing Distinctions}
+
+\noindent
+\begin{minipage}[t]{0.49\textwidth}
+  \sectitle[withdrawnred]{Traps 1--5: Campus, Wi-Fi 7, WAN \& DCN}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.38}{2.8pt}
+    \begin{tabularx}{\linewidth}{K{0.65cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{\#} & \hdrtext{Critical Solution Architect Distinction} \\
+      \textbf{1} & \textbf{Wi-Fi 7 Uplinks:} Wi-Fi 7 (320\,MHz, 4K-QAM, MLO) requires \textbf{Multi-GE (2.5G/5G/10GE) PoE++} access ports! \\ \tabhline
+      \textbf{2} & \textbf{Optical-Electrical PoE:} Hybrid cable powers remote APs/RUs over \textbf{300\,m+} (eliminates floor ELV closets!). \\ \tabhline
+      \textbf{3} & \textbf{AR6000 CPU+NP:} Hardware NP offload prevents the 80\% L7 throughput drop seen on pure x86 SD-WAN CPEs! \\ \tabhline
+      \textbf{4} & \textbf{DCN Oversubscription:} General Cloud = \textbf{3:1}; AI Training / HPC / NVMe-oF = \textbf{1:1 non-blocking + iLossless}! \\ \tabhline
+      \textbf{5} & \textbf{Controller Mapping:} Campus = NCE-Campus; SD-WAN = NCE-WAN; IP WAN = NCE-IP; DCN = \textbf{NCE-Fabric}! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.49\textwidth}
+  \sectitle[ceeBlue]{Traps 6--10: Security, BoQ, Licensing \& Delivery}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.38}{2.8pt}
+    \begin{tabularx}{\linewidth}{K{0.65cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{\#} & \hdrtext{Critical Solution Architect Distinction} \\
+      \textbf{6} & \textbf{NGFW Sizing:} Always size USG6000F by \textbf{FW + IPS + AV} threat throughput, NOT raw L3 throughput! \\ \tabhline
+      \textbf{7} & \textbf{ECA Detection:} Encrypted Communications Analytics detects malware in TLS 1.3 \textbf{without full decryption}! \\ \tabhline
+      \textbf{8} & \textbf{BoQ Growth Buffer:} Always reserve \textbf{20\%--30\%} spare ports, PoE budget, and optics for 3--5 year expansion! \\ \tabhline
+      \textbf{9} & \textbf{N1 + SnS Licensing:} \textbf{Advanced} unlocks VXLAN/SRv6/AI O\&M; \textbf{SnS} is required for ongoing upgrades \& patches! \\ \tabhline
+      \textbf{10} & \textbf{Cutover Safety:} Every production migration plan MUST include a tested, time-boxed \textbf{Rollback Procedure}! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}

@@ -1,0 +1,88 @@
+% ==============================================================================
+% sec_sa_campus.tex — Pages 4-5 [CampSA, WiFi7]: CloudCampus & Wi-Fi 7 Design
+% ==============================================================================
+
+% ==============================================================================
+% PAGE 4 [CampSA]: High-Quality 10 Gbps CloudCampus Solution Design
+% ==============================================================================
+\pageheader[04 CloudCampus]{High-Quality 10\,Gbps CloudCampus Solution Architecture}{Experience-Centric Campus Evolution, Multi-VN VXLAN + Native AC, Simplified Optical-Electrical PoE \& Campus Digital Map}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeGreen]{High-Quality 10\,Gbps CloudCampus: 3 Experience Upgrades}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzSaCampus}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{Campus Architecture Selection by Scale \& Complexity}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.20cm} M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Campus Tier} & \hdrtext{Scale} & \hdrtext{Recommended Architecture} \\
+      \textbf{Small / Branch} & $<200$ users & Cloud-Managed AP + L2/L3 PoE Switch + NCE Cloud ZTP! \\ \tabhline
+      \textbf{Midsize} & 200--2,000 users & 2-Tier Core+Access (CSS/iStack) + Native AC + NAC! \\ \tabhline
+      \textbf{Large Multi-Svc} & $>2,000$ users & \textbf{VXLAN Virtualized Fabric} (Border/Edge/Ext) + Free Mobility + Digital Map! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeViolet]{Key CloudCampus Differentiators (Presales Pitch)}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Differentiator} & \hdrtext{Customer Value} \\
+      \textbf{VIP Fast-Track} & Dedicated air-interface slices + QoS guarantee zero-freeze Teams/Zoom/WeLink for executives! \\ \tabhline
+      \textbf{Optical-Elec PoE} & Hybrid fiber-copper cable delivers 10G data + PoE power over 300\,m+ (eliminates floor ELV closets!). \\ \tabhline
+      \textbf{Campus Digital Map} & 4-layer visual O\&M (Network/User/App/Device) enables 1 engineer to manage 10,000+ users! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 5 [WiFi7]: Wi-Fi 7 (802.11be) Design & AirEngine Selection
+% ==============================================================================
+\pageheader[05 Wi-Fi 7 Design]{Wi-Fi 7 (802.11be) Architecture \& AirEngine AP Selection Guide}{320\,MHz Channels, 4K-QAM, MLO Multi-Link, Wi-Fi Shield Security, Multi-GE PoE++ Uplink Sizing \& AirEngine Portfolio}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeGreen]{Wi-Fi 7 (IEEE 802.11be) Core Innovations \& Wi-Fi Shield}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzSaWifiSeven}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{Wi-Fi 6 vs Wi-Fi 6E vs Wi-Fi 7 Architectural Comparison}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.10cm} M{2.55cm} M{2.55cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Feature} & \hdrtext{Wi-Fi 6 (11ax)} & \hdrtext{Wi-Fi 6E} & \hdrtext{Wi-Fi 7 (11be)} \\
+      \textbf{Max Channel} & 160\,MHz & 160\,MHz (6\,GHz) & \textbf{320\,MHz} \\ \tabhline
+      \textbf{Modulation} & 1024-QAM & 1024-QAM & \textbf{4096-QAM (4K)} \\ \tabhline
+      \textbf{Multi-Band} & Single link at a time & Single link & \textbf{MLO} (Simultaneous!) \\ \tabhline
+      \textbf{RU Allocation} & 1 RU per user & 1 RU per user & \textbf{Multi-RU} + Puncturing \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[wireOrange]{AirEngine AP Scenario Selection Guide}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Scenario} & \hdrtext{Recommended Huawei AirEngine Family} \\
+      \textbf{High-Density / Office} & \textbf{AirEngine 8771 / 6776} (Flagship Wi-Fi 7, 10GE PoE++ uplink, Smart Antennas!). \\ \tabhline
+      \textbf{Dorm / Hotel Rooms} & \textbf{AirEngine 5776 / Agile Distributed RUs} (wall-plate in-room coverage, zero wall loss!). \\ \tabhline
+      \textbf{Outdoor / Stadium} & \textbf{AirEngine 6776-57T / 8760R} (IP68 weatherproof, directional high-gain antennas!). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}

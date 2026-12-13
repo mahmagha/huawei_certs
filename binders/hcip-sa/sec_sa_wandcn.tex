@@ -1,0 +1,127 @@
+% ==============================================================================
+% sec_sa_wandcn.tex — Pages 6-8 [WANSA, SDWSA, DCNSA]: WAN, SD-WAN & DCN
+% ==============================================================================
+
+% ==============================================================================
+% PAGE 6 [WANSA]: Intelligent IP WAN Solution (CloudWAN / Xinghe WAN)
+% ==============================================================================
+\pageheader[06 IP WAN Sol.]{Intelligent IP WAN Solution: SRv6, FlexE Slicing, iFIT \& NetEngine}{Converged Multi-Service Backbone, SRv6/G-SRv6 One-Hop Cloud, FlexE 5G Hard Slicing, iFIT ($10^{-6}$) \& NE8000 Sizing}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[wireOrange]{Huawei Intelligent IP WAN 4-Pillar Architecture (NetEngine + NCE-IP)}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzSaIpWan}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{IP WAN Solution Value Mapping (Presales Architecture)}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Customer Pain Point} & \hdrtext{Huawei Intelligent IP WAN Fix} \\
+      \textbf{Multiple Siloed WANs} & \textbf{FlexE Hard Slicing} merges Prod, OA \& Video onto 1 optical backbone with 100\% TDM isolation! \\ \tabhline
+      \textbf{Slow Cloud Access} & \textbf{SRv6 One-Hop Cloud} replaces complex MPLS LDP/RSVP-TE with native IPv6 service programming! \\ \tabhline
+      \textbf{Blind SLA Outages} & \textbf{iFIT} measures real customer flows ($10^{-6}$ loss) and pinpoints faulty hops in seconds! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeGreen]{NetEngine 8000 Series Positioning}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Router Tier} & \hdrtext{Typical Enterprise WAN Role} \\
+      \textbf{NE8000 M1/M4/M8} & Compact access / metro PE / branch aggregation (SRv6 + FlexE ready!). \\ \tabhline
+      \textbf{NE8000 F1A / X4 / X8} & High-capacity provincial / national core P \& DC-PE routers (400G/800G)! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 7 [SDWSA]: Enterprise SD-WAN Multi-Branch Solution Design
+% ==============================================================================
+\pageheader[07 SD-WAN Sol.]{Enterprise SD-WAN Multi-Branch Solution Design (AR6000 + NCE-WAN)}{Hybrid Link Cost Reduction, ZTP Rollout, L3--L7 App-ID + A-FEC Video Assurance, Dual-CPE Interlink \& AR6000 Sizing}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[wireOrange]{Huawei SD-WAN Multi-Branch Solution Architecture}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzSaSdwan}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{SD-WAN Architecture \& CPE Sizing Rules}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Design Factor} & \hdrtext{Solution Architect Rule} \\
+      \textbf{Throughput Sizing} & Always size AR6000 CPEs by \textbf{SD-WAN IPsec + App-ID + Security} throughput (NOT raw forwarding rate!). \\ \tabhline
+      \textbf{Hardware Offload} & Huawei \textbf{AR6000 (CPU+NP)} offloads IPsec/DPI to NP ASICs (prevents 80\% L7 performance collapse on x86 CPEs!). \\ \tabhline
+      \textbf{Topology Fit} & Hub-Spoke (central FW/POS), Full-Mesh (low-latency voice), Multi-PoP (global 1,000+ branches), IWG (legacy MPLS)! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeGreen]{NetEngine AR6000 CPE Positioning}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{AR6000 Series} & \hdrtext{Target Branch Scale} \\
+      \textbf{AR651 / AR6121} & Small branch / retail store (5G/LTE + dual GE/10GE, desktop/1U). \\ \tabhline
+      \textbf{AR6280 / AR6300} & Mid/Large branch \& HQ Hub HQ Hub (modular SIC/WSIC slots, dual PSU, multi-Gbps IPsec!). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 8 [DCNSA]: CloudFabric Intelligent Data Center Network Solution
+% ==============================================================================
+\pageheader[08 CloudFabric]{CloudFabric Intelligent DCN Solution: Spine-Leaf, iLossless AI \& MDC}{Full-Ethernet Convergence (Cloud + AI + Storage), iLossless Zero-Loss RoCEv2, Digital Twin Pre-Verify \& CloudEngine Sizing}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[fiberAqua]{Huawei CloudFabric Intelligent DCN 3-Pillar Architecture}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzSaDcn}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{DCN Solution Positioning by Workload Type}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.20cm} M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{DC Workload} & \hdrtext{Oversub / Speed} & \hdrtext{Recommended CloudFabric Stack} \\
+      \textbf{General Cloud} & 3:1 (25G / 100G) & Spine-Leaf VXLAN/EVPN + M-LAG + NCE-Fabric + USG \cmd{vsys} \\ \tabhline
+      \textbf{AI / HPC Cluster} & \textbf{1:1 (100G / 400G)} & Dedicated \textbf{iLossless} Clos (PFC + AI ECN + DLB + INC)! \\ \tabhline
+      \textbf{All-Flash SAN} & 1:1 / 2:1 (RoCEv2) & \textbf{iNoF} Lossless NVMe-oF replacing 32G Fibre Channel! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeGreen]{CloudEngine Data Center Switch Portfolio}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Switch Series} & \hdrtext{DC Fabric Role} \\
+      \textbf{CE16800 / CE12800} & Modular Spine / Core (400G/800G line cards, embedded AI chips!). \\ \tabhline
+      \textbf{CE6866 / CE6885} & High-density 25G/100G Server Leaf ToRs (M-LAG + VXLAN + iLossless!). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
