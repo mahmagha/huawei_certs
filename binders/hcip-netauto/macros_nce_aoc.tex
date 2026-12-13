@@ -1,1 +1,184 @@
-% macros_nce_aoc.tex — Populated in Phase 3 (Pages 14-20)
+% ==============================================================================
+% macros_nce_aoc.tex — Shared hw_tikz Diagrams for Pages 14-20 (Telem/OPS/AOC)
+% ==============================================================================
+
+% ---- P14: gRPC / HTTP2 / GPB Telemetry (Dial-Out vs Dial-In) -----------------
+\newcommand{\tikzGrpcTelem}{%
+  \cachetikz{netauto-grpc-telem}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{wireBrown}{Model-Driven Streaming Telemetry: gRPC (HTTP/2 + TLS) + GPB Encoding (Dial-Out vs Dial-In)}
+
+      \node[hw dev, hw blue, minimum width=2.85cm, minimum height=1.24cm] (dev) at (1.85, 1.72)
+        {Huawei NE / CE\hwSub{Sensor Path (YANG)}\hwSub{Sample Interval (ms/s)}\hwSub{GPB / JSON Encoder}};
+      \node[hw box, hw orange, minimum width=4.15cm, minimum height=1.24cm, align=left] (tr) at (6.90, 1.72)
+        {\textbf{gRPC over HTTP/2 + TLS:}\\
+         $\bullet$ \textbf{Dial-Out (Static/Def):} Device initiates\\
+         \quad TCP to Collector (e.g., port 57400)\\
+         $\bullet$ \textbf{Dial-In (Dynamic):} Collector dials\\
+         \quad device \& subscribes on demand!};
+      \node[hw box, hw green, minimum width=2.95cm, minimum height=1.24cm] (col) at (11.95, 1.72)
+        {\textbf{Telemetry Collector}\hwSub{iMaster NCE / Insight}\hwSub{Decodes \cmd{.proto} GPB}\hwSub{Stores in TSDB / AI}};
+
+      \draw[hw arr, ceeBlue, line width=0.90pt] (dev.east) -- node[hw lbl, above=1pt, text=ceeBlue] {Push} (tr.west);
+      \draw[hw arr, ceeGreen!80!black, line width=0.90pt] (tr.east) -- node[hw lbl, above=1pt, text=ceeGreen!80!black] {Stream} (col.west);
+
+      \hwNoteStrip[hw yellow]{6.90, 0.34}{13.20cm}{\textbf{GPB (Google Protocol Buffers):} Compact binary serialization defined by \cmd{.proto} files — 3--10$\times$ smaller \& faster than XML/JSON!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P15: Huawei CloudEngine OPS (Open Programmability System) ---------------
+\newcommand{\tikzHuaweiOps}{%
+  \cachetikz{netauto-huawei-ops}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeGreen!85!black}{Huawei CloudEngine OPS (Open Programmability System): On-Box Event-Driven Automation}
+
+      \node[hw box, hw orange, minimum width=2.85cm, minimum height=1.24cm] (ev) at (1.78, 1.72)
+        {\textbf{1. Event Triggers}\hwSub{Syslog / Alarm Match}\hwSub{Timer / Cron Schedule}\hwSub{CLI Pattern / SNMP}};
+      \node[hw box, hw blue, minimum width=3.45cm, minimum height=1.24cm] (op) at (5.72, 1.72)
+        {\textbf{2. OPS Assistant (On-Box)}\hwSub{Executes Local Python 3}\hwSub{Uses \cmd{ops.OPSConnection()}}\hwSub{Zero External Server!}};
+      \node[hw box, hw violet, minimum width=2.85cm, minimum height=1.24cm] (ac) at (9.68, 1.72)
+        {\textbf{3. Local Actions}\hwSub{Run VRP CLI / REST}\hwSub{Modify Config / Shut IF}\hwSub{Send Syslog / Email}};
+      \node[hw box, hw aqua, minimum width=2.15cm, minimum height=1.24cm] (ex) at (12.58, 1.72)
+        {\textbf{External API}\hwSub{HTTP / REST}\hwSub{Client Calls}\hwSub{into Switch}};
+
+      \draw[hw arr, wireOrange] (ev.east) -- (op.west);
+      \draw[hw arr, ceeBlue] (op.east) -- (ac.west);
+      \draw[hw biarr, fiberAqua!85!black] (ac.east) -- (ex.west);
+
+      \hwNoteStrip[hw green]{6.90, 0.34}{13.20cm}{\textbf{OPS Advantage:} Runs Python directly inside CloudEngine switch Linux/VRP sandbox $\to$ millisecond local self-healing even if WAN is down!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P16: iMaster NCE Northbound RESTful API Authentication & Call Flow ------
+\newcommand{\tikzNceRestApi}{%
+  \cachetikz{netauto-nce-api}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{withdrawnred}{iMaster NCE Northbound RESTful API Integration: Token Auth $\to$ Service Orchestration}
+
+      \hwActor[hw blue]{app}{2.10}{2.34}{0.68}{Python / OSS App\hwSub{\cmd{requests.Session()}}}
+      \hwActor[hw red]{nce}{11.70}{2.34}{0.68}{iMaster NCE Controller\hwSub{Campus / Fabric / IP}}
+
+      \draw[hw arr, ceeBlue, line width=0.85pt] (2.10, 1.84) --
+        node[hw lbl, above=1.2pt, text=ceeBlue] {1. \cmd{POST /controller/v2/tokens} (JSON: \cmd{userName} + \cmd{password})} (11.70, 1.84);
+      \draw[hw arr, ceeGreen!80!black, line width=0.85pt] (11.70, 1.44) --
+        node[hw lbl, above=1.2pt, text=ceeGreen!80!black] {2. \cmd{200 OK} + \cmd{token\_id} (or \cmd{X-ACCESS-TOKEN} / \cmd{X-AUTH-TOKEN})} (2.10, 1.44);
+      \draw[hw arr, ceeViolet, line width=0.85pt] (2.10, 1.04) --
+        node[hw lbl, above=1.2pt, text=ceeViolet] {3. \cmd{GET/POST/PUT} Service URI with Header \cmd{X-ACCESS-TOKEN: <tok>} $\to$ Auto NETCONF Push!} (11.70, 1.04);
+
+      \hwNoteStrip[hw red]{6.90, 0.28}{13.20cm}{\textbf{Lifecycle Rule:} Cache the token until expiry (typically 10--30 min), refresh on \cmd{401}, and always \cmd{DELETE} token on logout!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P17: Huawei AOC (Agile Open Container) SND & SSP Architecture -----------
+\newcommand{\tikzAocArch}{%
+  \cachetikz{netauto-aoc-arch}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeViolet}{Huawei AOC (Agile Open Container): Service-Driven Multi-Vendor Orchestration (SSP + SND)}
+
+      \node[hw box, hw blue, minimum width=2.95cm, minimum height=1.24cm] (ssp) at (1.82, 1.72)
+        {\textbf{SSP Package}\hwSub{Specific Service Pkg}\hwSub{Service YANG Model}\hwSub{+ Python / Jinja2 Map}};
+      \node[hw box, hw violet, minimum width=3.85cm, minimum height=1.24cm] (aoc) at (6.05, 1.72)
+        {\textbf{AOC Core Engine}\hwSub{YANG-Driven DB + Dry-Run}\hwSub{Multi-NE Atomic Transaction}\hwSub{Northbound RESTCONF / GUI}};
+      \node[hw box, hw orange, minimum width=2.55cm, minimum height=1.24cm] (snd) at (9.95, 1.72)
+        {\textbf{SND Package}\hwSub{Specific NE Driver}\hwSub{Device YANG + Adapter}\hwSub{(Huawei / Cisco / 3rd)}};
+      \node[hw dev, hw green, minimum width=1.95cm, minimum height=1.24cm] (ne) at (12.65, 1.72)
+        {Multi-Vendor\hwSub{NETCONF / CLI}\hwSub{Routers \& SWs}};
+
+      \draw[hw arr, ceeBlue] (ssp.east) -- (aoc.west);
+      \draw[hw arr, ceeViolet] (aoc.east) -- (snd.west);
+      \draw[hw arr, ceeGreen!80!black] (snd.east) -- (ne.west);
+
+      \hwNoteStrip[hw violet]{6.90, 0.34}{13.20cm}{\textbf{Decoupling:} \textbf{SSP} models business intent (e.g., L3VPN); \textbf{SND} adapts vendor-specific NE syntax $\to$ plug-and-play multi-vendor automation!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P18: AOC Jinja2 Mapping, Dry-Run Diff & Atomic Transaction Flow ---------
+\newcommand{\tikzAocWorkflow}{%
+  \cachetikz{netauto-aoc-flow}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeBlue}{Huawei AOC Service Provisioning Lifecycle: Service Input $\to$ Jinja2 Render $\to$ Dry-Run $\to$ Atomic Commit}
+
+      \node[hw step, hw blue, minimum width=2.35cm, minimum height=0.98cm] (a1) at (1.45, 1.74)
+        {\textbf{1. Intent Input}\hwSub{REST / GUI Form}\hwSub{Validated by}\hwSub{SSP Service YANG}};
+      \node[hw step, hw violet, minimum width=2.35cm, minimum height=0.98cm] (a2) at (4.18, 1.74)
+        {\textbf{2. Jinja2 / Py}\hwSub{Maps Service Data}\hwSub{$\to$ Per-NE XML}\hwSub{via SND Model}};
+      \node[hw step, hw orange, minimum width=2.35cm, minimum height=0.98cm] (a3) at (6.90, 1.74)
+        {\textbf{3. Dry-Run Diff}\hwSub{Preview Exact}\hwSub{XML / CLI Diff}\hwSub{Zero Live Touch!}};
+      \node[hw step, hw green, minimum width=2.35cm, minimum height=0.98cm] (a4) at (9.62, 1.74)
+        {\textbf{4. 2-Phase Commit}\hwSub{Push to All NEs}\hwSub{All Succeed OR}\hwSub{All Roll Back!}};
+      \node[hw step, hw aqua, minimum width=2.30cm, minimum height=0.98cm] (a5) at (12.35, 1.74)
+        {\textbf{5. Sync Audit}\hwSub{Detect Drift}\hwSub{Sync-From / To}\hwSub{1-Click Rollback}};
+
+      \draw[hw arr, ceeBlue] (a1.east) -- (a2.west);
+      \draw[hw arr, ceeViolet] (a2.east) -- (a3.west);
+      \draw[hw arr, wireOrange] (a3.east) -- (a4.west);
+      \draw[hw arr, ceeGreen!80!black] (a4.east) -- (a5.west);
+
+      \hwNoteStrip[hw blue]{6.90, 0.40}{13.20cm}{\textbf{All-or-Nothing Atomicity:} If NE-3 rejects a cross-network VPN change, AOC automatically rolls back NE-1 \& NE-2!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P19: NetDevOps CI/CD Pipeline (Git -> Test -> Dry-Run -> Deploy) --------
+\newcommand{\tikzNetDevOps}{%
+  \cachetikz{netauto-devops-cicd}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{headerbg}{NetDevOps CI/CD Automation Pipeline: Infrastructure as Code (IaC) for Enterprise Networks}
+
+      \node[hw step, hw orange, minimum width=2.35cm, minimum height=0.98cm] (d1) at (1.45, 1.74)
+        {\textbf{1. Code (Git)}\hwSub{YAML Vars +}\hwSub{Jinja2 Templates}\hwSub{Gitflow PR/MR}};
+      \node[hw step, hw blue, minimum width=2.35cm, minimum height=0.98cm] (d2) at (4.18, 1.74)
+        {\textbf{2. CI Lint/Test}\hwSub{flake8 / yamllint}\hwSub{pyang / pytest}\hwSub{Unit Checks}};
+      \node[hw step, hw violet, minimum width=2.35cm, minimum height=0.98cm] (d3) at (6.90, 1.74)
+        {\textbf{3. Stage / Dry}\hwSub{AOC Dry-Run}\hwSub{Lab / Digital Twin}\hwSub{Pre-Verify}};
+      \node[hw step, hw green, minimum width=2.35cm, minimum height=0.98cm] (d4) at (9.62, 1.74)
+        {\textbf{4. CD Deploy}\hwSub{Ansible / ncclient}\hwSub{NCE / AOC API}\hwSub{Canary Rollout}};
+      \node[hw step, hw aqua, minimum width=2.30cm, minimum height=0.98cm] (d5) at (12.35, 1.74)
+        {\textbf{5. Post-Verify}\hwSub{gRPC Telemetry}\hwSub{Auto Health Check}\hwSub{Rollback on Fail}};
+
+      \draw[hw arr, wireOrange] (d1.east) -- (d2.west);
+      \draw[hw arr, ceeBlue] (d2.east) -- (d3.west);
+      \draw[hw arr, ceeViolet] (d3.east) -- (d4.west);
+      \draw[hw arr, ceeGreen!80!black] (d4.east) -- (d5.west);
+
+      \hwNoteStrip[hw muted]{6.90, 0.40}{13.20cm}{\textbf{Source of Truth (SoT):} Network intent lives in Git (YAML/JSON) — NEVER edit production switches manually via CLI!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P20: Automation Protocol Selection Decision Flow ------------------------
+\newcommand{\tikzNetautoDecision}{%
+  \cachetikz{netauto-proto-select}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeBlue}{Network Automation Protocol Selection Guide (H12-891 Architectural Decision Flow)}
+
+      \node[hw box, hw dark, minimum width=2.55cm, minimum height=0.88cm] (in) at (1.58, 1.74)
+        {\textbf{Automation Task}\hwSub{Config / Monitor /}\hwSub{Multi-NE / On-Box}};
+
+      \node[hw box, hw green, minimum width=3.20cm, minimum height=0.52cm] (b1) at (5.65, 2.34)
+        {\textbf{Atomic Device Config}\hwSub{NETCONF (830, XML) + YANG}};
+      \node[hw box, hw aqua, minimum width=3.20cm, minimum height=0.52cm] (b2) at (5.65, 1.74)
+        {\textbf{Web / Controller API}\hwSub{RESTCONF / NCE REST (JSON)}};
+      \node[hw box, hw orange, minimum width=3.20cm, minimum height=0.52cm] (b3) at (5.65, 1.14)
+        {\textbf{Sub-Sec Real-Time KPI}\hwSub{gRPC Telemetry (HTTP/2 + GPB)}};
+
+      \node[hw box, hw violet, minimum width=4.15cm, minimum height=0.76cm] (r1) at (11.15, 2.15)
+        {\textbf{Multi-Vendor Service Orch.}\hwSub{Huawei \textbf{AOC} (SSP + SND + Dry-Run)}\hwSub{or Ansible + Jinja2}};
+      \node[hw box, hw red, minimum width=4.15cm, minimum height=0.76cm] (r2) at (11.15, 1.18)
+        {\textbf{Legacy CLI / On-Box Self-Heal}\hwSub{Legacy: \cmd{paramiko}/\cmd{netmiko} (SSH 22)}\hwSub{On-Box Event: Huawei \textbf{OPS}}};
+
+      \draw[hw arr, ceeGreen!80!black] (in.east) -- (3.35, 1.74) |- (b1.west);
+      \draw[hw arr, fiberAqua!85!black] (in.east) -- (b2.west);
+      \draw[hw arr, wireOrange] (in.east) -- (3.35, 1.74) |- (b3.west);
+      \draw[hw arr, ceeViolet] (b1.east) -- (r1.west);
+      \draw[hw arr, ceeViolet] (b2.east) -- (r1.west);
+      \draw[hw arr, withdrawnred] (b3.east) -- (r2.west);
+
+      \hwNoteStrip[hw blue]{6.90, 0.30}{13.20cm}{\textbf{Golden Rule:} Prefer model-driven APIs (NETCONF/RESTCONF/gRPC) over screen-scraping CLI (\cmd{paramiko}) whenever supported!}
+    \end{tikzpicture}%
+  }%
+}

@@ -1,7 +1,95 @@
-\pageheader[19 NetDevOps CI/CD]{NetDevOps CI/CD Pipelines, Ansible, Jinja2 \& Automated Testing}{Phase 3 Pending}
-\notebox[hybridbg]{ceeBlue}{Phase 2/3 Placeholder — Page 19: \normalfont Content and \cmd{hw\_tikz} vector diagrams will be populated in the next build phase.}
+% ==============================================================================
+% sec_devops_exam.tex — Pages 19-20 [DevOps, Exam]: CI/CD & H12-891 Exam Traps
+% ==============================================================================
+
+% ==============================================================================
+% PAGE 19 [DevOps]: NetDevOps CI/CD Pipelines, Ansible & Automated Testing
+% ==============================================================================
+\pageheader[19 NetDevOps CI/CD]{NetDevOps CI/CD Pipelines, Ansible, Jinja2 \& Automated Testing}{Infrastructure as Code (IaC), Git-Driven CI/CD Stages, Agentless Ansible Playbooks for Huawei VRP (\cmd{ce\_*} / \cmd{netconf}) \& Testing}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[headerbg]{NetDevOps CI/CD Pipeline: Infrastructure as Code (IaC) Lifecycle}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzNetDevOps}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{Ansible Agentless Network Automation Architecture}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Ansible Element} & \hdrtext{Role in Huawei VRP Automation} \\
+      \textbf{Agentless} & Runs from Linux control node over \textbf{SSH / NETCONF} (zero agent installed on switches/routers!). \\ \tabhline
+      \textbf{Inventory (\cmd{hosts})} & Defines managed device groups (\cmd{[spines]}, \cmd{[leafs]}) and connection vars (\cmd{ansible\_network\_os}). \\ \tabhline
+      \textbf{Playbook (YAML)} & Declarative, \textbf{idempotent} task list (running the same playbook twice produces the exact same desired state!). \\ \tabhline
+      \textbf{Roles \& Jinja2} & Packages reusable YAML tasks + \cmd{.j2} templates + group vars for clean Git version control! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeGreen]{Automated Network Testing \& Quality Gates}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{CI/CD Gate} & \hdrtext{Tools \& Checks Before Production Push} \\
+      \textbf{1. Static Lint} & \cmd{flake8}/\cmd{ruff} (Python), \cmd{yamllint} (YAML), \cmd{pyang} (YANG syntax). \\ \tabhline
+      \textbf{2. Unit / Dry-Run} & \cmd{pytest} for parser logic + \textbf{AOC Dry-Run} or \cmd{ansible-playbook --check --diff}! \\ \tabhline
+      \textbf{3. Post-Deploy Test} & Automated \cmd{pytest} / Telemetry checks verifying BGP Established, OSPF Full, and zero packet loss! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
 
 \clearpage
 
-\pageheader[20 H12-891 Traps]{Network Automation Protocol Matrix \& Top H12-891 Exam Traps}{Phase 3 Pending}
-\notebox[hybridbg]{ceeBlue}{Phase 2/3 Placeholder — Page 20: \normalfont Content and \cmd{hw\_tikz} vector diagrams will be populated in the next build phase.}
+% ==============================================================================
+% PAGE 20 [Exam]: Automation Protocol Matrix & Top H12-891 Exam Traps
+% ==============================================================================
+\pageheader[20 H12-891 Traps]{Network Automation Protocol Selection Guide \& Top H12-891 Exam Traps}{Architectural Protocol Selection Decision Flow, Complete Protocol Matrix \& Top 8 High-Frequency H12-891 Exam Traps}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeBlue]{Network Automation Protocol Selection Decision Flow}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzNetautoDecision}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeGreen]{Master Protocol Comparison Matrix (H12-891 Summary)}
+  {%
+    \hwTabStyle{7.0}{8.9}{1.32}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.00cm} M{2.00cm} M{1.65cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Protocol} & \hdrtext{Transport} & \hdrtext{Format} & \hdrtext{Primary Strength} \\
+      \textbf{SSH / Paramiko} & TCP 22 & Text CLI & Universal legacy CLI fallback \\ \tabhline
+      \textbf{SNMPv3} & UDP 161/162 & ASN.1/BER & Basic legacy monitoring/traps \\ \tabhline
+      \textbf{NETCONF} & SSH TCP 830 & \textbf{XML} & Stateful atomic config + rollback \\ \tabhline
+      \textbf{RESTCONF} & HTTPS 443 & \textbf{JSON}/XML & Stateless web/cloud YANG API \\ \tabhline
+      \textbf{gRPC Telemetry} & HTTP/2+TLS & \textbf{GPB} & Sub-second streaming push KPIs \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[withdrawnred]{Top 8 H12-891 V1.0 Exam Traps (Rapid Review)}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.35}{2.6pt}
+    \begin{tabularx}{\linewidth}{K{0.65cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{\#} & \hdrtext{Critical Exam Rule / Distinction} \\
+      \textbf{1} & \textbf{Python Copy:} \cmd{d.copy()} is a \textbf{shallow copy} (nested lists stay shared!); use \cmd{copy.deepcopy(d)} for full isolation! \\ \tabhline
+      \textbf{2} & \textbf{\cmd{re.match} vs \cmd{re.search}:} \cmd{match()} checks ONLY the start of the string; \cmd{search()} scans the entire string! \\ \tabhline
+      \textbf{3} & \textbf{Gitflow Branches:} \cmd{hotfix} branches from \cmd{master} and merges into \textbf{BOTH \cmd{master} \& \cmd{develop}}; \cmd{feature} merges ONLY into \cmd{develop}! \\ \tabhline
+      \textbf{4} & \textbf{Paramiko on VRP:} Use \cmd{invoke\_shell()} (NOT \cmd{exec\_command()}) for multi-command VRP config sessions! \\ \tabhline
+      \textbf{5} & \textbf{NETCONF \cmd{<get>} vs \cmd{<get-config>}:} \cmd{<get>} returns config + operational state; \cmd{<get-config>} returns config ONLY! \\ \tabhline
+      \textbf{6} & \textbf{RESTCONF Stateless:} No candidate datastore, no \cmd{<lock>}, no \cmd{<commit>}; slashes in list keys MUST be \cmd{\%2F}-encoded! \\ \tabhline
+      \textbf{7} & \textbf{gRPC Telemetry:} Uses \textbf{HTTP/2 + GPB}; \textbf{Dial-Out} = device initiates to collector; \textbf{Dial-In} = collector initiates to device! \\ \tabhline
+      \textbf{8} & \textbf{Huawei AOC:} \textbf{SSP} = Service model + Jinja2 mapping; \textbf{SND} = Southbound NE device driver; \textbf{Dry-Run} previews diff! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}

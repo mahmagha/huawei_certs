@@ -1,7 +1,94 @@
-\pageheader[14 gRPC Telemetry]{Streaming O\&M: gRPC Telemetry, HTTP/2, Protobuf (GPB) \& Dial-Out}{Phase 3 Pending}
-\notebox[hybridbg]{ceeBlue}{Phase 2/3 Placeholder — Page 14: \normalfont Content and \cmd{hw\_tikz} vector diagrams will be populated in the next build phase.}
+% ==============================================================================
+% sec_telem_ops.tex — Pages 14-15 [Telem, OPS]: gRPC Telemetry & Huawei OPS
+% ==============================================================================
+
+% ==============================================================================
+% PAGE 14 [Telem]: Streaming Telemetry — gRPC, HTTP/2 & Protobuf (GPB)
+% ==============================================================================
+\pageheader[14 gRPC Telemetry]{Streaming O\&M: gRPC Telemetry, HTTP/2, Protobuf (GPB) \& Subscriptions}{Push vs Pull Architecture, gRPC + HTTP/2 + GPB Stack, Dial-Out vs Dial-In Modes, Sensor Paths \& Huawei VRP Telemetry CLI}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[wireBrown]{Model-Driven gRPC Telemetry Pipeline (Dial-Out vs Dial-In)}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzGrpcTelem}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{Telemetry Dial-Out vs Dial-In Subscription Modes}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.10cm} M{3.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Dimension} & \hdrtext{Static Dial-Out (Default)} & \hdrtext{Dynamic Dial-In} \\
+      \textbf{TCP Initiator} & \textbf{Network Device} dials Collector & \textbf{Collector} dials Network Device \\ \tabhline
+      \textbf{Persistence} & Saved in device config (survives reboot) & Ephemeral (stops when gRPC closes) \\ \tabhline
+      \textbf{Best Use Case} & Continuous 24/7 monitoring (NCE/Insight) & On-demand troubleshooting / short tests \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeGreen]{Huawei VRP Static Dial-Out Telemetry CLI (3 Core Objects)}
+  {%
+    \hwTabStyle{7.0}{8.9}{1.32}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.00cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Telemetry Block} & \hdrtext{Exact Huawei VRPv8 Commands (\cmd{[sys] telemetry})} \\
+      \textbf{1. Sensor Group} & \cmd{sensor-group S1}\newline
+        \cmd{sensor-path huawei-ifm:ifm/interfaces/interface/mib-statistics} \\ \tabhline
+      \textbf{2. Destination} & \cmd{destination-group D1}\newline
+        \cmd{ipv4-address 10.1.1.100 port 57400 protocol grpc} \\ \tabhline
+      \textbf{3. Subscription} & \cmd{subscription SUB1} $\to$ \cmd{sensor-group S1 sample-interval 10000} (ms)\newline
+        \cmd{destination-group D1} $\vert$ \cmd{encoding gpb} \\ \tabhline
+      \textbf{4. Verify} & \cmd{display telemetry subscription} $\vert$ \cmd{display telemetry sensor-path} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
 
 \clearpage
 
-\pageheader[15 Huawei OPS]{Device Open Programmability: Huawei CloudEngine OPS Architecture}{Phase 3 Pending}
-\notebox[hybridbg]{ceeBlue}{Phase 2/3 Placeholder — Page 15: \normalfont Content and \cmd{hw\_tikz} vector diagrams will be populated in the next build phase.}
+% ==============================================================================
+% PAGE 15 [OPS]: Huawei CloudEngine OPS (Open Programmability System)
+% ==============================================================================
+\pageheader[15 Huawei OPS]{Device Open Programmability: Huawei CloudEngine OPS Architecture}{On-Box Python Execution, Event/Timer/CLI Assistants, \cmd{ops.OPSConnection} API, RESTful Access \& VRP OPS Configuration}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeGreen]{Huawei CloudEngine OPS On-Box Event-Driven Automation}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzHuaweiOps}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{OPS Event Trigger Types \& Local Python API}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{OPS Component} & \hdrtext{Exact Capability on CloudEngine Switches} \\
+      \textbf{Event Triggers} & \textbf{Syslog/Trap} (match specific log/alarm), \textbf{Timer/Cron} (periodic health check), \textbf{CLI} (intercept/block dangerous commands like \cmd{reboot}!), \textbf{Route/Interface} state changes! \\ \tabhline
+      \textbf{Python OPS API} & Scripts import \cmd{ops} module: \cmd{o = ops.OPSConnection()} $\to$ \cmd{o.get/post/put/delete(uri, body)} to query/edit local VRP state via RESTful URI! \\ \tabhline
+      \textbf{2 Assistant Modes} & \textbf{CLI Assistant} (runs VRP commands directly) vs \textbf{Python Assistant} (executes full \cmd{.py} script stored in Flash)! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[wireOrange]{Huawei VRP OPS Configuration Playbook (CloudEngine)}
+  {%
+    \hwTabStyle{7.0}{8.9}{1.32}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.00cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Step} & \hdrtext{Exact CloudEngine VRP Commands} \\
+      \textbf{1. Install Script} & Upload \cmd{auto\_fix.py} to Flash via SFTP $\to$\newline
+        \cmd{<CE> ops install file auto\_fix.py} \\ \tabhline
+      \textbf{2. Bind Assistant} & \cmd{[CE] ops} $\to$ \cmd{script-assistant python auto\_fix.py}\newline
+        (or \cmd{assistant A1} $\to$ \cmd{condition timer cron ...} $\to$ \cmd{execute 1 command ...}) \\ \tabhline
+      \textbf{3. Verify} & \cmd{display ops assistant [verbose]} $\vert$ \cmd{display ops event} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{headerbg}{OPS vs External Script: \normalfont External \cmd{paramiko}/\cmd{ncclient} scripts need controller reachability; \textbf{OPS} runs locally on the switch CPU for instant autonomous recovery!}
+\end{minipage}

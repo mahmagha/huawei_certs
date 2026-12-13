@@ -1,1 +1,190 @@
-% macros_proto_api.tex — Populated in Phase 2 (Pages 07-13)
+% ==============================================================================
+% macros_proto_api.tex — Shared hw_tikz Diagrams for Pages 07-13 (Proto & API)
+% ==============================================================================
+
+% ---- P07: SSHv2 Architecture & Paramiko Interactive Shell / SFTP Flow --------
+\newcommand{\tikzSshParamiko}{%
+  \cachetikz{netauto-ssh-paramiko}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeGreen!85!black}{Python CLI Automation: SSHv2 Encrypted Channel (\cmd{paramiko} / \cmd{netmiko}) to Huawei VRP}
+
+      \node[hw box, hw blue, minimum width=3.15cm, minimum height=1.24cm] (py) at (1.92, 1.72)
+        {\textbf{Python Controller}\hwSub{\cmd{paramiko.SSHClient()}}\hwSub{\cmd{invoke\_shell()} (CLI)}\hwSub{\cmd{open\_sftp()} (File Copy)}};
+      \node[hw box, hw violet, minimum width=3.85cm, minimum height=1.24cm] (ssh) at (6.90, 1.72)
+        {\textbf{SSHv2 Tunnel (TCP 22)}\hwSub{1. Transport (AES / DH Key Exch)}\hwSub{2. User Auth (Password / RSA Key)}\hwSub{3. Connection (Shell / SFTP)}};
+      \node[hw dev, hw green, minimum width=3.15cm, minimum height=1.24cm] (vrp) at (11.88, 1.72)
+        {Huawei VRP Device\hwSub{\cmd{stelnet server enable}}\hwSub{VTY 0--4 (\cmd{protocol ssh})}\hwSub{AAA Local / RADIUS}};
+
+      \draw[hw biarr, ceeBlue, line width=0.90pt] (py.east) -- node[hw lbl, above=1pt, text=ceeBlue] {API} (ssh.west);
+      \draw[hw biarr, ceeGreen!80!black, line width=0.90pt] (ssh.east) -- node[hw lbl, above=1pt, text=ceeGreen!80!black] {TCP 22} (vrp.west);
+
+      \hwNoteStrip[hw green]{6.90, 0.34}{13.20cm}{\textbf{VRP Trap:} On Huawei VRP, use \cmd{invoke\_shell()} (NOT \cmd{exec\_command()}) for multi-command config sessions, and disable paging (\cmd{screen-length 0 temporary})!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P08: SNMPv3 Architecture (NMS / Agent / MIB OID Tree) -------------------
+\newcommand{\tikzSnmpAuto}{%
+  \cachetikz{netauto-snmp-auto}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeBlue}{SNMP Automation Architecture: Python \cmd{pysnmp} Manager $\leftrightarrow$ VRP Agent \& Huawei MIB OID Tree}
+
+      \node[hw box, hw blue, minimum width=2.95cm, minimum height=1.24cm] (nms) at (1.82, 1.72)
+        {\textbf{Python NMS (\cmd{pysnmp})}\hwSub{\cmd{getCmd} / \cmd{nextCmd}}\hwSub{\cmd{bulkCmd} / \cmd{setCmd}}\hwSub{SNMPv3 \cmd{authPriv}}};
+      \node[hw dev, hw green, minimum width=2.95cm, minimum height=1.24cm] (ag) at (6.90, 1.72)
+        {VRP SNMP Agent\hwSub{USM (SHA2 + AES128)}\hwSub{VACM (MIB View)}\hwSub{Reads Local MIB}};
+      \node[hw box, hw violet, minimum width=3.65cm, minimum height=1.24cm, align=left] (oid) at (11.65, 1.72)
+        {\textbf{OID Hierarchy Tree:}\\
+         \cmd{1.3.6.1.2.1} = \textbf{mib-2} (Std)\\
+         \cmd{1.3.6.1.4.1} = \textbf{enterprises}\\
+         \cmd{...4.1.2011} = \textbf{Huawei!}};
+
+      \draw[hw arr, ceeBlue, line width=0.85pt] ([yshift=0.22cm]nms.east) -- node[hw lbl, above=1pt, text=ceeBlue] {UDP 161 (Get/Bulk/Set)} ([yshift=0.22cm]ag.west);
+      \draw[hw dasharr, wireOrange, line width=0.85pt] ([yshift=-0.22cm]ag.west) -- node[hw lbl, below=1pt, text=wireOrange] {UDP 162 (Trap / Inform)} ([yshift=-0.22cm]nms.east);
+      \draw[hw biarr, ceeViolet] (ag.east) -- (oid.west);
+
+      \hwNoteStrip[hw blue]{6.90, 0.34}{13.20cm}{\textbf{Why SNMP Falls Short for Config:} No atomic transaction/rollback, poor multi-vendor schema, slow polling $\to$ use \textbf{NETCONF/RESTCONF} for config!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P09: NETCONF 4-Layer Architecture & Datastore Transaction Flow ----------
+\newcommand{\tikzNetconfLayers}{%
+  \cachetikz{netauto-netconf-4layer}{%
+    \begin{tikzpicture}[hw pic]
+      % Left Pane: NETCONF 4-Layer Protocol Stack
+      \hwPane{0.00, 0.00}{6.65, 3.05}{ceeViolet}{NETCONF 4-Layer Protocol Stack (RFC 6241)}
+
+      \node[hw box, hw green, minimum width=5.95cm, minimum height=0.40cm] (l4) at (3.32, 2.34) {\textbf{4. Content Layer:} YANG-Modeled Config \& State Data (XML)};
+      \node[hw box, hw blue, minimum width=5.95cm, minimum height=0.40cm] (l3) at (3.32, 1.84) {\textbf{3. Operations Layer:} \cmd{<get>}, \cmd{<get-config>}, \cmd{<edit-config>}, \cmd{<commit>}};
+      \node[hw box, hw violet, minimum width=5.95cm, minimum height=0.40cm] (l2) at (3.32, 1.34) {\textbf{2. Messages Layer:} \cmd{<rpc>}, \cmd{<rpc-reply>}, \cmd{<notification>}};
+      \node[hw box, hw dark, minimum width=5.95cm, minimum height=0.40cm] (l1) at (3.32, 0.84) {\textbf{1. Secure Transport:} \textbf{SSH (TCP 830)} / TLS (TCP 6513)};
+
+      \hwNoteStrip[hw violet]{3.32, 0.30}{6.15cm}{Framed by \cmd{]]>]]>} (v1.0) or chunked framing (v1.1); begins with \cmd{<hello>}!}
+
+      % Right Pane: NETCONF Datastore Transaction Lifecycle
+      \hwPane{6.95, 0.00}{13.80, 3.05}{ceeBlue}{NETCONF Datastores \& Atomic Transaction Workflow}
+
+      \node[hw box, hw orange, minimum width=1.85cm, minimum height=0.62cm] (ca) at (8.12, 1.98) {\textbf{Candidate}\hwSub{Staging DB}\hwSub{(\cmd{edit-config})}};
+      \node[hw box, hw green, minimum width=1.85cm, minimum height=0.62cm] (rn) at (10.42, 1.98) {\textbf{Running}\hwSub{Active Live}\hwSub{Config DB}};
+      \node[hw box, hw blue, minimum width=1.75cm, minimum height=0.62cm] (st) at (12.68, 1.98) {\textbf{Startup}\hwSub{Boot Flash}\hwSub{(\cmd{copy-cfg})}};
+
+      \draw[hw arr, ceeGreen!80!black, line width=0.85pt] (ca.east) -- node[hw lbl, above=1pt, text=ceeGreen!80!black] {\cmd{<commit>}} (rn.west);
+      \draw[hw arr, ceeBlue, line width=0.85pt] (rn.east) -- node[hw lbl, above=1pt, text=ceeBlue] {Save} (st.west);
+      \draw[hw dasharr, withdrawnred] (ca.south) -- (8.12, 1.12) -- (10.42, 1.12) -- (rn.south);
+      \node[hw lbl, text=withdrawnred] at (9.27, 0.94) {\cmd{<lock>} + \cmd{<validate>} + \cmd{<discard-changes>}};
+
+      \hwNoteStrip[hw blue]{10.38, 0.34}{6.35cm}{\textbf{Confirmed-Commit:} Auto-rolls back if controller loses reachability!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P10: YANG 1.1 Tree Structure -> XML / JSON Serialization ----------------
+\newcommand{\tikzYangTree}{%
+  \cachetikz{netauto-yang-tree}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeViolet}{YANG 1.1 Data Modeling Language (RFC 7950): Schema Tree $\to$ XML (NETCONF) \& JSON (RESTCONF)}
+
+      % Left: YANG Tree Nodes
+      \node[hw box, hw dark, minimum width=2.45cm, minimum height=0.52cm] (mod) at (1.58, 2.18) {\textbf{\cmd{module huawei-ifm}}\hwSub{namespace + prefix}};
+      \node[hw box, hw blue, minimum width=2.45cm, minimum height=0.50cm] (con) at (4.95, 2.18) {\textbf{\cmd{container interfaces}}\hwSub{Logical grouping node}};
+      \node[hw box, hw green, minimum width=2.55cm, minimum height=0.50cm] (lst) at (4.95, 1.32) {\textbf{\cmd{list interface}}\hwSub{\cmd{key "name";}}};
+      \node[hw box, hw orange, minimum width=2.45cm, minimum height=0.50cm] (lf1) at (1.58, 1.32) {\textbf{\cmd{leaf name} (string)}\hwSub{\cmd{leaf status} (enum)}};
+
+      \draw[hw arr, headerbg] (mod.east) -- (con.west);
+      \draw[hw arr, ceeBlue] (con.south) -- (lst.north);
+      \draw[hw arr, ceeGreen!80!black] (lst.west) -- (lf1.east);
+
+      % Right: Dual Encoding
+      \node[hw box, hw violet, minimum width=5.65cm, minimum height=0.66cm, align=left] (xml) at (10.55, 2.12)
+        {\textbf{NETCONF XML:} \cmd{<interfaces><interface>}\\
+         \cmd{<name>GE0/0/1</name><status>up</status>...</interfaces>}};
+      \node[hw box, hw aqua, minimum width=5.65cm, minimum height=0.66cm, align=left] (jsn) at (10.55, 1.16)
+        {\textbf{RESTCONF JSON:} \cmd{\{"huawei-ifm:interfaces":}\\
+         \cmd{\{"interface":[\{"name":"GE0/0/1","status":"up"\}]\}\}}};
+
+      \draw[hw dasharr, ceeViolet] (con.east) -- (xml.west);
+      \draw[hw dasharr, fiberAqua!85!black] (lst.east) -- (jsn.west);
+
+      \hwNoteStrip[hw violet]{6.90, 0.30}{13.20cm}{\textbf{4 YANG Data Nodes:} \cmd{leaf} (1 value), \cmd{leaf-list} (array of values), \cmd{container} (struct), \cmd{list} (table indexed by \cmd{key})!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P11: Python ncclient RPC Session Workflow -------------------------------
+\newcommand{\tikzNcclientFlow}{%
+  \cachetikz{netauto-ncclient-flow}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeBlue}{Python \cmd{ncclient} Automated NETCONF Session Lifecycle Against Huawei VRP}
+
+      \node[hw step, hw blue, minimum width=2.35cm, minimum height=0.98cm] (n1) at (1.45, 1.74)
+        {\textbf{1. Connect}\hwSub{\cmd{manager.connect}}\hwSub{port=830, SSH}\hwSub{Exchange \cmd{<hello>}}};
+      \node[hw step, hw aqua, minimum width=2.35cm, minimum height=0.98cm] (n2) at (4.18, 1.74)
+        {\textbf{2. Read State}\hwSub{\cmd{m.get\_config()}}\hwSub{Subtree / XPath}\hwSub{XML Filter}};
+      \node[hw step, hw orange, minimum width=2.35cm, minimum height=0.98cm] (n3) at (6.90, 1.74)
+        {\textbf{3. Lock \& Edit}\hwSub{\cmd{m.locked('cand')}}\hwSub{\cmd{m.edit\_config()}}\hwSub{merge/replace/del}};
+      \node[hw step, hw green, minimum width=2.35cm, minimum height=0.98cm] (n4) at (9.62, 1.74)
+        {\textbf{4. Commit}\hwSub{\cmd{m.validate()}}\hwSub{\cmd{m.commit()}}\hwSub{Atomic Apply!}};
+      \node[hw step, hw dark, minimum width=2.30cm, minimum height=0.98cm] (n5) at (12.35, 1.74)
+        {\textbf{5. Close}\hwSub{Auto Unlock}\hwSub{\cmd{<close-session>}}\hwSub{via \cmd{with} block}};
+
+      \draw[hw arr, ceeBlue] (n1.east) -- (n2.west);
+      \draw[hw arr, fiberAqua!85!black] (n2.east) -- (n3.west);
+      \draw[hw arr, wireOrange] (n3.east) -- (n4.west);
+      \draw[hw arr, ceeGreen!80!black] (n4.east) -- (n5.west);
+
+      \hwNoteStrip[hw blue]{6.90, 0.40}{13.20cm}{\textbf{Huawei Device Param:} Always pass \cmd{device\_params=\{'name':'huaweiyang'\}} (or \cmd{'huawei'}) in \cmd{manager.connect()}!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P12: HTTP Request/Response Anatomy & Python requests Flow ---------------
+\newcommand{\tikzHttpRequests}{%
+  \cachetikz{netauto-http-req}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{fiberAqua!85!black}{HTTP/HTTPS Client-Server Interaction \& Python \cmd{requests} Workflow}
+
+      \node[hw box, hw blue, minimum width=3.15cm, minimum height=1.24cm] (cli) at (1.92, 1.72)
+        {\textbf{Python Client (\cmd{requests})}\hwSub{\cmd{requests.get/post/put}}\hwSub{\cmd{headers=\{Accept, Token\}}}\hwSub{\cmd{json=payload, verify=False}}};
+      \node[hw box, hw violet, minimum width=4.35cm, minimum height=1.24cm, align=left] (msg) at (6.90, 1.72)
+        {\textbf{HTTP/1.1 Request $\to$ Response:}\\
+         $\to$ \cmd{POST /api/v1/sites} + Headers + JSON\\
+         $\leftarrow$ \cmd{200 OK} / \cmd{201 Created} + JSON Body\\
+         (Errors: \cmd{401} Auth, \cmd{404} Not Found, \cmd{500})};
+      \node[hw dev, hw green, minimum width=3.15cm, minimum height=1.24cm] (srv) at (11.88, 1.72)
+        {Controller / Device API\hwSub{iMaster NCE / RESTCONF}\hwSub{Stateless HTTPS (443)}\hwSub{Returns JSON / XML}};
+
+      \draw[hw arr, ceeBlue, line width=0.85pt] ([yshift=0.22cm]cli.east) -- ([yshift=0.22cm]msg.west);
+      \draw[hw arr, ceeBlue, line width=0.85pt] ([yshift=0.22cm]msg.east) -- ([yshift=0.22cm]srv.west);
+      \draw[hw dasharr, ceeGreen!80!black, line width=0.85pt] ([yshift=-0.22cm]srv.west) -- ([yshift=-0.22cm]msg.east);
+      \draw[hw dasharr, ceeGreen!80!black, line width=0.85pt] ([yshift=-0.22cm]msg.west) -- ([yshift=-0.22cm]cli.east);
+
+      \hwNoteStrip[hw aqua]{6.90, 0.34}{13.20cm}{\textbf{JSON vs XML:} JSON uses lightweight \cmd{\{"key": value\}} dicts/arrays (native Python \cmd{resp.json()}); XML uses verbose \cmd{<tag>} trees!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P13: RESTCONF (RFC 8040) URI Anatomy & CRUD-to-HTTP Mapping -------------
+\newcommand{\tikzRestconfUri}{%
+  \cachetikz{netauto-restconf-uri}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeGreen!85!black}{RESTCONF (RFC 8040): Stateless YANG-to-URI Mapping \& HTTP CRUD Operations}
+
+      % Top URI Strip
+      \node[hw seg, hw dark, minimum width=2.25cm] (u1) at (1.38, 2.24) {https://10.1.1.1\hwSub{Scheme + Host}};
+      \node[hw seg, hw blue, minimum width=2.15cm] (u2) at (3.62, 2.24) {/restconf\hwSub{Root Entry}};
+      \node[hw seg, hw violet, minimum width=1.85cm] (u3) at (5.65, 2.24) {/data\hwSub{Datastore}};
+      \node[hw seg, hw green, minimum width=3.25cm] (u4) at (8.25, 2.24) {/huawei-ifm:interfaces\hwSub{YANG Module : Container}};
+      \node[hw seg, hw orange, minimum width=3.55cm] (u5) at (11.68, 2.24) {/interface=GE0\%2F0\%2F1\hwSub{List Key (URL-Encoded!)}};
+
+      % Bottom CRUD Boxes
+      \node[hw box, hw blue, minimum width=2.35cm, minimum height=0.68cm] (c1) at (1.50, 1.12) {\textbf{GET}\hwSub{Read Config/State}};
+      \node[hw box, hw green, minimum width=2.35cm, minimum height=0.68cm] (c2) at (4.20, 1.12) {\textbf{POST}\hwSub{Create / Invoke RPC}};
+      \node[hw box, hw orange, minimum width=2.35cm, minimum height=0.68cm] (c3) at (6.90, 1.12) {\textbf{PUT}\hwSub{Full Replace/Create}};
+      \node[hw box, hw violet, minimum width=2.35cm, minimum height=0.68cm] (c4) at (9.60, 1.12) {\textbf{PATCH}\hwSub{Partial Merge Edit}};
+      \node[hw box, hw red, minimum width=2.35cm, minimum height=0.68cm] (c5) at (12.30, 1.12) {\textbf{DELETE}\hwSub{Remove Resource}};
+
+      \hwNoteStrip[hw green]{6.90, 0.30}{13.20cm}{\textbf{Key Difference vs NETCONF:} RESTCONF is \textbf{stateless} (NO candidate datastore, NO \cmd{<lock>}, NO multi-step \cmd{<commit>}) — edits apply immediately!}
+    \end{tikzpicture}%
+  }%
+}

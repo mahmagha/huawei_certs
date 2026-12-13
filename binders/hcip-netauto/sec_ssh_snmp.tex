@@ -1,7 +1,116 @@
-\pageheader[07 SSH \& Paramiko]{CLI Automation: SSHv2, Python paramiko, SFTP \& netmiko}{Phase 2 Pending}
-\notebox[hybridbg]{ceeBlue}{Phase 2/3 Placeholder — Page 07: \normalfont Content and \cmd{hw\_tikz} vector diagrams will be populated in the next build phase.}
+% ==============================================================================
+% sec_ssh_snmp.tex — Pages 7-8 [SSH, SNMP]: SSH/Paramiko/Netmiko & SNMP/pysnmp
+% ==============================================================================
+
+% ==============================================================================
+% PAGE 7 [SSH]: CLI Automation — SSHv2, Python paramiko, SFTP & netmiko
+% ==============================================================================
+\pageheader[07 SSH \& Paramiko]{CLI Automation: SSHv2, Python \cmd{paramiko}, SFTP \& \cmd{netmiko}}{SSHv2 3-Layer Protocol, \cmd{paramiko} Interactive Shell vs \cmd{exec\_command}, SFTP File Transfer \& \cmd{netmiko} VRP Drivers}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeGreen]{SSHv2 Encrypted Channel \& Python \cmd{paramiko} Automation Flow}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzSshParamiko}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{Python \cmd{paramiko} Core Classes \& VRP Automation Pattern}
+  {%
+    \hwTabStyle{7.0}{8.9}{1.32}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.35cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{\cmd{paramiko} Method} & \hdrtext{Exact Role in Huawei VRP Scripting} \\
+      \textbf{\cmd{SSHClient()}} & High-level SSH client; set \cmd{set\_missing\_host\_key\_policy(AutoAddPolicy())} to accept unknown router host keys automatically! \\ \tabhline
+      \textbf{\cmd{connect(...)}} & Opens TCP 22 session (\cmd{hostname}, \cmd{port=22}, \cmd{username}, \cmd{password} or \cmd{key\_filename}). \\ \tabhline
+      \textbf{\cmd{invoke\_shell()}} & Opens interactive VTY shell for multi-step VRP CLI: \cmd{chan.send('sys\textbackslash n')} $\to$ \cmd{time.sleep(1)} $\to$ \cmd{chan.recv(65535).decode()}! \\ \tabhline
+      \textbf{\cmd{open\_sftp()}} & Creates SFTP client on same SSH session: \cmd{sftp.put(local, remote)} / \cmd{sftp.get(remote, local)} for config/image backup! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[wireOrange]{\cmd{paramiko} vs \cmd{netmiko} (Multi-Vendor Network Wrapper)}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.05cm} M{2.60cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Aspect} & \hdrtext{\cmd{paramiko}} & \hdrtext{\cmd{netmiko} (Built on paramiko)} \\
+      \textbf{VRP Paging} & Must send \cmd{screen-length 0} manually & \textbf{Auto-disables paging!} \\ \tabhline
+      \textbf{Prompt Wait} & Manual \cmd{time.sleep()} guesses & \textbf{Smart prompt detection} (\cmd{<R1>}/\cmd{[R1]})! \\ \tabhline
+      \textbf{Config Push} & Raw \cmd{chan.send()} loops & \cmd{send\_config\_set(['vlan 10', ...])} (\cmd{device\_type='huawei'})! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{7pt}
+  \sectitle[ceeViolet]{Huawei VRP SSH Server Pre-Configuration Checklist}
+  {%
+    \hwTabStyle{7.0}{8.9}{1.32}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.00cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Step} & \hdrtext{Mandatory VRP Commands} \\
+      \textbf{1. RSA + Service} & \cmd{rsa local-key-pair create} $\vert$ \cmd{stelnet server enable} $\vert$ \cmd{sftp server enable} \\ \tabhline
+      \textbf{2. AAA User} & \cmd{aaa} $\to$ \cmd{local-user python password cipher ...} $\vert$ \cmd{privilege level 15} $\vert$ \cmd{service-type ssh} \\ \tabhline
+      \textbf{3. SSH User + VTY} & \cmd{ssh user python authentication-type password} $\vert$ \cmd{service-type all}\newline
+        \cmd{user-interface vty 0 4} $\to$ \cmd{authentication-mode aaa} $\vert$ \cmd{protocol inbound ssh} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
 
 \clearpage
 
-\pageheader[08 SNMP Automation]{SNMP Automation: SNMPv1/v2c/v3, MIB/OID \& Python pysnmp}{Phase 2 Pending}
-\notebox[hybridbg]{ceeBlue}{Phase 2/3 Placeholder — Page 08: \normalfont Content and \cmd{hw\_tikz} vector diagrams will be populated in the next build phase.}
+% ==============================================================================
+% PAGE 8 [SNMP]: SNMP Automation — SNMPv1/v2c/v3, MIB/OID & Python pysnmp
+% ==============================================================================
+\pageheader[08 SNMP Automation]{SNMP Automation: Protocol Versions, MIB / OID Tree \& Python \cmd{pysnmp}}{SNMPv1/v2c/v3 Security Evolution, UDP 161/162 PDUs, Huawei Enterprise OID (\cmd{.2011}), \cmd{pysnmp} API \& VRP SNMPv3 CLI}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeBlue]{SNMP Automation Architecture (\cmd{pysnmp} $\leftrightarrow$ VRP Agent \& MIB Tree)}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzSnmpAuto}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeGreen]{SNMP Protocol Versions \& Core PDU Operations}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.10cm} M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Version} & \hdrtext{Security Model} & \hdrtext{Key Operations \& Automation Notes} \\
+      \textbf{SNMPv1} & Cleartext Community & \cmd{Get}, \cmd{GetNext}, \cmd{Set}, \cmd{Response}, \cmd{Trap} (unacknowledged!). \\ \tabhline
+      \textbf{SNMPv2c} & Cleartext Community & Adds \textbf{\cmd{GetBulk}} (efficient table walk), 64-bit counters, and \textbf{\cmd{Inform}} (acknowledged Trap!). \\ \tabhline
+      \textbf{SNMPv3} & \textbf{USM + VACM} & 3 levels: \cmd{noAuthNoPriv}, \cmd{authNoPriv} (SHA2), \textbf{\cmd{authPriv}} (SHA2 + AES128/256 — production standard!). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeViolet]{Python \cmd{pysnmp} High-Level API (hlapi) Mapping}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.6pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{\cmd{pysnmp} Function} & \hdrtext{Equivalent SNMP PDU \& Typical Query} \\
+      \textbf{\cmd{getCmd()}} & Single OID scalar read (e.g., \cmd{1.3.6.1.2.1.1.5.0} = \cmd{sysName}). \\ \tabhline
+      \textbf{\cmd{nextCmd()}} & Walks a MIB subtree (e.g., \cmd{ifDescr} / \cmd{ifOperStatus} table). \\ \tabhline
+      \textbf{\cmd{bulkCmd()}} & High-speed SNMPv2c/v3 table walk (fetches $N$ rows per UDP packet!). \\ \tabhline
+      \textbf{Auth Objects} & \cmd{CommunityData('public')} (v2c) vs \cmd{UsmUserData('u1', authKey, privKey, authProtocol, privProtocol)} (v3)! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{7pt}
+  \sectitle[wireOrange]{Common Standard \& Huawei Enterprise OIDs}
+  {%
+    \hwTabStyle{7.0}{8.9}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{3.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{OID Prefix} & \hdrtext{Managed Object} \\
+      \cmd{1.3.6.1.2.1.1.1.0 / .5.0} & \cmd{sysDescr} (VRP version) / \cmd{sysName} (hostname) \\ \tabhline
+      \cmd{1.3.6.1.2.1.2.2.1.8} & \cmd{ifOperStatus} (1=Up, 2=Down) \\ \tabhline
+      \cmd{1.3.6.1.4.1.2011} & \textbf{Huawei Private Enterprise MIB Root} (CPU/Mem/Temp) \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}

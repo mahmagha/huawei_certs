@@ -1,12 +1,134 @@
-\pageheader[16 iMaster NCE API]{Controller Openness: iMaster NCE-Campus / Fabric / IP RESTful APIs}{Phase 3 Pending}
-\notebox[hybridbg]{ceeBlue}{Phase 2/3 Placeholder — Page 16: \normalfont Content and \cmd{hw\_tikz} vector diagrams will be populated in the next build phase.}
+% ==============================================================================
+% sec_nce_aoc.tex — Pages 16-18 [NCEAPI, AOC1, AOC2]: NCE APIs & Huawei AOC
+% ==============================================================================
+
+% ==============================================================================
+% PAGE 16 [NCEAPI]: iMaster NCE Northbound RESTful APIs (Campus / Fabric / IP)
+% ==============================================================================
+\pageheader[16 iMaster NCE API]{Controller Openness: iMaster NCE-Campus, Fabric \& IP RESTful APIs}{Northbound Token Authentication Flow, Common Controller Endpoints, Pagination/Filtering \& Python Integration Pattern}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[withdrawnred]{iMaster NCE Northbound RESTful API Token \& Service Call Flow}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzNceRestApi}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{iMaster NCE Product Family Northbound API Reference}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} M{2.05cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{NCE Domain} & \hdrtext{Typical Port} & \hdrtext{Common Northbound RESTful Automation Tasks} \\
+      \textbf{NCE-Campus} & \cmd{18002} & Create Sites, import ESNs, configure SSIDs/VLANs, query terminal auth logs, push Free Mobility SGs! \\ \tabhline
+      \textbf{NCE-Fabric} & \cmd{26335} / \cmd{443} & Create Tenant VPCs, Logical Switches/Routers, SFC chains, query FabricInsight health! \\ \tabhline
+      \textbf{NCE-IP} & \cmd{26335} / \cmd{443} & Provision SR-MPLS / SRv6 Policies, L3VPNs, query BGP-LS topology \& iFIT SLA KPIs! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeGreen]{Python NCE-Campus API Integration Pattern}
+  {%
+    \hwTabStyle{7.0}{8.9}{1.32}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{1.95cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Step} & \hdrtext{Minimal Python 3 \cmd{requests} Flow} \\
+      \textbf{1. Get Token} & \cmd{r = requests.post(f'https://\{ip\}:18002/controller/v2/tokens',}\newline
+        \cmd{  json=\{'userName': u, 'password': p\}, verify=False)}\newline
+        \cmd{tok = r.json()['data']['token\_id']} \\ \tabhline
+      \textbf{2. Call API} & \cmd{hdr = \{'X-ACCESS-TOKEN': tok, 'Accept': 'application/json'\}}\newline
+        \cmd{sites = requests.get(f'https://\{ip\}:18002/controller/campus/v3/sites', headers=hdr, verify=False).json()} \\ \tabhline
+      \textbf{3. Best Practice} & Create a dedicated \textbf{NBI API User} (separate from GUI admin) with least-privilege RBAC scope! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
 
 \clearpage
 
-\pageheader[17 Huawei AOC I]{Huawei AOC (Agile Open Container) I: Architecture, SND \& SSP}{Phase 3 Pending}
-\notebox[hybridbg]{ceeBlue}{Phase 2/3 Placeholder — Page 17: \normalfont Content and \cmd{hw\_tikz} vector diagrams will be populated in the next build phase.}
+% ==============================================================================
+% PAGE 17 [AOC1]: Huawei AOC (Agile Open Container) I — Architecture, SND & SSP
+% ==============================================================================
+\pageheader[17 Huawei AOC I]{Huawei AOC (Agile Open Container) I: Architecture, SND \& SSP Packages}{Multi-Vendor Network Programmability Platform, YANG-Driven Core, Specific NE Driver (SND) vs Specific Service Package (SSP)}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeViolet]{Huawei AOC Architecture: SSP Service Intent $\to$ Core $\to$ SND Driver}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzAocArch}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{SND (Specific NE Driver) vs SSP (Specific Service Package)}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.10cm} M{3.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Dimension} & \hdrtext{SND (Southbound Driver)} & \hdrtext{SSP (Northbound Service)} \\
+      \textbf{Purpose} & Adapts a specific vendor/OS device model to AOC & Models end-to-end business services (e.g., L3VPN, VLAN) \\ \tabhline
+      \textbf{Core Files} & Device YANG models + protocol adapter (NETCONF/CLI/SNMP) & \textbf{Service YANG} + \textbf{Jinja2 templates} / Python mapping logic \\ \tabhline
+      \textbf{Benefit} & Plug-in multi-vendor NE support without changing AOC core! & Rapidly build custom enterprise services without modifying SND! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeGreen]{Why Enterprises Use Huawei AOC Over Raw Scripts}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{AOC Advantage} & \hdrtext{Engineering Value} \\
+      \textbf{YANG-Driven GUI/API} & Loading an SSP YANG model automatically generates both Web UI forms AND Northbound RESTCONF APIs! \\ \tabhline
+      \textbf{Multi-NE Atomicity} & Coordinates 2-phase commits across 10+ routers simultaneously—all succeed or all roll back! \\ \tabhline
+      \textbf{Config Drift Audit} & Maintains a live database mirror of every managed device; detects \& reconciles out-of-band CLI edits! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
 
 \clearpage
 
-\pageheader[18 Huawei AOC II]{Huawei AOC II: Jinja2 Mapping, Dry-Run Diff \& Atomic Rollback}{Phase 3 Pending}
-\notebox[hybridbg]{ceeBlue}{Phase 2/3 Placeholder — Page 18: \normalfont Content and \cmd{hw\_tikz} vector diagrams will be populated in the next build phase.}
+% ==============================================================================
+% PAGE 18 [AOC2]: Huawei AOC II — Jinja2 Mapping, Dry-Run & Atomic Rollback
+% ==============================================================================
+\pageheader[18 Huawei AOC II]{Huawei AOC II: Jinja2 Template Mapping, Dry-Run Diff \& Atomic Commit}{Service-to-Device Jinja2 Rendering, Dry-Run Pre-Change Inspection, 2-Phase Multi-Device Commit \& 1-Click Rollback}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeBlue]{AOC Service Provisioning Lifecycle (Intent $\to$ Dry-Run $\to$ Commit)}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzAocWorkflow}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeViolet]{Jinja2 Template Syntax Essentials (Used in AOC \& Ansible)}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.55cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Jinja2 Construct} & \hdrtext{Meaning \& Network Config Example} \\
+      \textbf{\cmd{\{\{ var \}\}}} & Variable substitution: \cmd{<name>\{\{ iface.name \}\}</name>} \\ \tabhline
+      \textbf{\cmd{\{\% for x in L \%\}...\{\% endfor \%\}}} & Loops over lists (e.g., render XML/CLI blocks for every VLAN or BGP peer!). \\ \tabhline
+      \textbf{\cmd{\{\% if cond \%\}...\{\% endif \%\}}} & Conditional config generation (e.g., add \cmd{ospf cost} only if specified). \\ \tabhline
+      \textbf{\cmd{\{\# comment \#\}}} & Template comment (excluded from rendered XML/CLI output). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeGreen]{AOC Operational Safety Features (Dry-Run \& Rollback)}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Safety Control} & \hdrtext{Exact Operational Behavior} \\
+      \textbf{Dry-Run} & Renders the exact XML/CLI diff that will be sent to every target NE WITHOUT touching live devices — catches typos pre-change! \\ \tabhline
+      \textbf{Commit Queue} & Tracks every transaction ID; supports \textbf{1-click rollback} to any previous historical commit point! \\ \tabhline
+      \textbf{Sync-From / Sync-To} & \cmd{Sync-From}: imports manual CLI changes into AOC DB. \cmd{Sync-To}: overwrites drifted switch config with AOC intent! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
