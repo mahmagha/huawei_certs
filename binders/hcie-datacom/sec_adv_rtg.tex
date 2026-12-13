@@ -1,0 +1,137 @@
+% ==============================================================================
+% sec_adv_rtg.tex — Pages 2-4 [IGP, BGP, IPv6]: Advanced IPv4 & IPv6 Routing
+% ==============================================================================
+
+% ==============================================================================
+% PAGE 2 [IGP]: Advanced IGP (OSPF & IS-IS Fast Convergence & Tuning — Lab 1)
+% ==============================================================================
+\pageheader[02 Adv. IGP]{Advanced IPv4 IGP: OSPF \& IS-IS Fast Convergence, Tuning \& Loop Control (Lab 1)}{I-SPF / PRC / Smart-Timer / BFD, OSPF LSA Filtering \& Stub-Router, IS-IS Route Leaking (Up/Down Bit) \& Overload Bit}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeBlue]{IGP Fast Convergence 4-Stage Pipeline (OSPF \& IS-IS)}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzAdvIgp}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeGreen]{OSPF vs IS-IS Expert Tuning \& Loop-Prevention Matrix}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.10cm} M{3.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Feature} & \hdrtext{OSPFv2} & \hdrtext{IS-IS (L1/L2)} \\
+      \textbf{Fast Compute} & \cmd{spf-schedule-interval intelligent-timer} + I-SPF/PRC & \cmd{timer spf} + I-SPF + PRC + \cmd{flash-flood} \\ \tabhline
+      \textbf{Graceful Hold} & \cmd{stub-router on-startup} (sets max metric 65535 on boot!) & \cmd{set-overload on-startup} (sets OL bit in LSP!) \\ \tabhline
+      \textbf{Route Filtering} & \cmd{filter-policy import/export} (local FIB) $\vert$ ABR \cmd{filter import/export} (LSA 3) & \cmd{filter-policy} (FIB) $\vert$ \cmd{import-route isis level-2 into level-1} (sets Up/Down bit!) \\ \tabhline
+      \textbf{Prefix Priority} & \cmd{prefix-priority critical} (converges /32 Loopbacks first!) & \cmd{prefix-priority critical} (converges VTEP/BGP NH first!) \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[wireOrange]{Key HCIE IGP Troubleshooting \& Design Rules}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Rule} & \hdrtext{Expert Impact in Lab 1 \& Production} \\
+      \textbf{OSPF vLink / NSSA} & Virtual-Link traverses a non-stub transit area; NSSA converts Type 7 $\to$ Type 5 on ABR with \textbf{highest Router-ID}! \\ \tabhline
+      \textbf{IS-IS Wide Metric} & \cmd{cost-style wide} is \textbf{mandatory} for MPLS TE, SR-MPLS, SRv6, and BGP-LS (narrow max link cost = 63!). \\ \tabhline
+      \textbf{LDP-IGP Sync} & Holds OSPF/IS-IS link at max-cost until LDP session converges (prevents MPLS blackholes on link recovery!). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 3 [BGP]: Advanced BGP Scaling, Path Selection, ORR & Security (Lab 1)
+% ==============================================================================
+\pageheader[03 Adv. BGP]{Advanced BGP: 13-Step Selection, RR Scaling, Add-Path, ORR \& Security (Lab 1)}{BGP Best-Path Rules, Route Reflection vs Confederation, Add-Path \& ORR, Route-Policy Manipulation, GTSM, RPKI \& BMP}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeBlue]{Advanced BGP Scaling (RR / Add-Path / ORR) \& Security Hardening}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzAdvBgp}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeGreen]{BGP Traffic Engineering Attributes (Outbound vs Inbound Control)}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.20cm} M{1.90cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Attribute} & \hdrtext{Direction} & \hdrtext{Scope \& Exact Manipulation Rule} \\
+      \textbf{PrefVal} (Huawei) & Outbound & Local router only (def 0, \textbf{higher wins}); never advertised! \\ \tabhline
+      \textbf{Local\_Pref} & Outbound & Entire local AS (def 100, \textbf{higher wins}); IBGP only! \\ \tabhline
+      \textbf{AS\_Path Prepend} & Inbound & Global transitive (\textbf{shorter wins}); prepend own AS on backup EBGP! \\ \tabhline
+      \textbf{MED} & Inbound & Between adjacent ASes (def 0, \textbf{lower wins}); compare same-AS only unless \cmd{compare-different-as-med}! \\ \tabhline
+      \textbf{Community} & Both & Tag routes (\cmd{no-export}, \cmd{no-advertise}, custom \cmd{AA:NN}) for policy automation! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeViolet]{HCIE BGP Expert Features (Add-Path, ORR, RPKI, BMP)}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Expert Feature} & \hdrtext{Problem Solved on Large Networks} \\
+      \textbf{BGP Add-Path} & Standard RR reflects ONLY 1 best path (breaks ECMP/FRR) $\to$ Add-Path advertises multiple paths with unique Path IDs! \\ \tabhline
+      \textbf{BGP ORR} & \textbf{Optimal Route Reflection}: RR computes best IGP next-hop from the \textbf{client's} topology location instead of the RR's own! \\ \tabhline
+      \textbf{GTSM \& RPKI} & \textbf{GTSM} checks IP TTL=255 (blocks remote EBGP spoof); \textbf{RPKI ROA} validates origin AS to block BGP prefix hijacks! \\ \tabhline
+      \textbf{BGP Graceful Rest.} & \cmd{graceful-restart} preserves FIB forwarding during MPU switchover while peers re-sync RIB! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 4 [IPv6]: IPv6 Routing Protocols & Transition Technologies (Lab 4)
+% ==============================================================================
+\pageheader[04 IPv6 Routing]{IPv6 Routing Suite: OSPFv3, IS-ISv6 Multi-Topology, BGP4+ \& Transition (Lab 4)}{OSPFv3 Link-Local \& LSA 8/9, IS-ISv6 MT TLVs, BGP4+ MP-BGP IPv6, Dual-Stack/6PE/6VPE/NAT64 \& Huawei VRP CLI}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeViolet]{IPv6 Dynamic Routing Suite (OSPFv3, IS-ISv6 MT \& BGP4+)}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzIpvSixRtg}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{IPv6 Routing Protocols Quick VRP CLI Reference (Lab 4)}
+  {%
+    \hwTabStyle{7.0}{8.9}{1.32}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{1.95cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Protocol} & \hdrtext{Core Huawei VRP IPv6 Configuration} \\
+      \textbf{OSPFv3} & \cmd{ospfv3 1} $\to$ \cmd{router-id 1.1.1.1} (mandatory 32-bit RID!)\newline
+        \cmd{[GE0/0/1] ipv6 enable} $\vert$ \cmd{ospfv3 1 area 0.0.0.0} \\ \tabhline
+      \textbf{IS-ISv6 MT} & \cmd{isis 1} $\to$ \cmd{cost-style wide} $\vert$ \cmd{ipv6 enable topology ipv6}\newline
+        \cmd{[GE0/0/1] isis ipv6 enable 1} (separate IPv6 SPF tree!) \\ \tabhline
+      \textbf{BGP4+} & \cmd{bgp 65001} $\to$ \cmd{peer 2001:db8::2 as-number 65002}\newline
+        \cmd{ipv6-family unicast} $\to$ \cmd{peer 2001:db8::2 enable} $\vert$ \cmd{network ...} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeGreen]{IPv6 Transition Technologies (Enterprise \& Carrier)}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.15cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Transition Tech} & \hdrtext{Mechanism \& Target Scenario} \\
+      \textbf{Dual-Stack} & Runs IPv4 + IPv6 natively in parallel (preferred long-term campus/DCN/WAN model!). \\ \tabhline
+      \textbf{6PE / 6VPE} & Carries IPv6 global (6PE) or VPNv6 (6VPE) traffic across an \textbf{IPv4-only MPLS backbone} using MP-BGP labels! \\ \tabhline
+      \textbf{NAT64 + DNS64} & Translates IPv6-only clients to legacy IPv4 servers at egress (\cmd{64:ff9b::/96} well-known prefix!). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}

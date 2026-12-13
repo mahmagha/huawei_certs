@@ -1,0 +1,132 @@
+% ==============================================================================
+% sec_sdwan_exp.tex — Pages 11-13 [WAN1, SDW1, SDW2]: WAN & SD-WAN (Lab 7)
+% ==============================================================================
+
+% ==============================================================================
+% PAGE 11 [WAN1]: Enterprise WAN Interconnection Toolkit (Lab 7 Foundation)
+% ==============================================================================
+\pageheader[11 WAN Interconn]{Enterprise WAN Interconnection: GRE / IPsec / DSVPN, HQoS \& SPR (Lab 7)}{Private Lines vs Internet VPNs, GRE over IPsec, DSVPN (mGRE+NHRP), 3-Level Nested HQoS, VRRP/BFD/NQA \& Smart Policy Routing}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[wireOrange]{Traditional Enterprise WAN Toolkit (Tunnels, HQoS \& HA / SPR)}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzHcieWanTrad}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{WAN Tunneling \& QoS Expert Selection Rules}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{WAN Technology} & \hdrtext{Key Mechanism \& Exam Rule} \\
+      \textbf{GRE over IPsec} & GRE (Proto 47) carries multicast/OSPF; \cmd{ipsec profile} on Tunnel IF encrypts with ESP (50); Transport mode saves 20\,B! \\ \tabhline
+      \textbf{DSVPN (mGRE+NHRP)} & Dynamic Hub-Spoke \& Spoke-Spoke shortcuts for dynamic-IP branches; \cmd{nhrp redirect} + \cmd{nhrp shortcut} bypasses Hub! \\ \tabhline
+      \textbf{3-Level HQoS} & Parent policy shapes per-VLAN/subscriber (GTS outbound only); each parent behavior binds \textbf{at most ONE} child flow policy (LLQ/EF/AF+WRED)! \\ \tabhline
+      \textbf{VRRP + BFD + SPR} & VRRP uplink track + \cmd{preempt-mode timer delay}; \textbf{SPR} switches app flows dynamically across WAN links by NQA Delay/Loss/Jitter! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeGreen]{Private Line vs Internet VPN Decision Summary}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.20cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Link Type} & \hdrtext{Cost / SLA / Typical Enterprise Fit} \\
+      \textbf{Transmission Line} & Bare Fiber / SDH / MSTP / WDM: highest SLA \& cost (financial core/DCs). \\ \tabhline
+      \textbf{Carrier MPLS VPN} & Balanced cost \& QoS; no hard TDM pipe; primary link for branches. \\ \tabhline
+      \textbf{Internet + VPN} & Lowest OPEX, high BW; user-controlled IPsec/SSL encryption; backup or SD-WAN hybrid link! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 12 [SDW1]: SD-WAN Expert I — 3-Plane Architecture, TNP & ZTP (Lab 7)
+% ==============================================================================
+\pageheader[12 SD-WAN Arch]{SD-WAN Expert I: 3-Plane Architecture, RR / TNP, Multi-Tenancy \& ZTP (Lab 7)}{NCE-WAN Management, RR/vRR Control (BGP EVPN + DTLS), TNP Abstraction, ZTP Onboarding \& Enterprise/MSP/Carrier Models}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[wireOrange]{Huawei SD-WAN 3-Plane Architecture (Mgmt, Control \& Forwarding)}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzHcieSdwOne}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{SD-WAN Core Planes, TNP \& Control-Forwarding Separation}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{SD-WAN Concept} & \hdrtext{Exact Technical Behavior} \\
+      \textbf{RR / vRR Role} & Pure control plane (NEVER forwards user data!); distributes TNP public/NAT IPs, tenant VPN routes \& centralized IPsec keys via \textbf{BGP EVPN over DTLS}! \\ \tabhline
+      \textbf{TN \& TNP} & \textbf{TN} = Transport Network (\cmd{MPLS}, \cmd{Internet}, \cmd{5G}); \textbf{TNP} = WAN uplink binding to TN (auto-discovers NAT IP/port via STUN!). \\ \tabhline
+      \textbf{3 Deploy Models} & \textbf{Enterprise-Built} (HQ NCE), \textbf{MSP-Built} (Multi-Tenant + Multi-PoP), \textbf{Carrier-Built} (Carrier DC + SD-WAN Gateways)! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeGreen]{ZTP Modes \& Controller Failure Resilience}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.20cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Operational Topic} & \hdrtext{Best-Practice Rule} \\
+      \textbf{ZTP Selection} & \textbf{DHCP/RQC}: zero-touch DHCP WAN; \textbf{Email}: static IP/PPPoE/LTE; \textbf{USB}: batch warehouse staging! \\ \tabhline
+      \textbf{NCE Outage} & Existing EVPN IPsec tunnels, RR route exchange, and local app steering continue running with zero data outage! \\ \tabhline
+      \textbf{CPU + NP Hardware} & Huawei AR6000 CPEs offload IPsec, App-ID \& HQoS to NP chips (avoids 80\% L7 throughput drop!). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 13 [SDW2]: SD-WAN Expert II — Overlay, App Steering, A-FEC & Cloud (Lab 7)
+% ==============================================================================
+\pageheader[13 SD-WAN Exp]{SD-WAN Expert II: Overlay Topologies, App-ID Steering, A-FEC \& Cloud (Lab 7)}{Per-VN Topologies, Dual-CPE Interlink, 3 App-ID Engines (SA/FPI/Custom), 80\%/50\% Steering, A-FEC (20\% Loss) \& IWG/vCPE}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeGreen]{SD-WAN Experience Assurance: App-ID $\to$ Steering $\to$ A-FEC}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzHcieSdwTwo}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{SD-WAN Overlay Topologies, Interlink \& Cloud Integration}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{SD-WAN Feature} & \hdrtext{Expert Design Behavior} \\
+      \textbf{Per-VN Topologies} & Same CPEs can run \textbf{Full-Mesh} for VN1 (Voice/Video) and \textbf{Hub-Spoke} for VN2 (POS/Audit) simultaneously! \\ \tabhline
+      \textbf{Dual-CPE Interlink} & Connects CPE-1 \& CPE-2 at a site into 1 logical gateway so both share MPLS + Internet uplinks seamlessly! \\ \tabhline
+      \textbf{IaaS vCPE \& SaaS} & NCE calls public cloud APIs to auto-deploy HA \textbf{vCPE} in AWS/Azure/Huawei VPC; \textbf{FPI + Local Breakout} accelerates O365/SaaS! \\ \tabhline
+      \textbf{Legacy IWG} & \textbf{SD-WAN Gateway (IWG)} bridges new SD-WAN overlays to legacy MPLS VPN sites during phased migration! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[wireOrange]{Traffic Steering Thresholds \& A-FEC Benchmarks}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Metric / Tech} & \hdrtext{Exact Huawei Benchmark} \\
+      \textbf{BW Hysteresis} & Offload low-priority apps to backup link at \textbf{$>80\%$} primary BW; switch back only at \textbf{$<50\%$}! \\ \tabhline
+      \textbf{A-FEC Overhead} & 5\% loss $\to$ 7\% parity; 10\% $\to$ 11\%; \textbf{20\% loss $\to$ 22\%} parity with \textbf{zero video freezing/artifacts}! \\ \tabhline
+      \textbf{Packet Duplication} & Clones ultra-critical VoIP across 2 independent links (100\% overhead, near-0\% loss!). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}

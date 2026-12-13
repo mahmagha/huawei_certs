@@ -1,0 +1,139 @@
+% ==============================================================================
+% sec_srmpls_exp.tex — Pages 14-16 [SRM1, SRM2, TILFA]: SR-MPLS & TI-LFA (Lab 8)
+% ==============================================================================
+
+% ==============================================================================
+% PAGE 14 [SRM1]: SR-MPLS Expert I — Source Routing, SRGB & SR-MPLS BE (Lab 8)
+% ==============================================================================
+\pageheader[14 SR-MPLS Core]{SR-MPLS Expert I: Source Routing, SRGB / SRLB, SIDs \& SR-MPLS BE (Lab 8)}{Stateless Transit Source Routing, SRGB Label Formula, Prefix/Node vs Adjacency SIDs, PHP \& L3VPNv4 over SR-MPLS BE CLI}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[fiberAqua]{SR-MPLS Source Routing: Uniform SRGB \& 2-Label BE Stack (Lab 8)}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzHcieSrmOne}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{SR-MPLS SID Types \& IGP Extension Rules}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{SR-MPLS Element} & \hdrtext{Scope, Allocation \& Control-Plane Advantage} \\
+      \textbf{Prefix / Node SID} & \textbf{Global} (from SRGB: $\text{Label} = \text{Base} + \text{Index}$); flooded via IS-IS (\cmd{cost-style wide}) or OSPF Opaque LSA; supports IGP ECMP! \\ \tabhline
+      \textbf{Adjacency SID} & \textbf{Local} (dynamic outside SRGB, or static from \textbf{SRLB}); forces exact egress link hop in SR-TE explicit paths! \\ \tabhline
+      \textbf{Zero LDP / Sync} & Eliminates LDP entirely (NO \cmd{mpls} needed on interfaces, NO LDP-IGP sync blackholes!); serves as DR fallback for SR-TE! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeGreen]{SR-MPLS BE Core Configuration (NE8000 — Lab 8)}
+  {%
+    \hwTabStyle{7.0}{8.9}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{1.90cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Block} & \hdrtext{Exact Huawei NE8000 VRPv8 Commands} \\
+      \textbf{1. Global SR} & \cmd{mpls lsr-id 1.0.0.1} $\vert$ \cmd{mpls} $\vert$ \cmd{segment-routing} \\ \tabhline
+      \textbf{2. IS-IS SRGB} & \cmd{isis 1} $\to$ \cmd{cost-style wide} $\vert$ \cmd{segment-routing mpls}\newline
+        \cmd{segment-routing global-block 16000 17000} \\ \tabhline
+      \textbf{3. Node SID} & \cmd{[LoopBack0] isis prefix-sid index 1} (Label = \cmd{16001}) \\ \tabhline
+      \textbf{4. Verify} & \cmd{display segment-routing prefix mpls forwarding}\newline
+        \cmd{ping lsp segment-routing ip 1.0.0.4 32 version draft2} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 15 [SRM2]: SR-MPLS Expert II — SR-MPLS TE, SR Policy & DSCP Groups (Lab 8)
+% ==============================================================================
+\pageheader[15 SR-MPLS Pol]{SR-MPLS Expert II: SR-MPLS TE, SR Policy, BSID \& DSCP Groups (Lab 8)}{SR Policy 3-Tuple, Candidate Path Preference, Weighted ECMP SID-Lists, BGP Color / BSID / DSCP Steering \& NE8000 CLI}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeBlue]{SR-MPLS Policy Data Model (\cmd{<Headend, Color, Endpoint>}) \& Steering}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzHcieSrmTwo}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeViolet]{SR-MPLS Policy Key Mechanisms (RFC 9256)}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{SR Policy Concept} & \hdrtext{Exact Operational Behavior} \\
+      \textbf{3-Tuple Identity} & Uniquely identified by \textbf{\cmd{<Headend, Color, Endpoint>}}; Color encodes SLA intent (e.g., 100 = Low Delay, 200 = High BW)! \\ \tabhline
+      \textbf{Candidate Paths} & Active/Backup by highest \textbf{Preference}; tie-break by Protocol-Origin (PCEP/BGP/Local) + Discriminator! \\ \tabhline
+      \textbf{Binding SID (BSID)} & Local label bound to an SR Policy: compresses deep inter-domain SID stacks to stay within hardware \textbf{MSD} (Max SID Depth)! \\ \tabhline
+      \textbf{DSCP Policy Group} & Maps different DSCP classes inside the SAME VRF to different Colors/Policies (\cmd{color 100 match dscp ipv4 41})! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeGreen]{SR-MPLS Policy \& EVPN Tunnel Recursion CLI (Lab 8)}
+  {%
+    \hwTabStyle{7.0}{8.9}{1.32}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{1.90cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Stage} & \hdrtext{Exact Huawei NE8000 Commands} \\
+      \textbf{1. SID-List} & \cmd{segment-routing} $\to$ \cmd{segment-list L1}\newline
+        \cmd{index 10 sid label 16006} $\vert$ \cmd{index 20 sid label 145537} \\ \tabhline
+      \textbf{2. SR Policy} & \cmd{sr-te policy p1 endpoint 1.0.0.4 color 100}\newline
+        \cmd{candidate-path preference 100} $\to$ \cmd{segment-list L1} \\ \tabhline
+      \textbf{3. Bind VRF} & \cmd{tunnel-policy p1} $\to$ \cmd{tunnel select-seq sr-te ...}\newline
+        EVPN L3VPN: \cmd{[vpn-af-ipv4] tnl-policy p1 evpn}! \\ \tabhline
+      \textbf{4. Verify} & \cmd{display sr-te policy} $\vert$ \cmd{ping lsp sr-te policy policy-name p1} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 16 [TILFA]: SR-MPLS Expert III — TI-LFA 100% Topology Protection
+% ==============================================================================
+\pageheader[16 TI-LFA FRR]{SR-MPLS Expert III: TI-LFA 100\% Topology Protection (P / Q / PQ Space)}{Comparing LFA, RLFA \& TI-LFA, P-Space / Extended P-Space / Q-Space Computation, Post-Convergence Repair List \& Anti-Microloop}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[withdrawnred]{TI-LFA 100\% Post-Convergence Repair (P-Space, Q-Space \& Adj-SID)}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzHcieTilfa}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{IP / SR Fast Reroute Evolution Matrix (LFA vs RLFA vs TI-LFA)}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.05cm} M{2.25cm} M{2.10cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{FRR Tech} & \hdrtext{Topo Coverage} & \hdrtext{Post-Conv Path?} & \hdrtext{Repair Mechanism} \\
+      \textbf{Classic LFA} & $\sim$70\% (fails rings) & No & Direct loop-free neighbor (1-hop) \\ \tabhline
+      \textbf{Remote LFA} & $\sim$90\% (needs $P \cap Q$) & No & Targeted LDP tunnel to PQ node \\ \tabhline
+      \textbf{TI-LFA (SR)} & \textbf{100\% (ALL topos!)} & \textbf{Yes (Exact!)} & \textbf{SR Repair SID-list} ([Node(P), Adj(P$\to$Q)])! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeGreen]{TI-LFA Space Definitions \& Microloop Avoidance}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{TI-LFA Term} & \hdrtext{Exact Mathematical Definition} \\
+      \textbf{P-Space} & Set of routers reachable from PLR (\cmd{S}) without traversing the failed link/node. \\ \tabhline
+      \textbf{Q-Space} & Set of routers that can reach Destination (\cmd{D}) without traversing the failed link/node (computed via Reverse SPF from \cmd{D}!). \\ \tabhline
+      \textbf{SR Anti-Microloop} & Uses a temporary explicit SR SID-list during IGP reconvergence so asynchronous FIB updates between routers NEVER create transient routing loops! \\ \tabhline
+      \textbf{VRP Enable CLI} & \cmd{[isis-1] frr} $\to$ \cmd{loop-free-alternate level-2} $\vert$ \cmd{ti-lfa level-2} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}

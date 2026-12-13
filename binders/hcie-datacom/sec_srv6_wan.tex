@@ -1,0 +1,140 @@
+% ==============================================================================
+% sec_srv6_wan.tex — Pages 17-19 [SRv6A, SRv6B, CldWN]: SRv6 & CloudWAN (Lab 9)
+% ==============================================================================
+
+% ==============================================================================
+% PAGE 17 [SRv6A]: SRv6 Expert I — SRH Header, 128-Bit SIDs & Behaviors (Lab 9)
+% ==============================================================================
+\pageheader[17 SRv6 Core]{SRv6 Expert I: SRH Extension Header, 128-Bit SIDs \& Network Programming (Lab 9)}{RFC 8754 SRH (NH 43 / Type 4 / SL), Locator:Function:Args, Core End/End.X/DT4/DT6/B6 Behaviors \& PSP/USP/USD Flavors}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[wireBrown]{128-Bit SRv6 SID Anatomy \& IPv6 SRH Extension Header (RFC 8754)}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzHcieSrvSixCore}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{Core SRv6 Endpoint Behaviors (RFC 8986)}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.15cm} M{2.15cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{SRv6 Behavior} & \hdrtext{MPLS Equiv} & \hdrtext{Exact Forwarding Action} \\
+      \textbf{\cmd{End}} & Node SID & Decrement \cmd{SL}, copy \cmd{List[SL]} to IPv6 DA, lookup IPv6 FIB! \\ \tabhline
+      \textbf{\cmd{End.X}} & Adj SID & Decrement \cmd{SL}, update DA, forward out specific L3 link! \\ \tabhline
+      \textbf{\cmd{End.DT4/DT6}} & L3VPN Label & Decapsulate outer IPv6+SRH $\to$ IPv4/IPv6 lookup in VRF! \\ \tabhline
+      \textbf{\cmd{End.DT2U/M}} & EVPN L2 & Decapsulate $\to$ L2 Bridge Domain Unicast / BUM forward! \\ \tabhline
+      \textbf{\cmd{End.B6.Encaps}} & Binding SID & Encapsulates packet into a new SRv6 Policy (cross-domain)! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeViolet]{SRv6 Headend Modes \& Penultimate Flavors}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Mode / Flavor} & \hdrtext{Packet Transformation Rule} \\
+      \textbf{\cmd{H.Encaps}} & Adds NEW outer IPv6 + SRH around original packet (standard for L3VPN/EVPN!). \\ \tabhline
+      \textbf{\cmd{H.Insert}} & Inserts SRH inside existing IPv6 header (saves 40\,B, native IPv6 only). \\ \tabhline
+      \textbf{PSP / USP / USD} & \textbf{PSP} (Huawei def): penultimate node strips SRH when \cmd{SL: 1$\to$0}. \textbf{USP}: egress strips SRH. \textbf{USD}: egress strips outer IPv6+SRH! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 18 [SRv6B]: SRv6 Expert II — SRv6 BE vs SRv6 TE Policy (Lab 9)
+% ==============================================================================
+\pageheader[18 SRv6 Policy]{SRv6 Expert II: SRv6 BE vs SRv6 TE Policy \& Color Steering (Lab 9)}{Single-SID SRv6 BE Without SRH, SRv6 TE Policy Color Extended Community, Manual vs Auto SIDs \& NE8000 Lab 9 CLI}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeBlue]{SRv6 BE (Zero SRH) vs SRv6 TE Policy (Color + Explicit SRH)}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzHcieSrvSixPol}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeGreen]{SRv6 BE vs SRv6 TE Policy Key NE8000 CLI (Lab 9)}
+  {%
+    \hwTabStyle{7.0}{8.9}{1.31}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.00cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Stage} & \hdrtext{Exact Huawei NE8000 VRPv8 Commands} \\
+      \textbf{1. Locator + SIDs} & \cmd{segment-routing ipv6} $\to$ \cmd{encapsulation source-address FC01::2}\newline
+        \cmd{locator SRv6 ipv6-prefix FC00:2:: 96 static 16}\newline
+        \cmd{opcode ::1 end} $\vert$ \cmd{opcode ::22 end-dt4 vpn-instance vpna} \\ \tabhline
+      \textbf{2. IS-IS + BGP} & \cmd{[isis-1] segment-routing ipv6 locator SRv6 [auto-sid-disable]}\newline
+        \cmd{[bgp-af-vpnv4] peer FC01::6 prefix-sid} (on PEs AND RRs!) \\ \tabhline
+      \textbf{3. SRv6 Policy} & \cmd{segment-list L1} $\to$ \cmd{index 5 sid ipv6 FC00:6::1}\newline
+        \cmd{srv6-te policy p1 endpoint FC01::4 color 100} $\to$ \cmd{candidate-path ...} \\ \tabhline
+      \textbf{4. Bind VRF} & \cmd{tunnel-policy p1} $\to$ \cmd{tunnel select-seq ipv6 srv6-te-policy load-balance-number 1}\newline
+        \cmd{[vpn-vpna] tnl-policy p1} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[wireOrange]{SRv6 Lab 9 Verification Commands}
+  {%
+    \hwTabStyle{7.1}{9.1}{1.35}{2.6pt}
+    \begin{tabularx}{\linewidth}{M{3.85cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{NE8000 Command} & \hdrtext{What It Confirms} \\
+      \cmd{display isis route ipv6 FC00:2::} & Locator \cmd{/96} flooded in IS-IS IPv6 MT \\ \tabhline
+      \cmd{display segment-routing ipv6 local-sid end-dt4 forwarding} & Auto or static \cmd{End.DT4} VRF binding \\ \tabhline
+      \cmd{display bgp vpnv4 all routing-table <p>} & \cmd{Prefix-sid} + \cmd{Color <0:100>} present \\ \tabhline
+      \cmd{display tunnel-info all} & \cmd{srv6tepolicy} status \cmd{UP} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 19 [CldWN]: CloudWAN 3.0 Expert — NCE-IP, BGP-LS, FlexE & iFIT
+% ==============================================================================
+\pageheader[19 CloudWAN 3.0]{CloudWAN 3.0 Expert: iMaster NCE-IP, BGP-LS, FlexE Slicing \& iFIT}{Centralized PCE Path Computation, BGP-LS + BGP SR Policy Delivery, FlexE Hard TDM Slicing, iFIT ($10^{-6}$) \& Cloud-Map}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[wireBrown]{Huawei CloudWAN 3.0 Architecture (NCE-IP + 4 Core Pillars)}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzHcieCloudWan}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{CloudWAN Control, Slicing \& Telemetry Protocol Matrix}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{CloudWAN Tech} & \hdrtext{Exact Function in Enterprise Bearer WAN} \\
+      \textbf{BGP-LS + TWAMP} & RRs export IS-IS/OSPF topology, SR/SRv6 SIDs, BW \& TWAMP real-time link delay to NCE-IP PCE (\cmd{[isis-1] bgp-ls enable})! \\ \tabhline
+      \textbf{BGP SR Policy} & Standardized vendor-interoperable delivery of SR-MPLS / SRv6 Policies from NCE-IP $\to$ RRs $\to$ Headend PEs! \\ \tabhline
+      \textbf{FlexE Hard Slicing} & L1.5 TDM shim splits 100GE PHY into 20 $\times$ 5G calendar slots (64B/66B): \textbf{100\% guaranteed BW} for relay protection / finance! \\ \tabhline
+      \textbf{iFIT (RFC 8321)} & Alternate-marking in-band flow coloring on real service packets ($10^{-6}$ loss precision); on-demand hop-by-hop fault locating! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeGreen]{Global Traffic Optimization Constraints \& Targets}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.20cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{PCE Factor} & \hdrtext{Optimization Rule} \\
+      \textbf{6 Constraints} & Bandwidth, Priority/Preemption, Hop Count / \textbf{MSD}, Delay Threshold, Affinity (\cmd{include/exclude}), Explicit Path! \\ \tabhline
+      \textbf{4 Targets} & Least-Cost, Shortest-Delay, Bandwidth-Balanced (most remaining BW), Maximum-Availability! \\ \tabhline
+      \textbf{Cloud-Map} & Combines DC compute/storage load + WAN delay/BW to steer traffic to the optimal cloud DC! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}

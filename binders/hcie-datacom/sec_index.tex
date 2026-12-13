@@ -1,0 +1,84 @@
+% ==============================================================================
+% sec_index.tex — Page 1 [Idx]: Clickable 24-Sheet Directory & HCIE-Datacom Map
+% ==============================================================================
+
+\pageheader[01 Index \& Directory]{Huawei HCIE-Datacom V1.0 (H12-891 / H12-892) Expert Reference Binder}{Clickable 24-Sheet Directory, 10-Lab Expert Curriculum, Cross-Domain Architecture Scope \& Make Controls}
+
+\noindent
+\begin{minipage}[t]{0.565\textwidth}
+  \sectitle[ceeBlue]{Clickable 24-Sheet Directory (Tap Any Row to Jump)}
+  {%
+    \hwTabStyle{6.5}{8.1}{1.35}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{3.05cm} L K{1.30cm} M{2.25cm}}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Sheet / Jump} & \hdrtext{Core HCIE-Datacom V1.0 Topics \& Expert Labs} & \hdrtext{Domain} & \hdrtext{Source File} \\
+      \dirlink{1}{Master Index} & Clickable 24-sheet directory, 10-lab map, exam scope \& Make & \dombadge{headerbg}{INDEX} & \cmd{sec\_index} \\ \grprule
+      \dirlink{2}{Adv. IGP} & OSPF/IS-IS fast conv (I-SPF/PRC/LFA), Route Leak, Stub-Rtr & \dombadge{ceeBlue}{LAB 1} & \cmd{sec\_adv\_rtg} \\ \dirhline
+      \dirlink{3}{Adv. BGP} & 13-step selection, RR/Confed, ORR/Add-Path, GTSM/BMP & \dombadge{ceeBlue}{LAB 1} & \cmd{sec\_adv\_rtg} \\ \dirhline
+      \dirlink{4}{IPv6 Routing} & OSPFv3 (LSA 8/9), IS-ISv6 MT, BGP4+, Dual-Stack/NAT64 & \dombadge{ceeBlue}{LAB 4} & \cmd{sec\_adv\_rtg} \\ \grprule
+      \dirlink{5}{MPLS L3VPN} & VRF/RD/RT, Hub-Spoke, HoVPN, Sham-Link, VPN FRR & \dombadge{ceeViolet}{LAB 2} & \cmd{sec\_vpn\_evpn} \\ \dirhline
+      \dirlink{6}{Inter-AS VPN} & Option A (VRF-VRF), Option B (ASBR), Option C (1 \& 2) & \dombadge{ceeViolet}{LAB 2} & \cmd{sec\_vpn\_evpn} \\ \dirhline
+      \dirlink{7}{EVPN Multi-H} & EVPN Type 1--5, ESI All-Active/Single-Active, DF, Aliasing & \dombadge{ceeViolet}{LAB 3} & \cmd{sec\_vpn\_evpn} \\ \grprule
+      \dirlink{8}{VXLAN Expert} & Distributed GW, Symmetric IRB, Anycast VBDIF, ARP Supp. & \dombadge{ceeGreen}{LAB 5} & \cmd{sec\_campus\_exp} \\ \dirhline
+      \dirlink{9}{CloudCampus I} & Virtualized Campus Fabric, Underlay/Border/Edge/Extended & \dombadge{ceeGreen}{LAB 6} & \cmd{sec\_campus\_exp} \\ \dirhline
+      \dirlink{10}{CloudCampus II} & NAC (802.1X/MAC/Portal), Free Mobility, Native AC \& AI & \dombadge{ceeGreen}{LAB 6} & \cmd{sec\_campus\_exp} \\ \grprule
+      \dirlink{11}{WAN Interconn} & GRE/IPsec/DSVPN, HQoS/WRED, VRRP/BFD/NQA/SPR & \dombadge{wireOrange}{LAB 7} & \cmd{sec\_sdwan\_exp} \\ \dirhline
+      \dirlink{12}{SD-WAN Arch} & NCE-WAN, RR/vRR (DTLS+EVPN), TNP, ZTP \& Tenancy & \dombadge{wireOrange}{LAB 7} & \cmd{sec\_sdwan\_exp} \\ \dirhline
+      \dirlink{13}{SD-WAN Exp} & Hub-Spoke/Mesh/Interlink, App-ID/FPI, A-FEC, IWG/vCPE & \dombadge{wireOrange}{LAB 7} & \cmd{sec\_sdwan\_exp} \\ \grprule
+      \dirlink{14}{SR-MPLS Core} & Source Routing, SRGB/SRLB, Node/Adj SID, SR-MPLS BE & \dombadge{fiberAqua}{LAB 8} & \cmd{sec\_srmpls\_exp} \\ \dirhline
+      \dirlink{15}{SR-MPLS Pol} & \cmd{<Head,Color,End>}, Cand. Paths, BSID \& DSCP Groups & \dombadge{fiberAqua}{LAB 8} & \cmd{sec\_srmpls\_exp} \\ \dirhline
+      \dirlink{16}{TI-LFA FRR} & 100\% Topology Repair: P-Space, Q-Space, PQ Node ($<$50ms) & \dombadge{fiberAqua}{LAB 8} & \cmd{sec\_srmpls\_exp} \\ \grprule
+      \dirlink{17}{SRv6 Core} & SRH (Type 4, SL), 128b SID, End/End.X/DT4/DT6 \& PSP & \dombadge{wireBrown}{LAB 9} & \cmd{sec\_srv6\_wan} \\ \dirhline
+      \dirlink{18}{SRv6 Policy} & SRv6 BE (No SRH) vs SRv6 TE Policy, Color Steering & \dombadge{wireBrown}{LAB 9} & \cmd{sec\_srv6\_wan} \\ \dirhline
+      \dirlink{19}{CloudWAN 3.0} & iMaster NCE-IP, BGP-LS, FlexE Slicing, iFIT \& Cloud-Map & \dombadge{wireBrown}{LAB 9} & \cmd{sec\_srv6\_wan} \\ \grprule
+      \dirlink{20}{NetAuto API} & NETCONF (830/XML), YANG 1.1, \cmd{ncclient}, RESTCONF & \dombadge{withdrawnred}{LAB 10} & \cmd{sec\_prog\_auto} \\ \dirhline
+      \dirlink{21}{Telem \& OPS} & gRPC/GPB Dial-Out Telemetry, Huawei OPS \& AOC (SSP/SND) & \dombadge{withdrawnred}{LAB 10} & \cmd{sec\_prog\_auto} \\ \grprule
+      \dirlink{22}{Ent Panorama} & Cross-Domain Campus + SD-WAN + CloudWAN + DCN Synergy & \dombadge{headerbg}{ARCH} & \cmd{sec\_hcie\_exam} \\ \dirhline
+      \dirlink{23}{H12-892 Lab} & 8-Hour Lab Strategy: Build, Tshoot, Design \& Verification & \dombadge{headerbg}{LAB EX} & \cmd{sec\_hcie\_exam} \\ \dirhline
+      \dirlink{24}{HCIE Traps} & Top 12 High-Frequency HCIE-Datacom Written \& Lab Traps & \dombadge{headerbg}{EXAM} & \cmd{sec\_hcie\_exam} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.420\textwidth}
+  \sectitle[ceeGreen]{HCIE-Datacom V1.0 Exam Structure (H12-891 / H12-892)}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.38}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.65cm} K{1.45cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Exam / Module} & \hdrtext{Format} & \hdrtext{Core Evaluation Focus} \\
+      \textbf{Written (H12-891)} & 90 min / 600 & Adv R\&S, CloudCampus, SD-WAN, CloudWAN, NetAuto \\ \tabhline
+      \textbf{Lab (H12-892)} & \textbf{8 Hours} & Hands-on CLI + NCE GUI Deploy, Tshoot \& Solution Design \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{headerbg}{HCIE-Datacom 10-Lab Scope: \normalfont (1) IPv4 Rtg, (2) MPLS VPN, (3) EVPN, (4) IPv6 Rtg, (5) VXLAN, (6) Virtualized Campus, (7) WAN/SD-WAN, (8) SR-MPLS, (9) SRv6, (10) Open Programmability.}
+
+  \vspace{6pt}
+  \sectitle[wireOrange]{Expert-Level Convergence \& Protocol Benchmarks}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.38}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.95cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Technology} & \hdrtext{HCIE Expert Rule / Target} \\
+      \textbf{TI-LFA / VPN FRR} & \textbf{$<50$\,ms} failover with \textbf{100\%} topology coverage (SR-MPLS/SRv6) \\ \tabhline
+      \textbf{Inter-AS Option C} & ASBRs hold \textbf{ZERO VPNv4 routes}; RRs peer multi-hop EBGP VPNv4! \\ \tabhline
+      \textbf{EVPN Multi-Homing} & \textbf{Type 1} (Aliasing/Mass-Withdraw) + \textbf{Type 4} (ES / DF Election)! \\ \tabhline
+      \textbf{SRv6 BE vs Policy} & BE = \textbf{1 SID (\cmd{End.DT4})} no SRH $\vert$ Policy = \textbf{SRH (Type 4, SL)} \\ \tabhline
+      \textbf{FlexE vs iFIT} & \textbf{FlexE} = 100\% hard BW slice $\vert$ \textbf{iFIT} = $10^{-6}$ in-band SLA \\ \tabhline
+      \textbf{NETCONF vs REST} & NETCONF = stateful XML/830 $\vert$ RESTCONF = stateless JSON/443 \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{6pt}
+  \sectitle[headerbg]{Shared Monorepo Build Controls (\cmd{common/binder.mk})}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.35}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.65cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Command} & \hdrtext{Action} \\
+      \cmd{make verify} & Lint (\cmd{validate\_tex.py}) + build duplex \& simplex + audit log/pages \\ \tabhline
+      \cmd{make} / \cmd{make duplex} & Fast cached simplex (\cmd{main.pdf}) or mirrored duplex (\cmd{main\_duplex.pdf}) \\ \tabhline
+      \cmd{make png-audit} & Render 150\,DPI PNGs into \cmd{audit\_png/} for visual inspection \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}

@@ -1,0 +1,133 @@
+% ==============================================================================
+% sec_hcie_exam.tex — Pages 22-24 [Arch, LabEx, Traps]: Panorama, Lab & Traps
+% ==============================================================================
+
+% ==============================================================================
+% PAGE 22 [Arch]: Enterprise Network Panorama — Cross-Domain Synergy
+% ==============================================================================
+\pageheader[22 Ent Panorama]{Enterprise Network Panorama: Cross-Domain Architecture Synergy}{Connecting CloudCampus, SD-WAN, CloudWAN 3.0 \& CloudFabric DCN into One Autonomous, Secure, IPv6+ Enterprise Network}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[headerbg]{HCIE-Datacom Cross-Domain Enterprise Network Panorama}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzHciePanorama}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{End-to-End Cross-Domain Technology Alignment}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.15cm} M{2.25cm} M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Domain} & \hdrtext{Controller} & \hdrtext{Overlay / Tunnel} & \hdrtext{Signature HA \& AI O\&M} \\
+      \textbf{Campus} & NCE-Campus & VXLAN + EVPN & iStack/CSS + Native AC + CampusInsight \\ \tabhline
+      \textbf{SD-WAN} & NCE-WAN & EVPN IPsec & Dual-CPE Interlink + A-FEC + 45+ Views \\ \tabhline
+      \textbf{Bearer WAN} & NCE-IP & SR-MPLS / SRv6 & TI-LFA ($<50$\,ms) + FlexE + iFIT ($10^{-6}$) \\ \tabhline
+      \textbf{Data Center} & NCE-Fabric & VXLAN + EVPN & M-LAG + iLossless + FabricInsight \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeGreen]{Enterprise Solution Architect Decision Principles}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Principle} & \hdrtext{Cross-Domain Design Rule} \\
+      \textbf{1. Isolate Domains} & Terminate VXLAN at Border Leafs / Campus Borders; use EVPN Type 5 or SRv6 across WAN to contain BUM/fault domains! \\ \tabhline
+      \textbf{2. Zero SPOFs} & Dual uplinks, dual gateways (M-LAG / VRRP / Anycast), dual RRs, and 3-node NCE clusters across all 4 domains! \\ \tabhline
+      \textbf{3. Automate First} & Enforce ZTP, NETCONF/YANG, Digital Twin pre-verification, and Telemetry closed-loop healing! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 23 [LabEx]: HCIE-Datacom H12-892 8-Hour Lab Exam Strategy
+% ==============================================================================
+\pageheader[23 H12-892 Lab]{HCIE-Datacom H12-892 8-Hour Lab Exam Strategy \& Verification}{Time Allocation Blueprint, Layer-by-Layer Verification Gates, Common Lab Pitfalls \& Fast Troubleshooting Commands}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeBlue]{H12-892 8-Hour Lab Exam Execution Timeline \& Gates}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzHcieLabPlan}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeGreen]{Mandatory Layer-by-Layer Verification Checklist (Before Moving On!)}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{K{0.65cm} M{2.10cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{\#} & \hdrtext{Layer} & \hdrtext{Exact Verification Commands} \\
+      \textbf{1} & \textbf{IGP Underlay} & \cmd{display ospf peer brief} / \cmd{display isis peer} + ping all LoopBack0/1 IPs! \\ \tabhline
+      \textbf{2} & \textbf{MPLS / SR / SRv6} & \cmd{display tunnel-info all} + \cmd{display segment-routing prefix mpls / ipv6 local-sid} \\ \tabhline
+      \textbf{3} & \textbf{VPN / EVPN} & \cmd{display bgp vpnv4 / evpn all peer} + \cmd{display ip routing-table vpn-instance <v> verbose} \\ \tabhline
+      \textbf{4} & \textbf{VXLAN / NCE} & \cmd{display vxlan tunnel} + \cmd{display access-user} + NCE GUI status \textbf{Normal} + \cmd{save}! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[withdrawnred]{Top 5 H12-892 Lab Exam Survival Rules}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.6pt}
+    \begin{tabularx}{\linewidth}{K{0.65cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{\#} & \hdrtext{Critical Exam Habit} \\
+      \textbf{1} & \textbf{NE8000 / CE Commit:} Run \cmd{system-view immediately} (or remember \cmd{commit}!) so configs actually take effect! \\ \tabhline
+      \textbf{2} & \textbf{Never Skip Underlay:} 80\% of VXLAN/EVPN/SRv6 failures are missing \cmd{cost-style wide}, \cmd{LoopBack0}, or MTU! \\ \tabhline
+      \textbf{3} & \textbf{RR Checklist:} Always check \cmd{undo policy vpn-target}, \cmd{reflect-client}, \cmd{advertise irb}, and \cmd{prefix-sid}! \\ \tabhline
+      \textbf{4} & \textbf{Read Restrictions:} Watch for forbidden static routes, mandatory protocol constraints, and exact naming! \\ \tabhline
+      \textbf{5} & \textbf{Save Frequently:} Run \cmd{save} after every completed module — unsaved configs score 0 if a node reboots! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 24 [Traps]: Top 12 HCIE-Datacom Written & Lab Exam Traps
+% ==============================================================================
+\pageheader[24 HCIE Traps]{Top 12 High-Frequency HCIE-Datacom Written \& Lab Exam Traps}{Rapid-Fire Expert Distinctions Across Routing, MPLS/EVPN, VXLAN, CloudCampus, SD-WAN, SR-MPLS, SRv6 \& NetAuto}
+
+\noindent
+\begin{minipage}[t]{0.49\textwidth}
+  \sectitle[withdrawnred]{Traps 1--6: Routing, MPLS VPN, EVPN \& VXLAN}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.38}{2.8pt}
+    \begin{tabularx}{\linewidth}{K{0.65cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{\#} & \hdrtext{Critical Expert Distinction} \\
+      \textbf{1} & \textbf{IS-IS L2$\to$L1 Leak:} Sets the \textbf{Up/Down Bit} so leaked prefixes are NEVER re-advertised back into L2! \\ \tabhline
+      \textbf{2} & \textbf{OSPFv3 Decoupling:} Prefix changes update Type 8/9 LSAs ONLY — they do NOT trigger a full Type 1/2 SPF! \\ \tabhline
+      \textbf{3} & \textbf{Inter-AS Option C1 vs C2:} C1 = \textbf{3 labels} (LDP + BGP-LU + VPN); C2 = \textbf{2 labels} (PE /32 imported into IGP/LDP)! \\ \tabhline
+      \textbf{4} & \textbf{EVPN Multi-Homing:} \textbf{Type 1} = Aliasing + Mass-Withdraw; \textbf{Type 4} = ES discovery + \textbf{DF Election}! \\ \tabhline
+      \textbf{5} & \textbf{VXLAN Distributed GW:} L2 EVPN \cmd{export-extcommunity} MUST match L3 VRF \cmd{import-extcommunity evpn}! \\ \tabhline
+      \textbf{6} & \textbf{Campus Option 148 vs 43:} Option 148 onboards switches/ARs to \textbf{NCE-Campus}; Option 43 points Fit APs to an AC! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.49\textwidth}
+  \sectitle[ceeBlue]{Traps 7--12: SD-WAN, SR-MPLS, SRv6 \& NetAuto}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.38}{2.8pt}
+    \begin{tabularx}{\linewidth}{K{0.65cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{\#} & \hdrtext{Critical Expert Distinction} \\
+      \textbf{7} & \textbf{SD-WAN RR \& A-FEC:} RR handles control plane ONLY (DTLS+EVPN); \textbf{A-FEC} recovers up to \textbf{20\% video packet loss}! \\ \tabhline
+      \textbf{8} & \textbf{SR Policy 3-Tuple:} Uniquely identified by \textbf{\cmd{<Headend, Color, Endpoint>}}; highest Candidate Path Preference wins! \\ \tabhline
+      \textbf{9} & \textbf{TI-LFA Coverage:} Achieves \textbf{100\% topology coverage} ($<50$\,ms) along exact post-convergence path via P/Q repair SIDs! \\ \tabhline
+      \textbf{10} & \textbf{SRv6 BE vs Policy:} BE = 1 \cmd{End.DT4} SID in IPv6 DA (\textbf{NO SRH}); Policy = \textbf{SRH (NH 43, Type 4)} with \cmd{List[0]} = last hop! \\ \tabhline
+      \textbf{11} & \textbf{FlexE vs iFIT:} \textbf{FlexE} guarantees absolute bandwidth (L1.5 TDM); \textbf{iFIT} measures real flows ($10^{-6}$ loss precision)! \\ \tabhline
+      \textbf{12} & \textbf{NETCONF vs RESTCONF:} NETCONF = stateful XML/830 (\cmd{<commit>}); RESTCONF = stateless JSON/443 (encode \cmd{/} as \cmd{\%2F})! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}

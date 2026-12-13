@@ -1,0 +1,188 @@
+% ==============================================================================
+% macros_srv6_exam.tex — Shared hw_tikz Diagrams for Pages 17-24 (SRv6 to Exam)
+% ==============================================================================
+
+% ---- P17: SRv6 Core — 128-Bit SID Anatomy & SRH Extension Header (Lab 9) -----
+\newcommand{\tikzHcieSrvSixCore}{%
+  \cachetikz{hcie-srv6-core}{%
+    \begin{tikzpicture}[hw pic]
+      % Left Pane: 128-bit SRv6 SID
+      \hwPane{0.00, 0.00}{6.65, 3.05}{wireBrown}{128-Bit SRv6 SID (\cmd{Locator : Function : Args})}
+
+      \node[hw seg, hw blue, minimum width=2.35cm, minimum height=0.66cm] (loc) at (1.48, 2.02) {\textbf{Locator} ($L$)\hwSub{Routable Prefix}\hwSub{\cmd{FC00:2::/96}}};
+      \node[hw seg, hw violet, minimum width=2.10cm, minimum height=0.66cm] (fnc) at (3.72, 2.02) {\textbf{Function} ($F$)\hwSub{Local Opcode}\hwSub{\cmd{::22} (End.DT4)}};
+      \node[hw seg, hw orange, minimum width=1.60cm, minimum height=0.66cm] (arg) at (5.58, 2.02) {\textbf{Args} ($A$)\hwSub{Optional}\hwSub{Metadata}};
+
+      \node[hw box, hw green, minimum width=6.10cm, minimum height=0.58cm] (ex) at (3.32, 1.12)
+        {\textbf{IGP Scaling:} IS-IS floods ONLY \cmd{Locator /96}; legacy IPv6 P routers forward natively via standard LPM!};
+
+      \hwNoteStrip[hw yellow]{3.32, 0.34}{6.15cm}{Total $L+F+A = 128$ bits; Flavors: \textbf{PSP} (def), \textbf{USP}, \textbf{USD}.}
+
+      % Right Pane: IPv6 SRH (Next Header = 43, Routing Type = 4)
+      \hwPane{6.95, 0.00}{13.80, 3.05}{ceeViolet}{IPv6 SRH Extension Header (RFC 8754 — NH 43, Type 4)}
+
+      \node[hw seg, hw muted, minimum width=1.45cm] (nh) at (7.85, 2.26) {Next Hdr\hwSub{4 (IPIP)}};
+      \node[hw seg, hw muted, minimum width=1.45cm] (hl) at (9.30, 2.26) {Ext Len\hwSub{8B units}};
+      \node[hw seg, hw red, minimum width=1.55cm] (rt) at (10.80, 2.26) {Type\hwSub{\textbf{4 (SRH)}}};
+      \node[hw seg, hw orange, minimum width=1.80cm] (sl) at (12.48, 2.26) {Segs Left\hwSub{SL $\downarrow$}};
+
+      \node[hw seg, hw green, minimum width=2.05cm] (s0) at (8.18, 1.48) {\textbf{List[0]}\hwSub{Last (DT4)}};
+      \node[hw seg, hw blue, minimum width=2.05cm] (s1) at (10.30, 1.48) {\textbf{List[1]}\hwSub{Mid (End)}};
+      \node[hw seg, hw violet, minimum width=2.05cm] (s2) at (12.42, 1.48) {\textbf{List[2]}\hwSub{1st Hop}};
+
+      \draw[hw arr, wireOrange, line width=0.80pt] (12.42, 1.02) -- node[hw lbl, below=1pt, text=wireOrange] {SL decrements $2 \to 1 \to 0$ (copied to IPv6 DA)} (8.18, 1.02);
+
+      \hwNoteStrip[hw violet]{10.38, 0.34}{6.35cm}{\textbf{PSP:} Penultimate node pops SRH when \cmd{SL} hits 0!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P18: SRv6 BE (No SRH) vs SRv6 TE Policy (Color + SRH) (Lab 9) -----------
+\newcommand{\tikzHcieSrvSixPol}{%
+  \cachetikz{hcie-srv6-pol}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeBlue}{SRv6 BE (Single-SID, Zero SRH) vs SRv6 TE Policy (Color Steering + Explicit SRH Stack) (Lab 9)}
+
+      % Top: SRv6 BE
+      \node[hw box, hw green, minimum width=3.15cm, minimum height=0.62cm] (b1) at (1.95, 2.22)
+        {\textbf{SRv6 BE (Best Effort)}\hwSub{1 SID in IPv6 DA (\cmd{End.DT4})}};
+      \node[hw box, hw aqua, minimum width=4.35cm, minimum height=0.62cm] (b2) at (6.50, 2.22)
+        {\textbf{NO SRH Header Needed!}\hwSub{IPv6 DA = \cmd{FC00:2::1:9D} $\vert$ NH = 4 (IPv4)}};
+      \node[hw box, hw blue, minimum width=3.55cm, minimum height=0.62cm] (b3) at (11.55, 2.22)
+        {\textbf{Auto-Allocated SID}\hwSub{\cmd{segment-routing ipv6 best-effort}}};
+
+      % Bottom: SRv6 TE Policy
+      \node[hw box, hw violet, minimum width=3.15cm, minimum height=0.62cm] (p1) at (1.95, 1.15)
+        {\textbf{SRv6 TE Policy}\hwSub{Color \cmd{0:100} $\to$ \cmd{H.Encaps SRH}}};
+      \node[hw box, hw orange, minimum width=4.35cm, minimum height=0.62cm] (p2) at (6.50, 1.15)
+        {\textbf{Explicit SRH SID-List}\hwSub{List: \cmd{[End.DT4, PE4-End, P2-End]}, \cmd{SL=2}}};
+      \node[hw box, hw red, minimum width=3.55cm, minimum height=0.62cm] (p3) at (11.55, 1.15)
+        {\textbf{Tunnel Policy Recursion}\hwSub{\cmd{select-seq ipv6 srv6-te-policy}}};
+
+      \draw[hw arr, ceeGreen!80!black] (b1.east) -- (b2.west);
+      \draw[hw arr, fiberAqua!85!black] (b2.east) -- (b3.west);
+      \draw[hw arr, ceeViolet] (p1.east) -- (p2.west);
+      \draw[hw arr, wireOrange] (p2.east) -- (p3.west);
+
+      \hwNoteStrip[hw blue]{6.90, 0.30}{13.20cm}{\textbf{Mandatory RR Config:} Enable \cmd{peer <PE> prefix-sid} under \cmd{ipv4-family vpnv4} on BOTH PEs and RRs!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P19: CloudWAN 3.0 Architecture (NCE-IP, BGP-LS, FlexE, iFIT) ------------
+\newcommand{\tikzHcieCloudWan}{%
+  \cachetikz{hcie-cloudwan}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{wireBrown}{Huawei CloudWAN 3.0: iMaster NCE-IP (BGP-LS + BGP SR Policy) + FlexE Slicing + iFIT ($10^{-6}$)}
+
+      \node[hw box, hw red, minimum width=5.95cm, minimum height=0.60cm] (nce) at (6.90, 2.28)
+        {\textbf{iMaster NCE-IP (Manage + Control + Analyze + Cloud-Map)}\hwSub{Collects Topo/TWAMP via \textbf{BGP-LS} $\vert$ Pushes Paths via \textbf{BGP SR Policy / PCEP}}};
+
+      \node[hw box, hw blue, minimum width=2.95cm, minimum height=0.72cm] (c1) at (1.82, 1.12)
+        {\textbf{One-Hop Cloud}\hwSub{E2E SRv6 Provisioning}\hwSub{Minutes vs Weeks}};
+      \node[hw box, hw orange, minimum width=2.95cm, minimum height=0.72cm] (c2) at (5.20, 1.12)
+        {\textbf{FlexE Slicing}\hwSub{L1.5 TDM 5G Slots}\hwSub{100\% Hard BW!}};
+      \node[hw box, hw violet, minimum width=2.95cm, minimum height=0.72cm] (c3) at (8.60, 1.12)
+        {\textbf{Cloud-Map Opt}\hwSub{Cloud + Net Factors}\hwSub{Optimal DC Steer}};
+      \node[hw box, hw green, minimum width=2.95cm, minimum height=0.72cm] (c4) at (11.98, 1.12)
+        {\textbf{iFIT (RFC 8321)}\hwSub{In-Band Coloring}\hwSub{$10^{-6}$ Hop-by-Hop}};
+
+      \draw[hw dasharr, headerbg] (nce.south) -- (c1.north);
+      \draw[hw dasharr, headerbg] (nce.south) -- (c2.north);
+      \draw[hw dasharr, headerbg] (nce.south) -- (c3.north);
+      \draw[hw dasharr, headerbg] (nce.south) -- (c4.north);
+
+      \hwNoteStrip[hw yellow]{6.90, 0.28}{13.20cm}{\textbf{Exam Key:} \textbf{FlexE} guarantees absolute bandwidth; \textbf{iFIT} measures real customer flows (zero synthetic probe distortion)!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P20: Open Programmability I — NETCONF / YANG / RESTCONF (Lab 10) --------
+\newcommand{\tikzHcieNetAuto}{%
+  \cachetikz{hcie-netauto-api}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{withdrawnred}{Open Network Programmability I: Model-Driven Automation (YANG 1.1 $\to$ NETCONF / RESTCONF / NCE API)}
+
+      \node[hw box, hw blue, minimum width=3.15cm, minimum height=1.24cm] (py) at (1.92, 1.72)
+        {\textbf{Python 3 Controller}\hwSub{\cmd{ncclient} (NETCONF)}\hwSub{\cmd{requests} (RESTCONF)}\hwSub{\cmd{paramiko} (Legacy SSH)}};
+      \node[hw box, hw violet, minimum width=4.05cm, minimum height=1.24cm] (md) at (6.90, 1.72)
+        {\textbf{YANG 1.1 Schema (RFC 7950)}\hwSub{\cmd{container} / \cmd{list(key)} / \cmd{leaf}}\hwSub{\textbf{NETCONF:} SSH 830, XML, Atomic}\hwSub{\textbf{RESTCONF:} HTTPS 443, JSON, Stateless}};
+      \node[hw dev, hw green, minimum width=3.15cm, minimum height=1.24cm] (ne) at (11.88, 1.72)
+        {Huawei VRP / NCE\hwSub{\cmd{snetconf server enable}}\hwSub{Candidate $\to$ \cmd{<commit>}}\hwSub{Token \cmd{X-ACCESS-TOKEN}}};
+
+      \draw[hw biarr, ceeBlue, line width=0.90pt] (py.east) -- (md.west);
+      \draw[hw biarr, ceeGreen!80!black, line width=0.90pt] (md.east) -- (ne.west);
+
+      \hwNoteStrip[hw red]{6.90, 0.34}{13.20cm}{\textbf{ncclient Rule:} Always pass \cmd{device\_params=\{'name':'huaweiyang'\}}; use \cmd{with m.locked('candidate'):} before \cmd{edit\_config} + \cmd{commit}!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P21: Open Programmability II — gRPC Telemetry, OPS & Huawei AOC ---------
+\newcommand{\tikzHcieTelemAoc}{%
+  \cachetikz{hcie-telem-aoc}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeGreen!85!black}{Open Programmability II: gRPC/GPB Streaming Telemetry, On-Box OPS \& Huawei AOC (SSP + SND)}
+
+      \node[hw box, hw orange, minimum width=4.05cm, minimum height=1.24cm] (t1) at (2.28, 1.72)
+        {\textbf{1. gRPC Telemetry}\hwSub{HTTP/2 + TLS + \textbf{GPB}}\hwSub{Dial-Out (Dev$\to$Col, Def)}\hwSub{Sub-Second Push ($<$1s)}};
+      \node[hw box, hw green, minimum width=4.05cm, minimum height=1.24cm] (t2) at (6.90, 1.72)
+        {\textbf{2. Huawei OPS}\hwSub{On-Box Python 3 Sandbox}\hwSub{Syslog / Timer / CLI Triggers}\hwSub{\cmd{ops.OPSConnection()} API}};
+      \node[hw box, hw violet, minimum width=4.05cm, minimum height=1.24cm] (t3) at (11.52, 1.72)
+        {\textbf{3. Huawei AOC}\hwSub{\textbf{SSP} (Service YANG + Jinja2)}\hwSub{\textbf{SND} (Multi-Vendor Driver)}\hwSub{Dry-Run + 2-Phase Commit}};
+
+      \draw[hw biarr, wireOrange] (t1.east) -- (t2.west);
+      \draw[hw biarr, ceeGreen!80!black] (t2.east) -- (t3.west);
+
+      \hwNoteStrip[hw green]{6.90, 0.34}{13.20cm}{\textbf{Closed-Loop NetDevOps:} Telemetry detects anomaly $\to$ OPS heals locally OR AOC/NCE executes atomic multi-device rollback!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P22: Enterprise Network Panorama (4-Domain Unified Architecture) --------
+\newcommand{\tikzHciePanorama}{%
+  \cachetikz{hcie-panorama}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{headerbg}{HCIE-Datacom Enterprise Network Panorama: End-to-End Cross-Domain Synergy}
+
+      \node[hw box, hw green, minimum width=2.95cm, minimum height=1.24cm] (d1) at (1.82, 1.72)
+        {\textbf{CloudCampus}\hwSub{NCE-Campus + Insight}\hwSub{VXLAN + Native AC}\hwSub{NAC + Free Mobility}};
+      \node[hw box, hw orange, minimum width=2.95cm, minimum height=1.24cm] (d2) at (5.20, 1.72)
+        {\textbf{SD-WAN Branches}\hwSub{NCE-WAN + vRR}\hwSub{Hybrid MPLS/Inet/5G}\hwSub{App-ID + A-FEC}};
+      \node[hw box, hw blue, minimum width=2.95cm, minimum height=1.24cm] (d3) at (8.60, 1.72)
+        {\textbf{CloudWAN 3.0}\hwSub{NCE-IP + BGP-LS}\hwSub{SRv6 + TI-LFA}\hwSub{FlexE + iFIT}};
+      \node[hw box, hw violet, minimum width=2.95cm, minimum height=1.24cm] (d4) at (11.98, 1.72)
+        {\textbf{CloudFabric DCN}\hwSub{NCE-Fabric + Insight}\hwSub{Spine-Leaf + M-LAG}\hwSub{EVPN + iLossless}};
+
+      \draw[hw biarr, headerbg, line width=0.90pt] (d1.east) -- (d2.west);
+      \draw[hw biarr, headerbg, line width=0.90pt] (d2.east) -- (d3.west);
+      \draw[hw biarr, headerbg, line width=0.90pt] (d3.east) -- (d4.west);
+
+      \hwNoteStrip[hw muted]{6.90, 0.34}{13.20cm}{\textbf{Unifying Threads:} \textbf{BGP EVPN} (control), \textbf{VXLAN/SRv6} (data), \textbf{NETCONF/YANG} (config), and \textbf{gRPC Telemetry} (AI O\&M)!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P23: HCIE-Datacom H12-892 8-Hour Lab Exam Execution Blueprint -----------
+\newcommand{\tikzHcieLabPlan}{%
+  \cachetikz{hcie-lab-plan}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeBlue}{HCIE-Datacom H12-892 8-Hour Lab Exam Execution Timeline \& Verification Gates}
+
+      \node[hw step, hw blue, minimum width=2.85cm, minimum height=1.18cm] (l1) at (1.72, 1.74)
+        {\textbf{Hr 0--1: Read \& Plan}\hwSub{Audit Topology / IPs}\hwSub{Map ASNs / RDs / RTs}\hwSub{Check Pre-Configs}};
+      \node[hw step, hw green, minimum width=2.85cm, minimum height=1.18cm] (l2) at (5.16, 1.74)
+        {\textbf{Hr 1--4: Core Build}\hwSub{IGP $\to$ MPLS/SR/SRv6}\hwSub{BGP VPN / EVPN}\hwSub{Verify Every Layer!}};
+      \node[hw step, hw orange, minimum width=2.85cm, minimum height=1.18cm] (l3) at (8.60, 1.74)
+        {\textbf{Hr 4--6.5: SDN \& Auto}\hwSub{NCE-Campus / WAN / IP}\hwSub{Python / NETCONF}\hwSub{Policy \& Security}};
+      \node[hw step, hw red, minimum width=2.85cm, minimum height=1.18cm] (l4) at (12.04, 1.74)
+        {\textbf{Hr 6.5--8: Audit \& Save}\hwSub{Full Ping / Tracert}\hwSub{Failover Tests}\hwSub{\cmd{save} All Devices!}};
+
+      \draw[hw arr, ceeBlue] (l1.east) -- (l2.west);
+      \draw[hw arr, ceeGreen!80!black] (l2.east) -- (l3.west);
+      \draw[hw arr, wireOrange] (l3.east) -- (l4.west);
+
+      \hwNoteStrip[hw blue]{6.90, 0.36}{13.20cm}{\textbf{Golden Lab Rule:} NEVER start Overlay (EVPN/VXLAN/SR) until Underlay (OSPF/IS-IS + Loopbacks) is 100\% verified; \cmd{save} after every milestone!}
+    \end{tikzpicture}%
+  }%
+}

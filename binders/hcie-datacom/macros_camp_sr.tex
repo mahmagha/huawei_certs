@@ -1,0 +1,230 @@
+% ==============================================================================
+% macros_camp_sr.tex — Shared hw_tikz Diagrams for Pages 08-16 (Campus/SDW/SR)
+% ==============================================================================
+
+% ---- P08: VXLAN Expert — Symmetric IRB & ARP Broadcast Suppression (Lab 5) ---
+\newcommand{\tikzHcieVxlan}{%
+  \cachetikz{hcie-vxlan-irb}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeGreen!85!black}{VXLAN Expert: Distributed Anycast Gateway, Symmetric IRB (L3 VNI) \& ARP Suppression (Lab 5)}
+
+      \node[hw box, hw orange, minimum width=2.05cm, minimum height=1.18cm] (s1) at (1.28, 1.72)
+        {\textbf{1. Host Tx}\hwSub{Dst: .20.2}\hwSub{DMAC: Anycast}\hwSub{Vbdif10 MAC}};
+      \node[hw box, hw blue, minimum width=2.45cm, minimum height=1.18cm] (s2) at (3.92, 1.72)
+        {\textbf{2. Ingress VTEP}\hwSub{L3 VRF Lookup}\hwSub{Hit /32 IRB Route}\hwSub{DMAC$\to$Remote NVE}};
+      \node[hw box, hw violet, minimum width=2.45cm, minimum height=1.18cm] (s3) at (6.90, 1.72)
+        {\textbf{3. VXLAN Core}\hwSub{Encap \textbf{L3 VNI}}\hwSub{UDP 4789 (+50B)}\hwSub{ECMP Spine Route}};
+      \node[hw box, hw green, minimum width=2.45cm, minimum height=1.18cm] (s4) at (9.88, 1.72)
+        {\textbf{4. Egress VTEP}\hwSub{Decap L3 VNI}\hwSub{L3 VRF Lookup}\hwSub{ARP$\to$Dst Host}};
+      \node[hw box, hw aqua, minimum width=2.05cm, minimum height=1.18cm] (s5) at (12.52, 1.72)
+        {\textbf{5. Host Rx}\hwSub{SMAC: Vbdif20}\hwSub{DMAC: Dst MAC}\hwSub{TTL $-$ 2}};
+
+      \draw[hw arr, wireOrange] (s1.east) -- (s2.west);
+      \draw[hw arr, ceeBlue] (s2.east) -- (s3.west);
+      \draw[hw arr, ceeViolet] (s3.east) -- (s4.west);
+      \draw[hw arr, ceeGreen!80!black] (s4.east) -- (s5.west);
+
+      \hwNoteStrip[hw green]{6.90, 0.34}{13.20cm}{\textbf{ARP Suppression:} Local VTEP caches remote IP-MAC from EVPN Type 2 routes and answers ARP Requests locally (kills BUM floods)!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P09: CloudCampus I — Virtualized Fabric Roles & Auto-Underlay (Lab 6) ---
+\newcommand{\tikzHcieCampOne}{%
+  \cachetikz{hcie-camp-fabric}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeGreen!85!black}{CloudCampus Virtualized Fabric: Underlay, Multi-VN Overlay \& Border/Edge/Transparent/Extended Roles (Lab 6)}
+
+      \node[hw box, hw blue, minimum width=3.85cm, minimum height=0.46cm] (vn1) at (2.35, 2.34) {\textbf{VN 1: Office (OA)} — VRF + L3VNI};
+      \node[hw box, hw green, minimum width=3.85cm, minimum height=0.46cm] (vn2) at (6.90, 2.34) {\textbf{VN 2: R\&D / Prod} — Isolated VRF};
+      \node[hw box, hw orange, minimum width=3.85cm, minimum height=0.46cm] (vn3) at (11.45, 2.34) {\textbf{VN 3: IoT / Guest} — FW Inter-VN};
+
+      \node[hw dev, hw red, minimum width=2.30cm, minimum height=0.66cm] (bd) at (1.58, 1.15) {Border (Core)\hwSub{EVPN RR + Native AC}\hwSub{WAN / FW Egress}};
+      \node[hw dev, hw muted, minimum width=2.15cm, minimum height=0.66cm] (tr) at (4.60, 1.15) {Transparent\hwSub{Pure L3 IP Transit}\hwSub{Zero VXLAN State}};
+      \node[hw dev, hw blue, minimum width=2.30cm, minimum height=0.66cm] (ed) at (7.68, 1.15) {Edge (Agg/Acc)\hwSub{VTEP + Dist GW}\hwSub{NAC + FreeMob PEP}};
+      \node[hw dev, hw aqua, minimum width=2.25cm, minimum height=0.66cm] (ex) at (10.75, 1.15) {Extended (Acc)\hwSub{L2 Trunk + PoE}\hwSub{Non-VXLAN OK}};
+      \node[hw dev, hw violet, minimum width=1.40cm, minimum height=0.66cm] (ap) at (12.92, 1.15) {Fit AP\hwSub{CAPWAP}};
+
+      \draw[hw biarr, headerbg] (bd.east) -- (tr.west);
+      \draw[hw biarr, headerbg] (tr.east) -- (ed.west);
+      \draw[hw link, fiberAqua!85!black] (ed.east) -- (ex.west);
+      \draw[hw link, ceeViolet] (ex.east) -- (ap.west);
+      \draw[hw dasharr, ceeViolet] (bd.north) -- (1.58, 1.82) -- (7.68, 1.82) -- (ed.north);
+      \node[hw pill, draw=ceeViolet, text=ceeViolet] at (4.63, 1.82) {Automated BGP EVPN Overlay};
+
+      \hwNoteStrip[hw green]{6.90, 0.28}{13.20cm}{\textbf{PnP Onboarding:} DHCP \textbf{Option 148} (or RQC) points switches to iMaster NCE-Campus (NETCONF 10020) $\to$ Auto-Underlay OSPF!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P10: CloudCampus II — NAC, Free Mobility & CampusInsight AI -------------
+\newcommand{\tikzHcieCampTwo}{%
+  \cachetikz{hcie-camp-nac-ai}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeBlue}{CloudCampus Policy \& Intelligence: NAC Admission $\to$ Free Mobility SG Matrix $\to$ CampusInsight AI}
+
+      \node[hw box, hw red, minimum width=3.85cm, minimum height=1.24cm] (n1) at (2.22, 1.72)
+        {\textbf{1. Unified NAC}\hwSub{802.1X (EAP Relay / Term)}\hwSub{MAC Auth + Portal 2.0/HACA}\hwSub{Hybrid \cmd{dot1x-mac-bypass}}};
+      \node[hw box, hw green, minimum width=4.15cm, minimum height=1.24cm] (n2) at (6.90, 1.72)
+        {\textbf{2. Free Mobility (UCL)}\hwSub{User $\to$ \textbf{Security Group (SG)}}\hwSub{Global SG-to-SG Policy Matrix}\hwSub{IP-Group Subscription on PEPs}};
+      \node[hw box, hw violet, minimum width=3.85cm, minimum height=1.24cm] (n3) at (11.58, 1.72)
+        {\textbf{3. CampusInsight AI}\hwSub{gRPC Telemetry + eMDI}\hwSub{7-Dim Experience Scoring}\hwSub{1-3-5 Fault + Predictive RF}};
+
+      \draw[hw arr, withdrawnred] (n1.east) -- (n2.west);
+      \draw[hw arr, ceeGreen!80!black] (n2.east) -- (n3.west);
+
+      \hwNoteStrip[hw blue]{6.90, 0.34}{13.20cm}{\textbf{RADIUS Dynamic VLAN Trap:} Requires \cmd{Tunnel-Type=13}, \cmd{Tunnel-Medium-Type=6}, \cmd{Tunnel-Private-Group-ID} + pre-created VLAN/ACL!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P11: Enterprise WAN Interconnection (GRE/IPsec/DSVPN + HQoS + SPR) ------
+\newcommand{\tikzHcieWanTrad}{%
+  \cachetikz{hcie-wan-trad}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{wireOrange}{Traditional Enterprise WAN Interconnection Toolkit: Tunnels, 3-Level HQoS \& HA / SPR (Lab 7)}
+
+      \node[hw box, hw violet, minimum width=4.05cm, minimum height=1.24cm] (w1) at (2.28, 1.72)
+        {\textbf{1. Tunneling \& Sec}\hwSub{GRE (Proto 47) + Keepalive}\hwSub{IPsec ESP (50) / IKEv1--v2}\hwSub{\textbf{DSVPN} (mGRE+NHRP+IPsec)}};
+      \node[hw box, hw orange, minimum width=4.05cm, minimum height=1.24cm] (w2) at (6.90, 1.72)
+        {\textbf{2. DiffServ \& HQoS}\hwSub{MQC Classify / Remark / CAR}\hwSub{GTS Outbound Shaping + WRED}\hwSub{3-Level Nested Parent/Child}};
+      \node[hw box, hw green, minimum width=4.05cm, minimum height=1.24cm] (w3) at (11.52, 1.72)
+        {\textbf{3. Branch HA \& SPR}\hwSub{VRRP + Uplink Track + Delay}\hwSub{BFD / NQA + Floating Routes}\hwSub{\textbf{SPR} SLA Link Switching}};
+
+      \draw[hw biarr, ceeViolet] (w1.east) -- (w2.west);
+      \draw[hw biarr, wireOrange] (w2.east) -- (w3.west);
+
+      \hwNoteStrip[hw orange]{6.90, 0.34}{13.20cm}{\textbf{DSVPN Modes:} \textbf{Normal} (Spoke learns peer subnet) vs \textbf{Shortcut} (Hub summarizes $\to$ triggers \textbf{NHRP Redirect} for direct tunnel)!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P12: SD-WAN 3-Plane Architecture & ZTP (Lab 7) --------------------------
+\newcommand{\tikzHcieSdwOne}{%
+  \cachetikz{hcie-sdw-arch}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{wireOrange}{Huawei SD-WAN 3-Plane Architecture: NCE-WAN (Mgmt), RR/vRR (Control) \& Hybrid CPEs (Forwarding)}
+
+      \node[hw box, hw blue, minimum width=5.45cm, minimum height=0.62cm] (nce) at (3.25, 2.26)
+        {\textbf{iMaster NCE-WAN (Mgmt \& Orchestration)}\hwSub{Multi-Tenant (Sys/MSP/Tenant) $\vert$ ZTP $\vert$ NETCONF/TLS}};
+      \node[hw box, hw violet, minimum width=5.45cm, minimum height=0.62cm] (rr) at (10.55, 2.26)
+        {\textbf{RR / vRR (Control Plane Only — Zero Data!)}\hwSub{BGP EVPN over \textbf{DTLS} $\vert$ TNP + Routes + IPsec Keys}};
+
+      \node[hw dev, hw green, minimum width=2.85cm, minimum height=0.62cm] (c1) at (2.10, 1.08) {Branch CPE (CPU+NP)\hwSub{MPLS + Inet + 5G}};
+      \node[hw dev, hw orange, minimum width=2.85cm, minimum height=0.62cm] (c2) at (6.90, 1.08) {HQ Hub / Multi-PoP\hwSub{Dual-CPE Interlink}};
+      \node[hw dev, hw aqua, minimum width=2.85cm, minimum height=0.62cm] (c3) at (11.70, 1.08) {IWG / Cloud vCPE\hwSub{Legacy MPLS / VPC}};
+
+      \draw[hw biarr, ceeBlue] (nce.east) -- (rr.west);
+      \draw[hw dasharr, ceeBlue] (nce.south) -- (c1.north);
+      \draw[hw dasharr, ceeViolet] (rr.south) -- (c2.north);
+      \draw[hw dasharr, ceeViolet] (rr.south) -- (c3.north);
+      \draw[hw biarr, ceeGreen!80!black, line width=0.90pt] (c1.east) -- node[hw lbl, above=1pt, text=ceeGreen!80!black] {EVPN IPsec} (c2.west);
+      \draw[hw biarr, wireOrange, line width=0.90pt] (c2.east) -- node[hw lbl, above=1pt, text=wireOrange] {Overlay} (c3.west);
+
+      \hwNoteStrip[hw orange]{6.90, 0.28}{13.20cm}{\textbf{ZTP Modes:} Email (static/PPPoE/LTE), USB (batch staging), DHCP Option 148 / RQC (zero onsite skill)!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P13: SD-WAN App-ID, SLA Steering & A-FEC Optimization (Lab 7) -----------
+\newcommand{\tikzHcieSdwTwo}{%
+  \cachetikz{hcie-sdw-exp}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeGreen!85!black}{SD-WAN Experience Assurance: 3 App-ID Engines $\to$ SLA/BW Steering (80\%/50\%) $\to$ Adaptive FEC}
+
+      \node[hw box, hw blue, minimum width=3.95cm, minimum height=1.24cm] (a1) at (2.25, 1.72)
+        {\textbf{1. 3 App-ID Engines}\hwSub{\textbf{SA:} 6,000+ DPI signatures}\hwSub{\textbf{FPI:} 1st-Packet DNS/SNI}\hwSub{\textbf{Custom:} 5-tuple / URL / DSCP}};
+      \node[hw box, hw orange, minimum width=4.05cm, minimum height=1.24cm] (a2) at (6.90, 1.72)
+        {\textbf{2. Intelligent Steering}\hwSub{SLA (Delay/Jitter/Loss)}\hwSub{BW Hysteresis (\textbf{$>$80\% / $<$50\%})}\hwSub{Priority \& Weighted LB}};
+      \node[hw box, hw green, minimum width=3.95cm, minimum height=1.24cm] (a3) at (11.55, 1.72)
+        {\textbf{3. WAN Optimization}\hwSub{\textbf{A-FEC:} 20\% loss, 0 freeze!}\hwSub{Multi-Path Packet Dup.}\hwSub{SaaS Local Breakout}};
+
+      \draw[hw arr, ceeBlue] (a1.east) -- (a2.west);
+      \draw[hw arr, wireOrange] (a2.east) -- (a3.west);
+
+      \hwNoteStrip[hw green]{6.90, 0.34}{13.20cm}{\textbf{Dual-CPE Interlink:} Merges two branch CPEs into 1 logical gateway so traffic on CPE-1 can steer across CPE-2's WAN link!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P14: SR-MPLS Core — Source Routing, SRGB & SR-MPLS BE (Lab 8) -----------
+\newcommand{\tikzHcieSrmOne}{%
+  \cachetikz{hcie-srmpls-be}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{fiberAqua!85!black}{SR-MPLS Source Routing: Uniform SRGB (16000--17000), Prefix/Adj SIDs \& SR-MPLS BE (Lab 8)}
+
+      \node[hw dev, hw blue, minimum width=2.35cm, minimum height=0.66cm] (pe1) at (1.58, 1.66)
+        {PE1 (Ingress)\hwSub{SRGB: 16000--17000}\hwSub{Node SID: \textbf{16001}}};
+      \node[hw dev, hw violet, minimum width=2.55cm, minimum height=0.66cm] (p1) at (6.90, 1.66)
+        {P1 (Transit — Zero State!)\hwSub{Node SID: \textbf{16006}}\hwSub{Swap 16004 $\to$ PHP Pop (3)}};
+      \node[hw dev, hw green, minimum width=2.35cm, minimum height=0.66cm] (pe4) at (12.22, 1.66)
+        {PE4 (Egress)\hwSub{Index 4 $\to$ \textbf{16004}}\hwSub{VPNv4 Inner Label}};
+
+      \draw[hw dasharr, ceeViolet] (pe4.north) -- (12.22, 2.46) -- (1.58, 2.46) -- (pe1.north);
+      \node[hw pill, draw=ceeViolet, text=ceeViolet] at (6.90, 2.46) {IS-IS (\cmd{cost-style wide}) Floods Prefix-SID Index + Adj-SIDs (NO LDP!)};
+
+      \draw[hw arr, ceeBlue, line width=0.95pt] (pe1.east) -- node[hw lbl, above=1pt, text=ceeBlue] {[16004 $\vert$ VPN]} (p1.west);
+      \draw[hw arr, ceeGreen!80!black, line width=0.95pt] (p1.east) -- node[hw lbl, above=1pt, text=ceeGreen!80!black] {PHP Pop $\to$ [VPN]} (pe4.west);
+
+      \hwNoteStrip[hw aqua]{6.90, 0.34}{13.20cm}{\textbf{SRGB vs SRLB:} \textbf{SRGB} = Global Prefix/Node SIDs ($\text{Label}=\text{Base}+\text{Index}$); \textbf{SRLB} = Local Static Adj-SIDs / Binding SIDs!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P15: SR-MPLS TE & SR-MPLS Policy (<Headend, Color, Endpoint>) (Lab 8) ---
+\newcommand{\tikzHcieSrmTwo}{%
+  \cachetikz{hcie-srmpls-pol}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeBlue}{SR-MPLS Policy Architecture (\cmd{<Headend, Color, Endpoint>}): Candidate Paths, WCMP \& Steering (Lab 8)}
+
+      \node[hw box, hw dark, minimum width=2.45cm, minimum height=0.72cm] (pol) at (1.58, 1.72)
+        {\textbf{SR-MPLS Policy}\hwSub{\cmd{<PE1, C100, PE4>}}\hwSub{BSID: 20001}};
+      \node[hw box, hw green, minimum width=2.45cm, minimum height=0.58cm] (cp1) at (4.95, 2.20)
+        {\textbf{Candidate Path 1}\hwSub{Pref 200 (Active — BGP)}};
+      \node[hw box, hw muted, minimum width=2.45cm, minimum height=0.58cm] (cp2) at (4.95, 1.24)
+        {\textbf{Candidate Path 2}\hwSub{Pref 100 (Backup — Local)}};
+      \node[hw box, hw blue, minimum width=2.65cm, minimum height=0.52cm] (sl1) at (8.55, 2.34) {\textbf{SID-List 1} (Weight $W_1$)};
+      \node[hw box, hw aqua, minimum width=2.65cm, minimum height=0.52cm] (sl2) at (8.55, 1.72) {\textbf{SID-List 2} (Weight $W_2$)};
+      \node[hw box, hw orange, minimum width=2.85cm, minimum height=1.24cm] (st) at (12.10, 1.72)
+        {\textbf{3 Steering Modes}\hwSub{1. BGP \textbf{Color} (Def)}\hwSub{2. \textbf{DSCP} Policy Grp}\hwSub{3. \textbf{BSID} Label}};
+
+      \draw[hw arr, ceeGreen!80!black] (pol.east) -- (cp1.west);
+      \draw[hw dasharr, shellline] (pol.east) -- (cp2.west);
+      \draw[hw arr, ceeBlue] (cp1.east) -- (sl1.west);
+      \draw[hw arr, fiberAqua!85!black] (cp1.east) -- (sl2.west);
+      \draw[hw arr, wireOrange] (sl1.east) -- (st.west |- sl1.east);
+      \draw[hw arr, wireOrange] (sl2.east) -- (st.west |- sl2.east);
+
+      \hwNoteStrip[hw blue]{6.90, 0.34}{13.20cm}{\textbf{WCMP + Backup:} Multiple Candidate Paths provide Primary/Backup (highest Preference wins); multiple SID-Lists do Weighted ECMP!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P16: TI-LFA FRR 100% Topology Protection (P-Space / Q-Space / PQ) -------
+\newcommand{\tikzHcieTilfa}{%
+  \cachetikz{hcie-tilfa-frr}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{withdrawnred}{TI-LFA (Topology-Independent LFA): 100\% Post-Convergence Protection ($<$50\,ms) via P-Space, Q-Space \& Repair SIDs}
+
+      \node[hw dev, hw blue, minimum width=1.65cm, minimum height=0.58cm] (s) at (1.35, 1.72) {S (PLR)\hwSub{Computes Repair}};
+      \node[hw dev, hw red, minimum width=1.55cm, minimum height=0.56cm] (d) at (5.35, 2.26) {D (Dest)\hwSub{Primary Link $\times$}};
+      \node[hw dev, hw green, minimum width=1.95cm, minimum height=0.58cm] (p) at (3.65, 1.08) {P-Node (P-Space)\hwSub{Reachable w/o S--D}};
+      \node[hw dev, hw violet, minimum width=1.95cm, minimum height=0.58cm] (q) at (6.85, 1.08) {Q-Node (Q-Space)\hwSub{Reaches D w/o S--D}};
+
+      \node[hw box, hw orange, minimum width=4.65cm, minimum height=1.52cm, align=left] (tb) at (11.15, 1.66)
+        {\textbf{TI-LFA Repair List Cases:}\\
+         1. \textbf{PQ Node Exists ($P \cap Q \ne \emptyset$):}\\
+         \quad Push 1 \textbf{Node SID(PQ)}!\\
+         2. \textbf{Disjoint P \& Q ($P \cap Q = \emptyset$):}\\
+         \quad Push \textbf{[Node SID(P), Adj SID(P$\to$Q)]}!\\
+         $\Rightarrow$ Follows exact post-convergence path!};
+
+      \draw[hw dasharr, withdrawnred, line width=0.90pt] (s.north east) -- node[hw lbl, above=1pt, sloped, text=withdrawnred] {Failed Link} (d.west);
+      \draw[hw arr, ceeGreen!80!black, line width=0.90pt] (s.south east) -- (p.west);
+      \draw[hw arr, wireOrange, line width=0.95pt] (p.east) -- node[hw lbl, below=1pt, text=wireOrange] {Adj SID} (q.west);
+      \draw[hw arr, ceeViolet, line width=0.90pt] (q.north) -- (d.south east);
+
+      \hwNoteStrip[hw red]{6.90, 0.28}{13.20cm}{\textbf{Why TI-LFA Beats LFA/RLFA:} Classic LFA ($\sim$70\%) \& RLFA ($\sim$90\%) fail on asymmetric rings; \textbf{TI-LFA = 100\% coverage} + zero microloops!}
+    \end{tikzpicture}%
+  }%
+}

@@ -1,0 +1,46 @@
+% ==============================================================================
+% main.tex — Huawei HCIE-Datacom V1.0 (H12-891 / H12-892) Expert Reference Binder
+% 24 Pages (12 Duplex A4 Landscape Sheets) | Shared common/ Monorepo Engine
+% ==============================================================================
+
+\makeatletter
+\@ifundefined{ifdrafttabs}{\newif\ifdrafttabs\drafttabsfalse}{}
+\@ifundefined{ifextcache}{\newif\ifextcache\extcachetrue}{}
+\@ifundefined{ifduplexprint}{\newif\ifduplexprint\duplexprintfalse}{}
+\makeatother
+
+\ifduplexprint
+  \PassOptionsToClass{twoside}{article}
+\fi
+
+\documentclass[10pt,a4paper,landscape]{article}
+
+\input{track_config}
+\usepackage{hw_binder}
+\usepackage{hw_tikz}
+
+\input{macros_rtg_vpn}
+\input{macros_camp_sr}
+\input{macros_srv6_exam}
+
+\begin{document}
+
+\input{sec_index}       % Pg 01 [Idx] Clickable 24-sheet directory, 10-Lab map & Make
+\clearpage
+\input{sec_adv_rtg}     % Pg 02-04 [IGP, BGP, IPv6] Advanced IPv4/IPv6 IGP & BGP (Labs 1 & 4)
+\clearpage
+\input{sec_vpn_evpn}    % Pg 05-07 [MPLSV, IntAS, EVPN] MPLS VPN, Inter-AS & EVPN (Labs 2 & 3)
+\clearpage
+\input{sec_campus_exp}  % Pg 08-10 [VXLAN, Camp1, Camp2] VXLAN & CloudCampus (Labs 5 & 6)
+\clearpage
+\input{sec_sdwan_exp}   % Pg 11-13 [WAN1, SDW1, SDW2] Enterprise WAN & SD-WAN (Lab 7)
+\clearpage
+\input{sec_srmpls_exp}  % Pg 14-16 [SRM1, SRM2, TILFA] SR-MPLS BE/TE/Policy & TI-LFA (Lab 8)
+\clearpage
+\input{sec_srv6_wan}    % Pg 17-19 [SRv6A, SRv6B, CldWN] SRv6 & CloudWAN 3.0 (Lab 9)
+\clearpage
+\input{sec_prog_auto}   % Pg 20-21 [NetAu, Telem] Open Programmability & Telemetry (Lab 10)
+\clearpage
+\input{sec_hcie_exam}   % Pg 22-24 [Arch, LabEx, Traps] Panorama, Lab Tactics & Traps
+
+\end{document}

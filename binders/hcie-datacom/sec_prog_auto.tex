@@ -1,0 +1,86 @@
+% ==============================================================================
+% sec_prog_auto.tex — Pages 20-21 [NetAu, Telem]: Open Programmability (Lab 10)
+% ==============================================================================
+
+% ==============================================================================
+% PAGE 20 [NetAu]: Open Programmability I — NETCONF, YANG & RESTCONF (Lab 10)
+% ==============================================================================
+\pageheader[20 NetAuto API]{Open Programmability I: NETCONF, YANG 1.1, \cmd{ncclient} \& RESTCONF (Lab 10)}{Model-Driven Automation Stack, NETCONF 4 Layers \& Atomic Commit, YANG 1.1 Nodes, Python \cmd{ncclient} \& RESTCONF (RFC 8040)}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[withdrawnred]{Model-Driven Automation Stack (YANG 1.1 $\to$ NETCONF / RESTCONF)}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzHcieNetAuto}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{NETCONF vs RESTCONF vs SSH/Paramiko Comparison}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.05cm} M{2.55cm} M{2.55cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Aspect} & \hdrtext{NETCONF (830)} & \hdrtext{RESTCONF (443)} & \hdrtext{SSH / Paramiko (22)} \\
+      \textbf{Encoding} & \textbf{XML} (YANG) & \textbf{JSON} / XML (YANG) & Unstructured Text CLI \\ \tabhline
+      \textbf{Transactions} & \textbf{Full} (Lock/Commit) & Stateless (Immediate) & None (Error-prone) \\ \tabhline
+      \textbf{Python Lib} & \cmd{ncclient} & \cmd{requests} & \cmd{paramiko} / \cmd{netmiko} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeGreen]{High-Yield Lab 10 Python \& YANG Rules}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Rule} & \hdrtext{Exact Implementation Detail} \\
+      \textbf{NETCONF RPCs} & \cmd{<get>} = config + state; \cmd{<get-config>} = config ONLY; \cmd{<edit-config>} + \cmd{<commit>} = atomic apply! \\ \tabhline
+      \textbf{RESTCONF URI} & \cmd{/restconf/data/huawei-ifm:interfaces/interface=GE0\%2F0\%2F1} (slash MUST be \cmd{\%2F}; header \cmd{application/yang-data+json})! \\ \tabhline
+      \textbf{NCE REST Auth} & \cmd{POST /controller/v2/tokens} $\to$ pass \cmd{X-ACCESS-TOKEN} header in subsequent \cmd{requests} calls! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 21 [Telem]: Open Programmability II — Telemetry, OPS & AOC (Lab 10)
+% ==============================================================================
+\pageheader[21 Telem \& OPS]{Open Programmability II: gRPC Telemetry, Huawei OPS \& AOC (Lab 10)}{gRPC + HTTP/2 + GPB Dial-Out Subscriptions, On-Box CloudEngine OPS Python Scripts \& Huawei AOC (SSP / SND / Dry-Run)}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeGreen]{gRPC Streaming Telemetry, On-Box OPS \& Huawei AOC Architecture}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzHcieTelemAoc}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{Telemetry, OPS \& AOC Core Operational Mechanics}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Platform / Tech} & \hdrtext{Key Mechanism \& Configuration} \\
+      \textbf{gRPC Telemetry} & \cmd{telemetry} $\to$ \cmd{sensor-group} (YANG path) + \cmd{destination-group} (gRPC IP/port) + \cmd{subscription} (\cmd{sample-interval}, \cmd{encoding gpb})! \\ \tabhline
+      \textbf{Huawei OPS} & Runs Python 3 directly inside CloudEngine switch (\cmd{ops install file X.py}); reacts to Syslog/Timer/CLI events even when controller is unreachable! \\ \tabhline
+      \textbf{Huawei AOC} & \textbf{SSP} (Service YANG + Jinja2 mapping) + \textbf{SND} (vendor NE driver); supports \textbf{Dry-Run} diff preview \& 2-phase multi-NE atomic rollback! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[wireOrange]{NetDevOps CI/CD \& Gitflow Quick Recap}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.15cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Practice} & \hdrtext{Automation Standard} \\
+      \textbf{Gitflow} & Permanent: \cmd{master}, \cmd{develop}. Temp: \cmd{feature/*} ($\to$ \cmd{develop}), \cmd{release/*} \& \cmd{hotfix/*} ($\to$ BOTH \cmd{master} \& \cmd{develop})! \\ \tabhline
+      \textbf{IaC Pipeline} & Git YAML/Jinja2 $\to$ CI Lint/\cmd{pyang}/\cmd{pytest} $\to$ AOC Dry-Run $\to$ CD Deploy $\to$ Telemetry Post-Verify! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
