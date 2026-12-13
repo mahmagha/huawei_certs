@@ -1,1 +1,210 @@
-% macros_vxlan_sec.tex — Populated in Phase 2 (Pages 08-13)
+% ==============================================================================
+% macros_vxlan_sec.tex — Shared hw_tikz Diagrams for Pages 08-13 (VXLAN/Sec/Fab)
+% ==============================================================================
+
+% ---- P08: Spine-Leaf NVO VXLAN Fabric & Live VM Migration --------------------
+\newcommand{\tikzDcnVxlanNvo}{%
+  \cachetikz{dcn-vxlan-nvo}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeViolet}{Cloud DC Spine-Leaf NVO (BGP EVPN Control + VXLAN Data Plane) \& Live VM Migration}
+
+      % Spine Layer
+      \node[hw dev, hw blue, minimum width=2.25cm, minimum height=0.52cm] (sp1) at (4.40, 2.34) {Spine-1 (RR)\hwSub{OSPF + EVPN RR}};
+      \node[hw dev, hw blue, minimum width=2.25cm, minimum height=0.52cm] (sp2) at (9.40, 2.34) {Spine-2 (RR)\hwSub{OSPF + EVPN RR}};
+
+      % Leaf Layer
+      \node[hw dev, hw green, minimum width=2.55cm, minimum height=0.56cm] (lf1) at (2.15, 1.32) {Leaf-1 (NVE / VTEP)\hwSub{BD 100 $\leftrightarrow$ VNI 100}};
+      \node[hw dev, hw green, minimum width=2.55cm, minimum height=0.56cm] (lf2) at (6.90, 1.32) {Leaf-2 (NVE / VTEP)\hwSub{BD 100 $\leftrightarrow$ VNI 100}};
+      \node[hw dev, hw orange, minimum width=2.55cm, minimum height=0.56cm] (lf3) at (11.65, 1.32) {Leaf-3 (Border Leaf)\hwSub{L3 VNI 10000 $\to$ WAN}};
+
+      \foreach \s in {sp1,sp2} {
+        \foreach \l in {lf1,lf2,lf3} {
+          \draw[hw link, ceeBlue!75] (\s.south) -- (\l.north);
+        }
+      }
+
+      % VMs + Live Migration
+      \node[hw box, hw aqua, minimum width=2.55cm, minimum height=0.40cm] (vm1) at (2.15, 0.56) {\textbf{VM1} (\cmd{.10.1}) on OVS-1};
+      \node[hw box, hw violet, minimum width=2.55cm, minimum height=0.40cm] (vm2) at (6.90, 0.56) {\textbf{VM1'} (Same IP \& MAC!)};
+      \node[hw box, hw muted, minimum width=2.55cm, minimum height=0.40cm] (ext) at (11.65, 0.56) {\textbf{ISP\_AR / FW} (External)};
+
+      \draw[hw link, ceeGreen!80!black] (lf1.south) -- (vm1.north);
+      \draw[hw link, ceeGreen!80!black] (lf2.south) -- (vm2.north);
+      \draw[hw link, wireOrange] (lf3.south) -- (ext.north);
+      \draw[hw arr, ceeViolet, dashed, line width=0.95pt] (vm1.east) -- node[hw lbl, above=1pt, text=ceeViolet] {Live Migration} (vm2.west);
+
+      \hwNoteStrip[hw violet]{6.90, 0.18}{13.20cm}{\textbf{NVO Win:} Single VXLAN tunnel carries all VNIs (like a L3 trunk); EVPN MAC Mobility seq updates Leaf-2 immediately on VM move!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P09: M-LAG Anycast VTEP (Shared LoopBack0 + Unique LoopBack1) -----------
+\newcommand{\tikzMlagAnycastVtep}{%
+  \cachetikz{dcn-mlag-vtep}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeBlue}{DCN Distributed VXLAN Gateway Over M-LAG: Shared Anycast VTEP (\cmd{LoopBack0}) + Unique RID (\cmd{LoopBack1})}
+
+      % Left M-LAG Pair (Leaf1A + Leaf1B)
+      \hwZone{ceeGreen}{0.20, 0.68}{5.75, 2.66}{Leaf1 M-LAG Pair (Logical Single VTEP: \cmd{10.5.140.2/32})}
+      \node[hw dev, hw blue, minimum width=2.40cm, minimum height=0.68cm] (l1a) at (1.58, 1.88)
+        {Leaf1A (Master)\hwSub{Loop0: \textbf{10.5.140.2} (VTEP)}\hwSub{Loop1: \cmd{10.6.140.4} (RID)}};
+      \node[hw dev, hw aqua, minimum width=2.40cm, minimum height=0.68cm] (l1b) at (4.38, 1.88)
+        {Leaf1B (Backup)\hwSub{Loop0: \textbf{10.5.140.2} (Same!)}\hwSub{Loop1: \cmd{10.6.140.5} (RID)}};
+      \node[hw box, hw orange, minimum width=4.85cm, minimum height=0.40cm] (v1) at (2.98, 0.96)
+        {\textbf{Nve1 MAC: \cmd{0000-5e00-0100}} $\vert$ \textbf{Vbdif100: \cmd{.10.254}} (\cmd{0000-5e00-0001})};
+
+      \draw[hw biarr, ceeBlue] (l1a.east) -- (l1b.west);
+
+      % Right M-LAG Pair (Leaf2A + Leaf2B)
+      \hwZone{ceeViolet}{8.05, 0.68}{13.60, 2.66}{Leaf2 M-LAG Pair (Logical Single VTEP: \cmd{10.5.140.4/32})}
+      \node[hw dev, hw violet, minimum width=2.40cm, minimum height=0.68cm] (l2a) at (9.42, 1.88)
+        {Leaf2A (Master)\hwSub{Loop0: \textbf{10.5.140.4} (VTEP)}\hwSub{Loop1: \cmd{10.6.140.6} (RID)}};
+      \node[hw dev, hw aqua, minimum width=2.40cm, minimum height=0.68cm] (l2b) at (12.22, 1.88)
+        {Leaf2B (Backup)\hwSub{Loop0: \textbf{10.5.140.4} (Same!)}\hwSub{Loop1: \cmd{10.6.140.7} (RID)}};
+      \node[hw box, hw orange, minimum width=4.85cm, minimum height=0.40cm] (v2) at (10.82, 0.96)
+        {\textbf{Nve1 MAC: \cmd{0000-5e00-0101}} $\vert$ \textbf{Vbdif100: \cmd{.10.254}} (\cmd{0000-5e00-0001})};
+
+      \draw[hw biarr, ceeViolet] (l2a.east) -- (l2b.west);
+
+      % Dynamic VXLAN Tunnel between pairs
+      \draw[hw biarr, ceeGreen!80!black, dashed, line width=1.0pt] (5.75, 1.88) --
+        node[hw lbl, above=1.5pt, text=ceeGreen!80!black] {1 Logical Tunnel}
+        node[hw lbl, below=1.5pt, text=ceeBlue] {ECMP Across 2 Spines} (8.05, 1.88);
+
+      \hwNoteStrip[hw blue]{6.90, 0.28}{13.20cm}{\textbf{Why Separate Loop0 \& Loop1?} Shared \cmd{LoopBack0} = Anycast VTEP (ECMP active-active); Unique \cmd{LoopBack1} = OSPF RID, DFS \& IBGP EVPN!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P10: Lab 2 EVPN Distributed GW + Border Leaf Egress & Loopback Trunk ----
+\newcommand{\tikzDcnEvpnBorder}{%
+  \cachetikz{dcn-evpn-border}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeViolet}{Lab 2: BGP EVPN Distributed Gateway (Leaf1/2) \& Border Leaf External Egress (Leaf3 $\to$ ISP\_AR)}
+
+      \node[hw dev, hw green, minimum width=2.25cm, minimum height=0.68cm] (l1) at (1.50, 1.66)
+        {Leaf1A/B (VTEP .2)\hwSub{BD 100 (VM1 .10.1)}\hwSub{BD 200 (VM2 .20.1)}};
+      \node[hw dev, hw blue, minimum width=2.15cm, minimum height=0.68cm] (sp) at (4.95, 1.66)
+        {Spine1/2 (EVPN RR)\hwSub{\cmd{undo policy vpn-target}}\hwSub{\cmd{advertise irb}}};
+      \node[hw dev, hw orange, minimum width=2.65cm, minimum height=0.68cm] (l3) at (8.80, 1.66)
+        {Leaf3A/B (Border .6)\hwSub{VRF \cmd{vpn1} $\leftrightarrow$ Public GRT}\hwSub{\cmd{Eth-Trunk10 service tunnel}}};
+      \node[hw dev, hw red, minimum width=2.05cm, minimum height=0.68cm] (ar) at (12.40, 1.66)
+        {ISP\_AR (WAN)\hwSub{Vlanif1499: .1.2/30}\hwSub{Loop0: \cmd{50.1.1.1/32}}};
+
+      % Control Plane: EVPN Type 5 Default Route
+      \draw[hw dasharr, ceeViolet, line width=0.85pt] (l3.north) -- (8.80, 2.48) -- (1.50, 2.48) -- (l1.north);
+      \node[hw pill, draw=ceeViolet, text=ceeViolet] at (5.15, 2.48) {EVPN Type 5: Default Route \cmd{0.0.0.0/0} (NH \cmd{10.5.140.6}, L3 VNI \cmd{10000})};
+
+      % Data Plane: VM2 -> External 50.1.1.1
+      \draw[hw arr, ceeGreen!80!black, line width=0.95pt] (l1.east) -- node[hw lbl, above=1pt, text=ceeGreen!80!black] {L3VNI 10000} (sp.west);
+      \draw[hw arr, ceeGreen!80!black, line width=0.95pt] (sp.east) -- node[hw lbl, above=1pt, text=ceeGreen!80!black] {VXLAN} (l3.west);
+      \draw[hw arr, withdrawnred, line width=0.95pt] (l3.east) -- node[hw lbl, above=1pt, text=withdrawnred] {V1499} (ar.west);
+
+      \hwNoteStrip[hw violet]{6.90, 0.32}{13.20cm}{\textbf{Lab 2 Border Trick:} Inter-VPN static leak (\cmd{vpn1 $\leftrightarrow$ public}) requires an internal loopback trunk (\cmd{service type tunnel}) on Leaf3!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P11: Microsegmentation (EPG) & SFC VAS Chaining (PBR / NSH) -------------
+\newcommand{\tikzMicrosegSfc}{%
+  \cachetikz{dcn-micro-sfc}{%
+    \begin{tikzpicture}[hw pic]
+      % Left Pane: Microsegmentation (EPG Policy Isolation)
+      \hwPane{0.00, 0.00}{6.65, 3.05}{withdrawnred}{Microsegmentation: Fine-Grained EPG Policies (Same Subnet!)}
+
+      \node[hw box, hw blue, minimum width=1.65cm, minimum height=0.82cm] (e1) at (1.15, 1.85)
+        {\textbf{EPG 1 (Web)}\hwSub{VM1, VM2}\hwSub{Match IP/VM}};
+      \node[hw box, hw green, minimum width=1.65cm, minimum height=0.82cm] (e2) at (3.32, 1.85)
+        {\textbf{EPG 2 (App)}\hwSub{VM3, VM4}\hwSub{Same VNI!}};
+      \node[hw box, hw red, minimum width=1.65cm, minimum height=0.82cm] (e3) at (5.50, 1.85)
+        {\textbf{EPG 3 (DB)}\hwSub{VM5, VM6}\hwSub{Strict Deny}};
+
+      \draw[hw biarr, ceeGreen!80!black, line width=0.85pt] (e1.east) -- node[hw lbl, above=1pt, text=ceeGreen!80!black] {443} (e2.west);
+      \draw[hw biarr, ceeGreen!80!black, line width=0.85pt] (e2.east) -- node[hw lbl, above=1pt, text=ceeGreen!80!black] {3306} (e3.west);
+      \draw[hw dasharr, withdrawnred, line width=0.80pt] (e1.south) -- (1.15, 1.02) -- (5.50, 1.02) -- (e3.south);
+      \node[hw lbl, text=withdrawnred] at (3.32, 0.84) {Direct Web $\to$ DB DENIED (Even in Same VLAN/VNI!)};
+
+      \hwNoteStrip[hw red]{3.32, 0.30}{6.15cm}{Groups VMs by IP, MAC, Subnet, or VM Name — stops East-West lateral attacks!}
+
+      % Right Pane: Service Function Chaining (SFC) VAS Orchestration
+      \hwPane{6.95, 0.00}{13.80, 3.05}{ceeViolet}{SFC (Service Function Chaining): Ordered VAS Steering (PBR / NSH)}
+
+      \node[hw dev, hw blue, minimum width=1.35cm, minimum height=0.56cm] (sv1) at (7.85, 1.24) {Server Leaf\hwSub{VM1 Src}};
+      \node[hw dev, hw orange, minimum width=1.42cm, minimum height=0.56cm] (fw) at (9.65, 2.18) {SF1: FW\hwSub{USG6650E}};
+      \node[hw dev, hw red, minimum width=1.42cm, minimum height=0.56cm] (ips) at (11.55, 2.18) {SF2: IPS/LB\hwSub{VAS Pool}};
+      \node[hw dev, hw green, minimum width=1.35cm, minimum height=0.56cm] (sv2) at (12.92, 1.24) {Border/Leaf\hwSub{VM2 / Ext}};
+
+      \draw[hw arr, ceeViolet, line width=0.90pt] (sv1.north) -- node[hw lbl, left=1pt, text=ceeViolet] {1. Divert} (fw.south west);
+      \draw[hw arr, wireOrange, line width=0.90pt] (fw.east) -- node[hw lbl, above=1pt, text=wireOrange] {2. Chain} (ips.west);
+      \draw[hw arr, ceeGreen!80!black, line width=0.90pt] (ips.south east) -- node[hw lbl, right=1pt, text=ceeGreen!80!black] {3. Deliver} (sv2.north);
+
+      \hwNoteStrip[hw violet]{10.38, 0.34}{6.35cm}{Orchestrated by NCE-Fabric via \textbf{PBR} (static/policy) or \textbf{NSH} header!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P12: 5-Layer Intelligent Lossless Network Architecture ------------------
+\newcommand{\tikzLosslessFiveLayer}{%
+  \cachetikz{dcn-lossless-5layer}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{withdrawnred}{Huawei Intelligent Lossless DCN: 5-Layer Architecture (Zero Packet Loss for AI / HPC / NVMe-oF)}
+
+      % 5 Horizontal Stacked Architectural Layers on Left (x = 0.25 .. 8.35)
+      \node[hw box, hw violet, minimum width=8.05cm, minimum height=0.38cm] (l5) at (4.30, 2.34)
+        {\textbf{5. Application Acceleration Layer:} \textbf{INC} (In-Network Computing) $\vert$ \textbf{iNoF} (Intelligent NVMe-oF)};
+      \node[hw box, hw blue, minimum width=8.05cm, minimum height=0.38cm] (l4) at (4.30, 1.90)
+        {\textbf{4. Flow Control Layer:} \textbf{PFC} (802.1Qbb) $\vert$ \textbf{PFC Deadlock Prevention} $\vert$ \textbf{PFC Storm Control}};
+      \node[hw box, hw green, minimum width=8.05cm, minimum height=0.38cm] (l3) at (4.30, 1.46)
+        {\textbf{3. Congestion Control Layer:} \textbf{ECN} $\vert$ \textbf{AI ECN} (Dynamic Thresholds) $\vert$ \textbf{NPCC} (Switch-Side)};
+      \node[hw box, hw orange, minimum width=8.05cm, minimum height=0.38cm] (l2) at (4.30, 1.02)
+        {\textbf{2. Traffic Scheduling Layer:} Dynamic Load Balancing (DLB) $\vert$ Intelligent Queue Scheduling};
+      \node[hw box, hw dark, minimum width=8.05cm, minimum height=0.38cm] (l1) at (4.30, 0.58)
+        {\textbf{1. Hardware Layer:} CloudEngine AI Chips $\vert$ NP / FPGA / High-Buffer ASICs};
+
+      % Right Panel: Closed-Loop AI ECN + PFC Summary
+      \node[hw box, hw red, minimum width=4.95cm, minimum height=1.10cm, align=left] (r1) at (11.10, 2.00)
+        {\textbf{Why Lossless Matters (RoCEv2):}\\
+         $\bullet$ 0.1\% loss drops RDMA throughput by 50\%!\\
+         $\bullet$ \textbf{PFC} pauses upstream hop-by-hop (0 loss)\\
+         $\bullet$ \textbf{AI ECN} slows sender BEFORE PFC pauses!};
+
+      \node[hw box, hw aqua, minimum width=4.95cm, minimum height=0.86cm, align=left] (r2) at (11.10, 0.88)
+        {\textbf{Target Closed Clusters:}\\
+         $\bullet$ Distributed AI Training (Parameter Plane)\\
+         $\bullet$ HPC Compute \& All-Flash NVMe-oF Storage};
+
+      \hwNoteStrip[hw muted]{6.90, 0.18}{13.20cm}{\textbf{iLossless Formula:} Zero Packet Loss (PFC) + Lowest Latency (AI ECN) + Max Throughput (DLB / iNoF) on Standard Ethernet!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P13: Huawei CloudFabric Architecture & Multi-VPC Logical Mapping --------
+\newcommand{\tikzCloudFabricArch}{%
+  \cachetikz{dcn-cloudfabric-arch}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{wireOrange}{Huawei CloudFabric Solution: iMaster NCE-Fabric Translating Tenant VPC Intent into Physical VXLAN Fabric}
+
+      % Top: Cloud / Tenant Layer
+      \node[hw box, hw violet, minimum width=4.05cm, minimum height=0.62cm] (cmp) at (2.30, 2.26)
+        {\textbf{Cloud / Virt Platforms}\hwSub{OpenStack (Neutron) $\vert$ FusionCompute}\hwSub{Kubernetes (K8s) $\vert$ Self-Service}};
+      \node[hw box, hw blue, minimum width=4.55cm, minimum height=0.62cm] (nce) at (7.05, 2.26)
+        {\textbf{iMaster NCE-Fabric (Controller)}\hwSub{Intent Orchestration $\vert$ Digital Twin Verify}\hwSub{Logical VPC $\to$ Physical Config (NETCONF)}};
+      \node[hw box, hw aqua, minimum width=3.55cm, minimum height=0.62cm] (ins) at (11.75, 2.26)
+        {\textbf{FabricInsight (Analyzer)}\hwSub{gRPC Telemetry ($<$1s)}\hwSub{1-3-5 AI Fault Locating}};
+
+      % Bottom: Logical VPC -> Physical Fabric Mapping
+      \node[hw box, hw green, minimum width=5.65cm, minimum height=0.82cm] (log) at (3.25, 1.06)
+        {\textbf{Logical Tenant VPC (Security Domain)}\hwSub{\textbf{Logical Switch (BD)} + \textbf{Logical Router (VRF)}}\hwSub{+ \textbf{Logical FW (vsys)} + \textbf{External Network}}};
+      \node[hw box, hw orange, minimum width=6.15cm, minimum height=0.82cm] (phy) at (10.45, 1.06)
+        {\textbf{Physical CloudEngine Fabric + VAS Pool}\hwSub{2$\times$ Spine (CE8861) + 6$\times$ Leaf (CE6857 M-LAG)}\hwSub{+ 2$\times$ USG6650E (FW vsys) + AR6300 Egress}};
+
+      \draw[hw biarr, ceeViolet] (cmp.east) -- node[hw lbl, above=1pt, text=ceeViolet] {REST} (nce.west);
+      \draw[hw biarr, fiberAqua!85!black] (nce.east) -- (ins.west);
+      \draw[hw arr, ceeBlue] (nce.south) -- (log.north east);
+      \draw[hw arr, wireOrange] (nce.south) -- node[hw lbl, right=2pt, text=wireOrange] {NETCONF/XML} (phy.north west);
+      \draw[hw dasharr, ceeGreen!80!black] (log.east) -- node[hw lbl, above=1pt, text=ceeGreen!80!black] {Maps To} (phy.west);
+
+      \hwNoteStrip[hw orange]{6.90, 0.28}{13.20cm}{\textbf{NETCONF Advantage:} Machine-to-machine XML/YANG with atomic trial-run \& rollback (unlike SNMP/CLI); 1 physical fabric serves $N$ isolated VPCs!}
+    \end{tikzpicture}%
+  }%
+}

@@ -1,1 +1,192 @@
-% macros_fab_ops.tex — Populated in Phase 3 (Pages 14-20)
+% ==============================================================================
+% macros_fab_ops.tex — Shared hw_tikz Diagrams for Pages 14-20 (Lab 3-4 & Ops)
+% ==============================================================================
+
+% ---- P14: Manual Underlay (Lab 3.1) vs Automatic Easy Mode ZTP (Lab 3.2) -----
+\newcommand{\tikzDcnUnderlay}{%
+  \cachetikz{dcn-underlay-modes}{%
+    \begin{tikzpicture}[hw pic]
+      % Left Pane: Lab 3.1 Manual Underlay Preparation
+      \hwPane{0.00, 0.00}{6.70, 3.05}{wireOrange}{Lab 3.1: Manual Underlay Pre-Config (Greenfield / Brownfield)}
+
+      \node[hw step, hw blue, minimum width=2.85cm, minimum height=0.52cm] (m1) at (1.72, 2.24) {\textbf{1. Base + Mgmt}\hwSub{MEth0/0/0 + LLDP + VLAN 3800--3999}};
+      \node[hw step, hw green, minimum width=2.85cm, minimum height=0.52cm] (m2) at (4.98, 2.24) {\textbf{2. M-LAG + FW vsys}\hwSub{DFS/V-STP + \cmd{vsys} + Best-Effort}};
+      \node[hw step, hw violet, minimum width=2.85cm, minimum height=0.52cm] (m3) at (1.72, 1.24) {\textbf{3. OSPF + EVPN}\hwSub{P2P + \cmd{hold-max-cost 300s} + RR}};
+      \node[hw step, hw orange, minimum width=2.85cm, minimum height=0.52cm] (m4) at (4.98, 1.24) {\textbf{4. SNMP + NETCONF}\hwSub{NCE-Fabric Onboards Spine/Leaf/FW}};
+
+      \draw[hw arr, ceeBlue] (m1.east) -- (m2.west);
+      \draw[hw arr, ceeGreen!80!black] (m2.south) -- (4.98, 1.74) -- (1.72, 1.74) -- (m3.north);
+      \draw[hw arr, ceeViolet] (m3.east) -- (m4.west);
+
+      \hwNoteStrip[hw orange]{3.35, 0.36}{6.20cm}{\textbf{Hold-Max-Cost 300s:} 240\,s M-LAG Up delay + 60\,s entry sync!}
+
+      % Right Pane: Lab 3.2 Automatic Underlay (Easy Mode ZTP)
+      \hwPane{7.00, 0.00}{13.80, 3.05}{ceeGreen!85!black}{Lab 3.2: Automatic Underlay Deployment (Easy Mode ZTP)}
+
+      \node[hw step, hw aqua, minimum width=1.95cm, minimum height=1.18cm] (a1) at (8.18, 1.72) {\textbf{1. DHCP ZTP}\hwSub{Factory SW}\hwSub{Pulls Image}\hwSub{+ NCE IP}};
+      \node[hw step, hw blue, minimum width=2.05cm, minimum height=1.18cm] (a2) at (10.42, 1.72) {\textbf{2. LLDP Disc.}\hwSub{Auto Spine/Leaf}\hwSub{Auto M-LAG}\hwSub{Auto P2P IPs}};
+      \node[hw step, hw green, minimum width=1.95cm, minimum height=1.18cm] (a3) at (12.66, 1.72) {\textbf{3. Auto Fabric}\hwSub{Push OSPF/BGP}\hwSub{Push VXLAN}\hwSub{Ready in Mins!}};
+
+      \draw[hw arr, fiberAqua!85!black] (a1.east) -- (a2.west);
+      \draw[hw arr, ceeBlue] (a2.east) -- (a3.west);
+
+      \hwNoteStrip[hw green]{10.40, 0.36}{6.28cm}{Eliminates manual P2P /30 IP, Loop0/1, OSPF \& M-LAG CLI errors!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P15: CloudFabric Rack Leasing Solution (Lab 3.3) ------------------------
+\newcommand{\tikzRackLeasing}{%
+  \cachetikz{dcn-rack-leasing}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{wireOrange}{Lab 3.3: CloudFabric Rack Leasing Solution (Tenant VPC + Border FW vsys + External Egress)}
+
+      \node[hw box, hw blue, minimum width=2.55cm, minimum height=1.24cm] (t1) at (1.60, 1.72)
+        {\textbf{Tenant A (VPC 1)}\hwSub{Logical SW: BD 100}\hwSub{Logical Rtr: VRF 1}\hwSub{VM1 / VM2 (Leaf1)}};
+      \node[hw box, hw green, minimum width=2.55cm, minimum height=1.24cm] (t2) at (4.72, 1.72)
+        {\textbf{Tenant B (VPC 2)}\hwSub{Logical SW: BD 200}\hwSub{Logical Rtr: VRF 2}\hwSub{VM3 / VM4 (Leaf2)}};
+      \node[hw dev, hw orange, minimum width=2.65cm, minimum height=1.24cm] (bl) at (8.10, 1.72)
+        {Border/Service Leaf\hwSub{Leaf3A/B (M-LAG)}\hwSub{VXLAN $\leftrightarrow$ FW vsys}\hwSub{SFC Policy Redirect}};
+      \node[hw dev, hw red, minimum width=2.55cm, minimum height=1.24cm] (fw) at (11.85, 1.72)
+        {USG6650E (FW Pool)\hwSub{vsys-A (Tenant A)}\hwSub{vsys-B (Tenant B)}\hwSub{NAT + Policy $\to$ AR}};
+
+      \draw[hw biarr, ceeBlue] (t1.east) -- (t2.west);
+      \draw[hw biarr, ceeGreen!80!black] (t2.east) -- node[hw lbl, above=1pt, text=ceeGreen!80!black] {VXLAN} (bl.west);
+      \draw[hw biarr, withdrawnred] (bl.east) -- node[hw lbl, above=1pt, text=withdrawnred] {M-LAG 2/3} (fw.west);
+
+      \hwNoteStrip[hw orange]{6.90, 0.34}{13.20cm}{\textbf{Rack Leasing Model:} Physical/bare-metal servers bind to Logical Ports on NCE-Fabric; each tenant gets isolated VPC + dedicated virtual FW!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P16: Computing Interworking (FusionCompute VRM / OpenStack — Lab 3.4) ---
+\newcommand{\tikzComputeInterwk}{%
+  \cachetikz{dcn-compute-interwk}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeBlue}{Lab 3.4: CloudFabric Computing Interworking (FusionCompute VRM / OpenStack $\leftrightarrow$ iMaster NCE-Fabric)}
+
+      % Top: Compute Platform <-> NCE-Fabric
+      \node[hw box, hw violet, minimum width=4.45cm, minimum height=0.62cm] (fc) at (2.85, 2.26)
+        {\textbf{FusionCompute VRM / OpenStack}\hwSub{Creates VM + Port Group (DVS) $\to$ Notifies NCE}};
+      \node[hw box, hw blue, minimum width=4.65cm, minimum height=0.62cm] (nc) at (10.75, 2.26)
+        {\textbf{iMaster NCE-Fabric (SDN Controller)}\hwSub{Auto-Creates BD/VNI + Pushes Sub-IF to Leaf!}};
+
+      % Bottom: Physical Server + Leaf Fabric
+      \node[hw dev, hw green, minimum width=3.85cm, minimum height=0.62cm] (srv) at (2.85, 1.08)
+        {Compute Host (CNA / KVM)\hwSub{VM1 $\to$ DVS / OVS $\to$ Physical NICs}};
+      \node[hw dev, hw orange, minimum width=4.25cm, minimum height=0.62cm] (lf) at (10.75, 1.08)
+        {Server Leaf (CE6857 M-LAG)\hwSub{Auto-Configures VLAN/BD Binding on Port}};
+
+      \draw[hw biarr, ceeViolet, line width=0.90pt] (fc.east) -- node[hw lbl, above=1pt, text=ceeViolet] {1. REST / ML2 API Sync} (nc.west);
+      \draw[hw dasharr, ceeBlue] (fc.south) -- node[hw lbl, left=2pt, text=ceeBlue] {VM Lifecycle} (srv.north);
+      \draw[hw dasharr, wireOrange] (nc.south) -- node[hw lbl, right=2pt, text=wireOrange] {2. NETCONF Auto-Push} (lf.north);
+      \draw[hw biarr, ceeGreen!80!black, line width=0.90pt] (srv.east) -- node[hw lbl, above=1pt, text=ceeGreen!80!black] {LLDP Host Discovery + LACP M-LAG} (lf.west);
+
+      \hwNoteStrip[hw blue]{6.90, 0.28}{13.20cm}{\textbf{Zero-Touch VM Move:} When VRM live-migrates a VM from Host 1 to Host 2, NCE-Fabric auto-provisions the target Leaf port \& cleans up the old one!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P17: Multi-DC Interconnection (DCI) — EVPN VXLAN-to-VXLAN / SRv6 --------
+\newcommand{\tikzMultiDcDci}{%
+  \cachetikz{dcn-multi-dc-dci}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{fiberAqua!85!black}{Multi-DC Interconnection (DCI): Multi-Site EVPN L2/L3 Stretch Across Active-Active Data Centers}
+
+      \hwZone{ceeBlue}{0.20, 0.68}{4.65, 2.66}{Data Center A (Primary)}
+      \node[hw dev, hw green, minimum width=1.65cm, minimum height=0.58cm] (la) at (1.28, 1.66) {Leaf-A\hwSub{VXLAN Fabric}};
+      \node[hw dev, hw blue, minimum width=1.65cm, minimum height=0.58cm] (ba) at (3.58, 1.66) {Border-A\hwSub{DCI Edge GW}};
+      \draw[hw biarr, ceeGreen!80!black] (la.east) -- (ba.west);
+
+      \node[hw box, hw violet, minimum width=3.15cm, minimum height=0.92cm] (dci) at (6.90, 1.66)
+        {\textbf{DCI WAN Backbone}\hwSub{EBGP EVPN (Option B/C)}\hwSub{VXLAN / MPLS / SRv6}\hwSub{GSLB + Active-Active}};
+
+      \hwZone{ceeGreen}{9.15, 0.68}{13.60, 2.66}{Data Center B (Active DR)}
+      \node[hw dev, hw blue, minimum width=1.65cm, minimum height=0.58cm] (bb) at (10.22, 1.66) {Border-B\hwSub{DCI Edge GW}};
+      \node[hw dev, hw green, minimum width=1.65cm, minimum height=0.58cm] (lb) at (12.52, 1.66) {Leaf-B\hwSub{VXLAN Fabric}};
+      \draw[hw biarr, ceeGreen!80!black] (bb.east) -- (lb.west);
+
+      \draw[hw biarr, ceeViolet, line width=0.95pt] (ba.east) -- (dci.west);
+      \draw[hw biarr, ceeViolet, line width=0.95pt] (dci.east) -- (bb.west);
+
+      \hwNoteStrip[hw aqua]{6.90, 0.28}{13.20cm}{\textbf{DCI Best Practice:} Terminate intra-DC VXLAN on \textbf{Border Leafs (DCI GWs)} to isolate BUM domains \& translate VNI/MPLS/SRv6 across WAN!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P18: FabricInsight Intelligent O&M Pipeline (Lab 4) ---------------------
+\newcommand{\tikzFabricInsight}{%
+  \cachetikz{dcn-fabric-insight}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{wireBrown}{Lab 4: iMaster NCE-FabricInsight Intelligent O\&M (Sub-Second Telemetry $\to$ 1-3-5 AI Fault Locating)}
+
+      \node[hw box, hw blue, minimum width=2.85cm, minimum height=1.22cm] (c1) at (1.72, 1.72)
+        {\textbf{1. Real-Time Collect}\hwSub{gRPC Telemetry ($<$1s)}\hwSub{NetStream / sFlow}\hwSub{ERSPAN / Syslog}};
+      \node[hw box, hw violet, minimum width=2.95cm, minimum height=1.22cm] (c2) at (5.16, 1.72)
+        {\textbf{2. AI Analytics}\hwSub{75+ Fault Signatures}\hwSub{Dynamic KPI Baseline}\hwSub{Microburst / Drop AI}};
+      \node[hw box, hw green, minimum width=2.95cm, minimum height=1.22cm] (c3) at (8.62, 1.72)
+        {\textbf{3. Visual Visibility}\hwSub{Overlay-Underlay Map}\hwSub{Flow Path Trace}\hwSub{App/VM Health Score}};
+      \node[hw box, hw orange, minimum width=2.85cm, minimum height=1.22cm] (c4) at (12.04, 1.72)
+        {\textbf{4. Closed-Loop Fix}\hwSub{1m Detect / 3m Locate}\hwSub{5m Auto-Remediate}\hwSub{Push via NCE-Fabric}};
+
+      \draw[hw arr, ceeBlue] (c1.east) -- (c2.west);
+      \draw[hw arr, ceeViolet] (c2.east) -- (c3.west);
+      \draw[hw arr, ceeGreen!80!black] (c3.east) -- (c4.west);
+
+      \hwNoteStrip[hw yellow]{6.90, 0.34}{13.20cm}{\textbf{Overlay-Underlay Correlation:} Instantly maps a slow VM flow in Overlay VPC to the exact congested Spine-Leaf optical port in Underlay!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P19: Digital Twin Pre-Verification & DCN Layered Fault Tree -------------
+\newcommand{\tikzDcnTshoot}{%
+  \cachetikz{dcn-tshoot-twin}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{headerbg}{CloudFabric Digital Twin Verification \& 4-Layer DCN Fault Demarcation Stack}
+
+      \node[hw step, hw blue, minimum width=2.95cm, minimum height=1.18cm] (f1) at (1.78, 1.74)
+        {\textbf{L1: M-LAG \& Access}\hwSub{DFS Master/Backup}\hwSub{Consistency Code 1--6}\hwSub{Monitor-Link 60s}};
+      \node[hw step, hw green, minimum width=2.95cm, minimum height=1.18cm] (f2) at (5.20, 1.74)
+        {\textbf{L2: Underlay OSPF}\hwSub{Loop0 (VTEP) ECMP}\hwSub{Loop1 (RID) Reach}\hwSub{P2P + Hold-Max-Cost}};
+      \node[hw step, hw violet, minimum width=2.95cm, minimum height=1.18cm] (f3) at (8.62, 1.74)
+        {\textbf{L3: VXLAN \& EVPN}\hwSub{\cmd{evpn-overlay enable}}\hwSub{Unique RD + Match RT}\hwSub{Nve1 MAC / VBDIF}};
+      \node[hw step, hw red, minimum width=2.95cm, minimum height=1.18cm] (f4) at (12.04, 1.74)
+        {\textbf{L4: Border \& FW}\hwSub{\cmd{service type tunnel}}\hwSub{FW \cmd{vsys} + Zone}\hwSub{NCE NETCONF Sync}};
+
+      \draw[hw arr, ceeBlue] (f1.east) -- (f2.west);
+      \draw[hw arr, ceeGreen!80!black] (f2.east) -- (f3.west);
+      \draw[hw arr, ceeViolet] (f3.east) -- (f4.west);
+
+      \hwNoteStrip[hw muted]{6.90, 0.36}{13.20cm}{\textbf{Digital Twin (Pre-Change Verify):} Simulates forwarding tables \& security policies BEFORE pushing config to live switches — zero human-error outages!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P20: DCN Spine-Leaf Sizing & Planning Decision Blueprint ----------------
+\newcommand{\tikzDcnDesign}{%
+  \cachetikz{dcn-design-plan}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeBlue}{Enterprise Data Center Network Day-0 Planning \& Sizing Blueprint}
+
+      \node[hw box, hw dark, minimum width=2.45cm, minimum height=0.88cm] (d1) at (1.52, 1.74)
+        {\textbf{DC Requirements}\hwSub{Server Density / PoD}\hwSub{AI / Cloud / Tenants}};
+      \node[hw box, hw blue, minimum width=3.15cm, minimum height=0.72cm] (d2) at (5.30, 2.26)
+        {\textbf{General Cloud Fabric}\hwSub{2-Tier Spine-Leaf + M-LAG}\hwSub{3:1 Oversubscription (10/25G)}};
+      \node[hw box, hw red, minimum width=3.15cm, minimum height=0.72cm] (d3) at (5.30, 1.22)
+        {\textbf{AI / HPC / NVMe-oF PoD}\hwSub{1:1 Non-Blocking Clos}\hwSub{100G/400G + iLossless}};
+      \node[hw box, hw green, minimum width=4.35cm, minimum height=1.75cm, align=left] (d4) at (11.20, 1.74)
+        {\textbf{Mandatory CloudFabric Standards:}\\
+         $\bullet$ \textbf{Underlay:} OSPF P2P / EBGP + Jumbo MTU\\
+         $\bullet$ \textbf{Overlay:} BGP EVPN Dist GW + Anycast VTEP\\
+         $\bullet$ \textbf{VAS:} Service Leaf + USG \cmd{vsys} + SLB/GSLB\\
+         $\bullet$ \textbf{O\&M:} 3-Node NCE-Fabric + FabricInsight};
+
+      \draw[hw arr, ceeBlue] (d1.east) -- (3.20, 1.74) |- (d2.west);
+      \draw[hw arr, withdrawnred] (d1.east) -- (3.20, 1.74) |- (d3.west);
+      \draw[hw arr, ceeGreen!80!black] (d2.east) -- (d4.west |- d2.east);
+      \draw[hw arr, ceeGreen!80!black] (d3.east) -- (d4.west |- d3.east);
+
+      \hwNoteStrip[hw blue]{6.90, 0.28}{13.20cm}{\textbf{Golden DCN Rule:} Always separate \textbf{Out-of-Band Management (BMC / MEth0/0/0)} from the in-band VXLAN service fabric!}
+    \end{tikzpicture}%
+  }%
+}

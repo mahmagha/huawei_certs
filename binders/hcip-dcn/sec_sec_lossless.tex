@@ -1,7 +1,103 @@
-\pageheader[11 Microseg \& SFC]{DCN Security \& VAS: Microsegmentation (EPG) \& Service Function Chaining}{Phase 2 Pending}
-\notebox[hybridbg]{ceeBlue}{Phase 2/3 Placeholder — Page 11: \normalfont Content and \cmd{hw\_tikz} vector diagrams will be populated in the next build phase.}
+% ==============================================================================
+% sec_sec_lossless.tex — Pages 11-12 [Micro, Lossls]: Microseg, SFC & Lossless
+% ==============================================================================
+
+% ==============================================================================
+% PAGE 11 [Micro]: DCN Microsegmentation (EPG) & Service Function Chaining (SFC)
+% ==============================================================================
+\pageheader[11 Microseg \& SFC]{DCN Security \& VAS: Microsegmentation (EPG) \& Service Function Chaining (SFC)}{Zero-Trust East-West Isolation Within Subnets, EPG Grouping Criteria, Ordered VAS Chaining (FW/IPS/LB) \& PBR vs NSH}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[withdrawnred]{EPG Microsegmentation Isolation \& SFC Ordered VAS Steering}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzMicrosegSfc}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{Microsegmentation vs Traditional VLAN / Subnet Isolation}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.10cm} M{3.35cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Dimension} & \hdrtext{Traditional VLAN / VNI} & \hdrtext{Microsegmentation (EPG)} \\
+      \textbf{Granularity} & Coarse (whole subnet / VLAN / VNI) & \textbf{Fine-grained}: IP, scattered IPs, MAC, \textbf{VM Name}! \\ \tabhline
+      \textbf{Same-Subnet Ctrl} & Cannot stop intra-VLAN lateral attacks & \textbf{Blocks East-West} between VMs in the SAME BD/VNI! \\ \tabhline
+      \textbf{Policy Model} & Complex per-IP ACLs (breaks on VM move) & Clean \textbf{EPG-to-EPG} (Group 1 $\to$ Group 2 Permit/Deny)! \\ \tabhline
+      \textbf{Deployment} & Manual switch/FW ACLs & Standalone CloudEngine SW OR \textbf{iMaster NCE-Fabric} auto-push! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeViolet]{Service Function Chaining (SFC) Architecture \& Modes}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{SFC Component} & \hdrtext{Role in CloudFabric VAS Steering} \\
+      \textbf{Service Functions (SF)} & L4--L7 Value-Added Service (VAS) appliances: \textbf{Firewall (USG6650E vsys)}, \textbf{IPS}, \textbf{Load Balancer (SLB)}, and DPI attached to \textbf{Service Leaf}! \\ \tabhline
+      \textbf{Traffic Steering} & Matches East-West (inter-VPC/EPG) or North-South flows on Leaf/Border and redirects them hop-by-hop through the ordered SF chain without physical rewiring! \\ \tabhline
+      \textbf{PBR vs NSH} & \textbf{PBR-Based SFC}: Leaf uses policy-based routing / VRF redirection (works with legacy VAS boxes — zero NSH support needed!). \textbf{NSH (RFC 8300)}: adds metadata service header inside VXLAN-GPE! \\ \tabhline
+      \textbf{FW vsys Support} & Lab 3.1 enables \cmd{vsys enable} + \cmd{firewall forward cross-vsys extended} + \cmd{interface Virtual-if api transform} so 1 physical USG serves $N$ tenant VPCs! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
 
 \clearpage
 
-\pageheader[12 Lossless DCN]{Intelligent Lossless Network: 5-Layer Architecture, PFC, AI ECN \& iNoF}{Phase 2 Pending}
-\notebox[hybridbg]{ceeBlue}{Phase 2/3 Placeholder — Page 12: \normalfont Content and \cmd{hw\_tikz} vector diagrams will be populated in the next build phase.}
+% ==============================================================================
+% PAGE 12 [Lossls]: Intelligent Lossless Network (AI / HPC / NVMe-oF)
+% ==============================================================================
+\pageheader[12 Lossless DCN]{Intelligent Lossless Data Center Network: 5-Layer Architecture \& iLossless}{RoCEv2 / RDMA Sensitivity, 5-Layer Technology Stack, PFC \& Deadlock Prevention, AI ECN / NPCC, DLB \& iNoF Storage}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[withdrawnred]{Huawei 5-Layer Intelligent Lossless Network Architecture}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzLosslessFiveLayer}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{Core Lossless Mechanisms: PFC vs ECN vs AI ECN vs NPCC}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.35cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Mechanism} & \hdrtext{Exact Function \& Limitation Addressed} \\
+      \textbf{PFC (802.1Qbb)} & Priority-based Flow Control: sends hop-by-hop PAUSE frame for a specific CoS queue when buffer hits XOFF threshold $\to$ \textbf{0 packet loss}! \\ \tabhline
+      \textbf{PFC Deadlock / Storm} & Cyclic buffer dependencies cause permanent PFC lockup, or a faulty NIC floods PAUSE frames $\to$ \textbf{PFC Deadlock Prevention} \& \textbf{Storm Control} detect and break loops! \\ \tabhline
+      \textbf{ECN \& AI ECN} & Switch marks IP ECN bits (\cmd{CE}) during early congestion so receiver sends CNP to slow sender BEFORE PFC triggers! \textbf{AI ECN} auto-tunes ECN thresholds in real time using embedded AI chips! \\ \tabhline
+      \textbf{NPCC} & \textbf{Network-based Proactive Congestion Control}: switch sends CNP directly back to sender (cuts RTT feedback latency vs waiting for receiver!). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeGreen]{Application Acceleration Layer (INC \& iNoF) \& Traffic Scheduling}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Technology} & \hdrtext{How It Boosts AI, HPC \& All-Flash Storage} \\
+      \textbf{RoCEv2} & \textbf{RDMA over Converged Ethernet v2} (UDP 4791): kernel-bypass direct memory access over standard IP/Ethernet (replaces expensive InfiniBand!). \\ \tabhline
+      \textbf{iNoF (Storage)} & \textbf{Intelligent Lossless NVMe over Fabrics}: auto-discovers storage nodes, detects link faults in sub-second, and isolates faulty paths for zero-loss all-flash SANs! \\ \tabhline
+      \textbf{INC (AI / HPC)} & \textbf{In-Network Computing}: offloads AI collective reduction (AllReduce gradient aggregation) onto switch ASICs to cut training latency! \\ \tabhline
+      \textbf{DLB (Scheduling)} & \textbf{Dynamic Load Balancing}: sprays flowlets across Spine ECMP paths by real-time link load (eliminates hash polarization on elephant AI flows!). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{7pt}
+  \sectitle[wireOrange]{Closed Lossless Cluster vs General Service Network}
+  {%
+    \hwTabStyle{7.1}{9.1}{1.35}{2.6pt}
+    \begin{tabularx}{\linewidth}{M{2.15cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{DC Network Zone} & \hdrtext{Recommended Transport Architecture} \\
+      \textbf{Service Network} & Standard TCP/IP lossy VXLAN/EVPN fabric (office/web/cloud apps). \\ \tabhline
+      \textbf{AI / HPC / Storage} & Dedicated closed 2- or 3-tier Spine-Leaf \textbf{Intelligent Lossless Fabric} (100G/400G RoCEv2)! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}

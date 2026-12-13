@@ -1,12 +1,153 @@
-\pageheader[18 FabricInsight]{iMaster NCE-FabricInsight: Telemetry, AI Analytics \& 1-3-5 O\&M (Lab 4)}{Phase 3 Pending}
-\notebox[hybridbg]{ceeBlue}{Phase 2/3 Placeholder — Page 18: \normalfont Content and \cmd{hw\_tikz} vector diagrams will be populated in the next build phase.}
+% ==============================================================================
+% sec_dcn_ops.tex — Pages 18-20 [FabIns, DCOps, DCPlan]: Insight, O&M & Design
+% ==============================================================================
+
+% ==============================================================================
+% PAGE 18 [FabIns]: iMaster NCE-FabricInsight Intelligent O&M (Lab 4)
+% ==============================================================================
+\pageheader[18 FabricInsight]{iMaster NCE-FabricInsight Intelligent O\&M: Telemetry \& AI Analytics (Lab 4)}{Sub-Second gRPC Telemetry vs SNMP, NetStream/ERSPAN, Overlay-Underlay Correlation, 75+ AI Fault Signatures \& 1-3-5 O\&M}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[wireBrown]{Lab 4: iMaster NCE-FabricInsight Telemetry \& 1-3-5 AI O\&M Pipeline}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzFabricInsight}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{FabricInsight Data Collection Technologies (Lab 4 Architecture)}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.35cm} M{2.20cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Telemetry Source} & \hdrtext{Granularity} & \hdrtext{What FabricInsight Analyzes} \\
+      \textbf{gRPC Telemetry} & \textbf{Sub-second ($<1$\,s)} & Push-based interface KPIs, queue buffer depth, microbursts, CPU/mem, optical power! \\ \tabhline
+      \textbf{NetStream / sFlow} & Per-flow & East-West / North-South flow latency, TCP handshake/retransmit anomalies, top talkers! \\ \tabhline
+      \textbf{ERSPAN / Mirror} & Packet-level & Targeted remote packet capture across VXLAN fabric without onsite tapping! \\ \tabhline
+      \textbf{SNMP / Syslog} & Event-driven & Device alarms, BGP/OSPF/M-LAG state flaps, hardware fan/PSU faults! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeGreen]{5 Core Intelligent O\&M Capabilities of FabricInsight}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Capability} & \hdrtext{Operational Value in Cloud DCs} \\
+      \textbf{1. 1-3-5 Fault O\&M} & \textbf{1 min} fault detection $\to$ \textbf{3 min} AI root-cause locating (75+ built-in fault scenarios!) $\to$ \textbf{5 min} remediation via NCE-Fabric! \\ \tabhline
+      \textbf{2. Overlay-Underlay Map} & Correlates tenant VM/VPC flows directly onto physical Spine-Leaf ECMP links and optical modules! \\ \tabhline
+      \textbf{3. Microburst Detect} & Sub-second buffer telemetry catches millisecond incast microbursts invisible to 5-minute SNMP polling! \\ \tabhline
+      \textbf{4. Dynamic Baseline} & AI learns normal hourly traffic/latency curves; alerts ONLY on genuine anomalies (eliminates alarm fatigue!). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
 
 \clearpage
 
-\pageheader[19 DCN O\&M / Tshoot]{DCN O\&M, Digital Twin Verification \& M-LAG / VXLAN / EVPN Fault Trees}{Phase 3 Pending}
-\notebox[hybridbg]{ceeBlue}{Phase 2/3 Placeholder — Page 19: \normalfont Content and \cmd{hw\_tikz} vector diagrams will be populated in the next build phase.}
+% ==============================================================================
+% PAGE 19 [DCOps]: DCN O&M, Digital Twin Verification & Fault Trees
+% ==============================================================================
+\pageheader[19 DCN O\&M / Tshoot]{DCN O\&M, Digital Twin Pre-Verification \& Protocol Fault Trees}{Pre-Change Digital Twin Simulation, 4-Layer DCN Fault Demarcation (M-LAG, Underlay, VXLAN/EVPN, Border/FW) \& CE Verification CLI}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[headerbg]{CloudFabric Digital Twin \& 4-Layer DCN Fault Demarcation Stack}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzDcnTshoot}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[withdrawnred]{High-Yield CloudEngine DCN Fault Trees (Labs 1--3)}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.6pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Fault Symptom} & \hdrtext{Top Root Causes \& Exact Fix} \\
+      \textbf{M-LAG Down / Loop} & Consistency-check error (codes 1--6), missing \cmd{stp v-stp enable}, Peer-Link down (Backup Error-Down via DAD), or missing \cmd{monitor-link}! \\ \tabhline
+      \textbf{VXLAN Tunnel Down} & Missing \cmd{evpn-overlay enable}, \cmd{LoopBack0} not advertised in OSPF, missing \cmd{undo policy vpn-target} on Spine RRs, or mismatched VNI! \\ \tabhline
+      \textbf{Inter-Subnet Fail} & Missing \cmd{advertise irb}, missing \cmd{arp collect host enable} / \cmd{arp distribute-gateway enable}, or EVPN export RT $\ne$ VRF import RT! \\ \tabhline
+      \textbf{Border Egress Fail} & Missing \cmd{Eth-Trunk10 service type tunnel}, missing \cmd{default-route imported} in VRF BGP, or USG6650E \cmd{vsys} missing \cmd{Virtual-if api transform}! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeBlue]{Essential CloudEngine DCN Verification Commands}
+  {%
+    \hwTabStyle{7.0}{8.9}{1.32}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{3.85cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{CloudEngine Command} & \hdrtext{What It Confirms} \\
+      \cmd{display dfs-group 1 m-lag} & DFS Master/Backup state \& heartbeat OK \\ \tabhline
+      \cmd{display dfs-group node 1 m-lag brief} & \cmd{active(*)-active} \& Consistency \cmd{success} \\ \tabhline
+      \cmd{display vxlan tunnel / vni} & Dynamic VXLAN tunnels \cmd{up} \& VNI$\leftrightarrow$BD state \\ \tabhline
+      \cmd{display bgp evpn all routing-table mac-route} & Type 2 MAC/IP IRB routes \& unique RDs \\ \tabhline
+      \cmd{display ip routing-table vpn-instance vpn1} & Remote /32 host routes + \cmd{0/0} via Border VTEP \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{7pt}
+  \sectitle[ceeGreen]{Digital Twin Pre-Change Verification (CloudFabric)}
+  {%
+    \hwTabStyle{7.1}{9.1}{1.35}{2.6pt}
+    \begin{tabularx}{\linewidth}{M{2.15cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Verification Stage} & \hdrtext{Zero-Error Change Guarantee} \\
+      \textbf{1. Pre-Verify} & Builds mathematical forwarding graph of proposed VPC/FW change BEFORE touching switches (catches loops/blackholes!). \\ \tabhline
+      \textbf{2. Post-Verify} & Confirms live FIB/EVPN state matches intent; 1-click NETCONF atomic rollback if any check fails! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
 
 \clearpage
 
-\pageheader[20 DCN Design/Exam]{Data Center Network Planning, Sizing, HA Rules \& Top H12-881 Exam Traps}{Phase 3 Pending}
-\notebox[hybridbg]{ceeBlue}{Phase 2/3 Placeholder — Page 20: \normalfont Content and \cmd{hw\_tikz} vector diagrams will be populated in the next build phase.}
+% ==============================================================================
+% PAGE 20 [DCPlan]: Data Center Network Planning, Sizing & Top H12-881 Traps
+% ==============================================================================
+\pageheader[20 DCN Design/Exam]{Data Center Network Planning, Sizing \& Top H12-881 Exam Traps}{Day-0 Spine-Leaf Oversubscription \& Sizing Blueprint, Mandatory Design Standards \& Top 8 High-Frequency H12-881 Exam Traps}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeBlue]{Enterprise Data Center Network Day-0 Planning \& Sizing Blueprint}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzDcnDesign}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeGreen]{DCN Spine-Leaf Planning \& Oversubscription Guidelines}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.35cm} M{2.45cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Planning Dimension} & \hdrtext{Recommended Spec} & \hdrtext{Engineering Rationale} \\
+      \textbf{Oversubscription} & \textbf{3:1} (General) / \textbf{1:1} (AI) & General cloud apps tolerate 3:1; AI/HPC/Storage require 1:1 non-blocking Clos! \\ \tabhline
+      \textbf{Spine Expansion} & 2, 4, or 8 Spines & Max Spines $\le$ Leaf uplink ports; Spine failure cuts fabric BW by only $1/N$! \\ \tabhline
+      \textbf{OOB Mgmt (BMC)} & Dedicated L3 Mgmt SW & Isolates \cmd{MEth0/0/0} + server BMC/iBMC from in-band VXLAN traffic! \\ \tabhline
+      \textbf{Underlay MTU} & \textbf{9216 Bytes (Jumbo)} & Carries +50\,B VXLAN + RoCEv2 frames with zero fragmentation! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[withdrawnred]{Top 8 H12-881 V1.0 Exam Traps (Rapid Review)}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.35}{2.6pt}
+    \begin{tabularx}{\linewidth}{K{0.65cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{\#} & \hdrtext{Critical Exam Rule / Distinction} \\
+      \textbf{1} & \textbf{NETCONF Encoding:} iMaster NCE-Fabric delivers NETCONF messages encoded in \textbf{XML} (using YANG models), NOT JSON! \\ \tabhline
+      \textbf{2} & \textbf{Compute vs Storage Virt:} Compute \textbf{divides} 1 server into many VMs; Storage \textbf{aggregates} many disks into 1 pool! \\ \tabhline
+      \textbf{3} & \textbf{M-LAG vs iStack:} M-LAG has \textbf{independent control planes} (hitless upgrade); Peer-Link failure + DAD OK puts Backup into \cmd{Error-Down}! \\ \tabhline
+      \textbf{4} & \textbf{M-LAG + VXLAN Loopbacks:} \textbf{Shared \cmd{LoopBack0}} = Anycast VTEP; \textbf{Unique \cmd{LoopBack1}} = OSPF RID, DFS \& EVPN! \\ \tabhline
+      \textbf{5} & \textbf{M-LAG + OSPF Hold:} Set \cmd{ospf peer hold-max-cost timer 300000} (240\,s M-LAG Up + 60\,s sync) on Spine-Leaf P2P links! \\ \tabhline
+      \textbf{6} & \textbf{CloudEngine EVPN CLI:} Requires global \cmd{evpn-overlay enable} and \cmd{vlan reserved for main-interface} before L3 main-IFs! \\ \tabhline
+      \textbf{7} & \textbf{Border Leaf Inter-VPN Leak:} Static VRF$\leftrightarrow$Public leak without next-hop IP requires an internal \cmd{service type tunnel} loopback trunk! \\ \tabhline
+      \textbf{8} & \textbf{Intelligent Lossless:} \textbf{PFC} prevents loss; \textbf{AI ECN} throttles sender before PFC triggers; \textbf{iNoF} accelerates all-flash NVMe-oF storage! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
