@@ -1,0 +1,137 @@
+% ==============================================================================
+% sec_fabric_core.tex — Pages 2-4 [Clos, MLAG, VXLAN]: Fabric Core (Lab 1)
+% ==============================================================================
+
+% ==============================================================================
+% PAGE 2 [Clos]: Multi-Stage Spine-Leaf Clos Fabric Architecture
+% ==============================================================================
+\pageheader[02 Clos Fabric]{Data Center Clos Fabric: 2-Stage / 3-Stage Scaling, PoDs \& Cabling}{Non-Blocking Clos Principles, Spine-Leaf Roles, Oversubscription Math (3:1 vs 1:1), ToR/MoR/EoR \& Dedicated OOB BMC}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeBlue]{2-Stage PoD vs 3-Stage Super-Spine Clos Scaling}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzHcieDcnClos}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeGreen]{Clos Fabric Design Parameters \& Scaling Math}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Clos Parameter} & \hdrtext{Expert Engineering Rule} \\
+      \textbf{Oversubscription} & $\text{Ratio} = \frac{\text{Downlink Server BW}}{\text{Uplink Spine BW}}$. General Cloud = \textbf{3:1}; Storage/Database = \textbf{2:1}; AI/HPC = \textbf{1:1} (non-blocking)! \\ \tabhline
+      \textbf{Spine Capacity} & Number of Spines is bounded by Leaf uplink count (typically 2, 4, or 8 Spines); Spine failure reduces fabric capacity by only $1/N$! \\ \tabhline
+      \textbf{3-Stage Super-Spine} & Interconnects multiple PoDs (each PoD = independent Spine-Leaf pod) with uniform East-West latency and fault containment! \\ \tabhline
+      \textbf{Underlay Routing} & \textbf{OSPF Area 0 (P2P)} for single-PoD simplicity OR \textbf{EBGP Underlay} (unique ASN per Leaf, shared ASN on Spines) for hyperscale multi-PoD! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[wireOrange]{Physical Cabling (ToR / MoR / EoR) \& CloudEngine Portfolio}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Design Choice} & \hdrtext{Enterprise Cloud DC Standard} \\
+      \textbf{ToR vs MoR vs EoR} & \textbf{ToR} (42U rack top): shortest server cables, easiest horizontal scaling (Cloud DC default!). \textbf{EoR}: legacy centralized row-end cabling. \\ \tabhline
+      \textbf{CloudEngine HW} & \textbf{CE16800 / CE12800} (modular Spine/Core); \textbf{CE9800 / 8800 / 6800} (fixed 100G/400G Spine \& 25G/100G Leaf ToR)! \\ \tabhline
+      \textbf{OOB BMC Network} & Always isolate switch \cmd{MEth0/0/0} + server iBMC on a separate L3 management switch from the in-band VXLAN fabric! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 3 [MLAG]: M-LAG Expert Architecture, Split-Brain & Hitless Upgrade
+% ==============================================================================
+\pageheader[03 M-LAG Expert]{M-LAG Expert: DFS Sync, DAD Split-Brain Guard, V-STP \& Hitless ISSU}{Independent Control Planes vs iStack, Unidirectional Peer-Link Isolation, Monitor-Link, OSPF Hold-Max-Cost \& Consistency Checks}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeBlue]{M-LAG Architecture, Split-Brain Safeguards \& Hitless Upgrade}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzHcieDcnMlag}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeGreen]{M-LAG Failure Scenarios \& Automated Recovery Matrix}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.35cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Failure Event} & \hdrtext{Exact CloudEngine M-LAG Behavior} \\
+      \textbf{Access Link Down} & Server LACP shifts traffic to surviving Leaf; peer Leaf routes return traffic across Peer-Link (\cmd{Eth-Trunk0}) with 0\% loss! \\ \tabhline
+      \textbf{Uplink Down} & \textbf{Monitor-Link} shuts down server downlinks on isolated Leaf $\to$ server shifts cleanly to healthy Leaf; holds \cmd{recover-time 60} on recovery! \\ \tabhline
+      \textbf{Peer-Link Down (DAD OK)} & Backup Leaf puts all service ports into \cmd{Error-Down} (except Peer-Link, Mgmt \& DAD) so Master carries 100\% traffic without split-brain! \\ \tabhline
+      \textbf{Leaf Reboot Recovery} & Spine-Leaf P2P links run \cmd{ospf peer hold-max-cost timer 300000} (240\,s M-LAG Up + 60\,s MAC/ARP sync) to prevent recovery blackholes! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeViolet]{M-LAG Verification \& Consistency Check Reference}
+  {%
+    \hwTabStyle{7.1}{9.1}{1.35}{2.6pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Command / Code} & \hdrtext{Diagnostic Meaning} \\
+      \cmd{display dfs-group 1 m-lag} & Verify DFS Master/Backup election \& \cmd{Heart beat state : OK}. \\ \tabhline
+      \cmd{display dfs-group node 1 m-lag brief} & Verify \cmd{active(*)-active} \& \cmd{Consistency-check : success}. \\ \tabhline
+      \textbf{Error Codes 1--6} & 1=VLAN mismatch, 2/3=STP/Pri mismatch, 4=LACP mode, 5=M-LAG cfg, 6=member count mismatch! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 4 [VXLAN]: VXLAN Expert — Distributed GW & M-LAG Anycast VTEP (Lab 1)
+% ==============================================================================
+\pageheader[04 VXLAN Expert]{VXLAN Expert: Distributed Gateway, Anycast VTEP \& Symmetric IRB (Lab 1)}{Shared LoopBack0 Anycast VTEP vs Unique LoopBack1 RID, Shared NVE/VBDIF MACs, Unique RDs per Leaf \& CloudEngine Lab 1 CLI}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeViolet]{VXLAN Distributed Gateway Over M-LAG (Shared VTEP + Unique RID)}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzHcieDcnVxlan}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{Four Mandatory M-LAG + VXLAN Design Rules (Lab 1)}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Design Rule} & \hdrtext{Exact CloudEngine Implementation} \\
+      \textbf{1. Shared \cmd{LoopBack0}} & Both M-LAG Leafs share identical \cmd{LoopBack0 /32} as \cmd{[Nve1] source} $\to$ remote VTEPs ECMP active-active across both Leafs! \\ \tabhline
+      \textbf{2. Unique \cmd{LoopBack1}} & Each Leaf keeps unique \cmd{LoopBack1 /32} for OSPF RID, DFS source, and IBGP EVPN peering to Spine RRs! \\ \tabhline
+      \textbf{3. Shared MACs} & Identical \cmd{[Nve1] mac-address} per M-LAG pair (IRB Router-MAC) + identical \cmd{[Vbdif] mac-address} across ALL Server Leafs (Anycast GW)! \\ \tabhline
+      \textbf{4. Unique RDs} & Assign \textbf{unique RDs} to LeafA vs LeafB (\cmd{3:100} vs \cmd{4:100}) so Spine RRs reflect BOTH Leafs' paths without hiding one! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeGreen]{CloudEngine VXLAN Distributed GW Core CLI (Lab 1)}
+  {%
+    \hwTabStyle{7.0}{8.9}{1.32}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{1.90cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Block} & \hdrtext{Exact CloudEngine Commands (Leaf1A)} \\
+      \textbf{1. Global} & \cmd{evpn-overlay enable} $\vert$ \cmd{vlan reserved for main-interface 3800 to 3999} \\ \tabhline
+      \textbf{2. BD + EVPN} & \cmd{bridge-domain 100} $\to$ \cmd{vxlan vni 100} $\to$ \cmd{evpn}\newline
+        \cmd{route-distinguisher 3:100} $\vert$ \cmd{vpn-target 100:1}\newline
+        \cmd{vpn-target 1000:1 export-extcommunity} \\ \tabhline
+      \textbf{3. VRF + VBDIF} & \cmd{ip vpn-instance vpn1} $\to$ \cmd{vxlan vni 10000} $\vert$ \cmd{vpn-target 1000:1 evpn}\newline
+        \cmd{int Vbdif100} $\to$ \cmd{ip binding vpn-instance vpn1} $\vert$ \cmd{mac-address ...}\newline
+        \cmd{arp collect host enable} $\vert$ \cmd{arp distribute-gateway enable} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}

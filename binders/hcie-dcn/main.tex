@@ -1,0 +1,42 @@
+% ==============================================================================
+% main.tex — Huawei HCIE-Data Center Network V1.0 Expert Reference Binder
+% 20 Pages (10 Duplex A4 Landscape Sheets) | Shared common/ Monorepo Engine
+% ==============================================================================
+
+\makeatletter
+\@ifundefined{ifdrafttabs}{\newif\ifdrafttabs\drafttabsfalse}{}
+\@ifundefined{ifextcache}{\newif\ifextcache\extcachetrue}{}
+\@ifundefined{ifduplexprint}{\newif\ifduplexprint\duplexprintfalse}{}
+\makeatother
+
+\ifduplexprint
+  \PassOptionsToClass{twoside}{article}
+\fi
+
+\documentclass[10pt,a4paper,landscape]{article}
+
+\input{track_config}
+\usepackage{hw_binder}
+\usepackage{hw_tikz}
+
+\input{macros_dcn_p1}
+\input{macros_dcn_p2}
+\input{macros_dcn_p3}
+
+\begin{document}
+
+\input{sec_index}        % Pg 01 [Idx] Clickable 20-sheet directory, MDC lab stack & Make
+\clearpage
+\input{sec_fabric_core}  % Pg 02-04 [Clos, MLAG, VXLAN] Spine-Leaf, M-LAG & VXLAN (Lab 1)
+\clearpage
+\input{sec_evpn_exp}     % Pg 05-07 [EVPN1-2, Border] EVPN Multi-Homing, Mobility & Border
+\clearpage
+\input{sec_sec_ai}       % Pg 08-10 [Micro, SFC, Lossls] Microseg, SFC & Lossless AI DCN
+\clearpage
+\input{sec_cloudfabric}  % Pg 11-13 [Fab1-2, CmpK8s] CloudFabric Solution & Compute (Lab 2)
+\clearpage
+\input{sec_mdc_cloud}    % Pg 14-16 [MDC1-2, MCloud] Multi-DC MDC & Multi-Cloud (Lab 3)
+\clearpage
+\input{sec_ops_exam}     % Pg 17-20 [Insght, DTwin, LabEx, Traps] O&M (Lab 4), Lab & Traps
+
+\end{document}

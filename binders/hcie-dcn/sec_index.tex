@@ -1,0 +1,82 @@
+% ==============================================================================
+% sec_index.tex — Page 1 [Idx]: Clickable 20-Sheet Directory & HCIE-DCN Stack
+% ==============================================================================
+
+\pageheader[01 Index \& Directory]{Huawei HCIE-Data Center Network V1.0 Expert Reference Binder}{Clickable 20-Sheet Directory, 4-Lab CloudFabric \& MDC Stack (NCE-Fabric V100R023), Key Rules \& Make Controls}
+
+\noindent
+\begin{minipage}[t]{0.565\textwidth}
+  \sectitle[ceeBlue]{Clickable 20-Sheet Directory (Tap Any Row to Jump)}
+  {%
+    \hwTabStyle{6.8}{8.5}{1.44}{3.0pt}
+    \begin{tabularx}{\linewidth}{M{3.20cm} L K{1.34cm} M{2.42cm}}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Sheet / Jump} & \hdrtext{Core HCIE-DCN V1.0 Topics, MDC Labs \& CE VRP CLI} & \hdrtext{Domain} & \hdrtext{Source File} \\
+      \dirlink{1}{Master Index} & Clickable 20-sheet directory, 4-lab MDC stack, rules \& Make & \dombadge{headerbg}{INDEX} & \cmd{sec\_index} \\ \grprule
+      \dirlink{2}{Clos Fabric} & 2/3-Stage Spine-Leaf Clos, Oversubscription, PoD \& ToR/MoR/EoR & \dombadge{ceeBlue}{ARCH} & \cmd{sec\_fabric\_core} \\ \dirhline
+      \dirlink{3}{M-LAG Expert} & DFS Group, Peer-Link, DAD Split-Brain, V-STP \& Hitless ISSU & \dombadge{ceeBlue}{M-LAG} & \cmd{sec\_fabric\_core} \\ \dirhline
+      \dirlink{4}{VXLAN Expert} & Anycast VTEP (\cmd{Loop0}), Unique RID (\cmd{Loop1}), Symmetric IRB & \dombadge{ceeViolet}{LAB 1} & \cmd{sec\_fabric\_core} \\ \grprule
+      \dirlink{5}{EVPN Multi-H} & EVPN Type 1--5, 10B ESI All-Active, DF Election \& Aliasing & \dombadge{ceeViolet}{LAB 1} & \cmd{sec\_evpn\_exp} \\ \dirhline
+      \dirlink{6}{VM Mobility} & ARP Broadcast Suppression, ND Proxy \& Live VM Migration Seq & \dombadge{ceeViolet}{LAB 1} & \cmd{sec\_evpn\_exp} \\ \dirhline
+      \dirlink{7}{Border Egress} & Border Leaf External Routing, Inter-VPN Leak \& \cmd{service tunnel} & \dombadge{ceeViolet}{LAB 1} & \cmd{sec\_evpn\_exp} \\ \grprule
+      \dirlink{8}{Microseg} & EPG Zero-Trust East-West Isolation (IP/MAC/VM) in Same Subnet & \dombadge{withdrawnred}{SEC} & \cmd{sec\_sec\_ai} \\ \dirhline
+      \dirlink{9}{SFC \& VAS} & Service Function Chaining (PBR vs NSH), USG \cmd{vsys} \& SLB/GSLB & \dombadge{withdrawnred}{VAS} & \cmd{sec\_sec\_ai} \\ \dirhline
+      \dirlink{10}{Lossless AI} & 5-Layer iLossless: PFC/Deadlock, AI ECN, NPCC, RoCEv2 \& iNoF & \dombadge{withdrawnred}{AI NET} & \cmd{sec\_sec\_ai} \\ \grprule
+      \dirlink{11}{CloudFabric I} & NCE-Fabric V100R023, Manual vs Auto ZTP Underlay \& VPC Map & \dombadge{wireOrange}{LAB 2} & \cmd{sec\_cloudfabric} \\ \dirhline
+      \dirlink{12}{CloudFabric II} & Rack Leasing, Multi-Tenant FW \cmd{vsys} \& Automated SFC Push & \dombadge{wireOrange}{LAB 2} & \cmd{sec\_cloudfabric} \\ \dirhline
+      \dirlink{13}{Compute \& K8s} & FusionCompute VRM, OpenStack Neutron ML2 \& K8s Container CNI & \dombadge{wireOrange}{LAB 2} & \cmd{sec\_cloudfabric} \\ \grprule
+      \dirlink{14}{MDC Arch} & iMaster NCE-Fabric \textbf{MDC} (DC1 + DC2 Unified Multi-DC Orch.) & \dombadge{fiberAqua}{LAB 3} & \cmd{sec\_mdc\_cloud} \\ \dirhline
+      \dirlink{15}{Active-Active} & Dual-DC DCI: EVPN Option B/C, VXLAN/SRv6 \& Anti-Tromboning & \dombadge{fiberAqua}{LAB 3} & \cmd{sec\_mdc\_cloud} \\ \dirhline
+      \dirlink{16}{Multi-Cloud} & Hybrid Public Cloud VPC Interworking (AWS/Azure/Huawei Cloud) & \dombadge{fiberAqua}{LAB 3} & \cmd{sec\_mdc\_cloud} \\ \grprule
+      \dirlink{17}{FabricInsight} & Sub-Sec gRPC Telemetry, NetStream, Microburst \& 1-3-5 AI O\&M & \dombadge{wireBrown}{LAB 4} & \cmd{sec\_ops\_exam} \\ \dirhline
+      \dirlink{18}{Digital Twin} & Pre-Change Formal Verification \& 4-Layer DCN Fault Trees & \dombadge{wireBrown}{LAB 4} & \cmd{sec\_ops\_exam} \\ \dirhline
+      \dirlink{19}{HCIE-DCN Lab} & 8-Hour Lab Execution Plan, Verification Gates \& Save Habits & \dombadge{headerbg}{LAB EX} & \cmd{sec\_ops\_exam} \\ \dirhline
+      \dirlink{20}{HCIE Traps} & Top 10 High-Frequency HCIE-Data Center Network Exam Traps & \dombadge{headerbg}{EXAM} & \cmd{sec\_ops\_exam} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.420\textwidth}
+  \sectitle[ceeGreen]{HCIE-DCN V1.0 4-Lab CloudFabric \& MDC Stack}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.38}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.85cm} K{1.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Lab Module} & \hdrtext{Focus} & \hdrtext{Core Expert Deliverables} \\
+      \textbf{Lab 1: VXLAN Tech} & CLI & M-LAG Anycast VTEP + EVPN Dist GW + Border \\ \tabhline
+      \textbf{Lab 2: CloudFabric} & NCE & Underlay ZTP, Tenant VPC, FW \cmd{vsys} \& Compute \\ \tabhline
+      \textbf{Lab 3: Multi-DC/Cloud} & \textbf{MDC} & \textbf{NCE-Fabric MDC} (DC1+DC2) + DCI + Cloud \\ \tabhline
+      \textbf{Lab 4: DCN O\&M} & Insight & FabricInsight Telemetry, Digital Twin \& Faults \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{headerbg}{V1.0 Software Stack: \normalfont \textbf{iMaster NCE-Fabric (DC1, DC2, MDC) V100R023C00} + \textbf{FabricInsight} + 7$\times$ CloudEngine + 2$\times$ USG FW + AR Egress.}
+
+  \vspace{6pt}
+  \sectitle[wireOrange]{HCIE-DCN Expert Rules \& Hardware Benchmarks}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.38}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{3.00cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Technology / Metric} & \hdrtext{Expert Rule / Benchmark} \\
+      \textbf{M-LAG + OSPF Hold} & \cmd{ospf peer hold-max-cost timer 300000} (240\,s Up + 60\,s sync!) \\ \tabhline
+      \textbf{M-LAG Anycast VTEP} & Shared \cmd{LoopBack0} (VTEP) + Unique \cmd{LoopBack1} (RID / DFS) \\ \tabhline
+      \textbf{EVPN Multi-Homing} & \textbf{Type 1} (Aliasing/Mass-Withdraw) + \textbf{Type 4} (ES / DF Election) \\ \tabhline
+      \textbf{RoCEv2 Lossless} & 0.1\% loss cuts RDMA throughput by 50\% $\to$ \textbf{PFC + AI ECN!} \\ \tabhline
+      \textbf{Multi-DC Anti-Tromb.} & Border advertises \textbf{EVPN /32 Host Routes} + \textbf{GSLB} optimal DC! \\ \tabhline
+      \textbf{Oversubscription} & General Cloud DC = \textbf{3:1} $\vert$ AI / HPC / NVMe-oF = \textbf{1:1}! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{6pt}
+  \sectitle[headerbg]{Shared Monorepo Build Controls (\cmd{common/binder.mk})}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.35}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.65cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Command} & \hdrtext{Action} \\
+      \cmd{make verify} & Lint (\cmd{validate\_tex.py}) + build duplex \& simplex + audit log/pages \\ \tabhline
+      \cmd{make} / \cmd{make duplex} & Fast cached simplex (\cmd{main.pdf}) or mirrored duplex (\cmd{main\_duplex.pdf}) \\ \tabhline
+      \cmd{make png-audit} & Render 150\,DPI PNGs into \cmd{audit\_png/} for visual inspection \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
