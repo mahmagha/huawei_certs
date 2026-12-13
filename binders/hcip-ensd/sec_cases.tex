@@ -1,0 +1,130 @@
+% ==============================================================================
+% sec_cases.tex — Pages 12-14 [Meth, FinCase, EduCase]: Methodology & Cases
+% ==============================================================================
+
+% ==============================================================================
+% PAGE 12 [Meth]: Enterprise Network Solution Design Methodology
+% ==============================================================================
+\pageheader[12 Design Method]{Enterprise Network Solution Design Methodology (Survey to Delivery)}{5-Step Design Lifecycle, HLD vs LLD Deliverables, Capacity/Oversubscription Sizing \& Migration Risk Control}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[wireBrown]{Huawei 5-Step Enterprise Solution Design Methodology}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzEnsdMethod}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{HLD (High-Level Design) vs LLD (Low-Level Design) Deliverables}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.10cm} M{3.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Deliverable} & \hdrtext{HLD (Architecture Blueprint)} & \hdrtext{LLD (Implementation Spec)} \\
+      \textbf{Audience} & CIO, Architects, Project Sponsors & Deployment \& Cutover Engineers \\ \tabhline
+      \textbf{Network Scope} & Domain topology, redundancy model, controller \& protocol choices & Exact \textbf{IP/VLAN/VNI tables}, port cabling matrix, ASNs, RDs/RTs, CLI templates! \\ \tabhline
+      \textbf{Security / QoS} & Zone boundaries, NAC/FW strategy, SLA tiers & Exact ACLs, DSCP/EXP queues, WRED thresholds, firewall rules! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeGreen]{Device Sizing \& BoQ Checklist (Avoid Under-Sizing!)}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Sizing Factor} & \hdrtext{Mandatory Calculation Check} \\
+      \textbf{Port \& Growth} & Count access/uplink ports + reserve \textbf{20\%--30\% spare capacity} for 3--5 year expansion! \\ \tabhline
+      \textbf{Performance} & Size FWs/CPEs for \textbf{IPsec + IPS + AV} throughput; check switch forwarding rate (Mpps) \& MAC/FIB/VXLAN table limits! \\ \tabhline
+      \textbf{Power \& Optics} & Verify PoE+/PoE++ budget for Wi-Fi 6/7 APs, dual PSUs, and matching SMF/MMF SFP+ transceivers! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 13 [FinCase]: Industry Case I — Financial Two-City 3-Center Network
+% ==============================================================================
+\pageheader[13 Finance Case]{Industry Case I: Financial Two-City Three-Center Enterprise Network}{Multi-Zone Financial DCN (Prod/Test/DMZ/Extranet), Dual-Plane WAN (Prod vs OA), Branch Resilience \& Zero-Loss Compliance}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeGreen]{Financial Two-City Three-Center Multi-Zone Architecture}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzCaseFinance}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{Financial Network Requirements $\to$ Technical Mapping}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Financial Requirement} & \hdrtext{Recommended Huawei Architecture} \\
+      \textbf{Zero-Downtime Core} & \textbf{Two-City Three-Center}: City A Active-Active DC1/DC2 (WDM $<2$\,ms, RPO=0) + City B Remote DR DC3 (async replication + GSLB)! \\ \tabhline
+      \textbf{Strict Regulatory Isolation} & Separate \textbf{Production} (core banking) from \textbf{OA/Office} via dual physical networks or FlexE hard slices; inter-zone traffic MUST cross \textbf{USG NGFW}! \\ \tabhline
+      \textbf{Branch Connectivity} & L1/L2 branches use \textbf{MSTP / MPLS (Primary)} + \textbf{Internet IPsec / SD-WAN (Backup)} with dual-homed BR-PEs! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[wireOrange]{Financial DCN Zone Security Checklist}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.6pt}
+    \begin{tabularx}{\linewidth}{M{2.20cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Zone} & \hdrtext{Mandatory Isolation Rule} \\
+      \textbf{Internet / Extranet} & Dedicated DMZ + Anti-DDoS + dual NGFW + SLB/WAF (never direct to Prod DB!). \\ \tabhline
+      \textbf{Prod vs Test} & Separate VXLAN VPCs / physical fabrics so staging bugs never impact live banking! \\ \tabhline
+      \textbf{O\&M Audit} & Dedicated OOB management zone + bastion host + Syslog/iFIT compliance archive! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 14 [EduCase]: Industry Case II — Higher-Education Smart Campus & MAN
+% ==============================================================================
+\pageheader[14 Education Case]{Industry Case II: Higher-Education Smart Campus \& Education MAN}{Multi-Service Virtualized University Campus, High-Density Wi-Fi 6 \& Dorm Agile RUs, CERNET Multi-Egress PBR \& K-12 MAN}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeBlue]{Higher-Education Smart Campus \& Regional Education MAN Blueprint}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzCaseEdu}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeGreen]{Education Network Design Highlights (Higher-Ed vs K-12)}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Campus Zone / Need} & \hdrtext{Huawei CloudCampus Design Choice} \\
+      \textbf{Multi-Service Isolation} & Single physical VXLAN fabric split into \textbf{3 VNs}: Teaching/Research, Student Dormitory, and Campus IoT/Cameras! \\ \tabhline
+      \textbf{Dormitory Wi-Fi} & \textbf{Agile Distributed AP} (1 Central AP + wall-plate RUs per room): eliminates wall attenuation \& lowers port cost! \\ \tabhline
+      \textbf{Multi-Egress PBR} & Dual uplinks to \textbf{CERNET} (academic/IPv6) + Commercial \textbf{ISPs} (student Internet) steered by PBR / source subnet! \\ \tabhline
+      \textbf{K-12 Schools} & Managed centrally via \textbf{Education MAN} + Cloud APs (zero onsite IT staff per school!). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeViolet]{University Access Auth \& AI O\&M Strategy}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.6pt}
+    \begin{tabularx}{\linewidth}{M{2.20cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Campus Need} & \hdrtext{Solution} \\
+      \textbf{10,000+ Users Auth} & \textbf{802.1X} (staff/labs) + \textbf{Portal} (students/guests) + \textbf{MAC Auth} (IP cameras/smartboards) with \textbf{Free Mobility}! \\ \tabhline
+      \textbf{Peak Class Rush} & \textbf{CampusInsight} monitors 7-dim Wi-Fi experience \& runs Predictive RF Calibration for lecture halls! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}

@@ -1,0 +1,203 @@
+% ==============================================================================
+% macros_ensd_p2.tex — Shared hw_tikz Diagrams for Pages 09-16 (ENSD Phase 2)
+% ==============================================================================
+
+% ---- P09: End-to-End Enterprise Defense-in-Depth Security Architecture -------
+\newcommand{\tikzEnsdSec}{%
+  \cachetikz{ensd-sec-e2e}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{withdrawnred}{End-to-End Enterprise Defense-in-Depth Security Architecture (Access $\to$ Perimeter $\to$ WAN $\to$ DCN)}
+
+      \node[hw box, hw orange, minimum width=2.95cm, minimum height=1.24cm] (s1) at (1.82, 1.72)
+        {\textbf{1. Access Edge}\hwSub{NAC (802.1X/MAC/Prt)}\hwSub{Snooping / DAI / IPSG}\hwSub{Port-Sec / MACsec}};
+      \node[hw box, hw red, minimum width=2.95cm, minimum height=1.24cm] (s2) at (5.20, 1.72)
+        {\textbf{2. Perimeter / DMZ}\hwSub{USG6000 NGFW Zones}\hwSub{IPS / AV / Anti-DDoS}\hwSub{NAT / SSL VPN}};
+      \node[hw box, hw blue, minimum width=2.95cm, minimum height=1.24cm] (s3) at (8.60, 1.72)
+        {\textbf{3. WAN Transit}\hwSub{IPsec ESP (AES-256)}\hwSub{FlexE / VRF Isolation}\hwSub{BGP GTSM + MD5}};
+      \node[hw box, hw violet, minimum width=2.95cm, minimum height=1.24cm] (s4) at (11.98, 1.72)
+        {\textbf{4. Data Center}\hwSub{EPG Microsegmentation}\hwSub{USG \cmd{vsys} + SFC}\hwSub{Zero-Trust Prod/Test}};
+
+      \draw[hw biarr, wireOrange] (s1.east) -- (s2.west);
+      \draw[hw biarr, withdrawnred] (s2.east) -- (s3.west);
+      \draw[hw biarr, ceeBlue] (s3.east) -- (s4.west);
+
+      \hwNoteStrip[hw red]{6.90, 0.34}{13.20cm}{\textbf{Security Synergy:} HiSec Insight / SecoManager correlates campus, WAN \& DCN telemetry to quarantine compromised hosts automatically!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P10: 4-Layer End-to-End High Availability Design ------------------------
+\newcommand{\tikzEnsdRel}{%
+  \cachetikz{ensd-rel-4layer}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeGreen!85!black}{4-Layer Enterprise High Availability (HA) Architecture: Link $\to$ Device $\to$ Network $\to$ Controller}
+
+      \node[hw box, hw aqua, minimum width=2.95cm, minimum height=1.24cm] (h1) at (1.82, 1.72)
+        {\textbf{1. Link Level}\hwSub{Eth-Trunk (LACP)}\hwSub{BFD (10--50ms)}\hwSub{NQA + Monitor-Link}};
+      \node[hw box, hw blue, minimum width=2.95cm, minimum height=1.24cm] (h2) at (5.20, 1.72)
+        {\textbf{2. Device Level}\hwSub{Dual MPU / PSU / Fan}\hwSub{iStack / CSS (Campus)}\hwSub{M-LAG (DCN Hitless)}};
+      \node[hw box, hw green, minimum width=2.95cm, minimum height=1.24cm] (h3) at (8.60, 1.72)
+        {\textbf{3. Network Level}\hwSub{VRRP + MSTP / Anycast}\hwSub{IP FRR / TI-LFA ($<$50ms)}\hwSub{Dual-Plane / Dual-Hub}};
+      \node[hw box, hw violet, minimum width=2.95cm, minimum height=1.24cm] (h4) at (11.98, 1.72)
+        {\textbf{4. Control Level}\hwSub{3-Node NCE Cluster}\hwSub{Geo-Redundant DR}\hwSub{Dual RRs (Active-Active)}};
+
+      \draw[hw arr, fiberAqua!85!black] (h1.east) -- (h2.west);
+      \draw[hw arr, ceeBlue] (h2.east) -- (h3.west);
+      \draw[hw arr, ceeGreen!80!black] (h3.east) -- (h4.west);
+
+      \hwNoteStrip[hw green]{6.90, 0.34}{13.20cm}{\textbf{Availability Target:} Eliminating Single Points of Failure (SPOFs) across all 4 layers delivers \textbf{99.99\%--99.999\%} carrier-grade uptime!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P11: IPv6+ Evolution Roadmap (Dual-Stack -> SRv6 -> Slicing -> AI) ------
+\newcommand{\tikzEnsdIpvSix}{%
+  \cachetikz{ensd-ipv6-plus}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeViolet}{Enterprise IPv6+ Evolution Roadmap: Dual-Stack Transition $\to$ SRv6 $\to$ Network Slicing $\to$ Autonomous IP}
+
+      \node[hw step, hw blue, minimum width=2.95cm, minimum height=1.22cm] (v1) at (1.78, 1.72)
+        {\textbf{Phase 1: Dual-Stack}\hwSub{IPv4 + IPv6 Parallel}\hwSub{OSPFv3 / IS-IS MT}\hwSub{BGP4+ \& NAT64 Edge}};
+      \node[hw step, hw violet, minimum width=2.95cm, minimum height=1.22cm] (v2) at (5.20, 1.72)
+        {\textbf{Phase 2: SRv6 Core}\hwSub{Replace LDP / RSVP}\hwSub{128b Network Prog.}\hwSub{One-Hop Cloud Access}};
+      \node[hw step, hw orange, minimum width=2.95cm, minimum height=1.22cm] (v3) at (8.62, 1.72)
+        {\textbf{Phase 3: IPv6+ SLA}\hwSub{FlexE + Slice-ID}\hwSub{iFIT ($10^{-6}$ Loss)}\hwSub{APN6 App-Aware}};
+      \node[hw step, hw green, minimum width=2.95cm, minimum height=1.22cm] (v4) at (12.04, 1.72)
+        {\textbf{Phase 4: Auto IP}\hwSub{iMaster NCE + AI}\hwSub{Closed-Loop Self-Heal}\hwSub{Zero-Touch O\&M}};
+
+      \draw[hw arr, ceeBlue] (v1.east) -- (v2.west);
+      \draw[hw arr, ceeViolet] (v2.east) -- (v3.west);
+      \draw[hw arr, wireOrange] (v3.east) -- (v4.west);
+
+      \hwNoteStrip[hw violet]{6.90, 0.34}{13.20cm}{\textbf{IPv6+ Formula:} IPv6 Addressing + Protocol Innovation (\textbf{SRv6, Slicing, iFIT, BIERv6, APN6}) + AI Autonomous Driving!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P12: 5-Step Enterprise Solution Design Methodology ----------------------
+\newcommand{\tikzEnsdMethod}{%
+  \cachetikz{ensd-design-meth}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{wireBrown}{Huawei 5-Step Enterprise Network Solution Design Methodology (Survey $\to$ HLD $\to$ LLD $\to$ Sizing $\to$ Delivery)}
+
+      \node[hw step, hw blue, minimum width=2.35cm, minimum height=1.02cm] (d1) at (1.45, 1.74)
+        {\textbf{1. Survey}\hwSub{Business Goals}\hwSub{Scale / SLA / Budget}\hwSub{Existing Pain Points}};
+      \node[hw step, hw violet, minimum width=2.35cm, minimum height=1.02cm] (d2) at (4.18, 1.74)
+        {\textbf{2. HLD}\hwSub{Architecture \& Roles}\hwSub{Controller / Redund.}\hwSub{Security \& Zones}};
+      \node[hw step, hw green, minimum width=2.35cm, minimum height=1.02cm] (d3) at (6.90, 1.74)
+        {\textbf{3. LLD}\hwSub{IP / VLAN / VNI Plan}\hwSub{IGP / BGP / EVPN}\hwSub{QoS / ACL / Naming}};
+      \node[hw step, hw orange, minimum width=2.35cm, minimum height=1.02cm] (d4) at (9.62, 1.74)
+        {\textbf{4. BoQ Sizing}\hwSub{Throughput / Ports}\hwSub{PoE / Optics / Lic.}\hwSub{Spares \& Power}};
+      \node[hw step, hw dark, minimum width=2.30cm, minimum height=1.02cm] (d5) at (12.35, 1.74)
+        {\textbf{5. Delivery}\hwSub{Lab PoC / Staging}\hwSub{Cutover + Rollback}\hwSub{As-Built Handover}};
+
+      \draw[hw arr, ceeBlue] (d1.east) -- (d2.west);
+      \draw[hw arr, ceeViolet] (d2.east) -- (d3.west);
+      \draw[hw arr, ceeGreen!80!black] (d3.east) -- (d4.west);
+      \draw[hw arr, wireOrange] (d4.east) -- (d5.west);
+
+      \hwNoteStrip[hw yellow]{6.90, 0.38}{13.20cm}{\textbf{HLD vs LLD:} \textbf{HLD} (High-Level Design) = topology, architecture \& tech selection; \textbf{LLD} (Low-Level Design) = exact IPs, ports, VLANs \& CLI!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P13: Industry Case I — Financial Two-City 3-Center Network --------------
+\newcommand{\tikzCaseFinance}{%
+  \cachetikz{ensd-case-fin}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeGreen!85!black}{Case Study I: Financial Enterprise Two-City Three-Center Architecture (Multi-Zone DCN + Dual-Plane WAN)}
+
+      \node[hw box, hw blue, minimum width=3.25cm, minimum height=1.24cm] (dc1) at (1.98, 1.72)
+        {\textbf{City A: Prod DC1 + DR DC2}\hwSub{CloudFabric Spine-Leaf}\hwSub{Prod / Test / DMZ Zones}\hwSub{Active-Active WDM Ring}};
+      \node[hw box, hw violet, minimum width=3.55cm, minimum height=1.24cm] (wan) at (6.05, 1.72)
+        {\textbf{Dual-Plane Bearer WAN}\hwSub{Plane A: Prod (MSTP / FlexE)}\hwSub{Plane B: OA / Video (SRv6)}\hwSub{iMaster NCE-IP + iFIT}};
+      \node[hw box, hw orange, minimum width=2.75cm, minimum height=1.24cm] (dc3) at (9.85, 1.72)
+        {\textbf{City B: Remote DR}\hwSub{Async Replication}\hwSub{Dual-Homed DC-PE}\hwSub{GSLB Failover}};
+      \node[hw box, hw green, minimum width=2.10cm, minimum height=1.24cm] (br) at (12.60, 1.72)
+        {\textbf{L1/L2 Branches}\hwSub{MPLS + Inet}\hwSub{SD-WAN / IPSec}\hwSub{Branch FW}};
+
+      \draw[hw biarr, ceeBlue] (dc1.east) -- (wan.west);
+      \draw[hw biarr, ceeViolet] (wan.east) -- (dc3.west);
+      \draw[hw biarr, wireOrange] (dc3.east) -- (br.west);
+
+      \hwNoteStrip[hw green]{6.90, 0.34}{13.20cm}{\textbf{Financial Priority:} Zero data loss (RPO=0 intra-city), strict Prod vs OA isolation (FW cross-zone only), and deterministic settlement SLA!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P14: Industry Case II — Higher-Education Smart Campus & Education MAN ---
+\newcommand{\tikzCaseEdu}{%
+  \cachetikz{ensd-case-edu}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeBlue}{Case Study II: Higher-Education Smart Campus (Multi-VN CloudCampus) \& Regional Education MAN}
+
+      \node[hw box, hw blue, minimum width=2.75cm, minimum height=1.24cm] (bb) at (1.72, 1.72)
+        {\textbf{CERNET / Internet}\hwSub{Dual Egress + PBR}\hwSub{Anti-DDoS + FW}\hwSub{IPv4/IPv6 Dual-Stack}};
+      \node[hw box, hw violet, minimum width=3.55cm, minimum height=1.24cm] (co) at (5.55, 1.72)
+        {\textbf{Campus Core (CSS + Native AC)}\hwSub{VXLAN Border + EVPN RR}\hwSub{iMaster NCE-Campus + Insight}\hwSub{3 VNs: Teach / Dorm / IoT}};
+      \node[hw box, hw green, minimum width=3.25cm, minimum height=1.24cm] (ar) at (9.65, 1.72)
+        {\textbf{Functional Zones (Edge)}\hwSub{Teaching / Library (Wi-Fi 6)}\hwSub{Dormitory (Agile Dist RU)}\hwSub{802.1X + Portal + FreeMob}};
+      \node[hw box, hw orange, minimum width=1.95cm, minimum height=1.24cm] (man) at (12.60, 1.72)
+        {\textbf{Branch / MAN}\hwSub{Bare Fiber /}\hwSub{VPN Link}\hwSub{K-12 Schools}};
+
+      \draw[hw biarr, ceeBlue] (bb.east) -- (co.west);
+      \draw[hw biarr, ceeViolet] (co.east) -- (ar.west);
+      \draw[hw biarr, ceeGreen!80!black] (ar.east) -- (man.west);
+
+      \hwNoteStrip[hw blue]{6.90, 0.34}{13.20cm}{\textbf{Higher-Ed Highlights:} High-density auditorium Wi-Fi 6 + Agile Distributed RUs in dorms + strict teaching vs student VN isolation!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P15: Industry Case III — e-Government Extranet & Electric Power Grid ----
+\newcommand{\tikzCaseGovPwr}{%
+  \cachetikz{ensd-case-govpwr}{%
+    \begin{tikzpicture}[hw pic]
+      % Left Pane: e-Government Extranet (SRv6 Multi-Cloud)
+      \hwPane{0.00, 0.00}{6.70, 3.05}{ceeBlue}{Case III-A: e-Government Extranet (SDN + SRv6 Cloud)}
+
+      \node[hw box, hw blue, minimum width=2.85cm, minimum height=1.24cm] (g1) at (1.72, 1.72)
+        {\textbf{Agency Branches}\hwSub{Policing / Healthcare}\hwSub{Civil Affairs / HRSS}\hwSub{One-Hop SRv6}};
+      \node[hw box, hw green, minimum width=2.85cm, minimum height=1.24cm] (g2) at (5.00, 1.72)
+        {\textbf{Gov Cloud DC}\hwSub{NCE-IP + NCE-Fabric}\hwSub{Minutes Provisioning}\hwSub{Multi-Agency Sharing}};
+      \draw[hw biarr, ceeBlue] (g1.east) -- (g2.west);
+
+      \hwNoteStrip[hw blue]{3.35, 0.34}{6.20cm}{Breaks siloed agency nets; cuts cloudification from weeks $\to$ hours!}
+
+      % Right Pane: Electric Power Grid (Dual Net + FlexE Slicing)
+      \hwPane{7.00, 0.00}{13.80, 3.05}{wireOrange}{Case III-B: Electric Power Grid (Dispatching vs Integrated)}
+
+      \node[hw box, hw red, minimum width=2.95cm, minimum height=1.24cm] (p1) at (8.72, 1.72)
+        {\textbf{Dispatching Net}\hwSub{Relay Prot. ($<$5ms)}\hwSub{WAMS / Substations}\hwSub{FlexE Hard Slice 1}};
+      \node[hw box, hw aqua, minimum width=2.95cm, minimum height=1.24cm] (p2) at (12.08, 1.72)
+        {\textbf{Integrated Data Net}\hwSub{OA / Video / Weather}\hwSub{Nat $\to$ Prov $\to$ Muni}\hwSub{FlexE Slice 2 / VPN}};
+      \draw[hw biarr, wireOrange, dashed] (p1.east) -- node[hw lbl, above=1pt, text=withdrawnred] {Isolated!} (p2.west);
+
+      \hwNoteStrip[hw orange]{10.40, 0.34}{6.28cm}{Physically/TDM isolated production vs office; smooth 100G/200G evolution!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P16: Cross-Domain Solution Selection Matrix -----------------------------
+\newcommand{\tikzEnsdSelect}{%
+  \cachetikz{ensd-select-flow}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{headerbg}{Huawei Enterprise Network Cross-Domain Solution Selection Blueprint (H12-861)}
+
+      \node[hw box, hw green, minimum width=3.05cm, minimum height=1.28cm] (c1) at (1.82, 1.72)
+        {\textbf{Campus Network}\hwSub{\textbf{CloudCampus}}\hwSub{iMaster NCE-Campus}\hwSub{VXLAN + Native AC}};
+      \node[hw box, hw orange, minimum width=3.05cm, minimum height=1.28cm] (c2) at (5.20, 1.72)
+        {\textbf{Branch WAN}\hwSub{\textbf{Huawei SD-WAN}}\hwSub{iMaster NCE-WAN}\hwSub{Hybrid + App-ID/A-FEC}};
+      \node[hw box, hw blue, minimum width=3.05cm, minimum height=1.28cm] (c3) at (8.60, 1.72)
+        {\textbf{Bearer IP WAN}\hwSub{\textbf{CloudWAN 3.0}}\hwSub{iMaster NCE-IP}\hwSub{SRv6 + FlexE + iFIT}};
+      \node[hw box, hw violet, minimum width=3.05cm, minimum height=1.28cm] (c4) at (11.98, 1.72)
+        {\textbf{Data Center}\hwSub{\textbf{CloudFabric}}\hwSub{iMaster NCE-Fabric}\hwSub{Spine-Leaf + iLossless}};
+
+      \draw[hw biarr, headerbg] (c1.east) -- (c2.west);
+      \draw[hw biarr, headerbg] (c2.east) -- (c3.west);
+      \draw[hw biarr, headerbg] (c3.east) -- (c4.west);
+
+      \hwNoteStrip[hw muted]{6.90, 0.34}{13.20cm}{\textbf{Unified Architecture:} All 4 domains share \textbf{NETCONF/YANG}, \textbf{gRPC Telemetry}, \textbf{BGP EVPN}, and \textbf{iMaster NCE AI O\&M}!}
+    \end{tikzpicture}%
+  }%
+}

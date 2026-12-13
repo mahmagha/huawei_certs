@@ -1,0 +1,133 @@
+% ==============================================================================
+% sec_wan_dcn.tex — Pages 6-8 [WANDes, SDWDes, DCNDes]: WAN, SD-WAN & DCN
+% ==============================================================================
+
+% ==============================================================================
+% PAGE 6 [WANDes]: Enterprise Intelligent IP WAN Solution Design
+% ==============================================================================
+\pageheader[06 IP WAN Design]{Enterprise Intelligent IP WAN Solution Design (iMaster NCE-IP)}{5G+Cloud WAN Challenges, Automated EVPN/L3VPN Provisioning, Centralized Path Navigation, FlexE Slicing \& iFIT Closed-Loop}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[wireOrange]{Huawei Intelligent IP WAN 4-Pillar Solution Architecture}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzEnsdIpWan}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{Key Intelligent IP WAN Design Features (ENSD)}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.35cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Design Feature} & \hdrtext{Architectural Mechanism \& Business Value} \\
+      \textbf{Service Abstraction} & Model-driven templates for EVPN, L3VPN \& PWE3 auto-verify parameters and trigger tunnel setup in minutes (cuts OPEX!). \\ \tabhline
+      \textbf{Path Navigation} & NCE-IP PCE computes global optimal MPLS TE / SRv6 paths, avoiding SPF congestion \& providing one-hop DC egress scheduling! \\ \tabhline
+      \textbf{Network Slicing} & FlexE physical slicing isolates production, office, and video on one optical backbone with deterministic bandwidth \& latency! \\ \tabhline
+      \textbf{iFIT + Telemetry} & In-band flow coloring measures real packet loss ($10^{-6}$) \& delay per hop; triggers automatic path self-healing on SLA breach! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeGreen]{Traditional WAN vs Intelligent IP WAN Targets}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.6pt}
+    \begin{tabularx}{\linewidth}{M{2.20cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Design Metric} & \hdrtext{Upgrade Delivered by NCE-IP} \\
+      \textbf{Failover Speed} & Legacy 10\,s reconvergence $\to$ \textbf{$<1$\,s} (50\,ms TI-LFA / TE FRR)! \\ \tabhline
+      \textbf{SLA Commitment} & Guarantees \textbf{$>99.99\%$} availability and $<30$\,min fault response via open RESTful/SNMP/XML/FTP northbound APIs! \\ \tabhline
+      \textbf{Evolution Path} & Smooth migration from legacy MPLS LDP/RSVP-TE $\to$ SR-MPLS $\to$ native IPv6 \textbf{SRv6}! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 7 [SDWDes]: Enterprise SD-WAN Multi-Branch Interconnection Design
+% ==============================================================================
+\pageheader[07 SD-WAN Design]{Enterprise SD-WAN Multi-Branch Interconnection Design (iMaster NCE-WAN)}{Cloud Traffic Shift (80\% Egress), Hybrid Link Overlay, L3--L7 App-ID Steering, A-FEC Video Optimization \& Unified LAN-WAN}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[wireOrange]{Enterprise SD-WAN Multi-Branch Design Blueprint}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzEnsdSdwan}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{Solving the 5 Multi-Branch Interconnection Pain Points}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Branch Pain Point} & \hdrtext{Huawei SD-WAN Design Countermeasure} \\
+      \textbf{1. High Line Cost} & Combines cheap Internet + 5G with MPLS (hybrid WAN); steers bulk/SaaS to Internet and VIP apps to MPLS! \\ \tabhline
+      \textbf{2. Slow Rollout} & ZTP (Email / USB / DHCP) replaces weeks of onsite CLI commissioning with minute-level plug-and-play! \\ \tabhline
+      \textbf{3. Poor App SLA} & L3--L7 App-ID (6,000+ apps + FPI) + SLA steering + \textbf{A-FEC} (recovers 20\% video packet loss)! \\ \tabhline
+      \textbf{4. Complex O\&M} & NCE-WAN central GIS map, 45+ app/link views, and remote diagnostics eliminate onsite branch IT staff! \\ \tabhline
+      \textbf{5. Siloed LAN/WAN} & Unified controller (NCE-Campus / NCE-WAN) manages both branch LAN/Wi-Fi and WAN overlays together! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeGreen]{SD-WAN Key Architecture Choices (ENSD)}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.6pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Design Decision} & \hdrtext{Best-Practice Recommendation} \\
+      \textbf{Topology} & Hub-Spoke for centralized FW/POS; Full/Partial-Mesh for low-latency VoIP/Video; Multi-PoP for global 1,000+ sites! \\ \tabhline
+      \textbf{Cloud Access} & Auto-deploy NFV \textbf{vCPE} for IaaS VPCs; use \textbf{Local Internet Breakout + FPI} for Office 365 / SaaS! \\ \tabhline
+      \textbf{Legacy Interwork} & Deploy \textbf{IWG (SD-WAN Gateway)} to bridge new SD-WAN sites with existing MPLS branches seamlessly! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 8 [DCNDes]: Enterprise CloudFabric DCN Solution Design
+% ==============================================================================
+\pageheader[08 DCN Design]{Enterprise Data Center Network Design: CloudFabric \& Full-Ethernet AI}{3 IT Transformations (Distributed/RoCEv2/NVMe), 3 Full-Ethernet Challenges, CloudFabric Lifecycle \& AI Knowledge-Graph O\&M}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[fiberAqua]{3 IT Transformations $\to$ CloudFabric Full-Ethernet Lossless Fabric + AI O\&M}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzEnsdDcn}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{Three Challenges of Full-Ethernet DCN Evolution \& Fixes}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.40cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Full-Ethernet Challenge} & \hdrtext{Huawei CloudFabric Solution} \\
+      \textbf{1. HPC / AI Zero Loss} & Packet loss grows exponentially with node count on legacy Ethernet $\to$ \textbf{iLossless (AI ECN + PFC + DLB)} achieves 0 loss at 100G/400G! \\ \tabhline
+      \textbf{2. Dual-Active DC ($>70$\,km)} & Long-distance intra-city fiber suffers 0.2--0.3\% loss \& flow-control lag $\to$ \textbf{Long-Distance Lossless RoCEv2 + iNoF}! \\ \tabhline
+      \textbf{3. Million-Line O\&M} & 1,000+ nodes overwhelm manual CLI $\to$ \textbf{iMaster NCE-Fabric} (ZTP, Digital Twin change simulation, AI knowledge-graph O\&M)! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeGreen]{AI-Driven Closed-Loop DCN O\&M (Collect $\to$ Analyze $\to$ Decide)}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.6pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{O\&M Phase} & \hdrtext{CloudFabric Intelligence} \\
+      \textbf{1. Collect} & Multi-dimensional Telemetry ($<1$\,s) + ERSPAN + service flow stats across all Spine/Leaf/VAS nodes. \\ \tabhline
+      \textbf{2. Analyze} & Combines AI anomaly detection with Huawei's \textbf{30+ years O\&M knowledge graph} for instant root-cause inference! \\ \tabhline
+      \textbf{3. Decide \& Heal} & Recommends or executes optimal remediation: \textbf{Port Isolation}, \textbf{1-Click Config Rollback}, or \textbf{Capacity Expansion}! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}

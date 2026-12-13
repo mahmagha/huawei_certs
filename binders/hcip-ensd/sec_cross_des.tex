@@ -1,0 +1,132 @@
+% ==============================================================================
+% sec_cross_des.tex — Pages 9-11 [SecDes, RelDes, IPv6Des]: Cross-Domain Design
+% ==============================================================================
+
+% ==============================================================================
+% PAGE 9 [SecDes]: End-to-End Enterprise Network Security Solution Design
+% ==============================================================================
+\pageheader[09 E2E Security]{End-to-End Enterprise Network Security Solution Design}{Defense-in-Depth Across Access, Perimeter, WAN \& DCN, Zone Partitioning, Zero-Trust Microsegmentation \& Threat Synergy}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[withdrawnred]{End-to-End Defense-in-Depth Enterprise Security Architecture}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzEnsdSec}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{Domain-by-Domain Security Design Controls}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.15cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Security Zone} & \hdrtext{Mandatory Controls in Enterprise Design} \\
+      \textbf{Campus Access} & \textbf{NAC} (802.1X/MAC/Portal) + \textbf{Free Mobility} SG matrix + \textbf{DHCP Snooping / DAI / IPSG} + \textbf{Port Isolation} + \textbf{MACsec}! \\ \tabhline
+      \textbf{Egress Perimeter} & Dual \textbf{USG6000 NGFWs} (Trust/DMZ/Untrust zones, ASPF, IPS, AV, Anti-DDoS) + \textbf{SSL VPN} for mobile staff! \\ \tabhline
+      \textbf{WAN Backbone} & \textbf{IPsec ESP} (AES-256) on Internet overlays + \textbf{VRF / FlexE} isolation + \textbf{BGP MD5 / GTSM} on EBGP edges! \\ \tabhline
+      \textbf{Data Center} & \textbf{VPC VRF} isolation + \textbf{EPG Microsegmentation} (East-West) + \textbf{USG \cmd{vsys} + SFC} (North-South \& Inter-VPC)! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeViolet]{Core Security Design Principles (ENSD)}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Principle} & \hdrtext{Architectural Application} \\
+      \textbf{Zone Partitioning} & Separate Production, Office, DMZ, Test, and O\&M zones; enforce \textbf{default-deny} inter-zone policies! \\ \tabhline
+      \textbf{Defense-in-Depth} & Never rely on a single perimeter firewall — layer L2 edge guards, L3 VRF isolation, and L4--L7 NGFW/IPS! \\ \tabhline
+      \textbf{OOB Mgmt Isolation} & Dedicated out-of-band management network (\cmd{MEth0/0/0}) + AAA HWTACACS/RADIUS + SNMPv3 \cmd{authPriv} + SSHv2! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 10 [RelDes]: End-to-End High Availability (4-Layer Reliability) Design
+% ==============================================================================
+\pageheader[10 HA Reliability]{End-to-End High Availability (4-Layer Reliability) Design}{Eliminating Single Points of Failure Across Link, Device, Network \& Controller Layers, Sub-Second Convergence \& Dual-Plane Rules}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeGreen]{4-Layer Enterprise High Availability Architecture}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzEnsdRel}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{Reliability Technology Selection by Domain}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.10cm} M{2.55cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Domain} & \hdrtext{Primary HA Tech} & \hdrtext{Failover Speed \& Role} \\
+      \textbf{Campus} & iStack / CSS + Eth-Trunk + VRRP/BFD & $<1$\,s gateway \& link failover; eliminates STP loops! \\ \tabhline
+      \textbf{DCN} & \textbf{M-LAG} + Spine-Leaf ECMP + Anycast VTEP & Hitless ISSU upgrade; zero-loss server dual-homing! \\ \tabhline
+      \textbf{IP WAN} & Dual-Plane + \textbf{TI-LFA FRR} + VPN FRR + BFD & \textbf{$<50$\,ms} carrier-grade link/node/PE protection! \\ \tabhline
+      \textbf{SD-WAN} & Dual-CPE + Interlink + Multi-Link + Dual Hub & Sub-second app-aware failover across MPLS/Inet/5G! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[wireOrange]{Golden HA Engineering Rules (Avoid Hidden SPOFs)}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{HA Rule} & \hdrtext{Preventing Common Failure Traps} \\
+      \textbf{No Single Link/Power} & Dual uplinks across diverse optical ducts/carriers + dual AC/DC PSUs on independent UPS circuits! \\ \tabhline
+      \textbf{Hold-Down Timers} & Use VRRP \cmd{preempt-mode timer delay}, OSPF \cmd{stub-router on-startup}, and Monitor-Link \cmd{recover-time 60} to prevent recovery blackholes! \\ \tabhline
+      \textbf{Control Separation} & Decouple SDN controller (NCE) from live forwarding plane so controller outage never drops traffic! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 11 [IPv6Des]: IPv6+ Enterprise Network Evolution Design
+% ==============================================================================
+\pageheader[11 IPv6+ Evolution]{IPv6+ Enterprise Network Evolution (Dual-Stack, SRv6 \& Slicing)}{4-Phase IPv6+ Roadmap, Dual-Stack vs Tunneling vs NAT64 Transition, SRv6/FlexE/iFIT Synergy \& Addressing Plan}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeViolet]{Enterprise IPv6+ 4-Phase Evolution Roadmap}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzEnsdIpvSix}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{IPv4-to-IPv6 Transition Technologies Comparison}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.20cm} M{2.50cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Transition Mode} & \hdrtext{Mechanism} & \hdrtext{Best Enterprise Scenario} \\
+      \textbf{Dual-Stack (Def)} & Run IPv4 \& IPv6 side-by-side & \textbf{Recommended} for Campus, DCN \& WAN backbones (IS-IS MT / OSPFv3 / BGP4+)! \\ \tabhline
+      \textbf{Tunneling (6in4/GRE)} & Encapsulate IPv6 inside IPv4 & Connect isolated IPv6 islands across legacy IPv4-only WANs. \\ \tabhline
+      \textbf{NAT64 + DNS64} & Translate IPv6 $\leftrightarrow$ IPv4 at egress & Allow IPv6-only clients/IoT to reach legacy IPv4-only Internet servers! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeGreen]{IPv6 Addressing \& Summarization Planning Rules}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Address Block} & \hdrtext{Enterprise Hierarchical Allocation} \\
+      \textbf{End-User Subnets} & Always allocate \textbf{\cmd{/64}} per VLAN/subnet (required for SLAAC/NDP!). \\ \tabhline
+      \textbf{Loopbacks \& P2P} & LoopBack0 = \textbf{\cmd{/128}}; P2P router links = \cmd{/64} or \cmd{/127} (RFC 6164, blocks neighbor-cache DoS!). \\ \tabhline
+      \textbf{SRv6 Locators} & Reserve contiguous \cmd{/64} or \cmd{/96} Locator blocks per router for clean IGP summarization! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}

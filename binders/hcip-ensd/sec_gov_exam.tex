@@ -1,0 +1,93 @@
+% ==============================================================================
+% sec_gov_exam.tex — Pages 15-16 [GovPwr, Exam]: Gov/Power Case & Exam Traps
+% ==============================================================================
+
+% ==============================================================================
+% PAGE 15 [GovPwr]: Industry Case III — e-Government Extranet & Electric Power
+% ==============================================================================
+\pageheader[15 Gov \& Power]{Industry Case III: e-Government Extranet \& Electric Power Grid}{SRv6 Multi-Cloud Government Extranet (Hours vs Weeks) \& Electric Power Dual Networks (Dispatching vs Integrated + FlexE)}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeBlue]{e-Government SRv6 Extranet \& Electric Power Dual-Network Blueprint}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzCaseGovPwr}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeGreen]{e-Government \& Electric Power Solution Comparison}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.15cm} M{3.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Dimension} & \hdrtext{e-Government Extranet} & \hdrtext{Electric Power Grid} \\
+      \textbf{Core Pain Point} & Siloed agency networks; slow cross-agency cloud access & Strict isolation + $<5$\,ms delay for relay protection \\ \tabhline
+      \textbf{Key Tech} & \textbf{SDN + SRv6} (One-Hop Cloud) + Multi-Tenant VNs & \textbf{Dual Physical Nets} (Dispatch vs Integrated) + \textbf{FlexE Slicing} \\ \tabhline
+      \textbf{Primary Gain} & Cloudification cut from \textbf{weeks $\to$ hours}; data sharing! & \textbf{100\% guaranteed BW} + smooth 100G/200G evolution! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[wireOrange]{Government \& Power Security \& Compliance Rules}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.6pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Compliance Rule} & \hdrtext{Architectural Enforcement} \\
+      \textbf{Gov Internal/Ext} & Strict physical/logical isolation between classified Government Intranet and public-facing Extranet! \\ \tabhline
+      \textbf{Power Dispatch} & Power dispatching control plane MUST remain isolated from OA/video (physical net or FlexE TDM slots)! \\ \tabhline
+      \textbf{Unified O\&M} & \textbf{iMaster NCE-IP + iFIT} gives real-time hop-by-hop SLA visibility across provincial/municipal nodes! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 16 [Exam]: Cross-Domain Selection Matrix & Top H12-861 Exam Traps
+% ==============================================================================
+\pageheader[16 H12-861 Traps]{Cross-Domain Solution Selection Matrix \& Top H12-861 Exam Traps}{Huawei 4-Domain Solution Selection Blueprint \& Top 8 High-Frequency HCIP-Datacom-ENSD Exam Traps}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[headerbg]{Huawei 4-Domain Enterprise Network Solution Selection Blueprint}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzEnsdSelect}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{Quick Scenario-to-Solution Lookup Table (H12-861)}
+  {%
+    \hwTabStyle{7.0}{8.9}{1.32}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.85cm} M{2.55cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Customer Scenario} & \hdrtext{Huawei Solution} & \hdrtext{Controller} \\
+      \textbf{Large Univ / Enterprise Campus} & CloudCampus (VXLAN+AC) & \textbf{iMaster NCE-Campus} \\ \tabhline
+      \textbf{100+ Retail / Bank Branches} & Huawei SD-WAN (Hybrid) & \textbf{iMaster NCE-WAN} \\ \tabhline
+      \textbf{Prov/National Backbone WAN} & CloudWAN 3.0 (SRv6/FlexE) & \textbf{iMaster NCE-IP} \\ \tabhline
+      \textbf{Cloud / AI / Financial DC} & CloudFabric (Spine-Leaf) & \textbf{iMaster NCE-Fabric} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[withdrawnred]{Top 8 H12-861 V1.0 Exam Traps (Rapid Review)}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.35}{2.6pt}
+    \begin{tabularx}{\linewidth}{K{0.65cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{\#} & \hdrtext{Critical Exam Rule / Distinction} \\
+      \textbf{1} & \textbf{Controller Mapping:} DC = \textbf{NCE-Fabric} (NOT NCE-DCN!); Campus = NCE-Campus; SD-WAN = NCE-WAN; IP WAN = NCE-IP; Optical = NCE-T! \\ \tabhline
+      \textbf{2} & \textbf{Railway HQ Node:} Acts as the service \textbf{aggregation node ONLY} — does NOT transit traffic between railway bureaus! \\ \tabhline
+      \textbf{3} & \textbf{K-12 vs Higher-Ed:} K-12 schools connect via \textbf{Education MAN} (NOT directly to CERNET backbone!). \\ \tabhline
+      \textbf{4} & \textbf{RoCEv1 vs RoCEv2:} RoCEv1 = L2 only; \textbf{RoCEv2} = L3 routable over UDP/IP (used in Full-Ethernet DCs!). \\ \tabhline
+      \textbf{5} & \textbf{IPSG Scope:} IPSG filters \textbf{IP packets ONLY} (does NOT check ARP — pair with \textbf{DAI} + DHCP Snooping!). \\ \tabhline
+      \textbf{6} & \textbf{Port Isolation + Proxy ARP:} Centralized L3 forwarding with L2 port isolation requires \textbf{intra-VLAN Proxy ARP} on the core gateway! \\ \tabhline
+      \textbf{7} & \textbf{Voice VLAN Modes:} Untagged IP phones = \textbf{OUI MAC mode}; Tagged IP phones (LLDP) = \textbf{VLAN ID mode}! \\ \tabhline
+      \textbf{8} & \textbf{HLD vs LLD:} HLD = high-level architecture/tech choices; LLD = exact IP/VLAN/port/CLI implementation details! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}

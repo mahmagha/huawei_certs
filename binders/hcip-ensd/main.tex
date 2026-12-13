@@ -1,0 +1,41 @@
+% ==============================================================================
+% main.tex — Huawei HCIP-Datacom-Enterprise Network Solution Design V1.0 (H12-861)
+% 16 Pages (8 Duplex A4 Landscape Sheets) | Shared common/ Monorepo Engine
+% ==============================================================================
+
+\makeatletter
+\@ifundefined{ifdrafttabs}{\newif\ifdrafttabs\drafttabsfalse}{}
+\@ifundefined{ifextcache}{\newif\ifextcache\extcachetrue}{}
+\@ifundefined{ifduplexprint}{\newif\ifduplexprint\duplexprintfalse}{}
+\makeatother
+
+\ifduplexprint
+  \PassOptionsToClass{twoside}{article}
+\fi
+
+\documentclass[10pt,a4paper,landscape]{article}
+
+\input{track_config}
+\usepackage{hw_binder}
+\usepackage{hw_tikz}
+
+\input{macros_ensd_p1}
+\input{macros_ensd_p2}
+
+\begin{document}
+
+\input{sec_index}      % Pg 01 [Idx] Clickable 16-sheet directory, NCE map & Make
+\clearpage
+\input{sec_ent_ind}    % Pg 02-03 [EntArch, IndScen] Enterprise 4-Domain Arch & 4 Industries
+\clearpage
+\input{sec_nce_camp}   % Pg 04-05 [NCE, CampDes] iMaster NCE Suite & Campus Design
+\clearpage
+\input{sec_wan_dcn}    % Pg 06-08 [WANDes, SDWDes, DCNDes] WAN, SD-WAN & DCN Design
+\clearpage
+\input{sec_cross_des}  % Pg 09-11 [SecDes, RelDes, IPv6Des] Security, HA & IPv6+ Design
+\clearpage
+\input{sec_cases}      % Pg 12-14 [Meth, FinCase, EduCase] Methodology, Finance & Edu Cases
+\clearpage
+\input{sec_gov_exam}   % Pg 15-16 [GovPwr, Exam] Gov/Power Case & H12-861 Exam Traps
+
+\end{document}

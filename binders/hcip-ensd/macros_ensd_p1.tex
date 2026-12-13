@@ -1,0 +1,161 @@
+% ==============================================================================
+% macros_ensd_p1.tex — Shared hw_tikz Diagrams for Pages 02-08 (ENSD Phase 1)
+% ==============================================================================
+
+% ---- P02: 4-Domain Enterprise Network Architecture (WAN/MAN/Campus/DCN) ------
+\newcommand{\tikzEntFourDomain}{%
+  \cachetikz{ensd-ent-4domain}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeBlue}{End-to-End Enterprise Data Communications Architecture (WAN + MAN + Campus + DCN + E2E Security)}
+
+      \node[hw box, hw green, minimum width=2.85cm, minimum height=1.24cm] (cm) at (1.72, 1.72)
+        {\textbf{1. Campus Network}\hwSub{Office / School / Mall}\hwSub{Core / Agg / Access}\hwSub{Wired + Wi-Fi + IoT}};
+      \node[hw box, hw aqua, minimum width=2.85cm, minimum height=1.24cm] (mn) at (5.16, 1.72)
+        {\textbf{2. Enterprise MAN}\hwSub{Metro Core + Agg}\hwSub{Interconnects City}\hwSub{Campuses \& Branches}};
+      \node[hw box, hw orange, minimum width=2.85cm, minimum height=1.24cm] (wn) at (8.60, 1.72)
+        {\textbf{3. Enterprise WAN}\hwSub{National / Provincial}\hwSub{Private Line / MPLS}\hwSub{SD-WAN / SRv6}};
+      \node[hw box, hw violet, minimum width=2.85cm, minimum height=1.24cm] (dc) at (12.04, 1.72)
+        {\textbf{4. Enterprise DCN}\hwSub{Spine-Leaf + VXLAN}\hwSub{Prod / Test / DMZ}\hwSub{Compute + Storage}};
+
+      \draw[hw biarr, ceeGreen!80!black, line width=0.90pt] (cm.east) -- (mn.west);
+      \draw[hw biarr, fiberAqua!85!black, line width=0.90pt] (mn.east) -- (wn.west);
+      \draw[hw biarr, wireOrange, line width=0.90pt] (wn.east) -- (dc.west);
+
+      \hwNoteStrip[hw red]{6.90, 0.34}{13.20cm}{\textbf{E2E Security Blanket:} Security (NAC, Firewall Zones, IPsec/MACsec, Microsegmentation) spans ALL 4 domains end-to-end!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P03: 4 Typical Industry Network Architectures ---------------------------
+\newcommand{\tikzIndustryScen}{%
+  \cachetikz{ensd-industry-4}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeViolet}{Four Typical Enterprise Industry Network Architectures (Education, Finance, Railway \& Electric Power)}
+
+      \node[hw box, hw blue, minimum width=3.05cm, minimum height=1.42cm] (i1) at (1.82, 1.72)
+        {\textbf{1. Education}\hwSub{CERNET Backbone}\hwSub{Education MAN}\hwSub{Higher-Ed / K-12}\hwSub{Smart Classroom/AR}};
+      \node[hw box, hw green, minimum width=3.05cm, minimum height=1.42cm] (i2) at (5.20, 1.72)
+        {\textbf{2. Finance}\hwSub{Two-City 3-Center}\hwSub{2-Net (Prod vs OA)}\hwSub{or 1-Net Converged}\hwSub{FW Cross-Zone}};
+      \node[hw box, hw orange, minimum width=3.05cm, minimum height=1.42cm] (i3) at (8.60, 1.72)
+        {\textbf{3. Railway}\hwSub{Backbone + Regional}\hwSub{HQ = Agg (No Transit)}\hwSub{CTC / RBC / PIS}\hwSub{GSM-R Dual-Homed}};
+      \node[hw box, hw red, minimum width=3.05cm, minimum height=1.42cm] (i4) at (11.98, 1.72)
+        {\textbf{4. Electric Power}\hwSub{2 Physical Nets:}\hwSub{Dispatching Net}\hwSub{+ Integrated Data}\hwSub{FlexE Hard Slicing}};
+
+      \hwNoteStrip[hw violet]{6.90, 0.32}{13.20cm}{\textbf{Design Pattern:} Regulated industries (Finance, Railway, Power) isolate \textbf{Production/Control} strictly from \textbf{OA/Office} via physical nets or FlexE/VRFs!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P04: iMaster NCE Autonomous Driving 4-in-1 Engine -----------------------
+\newcommand{\tikzNceSuite}{%
+  \cachetikz{ensd-nce-suite}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeViolet}{Huawei iMaster NCE Autonomous Driving Platform: Manage + Control + Analyze + AI}
+
+      \node[hw box, hw dark, minimum width=13.10cm, minimum height=0.46cm] (app) at (6.90, 2.34)
+        {\textbf{Application Layer:} Self-Service Portal $\vert$ Cloud Platform (OpenStack/K8s) $\vert$ 3rd-Party OSS/BSS (RESTful Open APIs)};
+
+      \node[hw box, hw blue, minimum width=2.95cm, minimum height=0.68cm] (n1) at (1.82, 1.48) {\textbf{NCE-Campus}\hwSub{CloudCampus LAN/WLAN}};
+      \node[hw box, hw green, minimum width=2.95cm, minimum height=0.68cm] (n2) at (5.20, 1.48) {\textbf{NCE-Fabric}\hwSub{CloudFabric DCN}};
+      \node[hw box, hw orange, minimum width=2.95cm, minimum height=0.68cm] (n3) at (8.60, 1.48) {\textbf{NCE-WAN}\hwSub{Enterprise SD-WAN}};
+      \node[hw box, hw red, minimum width=2.95cm, minimum height=0.68cm] (n4) at (11.98, 1.48) {\textbf{NCE-IP / NCE-T}\hwSub{IP WAN / Optical}};
+
+      \draw[hw biarr, headerbg] (app.south) -- (n1.north);
+      \draw[hw biarr, headerbg] (app.south) -- (n2.north);
+      \draw[hw biarr, headerbg] (app.south) -- (n3.north);
+      \draw[hw biarr, headerbg] (app.south) -- (n4.north);
+
+      \hwNoteStrip[hw violet]{6.90, 0.42}{13.20cm}{\textbf{Full Lifecycle Automation:} Plan $\to$ Construct (ZTP) $\to$ Maintain (Telemetry/iFIT) $\to$ Optimize (AI Closed-Loop) via NETCONF/YANG!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P05: Enterprise Campus Solution Design Blueprint ------------------------
+\newcommand{\tikzEnsdCampus}{%
+  \cachetikz{ensd-campus-des}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeGreen!85!black}{Enterprise Campus Design: Modular 5-Layer Physical Topology + CloudCampus Multi-VN Overlay}
+
+      \node[hw box, hw red, minimum width=2.35cm, minimum height=1.18cm] (eg) at (1.52, 1.72)
+        {\textbf{Egress Zone}\hwSub{Dual FW / AR}\hwSub{NAT / Anti-DDoS}\hwSub{PBR Multi-ISP}};
+      \node[hw box, hw blue, minimum width=2.65cm, minimum height=1.18cm] (co) at (4.70, 1.72)
+        {\textbf{Core Layer (CSS)}\hwSub{OSPF Area 0}\hwSub{Border + Native AC}\hwSub{DC / O\&M Access}};
+      \node[hw box, hw green, minimum width=2.65cm, minimum height=1.18cm] (ag) at (8.00, 1.72)
+        {\textbf{Aggregation}\hwSub{MSTP+VRRP or}\hwSub{VXLAN Dist GW}\hwSub{OSPF ABR}};
+      \node[hw box, hw orange, minimum width=2.85cm, minimum height=1.18cm] (ac) at (11.65, 1.72)
+        {\textbf{Access \& Terminals}\hwSub{iStack + PoE + AP}\hwSub{Voice VLAN + NAC}\hwSub{Port-Sec/DAI/IPSG}};
+
+      \draw[hw biarr, withdrawnred] (eg.east) -- (co.west);
+      \draw[hw biarr, ceeBlue] (co.east) -- (ag.west);
+      \draw[hw biarr, ceeGreen!80!black] (ag.east) -- (ac.west);
+
+      \hwNoteStrip[hw green]{6.90, 0.34}{13.20cm}{\textbf{Design Rule:} Use \textbf{Cloud AP + ZTP} for Small/Multi-Branch ($<200$ users); use \textbf{VXLAN Fabric + Native AC + Free Mobility} for Large Multi-Service!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P06: Intelligent IP WAN Design (SRv6 + iFIT + FlexE + Path Nav) ---------
+\newcommand{\tikzEnsdIpWan}{%
+  \cachetikz{ensd-ipwan-des}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{wireOrange}{Huawei Intelligent IP WAN Solution: Service Abstraction, Path Navigation, Slicing \& iFIT}
+
+      \node[hw box, hw blue, minimum width=2.95cm, minimum height=1.22cm] (w1) at (1.82, 1.72)
+        {\textbf{1. Auto Provision}\hwSub{EVPN / L3VPN / PWE3}\hwSub{Service Templates}\hwSub{Site PnP + Work Order}};
+      \node[hw box, hw violet, minimum width=2.95cm, minimum height=1.22cm] (w2) at (5.20, 1.72)
+        {\textbf{2. Path Navigation}\hwSub{Centralized PCE}\hwSub{MPLS TE / SRv6 Policy}\hwSub{One-Hop DC Egress}};
+      \node[hw box, hw orange, minimum width=2.95cm, minimum height=1.22cm] (w3) at (8.60, 1.72)
+        {\textbf{3. Network Slicing}\hwSub{FlexE Hard Slices}\hwSub{Resource Isolation}\hwSub{Deterministic SLA}};
+      \node[hw box, hw green, minimum width=2.95cm, minimum height=1.22cm] (w4) at (11.98, 1.72)
+        {\textbf{4. iFIT Closed-Loop}\hwSub{In-Band Flow Measure}\hwSub{Sub-Sec Telemetry}\hwSub{Auto Self-Healing}};
+
+      \draw[hw arr, ceeBlue] (w1.east) -- (w2.west);
+      \draw[hw arr, ceeViolet] (w2.east) -- (w3.west);
+      \draw[hw arr, wireOrange] (w3.east) -- (w4.west);
+
+      \hwNoteStrip[hw orange]{6.90, 0.34}{13.20cm}{\textbf{Goal:} Cut WAN failover from 10\,s $\to$ \textbf{$<1$\,s} (50\,ms TI-LFA), lift backbone utilization, and guarantee SLA (99.99\%+)!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P07: Enterprise SD-WAN Design Architecture ------------------------------
+\newcommand{\tikzEnsdSdwan}{%
+  \cachetikz{ensd-sdwan-des}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{wireOrange}{Enterprise SD-WAN Multi-Branch Interconnection Design (Hybrid Links + App Steering + A-FEC)}
+
+      \node[hw dev, hw green, minimum width=2.45cm, minimum height=0.66cm] (b1) at (1.60, 1.72) {Branch CPEs\hwSub{MPLS + Inet + 5G}\hwSub{ZTP Plug-and-Play}};
+      \node[hw box, hw blue, minimum width=3.55cm, minimum height=1.26cm] (ov) at (5.75, 1.72)
+        {\textbf{Encrypted IP Overlay}\hwSub{L3--L7 App-ID (6,000+)}\hwSub{SLA/BW Steering (80/50\%)}\hwSub{A-FEC (20\% Video Loss)}};
+      \node[hw dev, hw violet, minimum width=2.35cm, minimum height=0.66cm] (hq) at (9.80, 1.72) {HQ / DC Hub\hwSub{Dual CPE + RR}\hwSub{IWG $\to$ Legacy}};
+      \node[hw dev, hw aqua, minimum width=2.15cm, minimum height=0.66cm] (cl) at (12.60, 1.72) {Public Cloud\hwSub{Auto vCPE}\hwSub{SaaS Breakout}};
+
+      \draw[hw biarr, ceeGreen!80!black] (b1.east) -- (ov.west);
+      \draw[hw biarr, ceeViolet] (ov.east) -- (hq.west);
+      \draw[hw biarr, fiberAqua!85!black] (hq.east) -- (cl.west);
+
+      \hwNoteStrip[hw orange]{6.90, 0.32}{13.20cm}{\textbf{Driver:} Cloud adoption pushed enterprise egress traffic from 20\% $\to$ 80\%; SD-WAN slashes private-line OPEX while protecting VIP apps!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P08: CloudFabric DCN Full-Ethernet & AI-Driven O&M Design ---------------
+\newcommand{\tikzEnsdDcn}{%
+  \cachetikz{ensd-dcn-des}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{fiberAqua!85!black}{CloudFabric Intelligent DCN Design: 3 IT Transformations $\to$ Full-Ethernet Lossless Fabric + AI O\&M}
+
+      \node[hw box, hw blue, minimum width=3.95cm, minimum height=1.24cm] (it) at (2.25, 1.72)
+        {\textbf{3 IT Transformations}\hwSub{1. Centralized $\to$ Distributed (100$\times$)}\hwSub{2. PCIe/IB $\to$ Ethernet (CPU/GPU)}\hwSub{3. HDD/FC $\to$ SSD/NVMe RoCE (400G)}};
+      \node[hw box, hw violet, minimum width=4.05cm, minimum height=1.24cm] (fb) at (6.90, 1.72)
+        {\textbf{CloudFabric Spine-Leaf}\hwSub{VXLAN + EVPN + M-LAG}\hwSub{Zero-Loss iLossless (AI ECN/PFC)}\hwSub{Pre-Change Digital Twin Sim}};
+      \node[hw box, hw green, minimum width=3.95cm, minimum height=1.24cm] (ai) at (11.55, 1.72)
+        {\textbf{AI Closed-Loop O\&M}\hwSub{Telemetry + ERSPAN Collect}\hwSub{Knowledge Graph (30+ yrs)}\hwSub{Auto Isolate / Rollback}};
+
+      \draw[hw arr, ceeBlue] (it.east) -- (fb.west);
+      \draw[hw arr, ceeViolet] (fb.east) -- (ai.west);
+
+      \hwNoteStrip[hw aqua]{6.90, 0.34}{13.20cm}{\textbf{RoCEv1 vs RoCEv2:} RoCEv1 = L2 only (single broadcast domain); \textbf{RoCEv2} = L3 routable over UDP/IP (DCN standard)!}
+    \end{tikzpicture}%
+  }%
+}

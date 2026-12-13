@@ -1,0 +1,91 @@
+% ==============================================================================
+% sec_ent_ind.tex — Pages 2-3 [EntArch, IndScen]: Enterprise Arch & Industries
+% ==============================================================================
+
+% ==============================================================================
+% PAGE 2 [EntArch]: Enterprise Network 4-Domain Architecture & DCN Zones
+% ==============================================================================
+\pageheader[02 Enterprise Arch]{Enterprise Network 4-Domain Architecture (WAN, MAN, Campus \& DCN)}{End-to-End Enterprise Network Hierarchy, Domain Boundaries, Financial DCN Security Zone Partitioning \& Design Scope}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeBlue]{End-to-End Enterprise 4-Domain Data Communications Architecture}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzEntFourDomain}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeGreen]{Four Enterprise Network Domains Comparison Matrix}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} M{2.45cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Domain} & \hdrtext{Typical Topology} & \hdrtext{Primary Function \& Scale} \\
+      \textbf{Campus Network} & 2- or 3-Tier (Core/Agg/Acc) & Connects internal wired/wireless/IoT terminals to apps \& egress. \\ \tabhline
+      \textbf{Enterprise MAN} & Metro Core + Metro Agg & Connects multiple campuses/schools/hospitals within one city/region. \\ \tabhline
+      \textbf{Enterprise WAN} & National / Prov / County & Cross-region backbone linking HQ, branches, DCs \& clouds via leased/self-built lines. \\ \tabhline
+      \textbf{Enterprise DCN} & Spine-Leaf + VXLAN/EVPN & High-BW non-blocking ECMP fabric interconnecting servers, storage \& HPC/AI! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeViolet]{Enterprise DCN Functional Zone Partitioning (Financial Example)}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.45cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{DCN Security Zone} & \hdrtext{Role \& Isolation Boundary} \\
+      \textbf{WAN / Campus Access} & Connects self-built enterprise WAN and internal HQ campus users into DC core. \\ \tabhline
+      \textbf{Extranet / Internet} & Connects external partners/banks (Extranet) and public online-banking users (Internet) via strict \textbf{Firewall} borders! \\ \tabhline
+      \textbf{Production Zone} & Carries live revenue-generating core services (VXLAN domain isolated from non-prod!). \\ \tabhline
+      \textbf{Test / O\&M Zones} & \textbf{Test Zone}: dev/staging verification before prod launch. \textbf{O\&M Zone}: centralized NMS, auth, and logging servers. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 3 [IndScen]: Four Typical Industry Network Scenarios
+% ==============================================================================
+\pageheader[03 Industry Scen.]{Typical Industry Network Scenarios: Education, Finance, Railway \& Power}{Education CERNET/MAN, Financial Dual-Net vs Converged Backbone, Railway Two-Layer CTC/RBC Network \& Electric Power Dual Networks}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeViolet]{Four Typical Enterprise Industry Network Architectures}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzIndustryScen}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{Industry Network Architecture Deep-Dive Matrix}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.10cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Industry} & \hdrtext{Exact Hierarchical Design \& Service Isolation Rules} \\
+      \textbf{Education} & 4 tiers: \textbf{Education Backbone (CERNET)} $\to$ \textbf{Education MAN} (Prov/Muni/County) $\to$ \textbf{Higher-Ed Campus} (Dorm/Teaching/Research) \& \textbf{K-12 Schools} (connect via MAN, not directly to backbone!). \\ \tabhline
+      \textbf{Finance} & Centralized DC + National Backbone + L1/L2/Sub-branches. Two models: \textbf{Two Physical Networks} (Production vs OA/Video, cross-access via FW only!) OR \textbf{One Converged Network} (VPN/Slice isolation). \\ \tabhline
+      \textbf{Railway} & 2-layer: \textbf{Backbone AS} (Regional Nodes; \textbf{HQ Node aggregates services ONLY — does NOT transit!}) + \textbf{Regional Network} (Core/Agg/Access, dual-homed routers for CTC, RBC, TCC, PIS \& GSM-R!). \\ \tabhline
+      \textbf{Electric Power} & Two physically independent parallel networks: \textbf{Dispatching Network} (power grid control) + \textbf{Integrated Data Network} (OA, weather, unmanned substation monitoring: National $\to$ Prov $\to$ Muni!). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[wireOrange]{Key Industry Acronyms \& Design Takeaways}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.6pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Acronym / Rule} & \hdrtext{Definition \& Exam Significance} \\
+      \textbf{CERNET} & China Education \& Research Network (national education backbone). \\ \tabhline
+      \textbf{CTC / RBC / PIS / TCC} & Railway mission-critical systems: Centralized Traffic Control, Radio Block Center, Passenger Info System, Track Comms Center. \\ \tabhline
+      \textbf{GSM-R / GPRS} & Railway wireless signaling \& mobile data access (requires dual-homed access routers!). \\ \tabhline
+      \textbf{Digital Drivers} & IDC/Gartner: 55\%+ digital enterprises, 84.9\% digital manufacturing, 86\% higher-ed CIOs rely on IT for transformation! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
