@@ -1,0 +1,87 @@
+% ==============================================================================
+% sec_telco_arch.tex — Pages 2-3 [Telco, NFVI]: Ch 1 Telecom Cloud Bearer
+% ==============================================================================
+
+% ==============================================================================
+% PAGE 2 [Telco]: Ch 1 Telecom Cloud & ETSI NFV MANO Architecture
+% ==============================================================================
+\pageheader[02 Telco Cloud]{Ch 1: Telecom Cloud Bearer Overview \& ETSI NFV MANO Architecture}{Legacy Hardware Appliance Silos vs NFV Cloudification, ETSI MANO Layers (NFVO / VNFM / VIM) \& Cloud Bearer Role}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeBlue]{ETSI NFV MANO Reference Architecture (VNF $\leftrightarrow$ NFVI $\leftrightarrow$ MANO)}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzCcbMano}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeGreen]{Four Core Components of ETSI NFV Architecture}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{NFV Component} & \hdrtext{Exact Role in Telecom Cloud} \\
+      \textbf{NFVI} & NFV Infrastructure: physical x86/ARM compute, \textbf{CloudFabric DCN}, storage + virtualization layer (KVM/K8s)! \\ \tabhline
+      \textbf{VNF / CNF} & Virtualized / Cloud-Native Network Functions (e.g., 5GC AMF/SMF/UPF, vIMS, vBRAS-CP) running as VMs/Pods! \\ \tabhline
+      \textbf{VIM (OpenStack)} & Virtualized Infrastructure Manager: allocates compute, storage \& virtual network resources (via NCE-Fabric ML2)! \\ \tabhline
+      \textbf{VNFM \& NFVO} & \textbf{VNFM} manages VNF lifecycle (instantiate/scale/heal); \textbf{NFVO} orchestrates end-to-end network services! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeViolet]{Why Carriers Migrate to Telecom Cloud (NFV)}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Telco Driver} & \hdrtext{Cloudification Benefit} \\
+      \textbf{Resource Pooling} & Replaces proprietary single-purpose telecom boxes with pooled COTS servers (cuts CAPEX)! \\ \tabhline
+      \textbf{Elastic Scaling} & Auto-scales v5GC / vIMS capacity in minutes during peak events (holidays, concerts)! \\ \tabhline
+      \textbf{Rapid Rollout} & Software-driven VNF onboarding cuts new 5G service launch from months to days! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 3 [NFVI]: Ch 1 Telecom Cloud DC Planes & DCGW Architecture
+% ==============================================================================
+\pageheader[03 NFVI Fabric]{Ch 1: Telecom Cloud DC Planes (Mgmt / Service / Storage) \& DCGW}{Three-Plane Network Isolation, Spine-Leaf Fabric Roles, DCGW External Peering \& Carrier-Grade 99.999\% Reliability}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeBlue]{Telecom Cloud DC Three-Plane Isolation \& DCGW Architecture}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzCcbNfviPlanes}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeGreen]{Telecom Cloud DC Three Network Planes}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{DC Plane} & \hdrtext{Traffic Carried \& Isolation Standard} \\
+      \textbf{1. Service Plane} & Carries live VNF signaling (N2/N4) and user-plane (N3/N6) over 25G/100G VXLAN Spine-Leaf! \\ \tabhline
+      \textbf{2. Storage Plane} & Carries distributed storage I/O \& replication over dedicated lossless Ethernet (RoCEv2 / iLossless)! \\ \tabhline
+      \textbf{3. Mgmt Plane} & Dedicated OOB BMC switch isolating iBMC, OpenStack API \& NCE-Fabric NETCONF from service traffic! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[wireOrange]{DCGW (Data Center Gateway) Role in Telco Cloud}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.20cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{DCGW Function} & \hdrtext{Carrier Border Responsibility} \\
+      \textbf{VXLAN $\leftrightarrow$ WAN} & Terminates intra-DC VXLAN / EVPN and bridges to Carrier IP Backbone (MPLS L3VPN / SRv6)! \\ \tabhline
+      \textbf{Dual-Homed HA} & Deployed in active-active pairs (NetEngine 8000 / CE16800) with BFD + EBGP to WAN PEs! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}

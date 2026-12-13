@@ -1,0 +1,41 @@
+% ==============================================================================
+% main.tex — Huawei HCIP-Datacom-Carrier Cloud Bearer V1.0 Reference Binder
+% 16 Pages (8 Duplex A4 Landscape Sheets) | Shared common/ Monorepo Engine
+% ==============================================================================
+
+\makeatletter
+\@ifundefined{ifdrafttabs}{\newif\ifdrafttabs\drafttabsfalse}{}
+\@ifundefined{ifextcache}{\newif\ifextcache\extcachetrue}{}
+\@ifundefined{ifduplexprint}{\newif\ifduplexprint\duplexprintfalse}{}
+\makeatother
+
+\ifduplexprint
+  \PassOptionsToClass{twoside}{article}
+\fi
+
+\documentclass[10pt,a4paper,landscape]{article}
+
+\input{track_config}
+\usepackage{hw_binder}
+\usepackage{hw_tikz}
+
+\input{macros_ccb_p1}
+\input{macros_ccb_p2}
+
+\begin{document}
+
+\input{sec_index}       % Pg 01 [Idx] Clickable 16-sheet directory, 6-Ch map & Make
+\clearpage
+\input{sec_telco_arch}  % Pg 02-03 [Telco, NFVI] Ch 1: Telecom Cloud Bearer & NFV MANO
+\clearpage
+\input{sec_sdn_proto}   % Pg 04-05 [SDN1, SDN2] Ch 2-3: SDN Arch & Core Protocols
+\clearpage
+\input{sec_key_net}     % Pg 06-08 [Clos, VXLAN, EVPN] Ch 4: M-LAG, VXLAN & EVPN
+\clearpage
+\input{sec_fw_sec}      % Pg 09-11 [FW1, FW2, FW3] Ch 5: Firewall, NAT, HRP & vsys
+\clearpage
+\input{sec_e2e_deploy}  % Pg 12-14 [E2E1, E2E2, E2E3] Ch 6: E2E Telco Cloud Deploy
+\clearpage
+\input{sec_ops_exam}    % Pg 15-16 [Ops, Traps] Telco Cloud O&M & Exam Traps
+
+\end{document}

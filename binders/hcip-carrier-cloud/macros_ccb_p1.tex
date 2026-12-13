@@ -1,0 +1,169 @@
+% ==============================================================================
+% macros_ccb_p1.tex — Shared hw_tikz Diagrams for Pages 02-08 (Ch 1-4)
+% ==============================================================================
+
+% ---- P02: ETSI NFV MANO Architecture (NFVI / VNF / VIM / VNFM / NFVO) -------
+\newcommand{\tikzCcbMano}{%
+  \cachetikz{ccb-nfv-mano}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeBlue}{Ch 1: Telecom Cloud NFV Reference Architecture (ETSI MANO: NFVO + VNFM + VIM $\leftrightarrow$ NFVI)}
+
+      % Left: VNF + NFVI Stack
+      \node[hw box, hw green, minimum width=7.45cm, minimum height=0.52cm] (vnf) at (4.05, 2.26)
+        {\textbf{VNFs (Virtualized Network Functions):} v5GC (AMF/SMF/UPF) $\vert$ vIMS $\vert$ vBRAS};
+      \node[hw box, hw blue, minimum width=7.45cm, minimum height=0.52cm] (vir) at (4.05, 1.62)
+        {\textbf{Virtualization Layer (Hypervisor / K8s):} KVM / OVS-DPDK / SR-IOV / Virtual Storage};
+      \node[hw box, hw dark, minimum width=7.45cm, minimum height=0.52cm] (hw) at (4.05, 0.98)
+        {\textbf{NFVI Physical Hardware:} x86/ARM Compute $\vert$ \textbf{CloudFabric DCN} $\vert$ Distributed Storage};
+
+      % Right: MANO Stack
+      \node[hw box, hw violet, minimum width=4.65cm, minimum height=0.52cm] (nfvo) at (11.10, 2.26)
+        {\textbf{NFVO:} E2E Network Service Orch.};
+      \node[hw box, hw orange, minimum width=4.65cm, minimum height=0.52cm] (vnfm) at (11.10, 1.62)
+        {\textbf{VNFM:} VNF Lifecycle (Scale/Heal)};
+      \node[hw box, hw aqua, minimum width=4.65cm, minimum height=0.52cm] (vim) at (11.10, 0.98)
+        {\textbf{VIM (OpenStack):} NFVI Resource Mgmt};
+
+      \draw[hw biarr, ceeViolet] (vnf.east) -- (nfvo.west);
+      \draw[hw biarr, wireOrange] (vir.east) -- (vnfm.west);
+      \draw[hw biarr, fiberAqua!85!black] (hw.east) -- (vim.west);
+
+      \hwNoteStrip[hw blue]{6.90, 0.30}{13.20cm}{\textbf{Cloud Bearer Role:} Connects NFVI compute/storage servers via Spine-Leaf VXLAN \& links VNFs to carrier IP WAN via DCGW!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P03: Telco Cloud DC Physical Planes (Mgmt / Service / Storage) ----------
+\newcommand{\tikzCcbNfviPlanes}{%
+  \cachetikz{ccb-nfvi-planes}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeBlue}{Ch 1: Telecom Cloud DC Three-Plane Isolation (Management, Service \& Storage) + DCGW}
+
+      \node[hw box, hw blue, minimum width=3.95cm, minimum height=1.24cm] (p1) at (2.25, 1.72)
+        {\textbf{1. Service Plane (VXLAN)}\hwSub{25G/100G Spine-Leaf}\hwSub{VNF East-West \& N-S}\hwSub{M-LAG Server Leafs}};
+      \node[hw box, hw orange, minimum width=4.05cm, minimum height=1.24cm] (p2) at (6.90, 1.72)
+        {\textbf{2. Storage Plane (Lossless)}\hwSub{Distributed All-Flash}\hwSub{RoCEv2 / iLossless}\hwSub{Zero-Loss Replication}};
+      \node[hw box, hw green, minimum width=3.95cm, minimum height=1.24cm] (p3) at (11.55, 1.72)
+        {\textbf{3. OOB Mgmt + DCGW}\hwSub{Dedicated BMC Switch}\hwSub{DCGW (NE8000 / CE)}\hwSub{WAN L3VPN / SRv6}};
+
+      \draw[hw biarr, ceeBlue] (p1.east) -- (p2.west);
+      \draw[hw biarr, wireOrange] (p2.east) -- (p3.west);
+
+      \hwNoteStrip[hw blue]{6.90, 0.34}{13.20cm}{\textbf{Physical vs Logical Isolation:} Carrier Telco Clouds physically separate OOB Management from Service/Storage planes for 99.999\% HA!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P04: SDN Control/Data Separation & iMaster NCE-Fabric -------------------
+\newcommand{\tikzCcbSdnArch}{%
+  \cachetikz{ccb-sdn-arch}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeViolet}{Ch 2: SDN 3-Layer Architecture in Telecom Cloud (VIM/OpenStack $\to$ NCE-Fabric $\to$ CloudEngine)}
+
+      \node[hw box, hw violet, minimum width=3.15cm, minimum height=1.24cm] (app) at (1.92, 1.72)
+        {\textbf{Application / VIM}\hwSub{OpenStack Neutron}\hwSub{FusionSphere VIM}\hwSub{RESTful / ML2 API}};
+      \node[hw box, hw blue, minimum width=4.15cm, minimum height=1.24cm] (ctl) at (6.90, 1.72)
+        {\textbf{SDN Controller (NCE-Fabric)}\hwSub{Global Logical VPC Model}\hwSub{Digital Twin Pre-Verify}\hwSub{Auto-Maps Intent $\to$ Config}};
+      \node[hw dev, hw green, minimum width=3.15cm, minimum height=1.24cm] (fwd) at (11.88, 1.72)
+        {Forwarding Plane\hwSub{CloudEngine Spine/Leaf}\hwSub{USG FW / DCGW}\hwSub{Host OVS (Optional)}};
+
+      \draw[hw biarr, ceeViolet, line width=0.90pt] (app.east) -- node[hw lbl, above=1pt, text=ceeViolet] {Northbound} (ctl.west);
+      \draw[hw biarr, ceeGreen!80!black, line width=0.90pt] (ctl.east) -- node[hw lbl, above=1pt, text=ceeGreen!80!black] {Southbound} (fwd.west);
+
+      \hwNoteStrip[hw violet]{6.90, 0.34}{13.20cm}{\textbf{SDN Core Value:} Automates minute-level VNF network provisioning across hundreds of servers without manual CLI!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P05: Core SDN Southbound & Northbound Protocols -------------------------
+\newcommand{\tikzCcbSdnProto}{%
+  \cachetikz{ccb-sdn-proto}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeViolet}{Ch 3: Core Telecom Cloud SDN Protocols (NETCONF, OVSDB, OpenFlow, BGP EVPN \& RESTful)}
+
+      \node[hw box, hw blue, minimum width=2.55cm, minimum height=1.24cm] (p1) at (1.58, 1.72)
+        {\textbf{NETCONF}\hwSub{SSH TCP 830}\hwSub{XML + YANG 1.1}\hwSub{HW Switch Config}};
+      \node[hw box, hw orange, minimum width=2.55cm, minimum height=1.24cm] (p2) at (4.24, 1.72)
+        {\textbf{OVSDB}\hwSub{RFC 7047 JSON}\hwSub{TCP 6640}\hwSub{OVS Port/Bridge}};
+      \node[hw box, hw red, minimum width=2.55cm, minimum height=1.24cm] (p3) at (6.90, 1.72)
+        {\textbf{OpenFlow}\hwSub{TCP 6653}\hwSub{Flow Tables}\hwSub{OVS Packet Match}};
+      \node[hw box, hw green, minimum width=2.55cm, minimum height=1.24cm] (p4) at (9.56, 1.72)
+        {\textbf{BGP EVPN}\hwSub{TCP 179}\hwSub{MAC/IP + VTEP}\hwSub{Distributed Ctrl}};
+      \node[hw box, hw aqua, minimum width=2.55cm, minimum height=1.24cm] (p5) at (12.22, 1.72)
+        {\textbf{RESTful API}\hwSub{HTTPS 443}\hwSub{JSON CRUD}\hwSub{VIM $\leftrightarrow$ NCE}};
+
+      \hwNoteStrip[hw violet]{6.90, 0.34}{13.20cm}{\textbf{Huawei CloudFabric Choice:} Uses \textbf{NETCONF/YANG} + \textbf{BGP EVPN} for Hardware Overlay (avoids OpenFlow controller bottlenecks)!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P06: Spine-Leaf Clos & M-LAG Expert Architecture ------------------------
+\newcommand{\tikzCcbClosMlag}{%
+  \cachetikz{ccb-clos-mlag}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeGreen!85!black}{Ch 4: Spine-Leaf Clos Underlay \& M-LAG Dual-Homing (DFS + Peer-Link + DAD)}
+
+      \node[hw dev, hw blue, minimum width=2.25cm, minimum height=0.52cm] (sp1) at (2.40, 2.30) {Spine-1 (RR)\hwSub{OSPF / EBGP}};
+      \node[hw dev, hw blue, minimum width=2.25cm, minimum height=0.52cm] (sp2) at (5.60, 2.30) {Spine-2 (RR)\hwSub{L3 ECMP}};
+      \node[hw dev, hw green, minimum width=2.25cm, minimum height=0.56cm] (la) at (2.40, 1.26) {Leaf1A (Master)\hwSub{DFS Pri 150}};
+      \node[hw dev, hw aqua, minimum width=2.25cm, minimum height=0.56cm] (lb) at (5.60, 1.26) {Leaf1B (Backup)\hwSub{Peer-Link + DAD}};
+      \foreach \s in {sp1,sp2} {\foreach \l in {la,lb} {\draw[hw link, ceeBlue!75] (\s.south) -- (\l.north);}}
+      \draw[hw biarr, withdrawnred] (la.east) -- node[hw lbl, above=1pt, text=withdrawnred] {Peer-Link} (lb.west);
+
+      \node[hw box, hw orange, minimum width=5.65cm, minimum height=1.55cm, align=left] (rl) at (10.65, 1.68)
+        {\textbf{Telco Cloud M-LAG Safeguards:}\\
+         1. \textbf{Hitless ISSU:} Independent control planes\\
+         2. \textbf{Split-Brain Guard:} Peer-Link down + DAD OK\\
+         \quad $\Rightarrow$ Backup service ports \cmd{Error-Down}!\\
+         3. \textbf{Monitor-Link + OSPF Hold 300s:}\\
+         \quad Zero VNF traffic blackhole on failover!};
+
+      \hwNoteStrip[hw green]{6.90, 0.28}{13.20cm}{\textbf{Why M-LAG Beats iStack:} Dual-active server homing with independent upgrades — mandatory for 99.999\% Telco Cloud SLA!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P07: VXLAN Encapsulation, Anycast VTEP & Distributed GW -----------------
+\newcommand{\tikzCcbVxlan}{%
+  \cachetikz{ccb-vxlan-gw}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeGreen!85!black}{Ch 4: VXLAN MAC-in-UDP Encapsulation (+50\,B), Anycast VTEP \& Distributed Gateway}
+
+      % Top: VXLAN Packet Strip
+      \node[hw seg, hw muted, minimum width=1.85cm] (h1) at (1.25, 2.24) {Outer Eth\hwSub{14\,B}};
+      \node[hw seg, hw blue, minimum width=2.15cm] (h2) at (3.30, 2.24) {Outer IP\hwSub{20\,B (VTEP)}};
+      \node[hw seg, hw orange, minimum width=2.25cm] (h3) at (5.55, 2.24) {Outer UDP\hwSub{8\,B (Dst 4789)}};
+      \node[hw seg, hw violet, minimum width=2.35cm] (h4) at (7.90, 2.24) {\textbf{VXLAN Hdr}\hwSub{8\,B (24b VNI)}};
+      \node[hw seg, hw green, minimum width=4.15cm] (h5) at (11.20, 2.24) {\textbf{Original Inner L2 Frame}\hwSub{Inner Eth + VNF IP + Payload}};
+
+      % Bottom: M-LAG VTEP Rules
+      \node[hw box, hw blue, minimum width=6.15cm, minimum height=0.62cm] (r1) at (3.35, 1.12)
+        {\textbf{Shared \cmd{LoopBack0}:} Anycast VTEP IP (ECMP to both Leafs!)};
+      \node[hw box, hw aqua, minimum width=6.45cm, minimum height=0.62cm] (r2) at (10.25, 1.12)
+        {\textbf{Unique \cmd{LoopBack1}:} OSPF RID, DFS Source \& IBGP EVPN Peer!};
+
+      \hwNoteStrip[hw green]{6.90, 0.30}{13.20cm}{\textbf{MTU Rule:} Set Underlay MTU $\ge$ \textbf{9216\,B} (Jumbo) to carry +50\,B VXLAN + GTP-U / Telco frames without fragmentation!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P08: BGP EVPN Control Plane & Symmetric IRB -----------------------------
+\newcommand{\tikzCcbEvpn}{%
+  \cachetikz{ccb-evpn-irb}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeGreen!85!black}{Ch 4: BGP EVPN Control Plane (Type 2/3/5), Symmetric IRB \& ARP Broadcast Suppression}
+
+      \node[hw box, hw blue, minimum width=3.95cm, minimum height=1.24cm] (e1) at (2.25, 1.72)
+        {\textbf{Type 2 (MAC / IP IRB)}\hwSub{L2 MAC + L3 /32 Host}\hwSub{ARP Broadcast Supp.}\hwSub{VM Mobility Seq \#}};
+      \node[hw box, hw violet, minimum width=4.05cm, minimum height=1.24cm] (e2) at (6.90, 1.72)
+        {\textbf{Type 3 (IMET)}\hwSub{Auto VTEP Discovery}\hwSub{Ingress Replication}\hwSub{BUM Flooding List}};
+      \node[hw box, hw orange, minimum width=3.95cm, minimum height=1.24cm] (e3) at (11.55, 1.72)
+        {\textbf{Type 5 (IP Prefix)}\hwSub{External WAN / DCGW}\hwSub{Default \cmd{0/0} Route}\hwSub{L3 VNI Symmetric IRB}};
+
+      \draw[hw biarr, ceeBlue] (e1.east) -- (e2.west);
+      \draw[hw biarr, ceeViolet] (e2.east) -- (e3.west);
+
+      \hwNoteStrip[hw green]{6.90, 0.34}{13.20cm}{\textbf{Symmetric IRB:} Both Ingress \& Egress Leafs route in the tenant VRF using the \textbf{L3 VNI} — shortest East-West VNF path!}
+    \end{tikzpicture}%
+  }%
+}

@@ -1,0 +1,127 @@
+% ==============================================================================
+% sec_key_net.tex — Pages 6-8 [Clos, VXLAN, EVPN]: Ch 4 Key Network Tech
+% ==============================================================================
+
+% ==============================================================================
+% PAGE 6 [Clos]: Ch 4 Spine-Leaf Clos & M-LAG Dual-Homing
+% ==============================================================================
+\pageheader[06 Clos \& M-LAG]{Ch 4: Spine-Leaf Clos Underlay \& M-LAG Dual-Homing}{L3 ECMP Spine-Leaf Underlay (OSPF / EBGP), M-LAG DFS Sync, Peer-Link Unidirectional Isolation, DAD \& Hitless ISSU}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeGreen]{Spine-Leaf Clos Underlay \& M-LAG Split-Brain Safeguards}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzCcbClosMlag}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{M-LAG vs iStack / CSS in Telecom Cloud DCs}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.10cm} M{3.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Criterion} & \hdrtext{iStack / CSS} & \hdrtext{M-LAG (Telco Cloud Std!)} \\
+      \textbf{Control Plane} & Single shared control plane & \textbf{Independent control planes} (no fate sharing!) \\ \tabhline
+      \textbf{Software Upgrade} & Service interruption on reboot & \textbf{Hitless ISSU} (upgrade 1 Leaf at a time!) \\ \tabhline
+      \textbf{Split-Brain Guard} & MAD detection & \textbf{DAD heartbeat} $\to$ Backup \cmd{Error-Down}! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeViolet]{Underlay Routing Choice: OSPF vs EBGP}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.20cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Underlay IGP/BGP} & \hdrtext{Best Telco Cloud Fit} \\
+      \textbf{OSPF Area 0 (P2P)} & Fast, simple single-PoD underlay; pair with \cmd{ospf peer hold-max-cost timer 300000} for M-LAG! \\ \tabhline
+      \textbf{EBGP Underlay} & Hyperscale multi-PoD Telco Clouds (unique ASN per Leaf pair, shared ASN on Spines)! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 7 [VXLAN]: Ch 4 VXLAN Encapsulation, Anycast VTEP & Distributed GW
+% ==============================================================================
+\pageheader[07 VXLAN Core]{Ch 4: VXLAN Encapsulation, Anycast VTEP \& Distributed Gateway}{RFC 7348 MAC-in-UDP (+50B / UDP 4789), 24-Bit VNI (16.7M), Shared LoopBack0 VTEP vs Unique LoopBack1 RID \& Jumbo MTU}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeGreen]{VXLAN MAC-in-UDP Encapsulation (+50\,B) \& M-LAG Anycast VTEP}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzCcbVxlan}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{VXLAN Key Architectural Advantages for Telco Cloud}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{VXLAN Capability} & \hdrtext{Value for Virtualized VNFs} \\
+      \textbf{16.7M Tenant VNIs} & 24-bit VNI breaks the 4,094 VLAN ceiling for multi-tenant 5GC / IMS / Enterprise slices! \\ \tabhline
+      \textbf{Live VNF Migration} & Stretches L2 across L3 Spine-Leaf fabric so VNFs migrate across racks without changing IP/MAC! \\ \tabhline
+      \textbf{Spine ECMP Entropy} & Hash of inner 5-tuple into outer UDP Source Port load-balances VNF flows evenly across all Spines! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[wireOrange]{Centralized vs Distributed VXLAN Gateway}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.20cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Gateway Model} & \hdrtext{Telco Cloud Impact} \\
+      \textbf{Centralized GW} & L3 \cmd{Vbdif} on Spine/Border only — East-West VNF traffic hairpins up to Spine! \\ \tabhline
+      \textbf{Distributed GW} & Anycast \cmd{Vbdif} on every Server Leaf — optimal shortest East-West VNF routing + linear ARP scale! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 8 [EVPN]: Ch 4 BGP EVPN Control Plane & Symmetric IRB
+% ==============================================================================
+\pageheader[08 EVPN Control]{Ch 4: BGP EVPN Control Plane (Type 2/3/5) \& Symmetric IRB}{MP-BGP EVPN Route Types 2, 3 \& 5, L2 VNI vs L3 VNI Symmetric IRB Routing, ARP Broadcast Suppression \& Unique RDs}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeGreen]{BGP EVPN Control Plane (Type 2 / 3 / 5) \& Symmetric IRB}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzCcbEvpn}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{BGP EVPN Route Types in CloudFabric Telco DCs}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{K{0.95cm} M{2.45cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Type} & \hdrtext{Route Name} & \hdrtext{Exact Role in VXLAN Overlay} \\
+      \textbf{Type 2} & \textbf{MAC / IP Adv} & Advertises VNF MAC (L2) + Host /32 IP (IRB L3) + ARP Suppression! \\ \tabhline
+      \textbf{Type 3} & \textbf{IMET} & Auto-discovers remote VTEPs \& builds Ingress Replication BUM lists! \\ \tabhline
+      \textbf{Type 5} & \textbf{IP Prefix Route} & Advertises external subnets (\cmd{0/0}) from Border Leaf / DCGW! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeViolet]{Critical EVPN Control-Plane Rules}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.20cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{EVPN Rule} & \hdrtext{Why It Matters in Production} \\
+      \textbf{Unique RDs} & Assign unique RDs to LeafA vs LeafB in an M-LAG pair so Spine RRs reflect BOTH paths! \\ \tabhline
+      \textbf{ARP Suppression} & Local Leaf answers ARP Requests from Type 2 cache — eliminates VXLAN broadcast storms! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}

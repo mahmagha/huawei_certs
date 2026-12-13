@@ -1,0 +1,88 @@
+% ==============================================================================
+% sec_sdn_proto.tex — Pages 4-5 [SDN1, SDN2]: Ch 2-3 SDN & Core Protocols
+% ==============================================================================
+
+% ==============================================================================
+% PAGE 4 [SDN1]: Ch 2 SDN Architecture & iMaster NCE-Fabric
+% ==============================================================================
+\pageheader[04 SDN Arch]{Ch 2: SDN Architecture \& iMaster NCE-Fabric in Telecom Cloud}{SDN Control/Forwarding Separation, OpenStack/FusionSphere Integration, Hardware vs Software Overlay \& NCE-Fabric Roles}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeViolet]{SDN 3-Layer Architecture in Telecom Cloud (VIM $\to$ NCE-Fabric $\to$ Fabric)}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzCcbSdnArch}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{Hardware Overlay vs Software Overlay vs Hybrid Overlay}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.10cm} M{3.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Overlay Mode} & \hdrtext{VTEP Location} & \hdrtext{Telco Cloud Fit \& Performance} \\
+      \textbf{Hardware Overlay} & Physical CloudEngine Leaf & \textbf{Best Performance!} Line-rate ASIC, native SR-IOV \& bare-metal! \\ \tabhline
+      \textbf{Software Overlay} & Host Hypervisor (OVS-DPDK) & High flexibility, consumes host CPU cores; needs L2 GW for bare-metal! \\ \tabhline
+      \textbf{Hybrid Overlay} & Both Leaf + Host OVS & Bridges OVS-based VNFs and SR-IOV/bare-metal VNFs in one VPC! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeGreen]{Three Core Characteristics of SDN}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{SDN Feature} & \hdrtext{Telecom Cloud Benefit} \\
+      \textbf{1. Control/Data Split} & Centralized NCE-Fabric computes global policy; switches forward at wire speed! \\ \tabhline
+      \textbf{2. Centralized Ctrl} & Unified topology, resource pools \& Digital Twin pre-verification across the DC! \\ \tabhline
+      \textbf{3. Open APIs} & Northbound RESTful / ML2 APIs automate VNF onboarding from OpenStack/MANO! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 5 [SDN2]: Ch 3 Core SDN Southbound & Northbound Protocols
+% ==============================================================================
+\pageheader[05 SDN Protos]{Ch 3: Core SDN Protocols (NETCONF, OVSDB, OpenFlow, EVPN \& REST)}{NETCONF/YANG (TCP 830), OVSDB (TCP 6640), OpenFlow (TCP 6653), BGP EVPN Control Plane \& RESTful Northbound APIs}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeViolet]{Core Telecom Cloud SDN Protocol Suite (Southbound \& Northbound)}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzCcbSdnProto}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{SDN Protocol Comparison Matrix (Ch 3 Exam Favorite!)}
+  {%
+    \hwTabStyle{7.0}{8.9}{1.32}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.00cm} M{1.90cm} M{1.75cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Protocol} & \hdrtext{Port} & \hdrtext{Format} & \hdrtext{Primary Role in Telco Cloud} \\
+      \textbf{NETCONF} & SSH 830 & \textbf{XML/YANG} & Atomic config push to CloudEngine \& USG! \\ \tabhline
+      \textbf{OVSDB} & TCP 6640 & JSON-RPC & Manages OVS bridges, ports \& VXLAN tunnels! \\ \tabhline
+      \textbf{OpenFlow} & TCP 6653 & Binary & Pushes flow-table match/action rules to OVS! \\ \tabhline
+      \textbf{BGP EVPN} & TCP 179 & MP-BGP & Distributed VTEP discovery \& MAC/IP sync! \\ \tabhline
+      \textbf{RESTful} & HTTPS 443 & \textbf{JSON} & Northbound VIM (OpenStack) $\leftrightarrow$ NCE-Fabric! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeGreen]{Why NETCONF + BGP EVPN Replaces Pure OpenFlow}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Factor} & \hdrtext{Architectural Advantage} \\
+      \textbf{No Controller SPOF} & With BGP EVPN, if NCE-Fabric goes offline, switches keep learning MACs \& forwarding VNF traffic! \\ \tabhline
+      \textbf{Atomic Transactions} & NETCONF supports \cmd{candidate} datastore, \cmd{<validate>}, and instant rollback on error! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}

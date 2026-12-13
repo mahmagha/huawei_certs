@@ -1,0 +1,76 @@
+% ==============================================================================
+% sec_index.tex — Page 1 [Idx]: Clickable 16-Sheet Directory & Telco Cloud Map
+% ==============================================================================
+
+\pageheader[01 Index \& Directory]{Huawei HCIP-Datacom-Carrier Cloud Bearer V1.0 Reference Binder}{Clickable 16-Sheet Directory, 6-Chapter Telecom Cloud Bearer Syllabus, NFVI / CloudFabric Stack \& Make Controls}
+
+\noindent
+\begin{minipage}[t]{0.565\textwidth}
+  \sectitle[ceeBlue]{Clickable 16-Sheet Directory (Tap Any Row to Jump)}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.48}{3.0pt}
+    \begin{tabularx}{\linewidth}{M{3.20cm} L K{1.34cm} M{2.25cm}}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Sheet / Jump} & \hdrtext{Core Carrier Cloud Bearer V1.0 Topics (6 Chapters)} & \hdrtext{Chapter} & \hdrtext{Source File} \\
+      \dirlink{1}{Master Index} & Clickable 16-sheet directory, 6-chapter map \& Make & \dombadge{headerbg}{INDEX} & \cmd{sec\_index} \\ \grprule
+      \dirlink{2}{Telco Cloud} & NFV Transformation, ETSI MANO (NFVI / VIM / VNFM / NFVO) & \dombadge{ceeBlue}{CH 1} & \cmd{sec\_telco\_arch} \\ \dirhline
+      \dirlink{3}{NFVI Fabric} & Telco Cloud DC Planes (Mgmt / Service / Storage) \& DCGW & \dombadge{ceeBlue}{CH 1} & \cmd{sec\_telco\_arch} \\ \grprule
+      \dirlink{4}{SDN Arch} & SDN Control/Data Separation \& iMaster NCE-Fabric Roles & \dombadge{ceeViolet}{CH 2} & \cmd{sec\_sdn\_proto} \\ \dirhline
+      \dirlink{5}{SDN Protos} & NETCONF/YANG, OVSDB, OpenFlow, BGP EVPN \& RESTful & \dombadge{ceeViolet}{CH 3} & \cmd{sec\_sdn\_proto} \\ \grprule
+      \dirlink{6}{Clos \& M-LAG} & Spine-Leaf Underlay (OSPF/EBGP), M-LAG DFS/DAD \& ISSU & \dombadge{ceeGreen}{CH 4} & \cmd{sec\_key\_net} \\ \dirhline
+      \dirlink{7}{VXLAN Core} & VXLAN +50B Encap, Anycast VTEP (\cmd{Loop0}) \& Dist GW & \dombadge{ceeGreen}{CH 4} & \cmd{sec\_key\_net} \\ \dirhline
+      \dirlink{8}{EVPN Control} & BGP EVPN Type 2/3/5, Symmetric IRB \& ARP Suppression & \dombadge{ceeGreen}{CH 4} & \cmd{sec\_key\_net} \\ \grprule
+      \dirlink{9}{FW Security} & USG / Eudemon Zones, ASPF State Table \& Security Policies & \dombadge{withdrawnred}{CH 5} & \cmd{sec\_fw\_sec} \\ \dirhline
+      \dirlink{10}{NAT \& HRP} & Source/Dest NAT, Server-Map \& HRP Active/Standby HA & \dombadge{withdrawnred}{CH 5} & \cmd{sec\_fw\_sec} \\ \dirhline
+      \dirlink{11}{vsys \& SFC} & Multi-Tenant Virtual Firewalls (\cmd{vsys}) \& SFC Steering & \dombadge{withdrawnred}{CH 5} & \cmd{sec\_fw\_sec} \\ \grprule
+      \dirlink{12}{E2E Cloud I} & OpenStack / FusionSphere + NCE-Fabric Overlay Synergy & \dombadge{wireOrange}{CH 6} & \cmd{sec\_e2e\_deploy} \\ \dirhline
+      \dirlink{13}{E2E Cloud II} & North-South DCGW / PE Egress, Border Leaf \& Multi-DC DCI & \dombadge{wireOrange}{CH 6} & \cmd{sec\_e2e\_deploy} \\ \dirhline
+      \dirlink{14}{E2E Cloud III} & VNF Onboarding, SR-IOV / DPDK \& E2E Traffic Verification & \dombadge{wireOrange}{CH 6} & \cmd{sec\_e2e\_deploy} \\ \grprule
+      \dirlink{15}{Cloud O\&M} & FabricInsight gRPC Telemetry, Digital Twin \& Fault Trees & \dombadge{fiberAqua}{O\&M} & \cmd{sec\_ops\_exam} \\ \dirhline
+      \dirlink{16}{Exam Traps} & Top 10 HCIP-Datacom-Carrier Cloud Bearer V1.0 Exam Traps & \dombadge{headerbg}{EXAM} & \cmd{sec\_ops\_exam} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.420\textwidth}
+  \sectitle[ceeGreen]{Carrier Cloud Bearer V1.0 Syllabus Weights (5 Days)}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.38}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{3.00cm} K{1.05cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Curriculum Module} & \hdrtext{Days} & \hdrtext{Primary Exam Focus} \\
+      \textbf{Telco Cloud \& SDN} & 1.5D & ETSI MANO, NFVI, NETCONF, OVSDB \\ \tabhline
+      \textbf{Key Network Tech} & 1.0D & Spine-Leaf, M-LAG, VXLAN, EVPN \\ \tabhline
+      \textbf{Firewall Technology} & 1.0D & Zones, ASPF, NAT, HRP, \cmd{vsys} \\ \tabhline
+      \textbf{E2E Deployment} & 1.5D & OpenStack+NCE, DCGW, VNF Traffic \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{headerbg}{Target Track: \normalfont Built on \textbf{Carrier Core Technology} + \textbf{Carrier Cloud Bearer} for Telecom Cloud (NFVI / 5GC / IMS) network engineers.}
+
+  \vspace{6pt}
+  \sectitle[wireOrange]{Key Telco Cloud Bearer Standards \& Benchmarks}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.38}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{3.00cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Technology / Term} & \hdrtext{Telco Cloud Standard} \\
+      \textbf{ETSI NFV MANO} & \textbf{NFVO} (Orchestrator) + \textbf{VNFM} + \textbf{VIM} (OpenStack) \\ \tabhline
+      \textbf{VNF Forwarding} & \textbf{OVS-DPDK} (kernel bypass) or \textbf{SR-IOV} (NIC VF direct!) \\ \tabhline
+      \textbf{FW Default Zones} & Local (100), Trust (85), DMZ (50), Untrust (5) \\ \tabhline
+      \textbf{FW HA Protocol} & \textbf{HRP} (Huawei Redundancy Protocol) + VGMP + BFD \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{6pt}
+  \sectitle[headerbg]{Shared Monorepo Build Controls (\cmd{common/binder.mk})}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.35}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.65cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Command} & \hdrtext{Action} \\
+      \cmd{make verify} & Lint (\cmd{validate\_tex.py}) + build duplex \& simplex + audit log/pages \\ \tabhline
+      \cmd{make} / \cmd{make duplex} & Fast cached simplex (\cmd{main.pdf}) or mirrored duplex (\cmd{main\_duplex.pdf}) \\ \tabhline
+      \cmd{make png-audit} & Render 150\,DPI PNGs into \cmd{audit\_png/} for visual inspection \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
