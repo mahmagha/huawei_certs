@@ -1,0 +1,83 @@
+% ==============================================================================
+% sec_index.tex — Page 1 [Idx]: Clickable 20-Sheet Directory & H12-891 Defaults
+% ==============================================================================
+
+\pageheader[01 Index \& Directory]{Huawei HCIP-Datacom-Network Automation Developer V1.0 (H12-891) Reference Binder}{Clickable 20-Sheet Directory, Python / Git / NETCONF / RESTCONF / gRPC / AOC Stack, Key Ports \& Make Controls}
+
+\noindent
+\begin{minipage}[t]{0.565\textwidth}
+  \sectitle[ceeBlue]{Clickable 20-Sheet Directory (Tap Any Row to Jump)}
+  {%
+    \hwTabStyle{6.8}{8.5}{1.44}{3.0pt}
+    \begin{tabularx}{\linewidth}{M{3.20cm} L K{1.34cm} M{2.42cm}}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Sheet / Jump} & \hdrtext{Core H12-891 Topics, Protocols \& Python / Git / API Code} & \hdrtext{Domain} & \hdrtext{Source File} \\
+      \dirlink{1}{Master Index} & Clickable 20-sheet directory, H12-891 stack, ports \& Make & \dombadge{headerbg}{INDEX} & \cmd{sec\_index} \\ \grprule
+      \dirlink{2}{Python Basics} & Mutable vs Immutable, Lists/Dicts/Sets, Shallow vs Deep Copy, Loops & \dombadge{ceeBlue}{PYTHON} & \cmd{sec\_python} \\ \dirhline
+      \dirlink{3}{Func, I/O \& OOP} & \cmd{*args/**kwargs}, File \cmd{with}, \cmd{try/except}, Class/Encap/Inherit & \dombadge{ceeBlue}{PYTHON} & \cmd{sec\_python} \\ \dirhline
+      \dirlink{4}{Python Advanced} & Regex (\cmd{re}), Decorators (\cmd{@}), Generators (\cmd{yield}), Threads/Proc & \dombadge{ceeBlue}{PYTHON} & \cmd{sec\_python} \\ \grprule
+      \dirlink{5}{Git Core \& CLI} & 4 Git areas, \cmd{init/add/commit/log/branch/merge}, Conflict resolution & \dombadge{wireOrange}{GIT} & \cmd{sec\_git} \\ \dirhline
+      \dirlink{6}{CodeHub/Gitflow} & SSH/HTTPS auth, Clone/Push/Pull, 5-branch Gitflow lifecycle & \dombadge{wireOrange}{GITFLOW} & \cmd{sec\_git} \\ \grprule
+      \dirlink{7}{SSH \& Paramiko} & SSHv2, \cmd{paramiko} (\cmd{SSHClient}/\cmd{invoke\_shell}/SFTP) \& \cmd{netmiko} & \dombadge{ceeGreen}{CLI AUTO} & \cmd{sec\_ssh\_snmp} \\ \dirhline
+      \dirlink{8}{SNMP Automation} & SNMPv1/v2c/v3 (USM/VACM), MIB/OID (\cmd{.2011}), Python \cmd{pysnmp} & \dombadge{ceeGreen}{SNMP} & \cmd{sec\_ssh\_snmp} \\ \grprule
+      \dirlink{9}{NETCONF Core} & 4-layer stack (SSH 830), Datastores, \cmd{<get-config>/<edit-config>} & \dombadge{ceeViolet}{NETCONF} & \cmd{sec\_netconf\_yang} \\ \dirhline
+      \dirlink{10}{YANG 1.1 Modeling} & \cmd{module}/\cmd{container}/\cmd{list}/\cmd{leaf}/\cmd{key}, XPath, Huawei YANG & \dombadge{ceeViolet}{YANG} & \cmd{sec\_netconf\_yang} \\ \dirhline
+      \dirlink{11}{Python ncclient} & \cmd{manager.connect}, XML filters, \cmd{edit\_config}, \cmd{commit}/\cmd{lock} & \dombadge{ceeViolet}{NCCLIENT} & \cmd{sec\_netconf\_yang} \\ \grprule
+      \dirlink{12}{HTTP \& requests} & HTTP methods/codes, JSON vs XML, Python \cmd{requests} \& Auth & \dombadge{fiberAqua}{HTTP} & \cmd{sec\_http\_rest} \\ \dirhline
+      \dirlink{13}{RESTCONF API} & RFC 8040 URI mapping, CRUD (GET/POST/PUT/PATCH/DEL), Headers & \dombadge{fiberAqua}{RESTCNF} & \cmd{sec\_http\_rest} \\ \grprule
+      \dirlink{14}{gRPC Telemetry} & HTTP/2 + TLS + Protobuf (GPB), Dial-Out vs Dial-In subscriptions & \dombadge{wireBrown}{TELEM} & \cmd{sec\_telem\_ops} \\ \dirhline
+      \dirlink{15}{Huawei OPS} & CloudEngine OPS: Event/Timer/CLI triggers, Python API \& REST & \dombadge{wireBrown}{OPS} & \cmd{sec\_telem\_ops} \\ \grprule
+      \dirlink{16}{iMaster NCE API} & NCE-Campus / NCE-Fabric / NCE-IP Northbound RESTful Token \& Calls & \dombadge{withdrawnred}{NCE API} & \cmd{sec\_nce\_aoc} \\ \dirhline
+      \dirlink{17}{Huawei AOC I} & Agile Open Container: Architecture, SND (South) vs SSP (Service) & \dombadge{withdrawnred}{AOC} & \cmd{sec\_nce\_aoc} \\ \dirhline
+      \dirlink{18}{Huawei AOC II} & Jinja2 template mapping, Dry-Run diff, Transaction commit/rollback & \dombadge{withdrawnred}{AOC} & \cmd{sec\_nce\_aoc} \\ \grprule
+      \dirlink{19}{NetDevOps CI/CD} & Git $\to$ Lint/Pytest $\to$ Dry-Run $\to$ Deploy, Ansible \& Jinja2 & \dombadge{headerbg}{DEVOPS} & \cmd{sec\_devops\_exam} \\ \dirhline
+      \dirlink{20}{H12-891 Traps} & Protocol selection matrix \& Top 8 High-Frequency H12-891 Exam Traps & \dombadge{headerbg}{EXAM} & \cmd{sec\_devops\_exam} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.420\textwidth}
+  \sectitle[ceeGreen]{H12-891 V1.0 Core Automation Stack}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.38}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.85cm} K{1.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Technology Layer} & \hdrtext{Format} & \hdrtext{Primary Tool / Standard} \\
+      \textbf{Language \& VCS} & Python 3 & Anaconda3, PyCharm, Git, CodeHub \\ \tabhline
+      \textbf{CLI Automation} & Text & SSHv2 (22), \cmd{paramiko}, \cmd{netmiko} \\ \tabhline
+      \textbf{Model-Driven Cfg} & XML/JSON & NETCONF (830), YANG 1.1, RESTCONF \\ \tabhline
+      \textbf{Streaming O\&M} & GPB/JSON & gRPC Telemetry (HTTP/2), Huawei OPS \\ \tabhline
+      \textbf{Controller / Orch} & JSON/YANG & iMaster NCE REST APIs, Huawei AOC \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{headerbg}{Lab Environment: \normalfont \textbf{Anaconda3} (Jupyter Notebook) / \textbf{PyCharm} + \textbf{Git / TortoiseGit / CodeHub} + \textbf{CloudEngine / iMaster NCE / AOC}.}
+
+  \vspace{6pt}
+  \sectitle[wireOrange]{Automation Ports, Encodings \& Quick Defaults}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.38}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{3.00cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Protocol / Tool} & \hdrtext{Port / Encoding / Key Rule} \\
+      \textbf{SSH / SFTP} & TCP \textbf{22} (encrypted CLI/file transfer; replaces Telnet 23) \\ \tabhline
+      \textbf{NETCONF} & \textbf{SSH TCP 830} (or 10020 callhome); \textbf{XML} + YANG 1.1 \\ \tabhline
+      \textbf{RESTCONF / NCE} & \textbf{HTTPS TCP 443} (NCE: 18002/26335); \textbf{JSON} / XML \\ \tabhline
+      \textbf{gRPC Telemetry} & \textbf{HTTP/2 + TLS} (e.g., 57400); \textbf{GPB} (binary Protobuf) \\ \tabhline
+      \textbf{SNMPv3} & UDP \textbf{161} (Query) / \textbf{162} (Trap); Huawei OID \cmd{1.3.6.1.4.1.2011} \\ \tabhline
+      \textbf{Python Mutability} & \textbf{Immutable}: int, float, str, tuple $\vert$ \textbf{Mutable}: list, dict, set \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{6pt}
+  \sectitle[headerbg]{Shared Monorepo Build Controls (\cmd{common/binder.mk})}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.35}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.65cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Command} & \hdrtext{Action} \\
+      \cmd{make verify} & Lint (\cmd{validate\_tex.py}) + build duplex \& simplex + audit log/pages \\ \tabhline
+      \cmd{make} / \cmd{make duplex} & Fast cached simplex (\cmd{main.pdf}) or mirrored duplex (\cmd{main\_duplex.pdf}) \\ \tabhline
+      \cmd{make png-audit} & Render 150\,DPI PNGs into \cmd{audit\_png/} for visual inspection \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}

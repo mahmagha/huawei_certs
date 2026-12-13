@@ -1,0 +1,178 @@
+% ==============================================================================
+% macros_py_git.tex — Shared hw_tikz Diagrams for Pages 02-06 (Python & Git)
+% ==============================================================================
+
+% ---- P02: Python Data Type Mutability & Shallow vs Deep Copy Memory Model ----
+\newcommand{\tikzPyCopyTypes}{%
+  \cachetikz{netauto-py-copy}{%
+    \begin{tikzpicture}[hw pic]
+      % Left Pane: Mutable vs Immutable Types
+      \hwPane{0.00, 0.00}{6.65, 3.05}{ceeBlue}{Python 3 Core Data Types: Immutable vs Mutable}
+
+      \node[hw box, hw blue, minimum width=2.85cm, minimum height=1.50cm] (im) at (1.68, 1.66)
+        {\textbf{Immutable Types}\hwSub{\cmd{int}, \cmd{float}, \cmd{bool}}\hwSub{\cmd{str} (\cmd{'python'})}\hwSub{\cmd{tuple} (\cmd{(1,2,)})}\hwSub{\cmd{frozenset}}\hwSub{Edit $\to$ New Object!}};
+      \node[hw box, hw green, minimum width=2.85cm, minimum height=1.50cm] (mu) at (4.98, 1.66)
+        {\textbf{Mutable Types}\hwSub{\cmd{list} (\cmd{[1, 2, 3]})}\hwSub{\cmd{dict} (\cmd{\{'k': 'v'\}})}\hwSub{\cmd{set} (\cmd{\{1, 2, 3\}})}\hwSub{Edit In-Place!}\hwSub{(Same Memory ID)}};
+
+      \hwNoteStrip[hw blue]{3.32, 0.34}{6.15cm}{\textbf{Tuple Trap:} \cmd{t=(42,)} needs trailing comma; mutable list inside tuple CAN change!}
+
+      % Right Pane: Shallow Copy vs Deep Copy
+      \hwPane{6.95, 0.00}{13.80, 3.05}{ceeViolet}{Reference Assignment vs Shallow Copy vs Deep Copy}
+
+      \node[hw box, hw orange, minimum width=1.95cm, minimum height=0.56cm] (d1) at (8.18, 2.15) {\textbf{Dict1}\hwSub{\cmd{'num': [1,2,8]}}};
+      \node[hw box, hw aqua, minimum width=1.95cm, minimum height=0.56cm] (dc) at (8.18, 1.15) {\textbf{Dict\_copy}\hwSub{\cmd{Dict1.copy()}}};
+      \node[hw box, hw red, minimum width=2.05cm, minimum height=0.62cm] (sh) at (10.75, 1.65) {\textbf{Shared List}\hwSub{\cmd{[1, 6, 8]}}\hwSub{(Both Change!)}};
+      \node[hw box, hw green, minimum width=1.95cm, minimum height=1.18cm] (dd) at (12.75, 1.65) {\textbf{Dict\_dcopy}\hwSub{\cmd{deepcopy()}}\hwSub{Own List:}\hwSub{\cmd{[1, 2, 8]}}\hwSub{(Isolated!)}};
+
+      \draw[hw arr, wireOrange] (d1.east) -- (sh.north west);
+      \draw[hw arr, fiberAqua!85!black] (dc.east) -- (sh.south west);
+
+      \hwNoteStrip[hw violet]{10.38, 0.34}{6.35cm}{\textbf{Rule:} \cmd{Dict2=Dict1} copies reference; \cmd{.copy()} shares nested objects; \cmd{copy.deepcopy()} clones all!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P03: Python Exception Flow & OOP (Encapsulation / Inheritance / Poly) ---
+\newcommand{\tikzPyOopExcept}{%
+  \cachetikz{netauto-py-oop}{%
+    \begin{tikzpicture}[hw pic]
+      % Left Pane: Exception Handling Execution Flow
+      \hwPane{0.00, 0.00}{6.65, 3.05}{withdrawnred}{Python Exception Handling Flow (\cmd{try / except / else / finally})}
+
+      \node[hw box, hw blue, minimum width=1.45cm, minimum height=0.56cm] (tr) at (1.05, 1.85) {\textbf{\cmd{try:}}\hwSub{Run Code}};
+      \node[hw dec, minimum width=1.45cm, minimum height=0.56cm] (er) at (2.88, 1.85) {Error?};
+      \node[hw box, hw red, minimum width=1.75cm, minimum height=0.50cm] (ex) at (5.15, 2.26) {\textbf{\cmd{except E:}}\hwSub{Handle Error}};
+      \node[hw box, hw green, minimum width=1.75cm, minimum height=0.50cm] (el) at (5.15, 1.44) {\textbf{\cmd{else:}}\hwSub{If No Error}};
+      \node[hw box, hw dark, minimum width=5.65cm, minimum height=0.44cm] (fn) at (3.32, 0.72) {\textbf{\cmd{finally:}} ALWAYS Executes (Close SSH / File Handles!)};
+
+      \draw[hw arr] (tr.east) -- (er.west);
+      \draw[hw arr, withdrawnred] (er.east) -- node[hw lbl, above=1pt, text=withdrawnred] {Yes} (ex.west);
+      \draw[hw arr, ceeGreen!80!black] (er.east) -- node[hw lbl, below=1pt, text=ceeGreen!80!black] {No} (el.west);
+      \draw[hw arr, headerbg] (ex.south) -- ++(0,-0.15) -| ([xshift=1.8cm]fn.north);
+      \draw[hw arr, headerbg] (el.south) -- ([xshift=1.8cm]fn.north);
+
+      \hwNoteStrip[hw red]{3.32, 0.24}{6.15cm}{Use \cmd{with open(...) as f:} context manager to guarantee file close!}
+
+      % Right Pane: OOP Encapsulation, Inheritance & Polymorphism
+      \hwPane{6.95, 0.00}{13.80, 3.05}{ceeGreen!85!black}{Python OOP: Encapsulation, Inheritance \& Polymorphism}
+
+      \node[hw box, hw blue, minimum width=2.75cm, minimum height=0.66cm] (par) at (10.38, 2.22)
+        {\textbf{Parent: \cmd{class Dog}}\hwSub{\cmd{\_\_init\_\_(self, name, age)}}\hwSub{Private: \cmd{self.\_\_age} $\vert$ \cmd{shout()}}};
+      \node[hw box, hw green, minimum width=2.45cm, minimum height=0.58cm] (c1) at (8.65, 1.12)
+        {\textbf{\cmd{Husky(Dog)}}\hwSub{Inherits \cmd{name}/\cmd{get\_age}}\hwSub{Overrides \cmd{shout()}: 'woo'}};
+      \node[hw box, hw orange, minimum width=2.55cm, minimum height=0.58cm] (c2) at (12.10, 1.12)
+        {\textbf{\cmd{Tibetan\_Mastiff(Dog)}}\hwSub{Inherits parent attrs}\hwSub{Overrides \cmd{shout()}: 'bark'}};
+
+      \draw[hw arr, ceeGreen!80!black] (c1.north) -- (par.south west);
+      \draw[hw arr, wireOrange] (c2.north) -- (par.south east);
+
+      \hwNoteStrip[hw green]{10.38, 0.34}{6.35cm}{\textbf{Polymorphism:} \cmd{sound(dog)} calls \cmd{dog.shout()} regardless of subclass!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P04: Python Decorators, Generators & Multithreading vs Multiprocessing --
+\newcommand{\tikzPyAdvConc}{%
+  \cachetikz{netauto-py-adv}{%
+    \begin{tikzpicture}[hw pic]
+      % Left Pane: Decorator & Generator Flow
+      \hwPane{0.00, 0.00}{6.65, 3.05}{ceeViolet}{Decorators (\cmd{@wrapper}) \& Lazy Generators (\cmd{yield})}
+
+      \node[hw box, hw violet, minimum width=2.80cm, minimum height=1.35cm] (dec) at (1.68, 1.72)
+        {\textbf{Decorator (\cmd{@dec})}\hwSub{Wraps \cmd{func()} inside}\hwSub{\cmd{wrapper()} without}\hwSub{modifying original}\hwSub{function source!}};
+      \node[hw box, hw aqua, minimum width=2.85cm, minimum height=1.35cm] (gen) at (4.98, 1.72)
+        {\textbf{Generator (\cmd{yield})}\hwSub{Lazy on-demand eval}\hwSub{Woken via \cmd{next()}}\hwSub{or \cmd{send(val)}}\hwSub{Saves huge RAM!}};
+
+      \hwNoteStrip[hw violet]{3.32, 0.36}{6.15cm}{\textbf{Iterator Protocol:} Implements \cmd{\_\_iter\_\_()} + \cmd{\_\_next\_\_()} (raises \cmd{StopIteration}).}
+
+      % Right Pane: Multithreading (I/O-Bound) vs Multiprocessing (CPU-Bound)
+      \hwPane{6.95, 0.00}{13.80, 3.05}{ceeBlue}{Concurrency: \cmd{threading} (I/O) vs \cmd{multiprocessing} (CPU)}
+
+      \node[hw box, hw blue, minimum width=2.95cm, minimum height=1.35cm] (th) at (8.62, 1.72)
+        {\textbf{Multithreading}\hwSub{Shared Process Memory}\hwSub{Needs \cmd{threading.Lock()}}\hwSub{Best for \textbf{I/O-Bound}}\hwSub{(SSH / NETCONF / REST)}};
+      \node[hw box, hw green, minimum width=2.95cm, minimum height=1.35cm] (mp) at (12.12, 1.72)
+        {\textbf{Multiprocessing}\hwSub{Isolated Memory / PID}\hwSub{Bypasses Python GIL}\hwSub{Best for \textbf{CPU-Bound}}\hwSub{(Heavy Parsing / Math)}};
+
+      \draw[hw biarr, headerbg] (th.east) -- node[hw lbl, above=1pt, text=headerbg] {vs} (mp.west);
+
+      \hwNoteStrip[hw blue]{10.38, 0.36}{6.35cm}{\textbf{NetAuto Rule:} Use \cmd{threading} / \cmd{ThreadPoolExecutor} to poll 100+ routers concurrently!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P05: Git 4-Area Architecture (Workspace -> Stage -> Local -> Remote) ----
+\newcommand{\tikzGitFourAreas}{%
+  \cachetikz{netauto-git-areas}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{wireOrange}{Git 4-Area Version Control Architecture (Workspace $\leftrightarrow$ Staging $\leftrightarrow$ Local Repo $\leftrightarrow$ Remote CodeHub)}
+
+      \node[hw box, hw orange, minimum width=2.55cm, minimum height=1.18cm] (w) at (1.58, 1.74)
+        {\textbf{1. Workspace}\hwSub{Working Directory}\hwSub{Untracked / Modified}\hwSub{Local Files}};
+      \node[hw box, hw aqua, minimum width=2.55cm, minimum height=1.18cm] (s) at (5.12, 1.74)
+        {\textbf{2. Staging Area}\hwSub{Index (\cmd{.git/index})}\hwSub{Ready to Commit}\hwSub{\cmd{git status} Green}};
+      \node[hw box, hw blue, minimum width=2.65cm, minimum height=1.18cm] (l) at (8.68, 1.74)
+        {\textbf{3. Local Repo}\hwSub{\cmd{.git/} Object DB}\hwSub{Branches \& \cmd{HEAD}}\hwSub{Commit History}};
+      \node[hw box, hw green, minimum width=2.55cm, minimum height=1.18cm] (r) at (12.22, 1.74)
+        {\textbf{4. Remote Repo}\hwSub{CodeHub / GitHub}\hwSub{SSH / HTTPS}\hwSub{Team Collaboration}};
+
+      % Forward commands (top)
+      \draw[hw arr, wireOrange, line width=0.85pt] ([yshift=0.22cm]w.east) -- node[hw lbl, above=1pt, text=wireOrange] {\cmd{git add}} ([yshift=0.22cm]s.west);
+      \draw[hw arr, ceeBlue, line width=0.85pt] ([yshift=0.22cm]s.east) -- node[hw lbl, above=1pt, text=ceeBlue] {\cmd{git commit}} ([yshift=0.22cm]l.west);
+      \draw[hw arr, ceeGreen!80!black, line width=0.85pt] ([yshift=0.22cm]l.east) -- node[hw lbl, above=1pt, text=ceeGreen!80!black] {\cmd{git push}} ([yshift=0.22cm]r.west);
+
+      % Reverse commands (bottom)
+      \draw[hw dasharr, ceeViolet, line width=0.80pt] ([yshift=-0.22cm]r.west) -- node[hw lbl, below=1pt, text=ceeViolet] {\cmd{fetch / pull}} ([yshift=-0.22cm]l.east);
+      \draw[hw dasharr, withdrawnred, line width=0.80pt] ([yshift=-0.22cm]l.west) -- node[hw lbl, below=1pt, text=withdrawnred] {\cmd{switch / reset}} ([yshift=-0.22cm]s.east);
+      \draw[hw dasharr, shellline, line width=0.80pt] ([yshift=-0.22cm]s.west) -- node[hw lbl, below=1pt, text=headerbg] {\cmd{restore / rm}} ([yshift=-0.22cm]w.east);
+
+      \hwNoteStrip[hw orange]{6.90, 0.36}{13.20cm}{\textbf{Key Distinction:} \cmd{git fetch} updates remote tracking refs only; \cmd{git pull} = \cmd{git fetch} + \cmd{git merge} into current branch!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P06: Gitflow 5-Branch Collaborative Workflow ----------------------------
+\newcommand{\tikzGitflowBranch}{%
+  \cachetikz{netauto-gitflow}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeBlue}{Gitflow 5-Branch Collaborative Workflow (Permanent: \cmd{master}/\cmd{develop} + Temporary: \cmd{feature}/\cmd{release}/\cmd{hotfix})}
+
+      % Horizontal lane lines
+      \draw[ceeBlue, line width=1.2pt] (1.65, 2.34) -- (13.35, 2.34);
+      \node[hw lbl, text=ceeBlue, anchor=west] at (0.15, 2.34) {\cmd{master}};
+
+      \draw[withdrawnred, dashed, line width=0.85pt] (3.40, 1.92) -- (6.20, 1.92);
+      \node[hw lbl, text=withdrawnred, anchor=west] at (0.15, 1.92) {\cmd{hotfix/*}};
+
+      \draw[wireOrange, dashed, line width=0.85pt] (8.50, 1.52) -- (11.50, 1.52);
+      \node[hw lbl, text=wireOrange, anchor=west] at (0.15, 1.52) {\cmd{release/*}};
+
+      \draw[ceeGreen!80!black, line width=1.2pt] (1.65, 1.12) -- (13.35, 1.12);
+      \node[hw lbl, text=ceeGreen!80!black, anchor=west] at (0.15, 1.12) {\cmd{develop}};
+
+      \draw[ceeViolet, dashed, line width=0.85pt] (3.00, 0.72) -- (7.60, 0.72);
+      \node[hw lbl, text=ceeViolet, anchor=west] at (0.15, 0.72) {\cmd{feature/*}};
+
+      % Branch / Merge arrows
+      \draw[hw arr, withdrawnred] (3.40, 2.34) -- (3.40, 1.92);
+      \draw[hw arr, withdrawnred] (6.20, 1.92) -- (6.20, 2.34);
+      \draw[hw arr, withdrawnred] (6.20, 1.92) -- (6.20, 1.12);
+
+      \draw[hw arr, ceeViolet] (3.00, 1.12) -- (3.00, 0.72);
+      \draw[hw arr, ceeViolet] (7.60, 0.72) -- (7.60, 1.12);
+
+      \draw[hw arr, wireOrange] (8.50, 1.12) -- (8.50, 1.52);
+      \draw[hw arr, wireOrange] (11.50, 1.52) -- (11.50, 2.34);
+      \draw[hw arr, wireOrange] (11.50, 1.52) -- (11.50, 1.12);
+
+      % Labels
+      \node[hw pill, draw=ceeBlue, text=ceeBlue] at (2.35, 2.34) {v1.0};
+      \node[hw pill, draw=withdrawnred, text=withdrawnred] at (4.80, 1.92) {Urgent Fix};
+      \node[hw pill, draw=ceeBlue, text=ceeBlue] at (6.95, 2.34) {v1.0.1};
+      \node[hw pill, draw=ceeViolet, text=ceeViolet] at (5.30, 0.72) {New Feature};
+      \node[hw pill, draw=wireOrange, text=wireOrange] at (10.00, 1.52) {QA / Staging};
+      \node[hw pill, draw=ceeBlue, text=ceeBlue] at (12.40, 2.34) {v1.1};
+
+      \hwNoteStrip[hw blue]{6.90, 0.26}{13.20cm}{\textbf{Merge Rule:} \cmd{hotfix} branches from \cmd{master} and merges back into \textbf{BOTH \cmd{master} \& \cmd{develop}}; \cmd{feature} merges ONLY into \cmd{develop}!}
+    \end{tikzpicture}%
+  }%
+}

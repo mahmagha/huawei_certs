@@ -1,0 +1,46 @@
+% ==============================================================================
+% main.tex — Huawei HCIP-Datacom-Network Automation Developer V1.0 (H12-891)
+% 20 Pages (10 Duplex A4 Landscape Sheets) | Shared common/ Monorepo Engine
+% ==============================================================================
+
+\makeatletter
+\@ifundefined{ifdrafttabs}{\newif\ifdrafttabs\drafttabsfalse}{}
+\@ifundefined{ifextcache}{\newif\ifextcache\extcachetrue}{}
+\@ifundefined{ifduplexprint}{\newif\ifduplexprint\duplexprintfalse}{}
+\makeatother
+
+\ifduplexprint
+  \PassOptionsToClass{twoside}{article}
+\fi
+
+\documentclass[10pt,a4paper,landscape]{article}
+
+\input{track_config}
+\usepackage{hw_binder}
+\usepackage{hw_tikz}
+
+\input{macros_py_git}
+\input{macros_proto_api}
+\input{macros_nce_aoc}
+
+\begin{document}
+
+\input{sec_index}         % Pg 01 [Idx] Clickable 20-sheet directory, H12-891 stack & defaults
+\clearpage
+\input{sec_python}        % Pg 02-04 [Py1, Py2, PyAdv] Python 3 Core, OOP, Regex & Concurrency
+\clearpage
+\input{sec_git}           % Pg 05-06 [Git, Gitflow] Git 4-Area CLI/GUI, CodeHub & Gitflow
+\clearpage
+\input{sec_ssh_snmp}      % Pg 07-08 [SSH, SNMP] Paramiko/Netmiko/SFTP & SNMP/pysnmp
+\clearpage
+\input{sec_netconf_yang}  % Pg 09-11 [NETCNF, YANG, NCCli] NETCONF, YANG 1.1 & ncclient
+\clearpage
+\input{sec_http_rest}     % Pg 12-13 [HTTP, REST] HTTP/JSON/requests & RESTCONF (RFC 8040)
+\clearpage
+\input{sec_telem_ops}     % Pg 14-15 [Telem, OPS] gRPC/GPB Telemetry & Huawei CloudEngine OPS
+\clearpage
+\input{sec_nce_aoc}       % Pg 16-18 [NCEAPI, AOC1, AOC2] iMaster NCE REST APIs & Huawei AOC
+\clearpage
+\input{sec_devops_exam}   % Pg 19-20 [DevOps, Exam] NetDevOps CI/CD, Ansible & H12-891 Traps
+
+\end{document}
