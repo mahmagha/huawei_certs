@@ -1,12 +1,131 @@
-\pageheader[11 CloudFabric I]{CloudFabric Solution I: NCE-Fabric V100R023, Underlay ZTP \& VPCs (Lab 2)}{Phase 2 Pending}
-\notebox[hybridbg]{ceeBlue}{Phase 2/3 Placeholder — Page 11: \normalfont Content and \cmd{hw\_tikz} vector diagrams will be populated in the next build phase.}
+% ==============================================================================
+% sec_cloudfabric.tex — Pages 11-13 [Fab1, Fab2, CmpK8s]: CloudFabric (Lab 2)
+% ==============================================================================
+
+% ==============================================================================
+% PAGE 11 [Fab1]: CloudFabric Solution I — NCE-Fabric & Underlay ZTP (Lab 2)
+% ==============================================================================
+\pageheader[11 CloudFabric I]{CloudFabric Solution I: NCE-Fabric V100R023, Underlay ZTP \& VPCs (Lab 2)}{Manual vs Easy Mode ZTP Underlay, Logical-to-Physical VPC Mapping, NETCONF XML/YANG Transactions \& Digital Twin}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[wireOrange]{iMaster NCE-Fabric V100R023 End-to-End Orchestration Pipeline (Lab 2)}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzHcieDcnFabOne}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{Logical VPC Objects $\to$ Physical CloudEngine / USG Mapping}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{NCE-Fabric Object} & \hdrtext{Physical Device Realization (NETCONF XML)} \\
+      \textbf{Tenant / VPC} & Isolated \textbf{IP VPN-Instance (VRF)} + \textbf{L3 VNI} + RD/RT pools across Leafs. \\ \tabhline
+      \textbf{Logical Switch} & \textbf{Bridge Domain (BD)} + \textbf{L2 VNI} + L2 sub-interfaces on Server Leafs. \\ \tabhline
+      \textbf{Logical Router} & Distributed Anycast \textbf{VBDIF} gateways + EVPN IRB / Type 5 routes. \\ \tabhline
+      \textbf{Logical FW / Ext} & Dedicated \textbf{USG \cmd{vsys}} + SFC steering + Border Leaf external VLANIF/EBGP! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeGreen]{Manual Underlay vs Easy Mode ZTP Selection}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.6pt}
+    \begin{tabularx}{\linewidth}{M{2.10cm} M{2.60cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Aspect} & \hdrtext{Manual Underlay} & \hdrtext{Easy Mode ZTP} \\
+      \textbf{Use Case} & Brownfield / custom DCs & \textbf{Greenfield CloudFabric!} \\ \tabhline
+      \textbf{Provisioning} & Manual P2P/M-LAG/OSPF & \textbf{Auto via DHCP + LLDP!} \\ \tabhline
+      \textbf{Error Risk} & High (human CLI typos) & \textbf{Near zero} (minutes!) \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
 
 \clearpage
 
-\pageheader[12 CloudFabric II]{CloudFabric Solution II: Rack Leasing, FW vsys \& Automated SFC (Lab 2)}{Phase 2 Pending}
-\notebox[hybridbg]{ceeBlue}{Phase 2/3 Placeholder — Page 12: \normalfont Content and \cmd{hw\_tikz} vector diagrams will be populated in the next build phase.}
+% ==============================================================================
+% PAGE 12 [Fab2]: CloudFabric Solution II — Rack Leasing & FW vsys (Lab 2)
+% ==============================================================================
+\pageheader[12 CloudFabric II]{CloudFabric Solution II: Rack Leasing, FW \cmd{vsys} \& Automated SFC (Lab 2)}{Multi-Tenant Bare-Metal / Colocation VPC Isolation, Logical Port Binding, USG \cmd{vsys} Pool Orchestration \& Verification}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[wireOrange]{CloudFabric Rack Leasing Solution (Multi-Tenant VPC + USG \cmd{vsys})}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzHcieDcnFabTwo}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{Rack Leasing 4-Step Orchestration Sequence (Lab 2)}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{K{0.65cm} M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{\#} & \hdrtext{NCE-Fabric Step} & \hdrtext{Automated Configuration Outcome} \\
+      \textbf{1} & \textbf{Tenant \& VPC} & Creates isolated Tenant A \& B VRFs with non-overlapping L3 VNIs. \\ \tabhline
+      \textbf{2} & \textbf{Logical SW/Rtr} & Allocates BDs, Anycast \cmd{Vbdif} gateways, and binds Server Leaf M-LAG Logical Ports! \\ \tabhline
+      \textbf{3} & \textbf{USG \cmd{vsys} Pool} & Instantiates dedicated virtual firewalls (\cmd{vsys-A}/\cmd{vsys-B}) + NAT/ACL rules! \\ \tabhline
+      \textbf{4} & \textbf{External Egress} & Connects Border Leaf3 to AR egress router and verifies North-South \& Inter-VPC policies! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeViolet]{Key Lab 2 Security \& Isolation Verification}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.20cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Test Case} & \hdrtext{Expected Result in CloudFabric} \\
+      \textbf{Intra-VPC L2/L3} & Direct optimal VXLAN Distributed GW forwarding (zero FW hairpin). \\ \tabhline
+      \textbf{Inter-VPC Traffic} & Blocked by default; permitted ONLY via USG \cmd{vsys} cross-vsys policy! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
 
 \clearpage
 
-\pageheader[13 Compute \& K8s]{CloudFabric Solution III: FusionCompute VRM, OpenStack ML2 \& K8s CNI (Lab 2)}{Phase 2 Pending}
-\notebox[hybridbg]{ceeBlue}{Phase 2/3 Placeholder — Page 13: \normalfont Content and \cmd{hw\_tikz} vector diagrams will be populated in the next build phase.}
+% ==============================================================================
+% PAGE 13 [CmpK8s]: CloudFabric Solution III — Compute, OpenStack & K8s (Lab 2)
+% ==============================================================================
+\pageheader[13 Compute \& K8s]{CloudFabric Solution III: FusionCompute VRM, OpenStack ML2 \& K8s CNI (Lab 2)}{Automated Cloud-Network Synergy, LLDP Host Discovery, Zero-Touch VM Migration, Hardware vs Software Overlay \& Container CNI}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeBlue]{Cloud-Network Synergy: FusionCompute, OpenStack ML2 \& Kubernetes CNI}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzHcieDcnCompute}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeGreen]{Three Cloud-Network Integration Models in CloudFabric}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Platform} & \hdrtext{Integration Protocol \& Automated Trigger} \\
+      \textbf{FusionCompute VRM} & NCE-Fabric polls/subscribes to VRM API + LLDP Host Discovery $\to$ auto-provisions Leaf M-LAG VLAN/BD when VMs boot or migrate! \\ \tabhline
+      \textbf{OpenStack Neutron} & Huawei \textbf{ML2 Driver} translates Neutron API calls (Network/Subnet/Router/SG) into NCE-Fabric REST calls (Hardware Overlay)! \\ \tabhline
+      \textbf{Kubernetes (K8s)} & Container CNI integrates Pods directly into the physical VXLAN VPC — unified VM + Container + Bare-Metal networking! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[wireOrange]{Hardware Overlay vs Software Overlay (OVS)}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.05cm} M{2.65cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Criterion} & \hdrtext{Hardware Overlay (CE)} & \hdrtext{Software Overlay (OVS)} \\
+      \textbf{VTEP Location} & Physical CloudEngine Leaf & Host Hypervisor vSwitch \\ \tabhline
+      \textbf{Throughput} & \textbf{Line-rate ASIC (100G+)} & Consumes server CPU cores \\ \tabhline
+      \textbf{Bare-Metal Mix} & \textbf{Native (same fabric!)} & Needs L2 GW bridge \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}

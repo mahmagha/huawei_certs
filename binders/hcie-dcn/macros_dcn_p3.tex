@@ -1,1 +1,155 @@
-% macros_dcn_p3.tex — Populated in Phase 3 (Pages 14-20)
+% ==============================================================================
+% macros_dcn_p3.tex — Shared hw_tikz Diagrams for Pages 14-20 (MDC / Lab 4 / Exam)
+% ==============================================================================
+
+% ---- P14: iMaster NCE-Fabric MDC (Multi-DC Controller) Architecture (Lab 3) --
+\newcommand{\tikzHcieDcnMdcArch}{%
+  \cachetikz{hciedcn-mdc-arch}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{fiberAqua!85!black}{Lab 3: iMaster NCE-Fabric MDC (Multi-DC Controller) Hierarchical Orchestration}
+
+      % Top: MDC Global Orchestrator
+      \node[hw box, hw dark, minimum width=7.25cm, minimum height=0.60cm] (mdc) at (6.90, 2.28)
+        {\textbf{iMaster NCE-Fabric MDC (Multi-DC Controller — V100R023)}\hwSub{Unified Multi-Site VPCs $\vert$ Cross-DC Security Policies $\vert$ Global DCI Orchestration}};
+
+      % Middle: Regional Controllers
+      \node[hw box, hw blue, minimum width=4.65cm, minimum height=0.58cm] (c1) at (3.25, 1.38)
+        {\textbf{NCE-Fabric DC1 (Region A)}\hwSub{Manages DC1 Spine-Leaf + USG}};
+      \node[hw box, hw green, minimum width=4.65cm, minimum height=0.58cm] (c2) at (10.55, 1.38)
+        {\textbf{NCE-Fabric DC2 (Region B)}\hwSub{Manages DC2 Spine-Leaf + USG}};
+
+      % Bottom: Physical Fabrics
+      \node[hw box, hw aqua, minimum width=4.65cm, minimum height=0.42cm] (f1) at (3.25, 0.66)
+        {\textbf{DC1 Fabric} (Border-1 $\leftrightarrow$ DCI WAN)};
+      \node[hw box, hw orange, minimum width=4.65cm, minimum height=0.42cm] (f2) at (10.55, 0.66)
+        {\textbf{DC2 Fabric} (Border-2 $\leftrightarrow$ DCI WAN)};
+
+      \draw[hw biarr, ceeBlue] (mdc.south) -- node[hw lbl, left=4pt, text=ceeBlue] {REST / Sync} (c1.north);
+      \draw[hw biarr, ceeGreen!80!black] (mdc.south) -- node[hw lbl, right=4pt, text=ceeGreen!80!black] {REST / Sync} (c2.north);
+      \draw[hw arr, fiberAqua!85!black] (c1.south) -- (f1.north);
+      \draw[hw arr, wireOrange] (c2.south) -- (f2.north);
+      \draw[hw biarr, ceeViolet, line width=0.95pt] (f1.east) -- node[hw lbl, above=1pt, text=ceeViolet] {EVPN DCI} (f2.west);
+
+      \hwNoteStrip[hw aqua]{6.90, 0.22}{13.20cm}{\textbf{MDC Value:} Single-pane intent across DC1 + DC2; decouples local DC fault domains while automating cross-DC VXLAN/EVPN stitching!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P15: Active-Active Dual-DC DCI & Anti-Tromboning (Lab 3) ----------------
+\newcommand{\tikzHcieDcnDci}{%
+  \cachetikz{hciedcn-active-dci}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeViolet}{Lab 3: Active-Active Dual-DC DCI (Segmented EVPN Option B/C) \& North-South Anti-Tromboning}
+
+      \node[hw dev, hw blue, minimum width=2.45cm, minimum height=0.66cm] (dc1) at (1.60, 1.66)
+        {DC1 Border Leaf\hwSub{Terminates DC1 VNI}\hwSub{Adv \cmd{/32} Host Routes}};
+      \node[hw box, hw violet, minimum width=3.95cm, minimum height=0.92cm] (wan) at (6.90, 1.66)
+        {\textbf{DCI WAN Backbone}\hwSub{EBGP EVPN (Option B / C)}\hwSub{VXLAN-to-VXLAN or SRv6}\hwSub{BUM Rate-Limit + ARP Supp}};
+      \node[hw dev, hw green, minimum width=2.45cm, minimum height=0.66cm] (dc2) at (12.20, 1.66)
+        {DC2 Border Leaf\hwSub{Terminates DC2 VNI}\hwSub{Local Anycast GW}};
+
+      \node[hw box, hw orange, minimum width=6.15cm, minimum height=0.44cm] (gs) at (6.90, 2.42)
+        {\textbf{GSLB + External /32 Host Injection:} Steers Client Directly to VM's Current DC!};
+
+      \draw[hw biarr, ceeBlue, line width=0.95pt] (dc1.east) -- (wan.west);
+      \draw[hw biarr, ceeGreen!80!black, line width=0.95pt] (wan.east) -- (dc2.west);
+      \draw[hw dasharr, wireOrange] (gs.south) -- (dc1.north east);
+      \draw[hw dasharr, wireOrange] (gs.south) -- (dc2.north west);
+
+      \hwNoteStrip[hw violet]{6.90, 0.34}{13.20cm}{\textbf{Anti-Tromboning:} When VM1 migrates DC1$\to$DC2, Border-2 advertises \cmd{VM1/32} to WAN so ingress hits DC2 directly (no DCI hairpin)!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P16: Multi-Cloud Hybrid VPC Interworking (Lab 3) ------------------------
+\newcommand{\tikzHcieDcnMCloud}{%
+  \cachetikz{hciedcn-multi-cloud}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeBlue}{Lab 3: Multi-Cloud Network Solution — On-Prem CloudFabric DC $\leftrightarrow$ Public Cloud VPCs}
+
+      \node[hw box, hw blue, minimum width=3.35cm, minimum height=1.24cm] (onp) at (2.02, 1.72)
+        {\textbf{On-Premises CloudFabric}\hwSub{NCE-Fabric + Border Leaf}\hwSub{Core DB / Legacy Apps}\hwSub{USG FW + Direct Connect}};
+      \node[hw box, hw orange, minimum width=3.35cm, minimum height=1.24cm] (gw) at (6.90, 1.72)
+        {\textbf{Cloud Interconnect}\hwSub{Direct Connect / IPsec}\hwSub{Cloud vGW / Transit GW}\hwSub{Unified BGP / EVPN}};
+      \node[hw box, hw green, minimum width=3.35cm, minimum height=1.24cm] (pub) at (11.78, 1.72)
+        {\textbf{Public Cloud VPCs}\hwSub{Huawei Cloud / AWS / Azure}\hwSub{Elastic Web / AI Burst}\hwSub{Managed by NCE MDC}};
+
+      \draw[hw biarr, ceeBlue, line width=0.95pt] (onp.east) -- (gw.west);
+      \draw[hw biarr, ceeGreen!80!black, line width=0.95pt] (gw.east) -- (pub.west);
+
+      \hwNoteStrip[hw blue]{6.90, 0.34}{13.20cm}{\textbf{Hybrid Cloud Win:} NCE-Fabric MDC orchestrates on-prem VPCs and public cloud VPCs with consistent security policies \& routing!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P17: FabricInsight Intelligent O&M Pipeline (Lab 4) ---------------------
+\newcommand{\tikzHcieDcnInsight}{%
+  \cachetikz{hciedcn-insight}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{wireBrown}{Lab 4: iMaster NCE-FabricInsight Intelligent O\&M (Sub-Second Telemetry $\to$ 1-3-5 AI Self-Healing)}
+
+      \node[hw step, hw blue, minimum width=2.85cm, minimum height=1.18cm] (i1) at (1.72, 1.74)
+        {\textbf{1. Sub-Sec Collect}\hwSub{gRPC Telemetry ($<$1s)}\hwSub{NetStream / sFlow}\hwSub{ERSPAN / Syslog}};
+      \node[hw step, hw violet, minimum width=2.85cm, minimum height=1.18cm] (i2) at (5.16, 1.74)
+        {\textbf{2. AI Baseline}\hwSub{75+ Fault Signatures}\hwSub{Microburst Catch}\hwSub{Knowledge Graph}};
+      \node[hw step, hw green, minimum width=2.85cm, minimum height=1.18cm] (i3) at (8.60, 1.74)
+        {\textbf{3. Path Correlate}\hwSub{Overlay $\leftrightarrow$ Underlay}\hwSub{Exact ECMP Hop}\hwSub{Optical / Drop Pin}};
+      \node[hw step, hw orange, minimum width=2.85cm, minimum height=1.18cm] (i4) at (12.04, 1.74)
+        {\textbf{4. 1-3-5 Heal}\hwSub{1m Detect / 3m Locate}\hwSub{5m Auto-Remediate}\hwSub{Isolate / Rollback}};
+
+      \draw[hw arr, ceeBlue] (i1.east) -- (i2.west);
+      \draw[hw arr, ceeViolet] (i2.east) -- (i3.west);
+      \draw[hw arr, ceeGreen!80!black] (i3.east) -- (i4.west);
+
+      \hwNoteStrip[hw yellow]{6.90, 0.36}{13.20cm}{\textbf{Microburst Visibility:} Sub-second buffer telemetry catches millisecond incast drops that 5-minute SNMP polling completely misses!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P18: Digital Twin Pre-Verification & 4-Layer Fault Tree (Lab 4) ---------
+\newcommand{\tikzHcieDcnTwin}{%
+  \cachetikz{hciedcn-dtwin}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{headerbg}{Lab 4: CloudFabric Digital Twin Formal Verification \& 4-Layer DCN Fault Demarcation}
+
+      \node[hw step, hw blue, minimum width=2.95cm, minimum height=1.18cm] (f1) at (1.78, 1.74)
+        {\textbf{L1: M-LAG / Access}\hwSub{DFS Master/Backup}\hwSub{Consistency 1--6}\hwSub{Monitor-Link 60s}};
+      \node[hw step, hw green, minimum width=2.95cm, minimum height=1.18cm] (f2) at (5.20, 1.74)
+        {\textbf{L2: Underlay OSPF}\hwSub{Loop0 VTEP ECMP}\hwSub{Loop1 RID Reach}\hwSub{Hold-Max-Cost 300s}};
+      \node[hw step, hw violet, minimum width=2.95cm, minimum height=1.18cm] (f3) at (8.62, 1.74)
+        {\textbf{L3: VXLAN / EVPN}\hwSub{\cmd{evpn-overlay enable}}\hwSub{Unique RD + Match RT}\hwSub{Anycast VBDIF}};
+      \node[hw step, hw red, minimum width=2.95cm, minimum height=1.18cm] (f4) at (12.04, 1.74)
+        {\textbf{L4: Border / MDC}\hwSub{\cmd{service type tunnel}}\hwSub{USG \cmd{vsys} + Zone}\hwSub{MDC Sync Audit}};
+
+      \draw[hw arr, ceeBlue] (f1.east) -- (f2.west);
+      \draw[hw arr, ceeGreen!80!black] (f2.east) -- (f3.west);
+      \draw[hw arr, ceeViolet] (f3.east) -- (f4.west);
+
+      \hwNoteStrip[hw muted]{6.90, 0.36}{13.20cm}{\textbf{Digital Twin Engine:} Mathematically verifies reachability, loop-freedom \& security policy compliance BEFORE pushing config to live switches!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P19: HCIE-DCN 8-Hour Lab Execution Plan ---------------------------------
+\newcommand{\tikzHcieDcnLabPlan}{%
+  \cachetikz{hciedcn-lab-plan}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeBlue}{HCIE-Data Center Network 8-Hour Lab Execution Blueprint \& Mandatory Verification Gates}
+
+      \node[hw step, hw blue, minimum width=2.85cm, minimum height=1.18cm] (l1) at (1.72, 1.74)
+        {\textbf{Hr 0--1: Audit}\hwSub{Check OOB BMC}\hwSub{Map Loop0 / Loop1}\hwSub{Verify M-LAG / FW}};
+      \node[hw step, hw green, minimum width=2.85cm, minimum height=1.18cm] (l2) at (5.16, 1.74)
+        {\textbf{Hr 1--3.5: Fabric}\hwSub{Underlay + EVPN}\hwSub{NCE-Fabric VPCs}\hwSub{USG \cmd{vsys} + Compute}};
+      \node[hw step, hw orange, minimum width=2.85cm, minimum height=1.18cm] (l3) at (8.60, 1.74)
+        {\textbf{Hr 3.5--6.5: MDC}\hwSub{DC1 + DC2 DCI}\hwSub{Multi-Cloud VPC}\hwSub{FabricInsight O\&M}};
+      \node[hw step, hw red, minimum width=2.85cm, minimum height=1.18cm] (l4) at (12.04, 1.74)
+        {\textbf{Hr 6.5--8: Verify}\hwSub{VM Ping + Migrate}\hwSub{Link Failover Test}\hwSub{\cmd{save} All Devices!}};
+
+      \draw[hw arr, ceeBlue] (l1.east) -- (l2.west);
+      \draw[hw arr, ceeGreen!80!black] (l2.east) -- (l3.west);
+      \draw[hw arr, wireOrange] (l3.east) -- (l4.west);
+
+      \hwNoteStrip[hw blue]{6.90, 0.36}{13.20cm}{\textbf{Lab Survival Rule:} Always verify M-LAG \cmd{active(*)-active} \& OSPF \cmd{Full} BEFORE onboarding switches into NCE-Fabric!}
+    \end{tikzpicture}%
+  }%
+}

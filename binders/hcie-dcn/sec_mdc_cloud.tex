@@ -1,12 +1,130 @@
-\pageheader[14 MDC Arch]{Multi-DC Solution I: iMaster NCE-Fabric MDC Architecture (Lab 3)}{Phase 3 Pending}
-\notebox[hybridbg]{ceeBlue}{Phase 2/3 Placeholder — Page 14: \normalfont Content and \cmd{hw\_tikz} vector diagrams will be populated in the next build phase.}
+% ==============================================================================
+% sec_mdc_cloud.tex — Pages 14-16 [MDC1, MDC2, MCloud]: Multi-DC & Cloud (Lab 3)
+% ==============================================================================
+
+% ==============================================================================
+% PAGE 14 [MDC1]: Multi-DC Solution I — iMaster NCE-Fabric MDC (Lab 3)
+% ==============================================================================
+\pageheader[14 MDC Arch]{Multi-DC Solution I: iMaster NCE-Fabric MDC Architecture (Lab 3)}{Hierarchical Multi-DC Orchestration (MDC $\to$ DC1/DC2 NCE-Fabric), Global Tenant VPCs, Cross-DC Policy Sync \& Fault Isolation}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[fiberAqua]{iMaster NCE-Fabric MDC (Multi-DC Controller) Architecture (Lab 3)}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzHcieDcnMdcArch}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{Single-DC NCE-Fabric vs Multi-DC NCE-Fabric MDC}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.10cm} M{3.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Dimension} & \hdrtext{Local NCE-Fabric (DC1/DC2)} & \hdrtext{iMaster NCE-Fabric MDC} \\
+      \textbf{Control Scope} & Single physical DC fabric & \textbf{Multiple geo-distributed DCs + Clouds!} \\ \tabhline
+      \textbf{Tenant VPCs} & Local DC VPCs only & \textbf{Global cross-DC VPCs} (1-click stretch!) \\ \tabhline
+      \textbf{DCI Stitching} & Manual Border Leaf config & \textbf{Automated EVPN DCI} tunnel \& route sync! \\ \tabhline
+      \textbf{Fault Domain} & Local DC autonomy & MDC outage does NOT disrupt local DC controllers! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeGreen]{Lab 3 MDC Deployment Sequence (V100R023)}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{K{0.65cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{\#} & \hdrtext{MDC Multi-DC Onboarding Steps} \\
+      \textbf{1} & Deploy independent \textbf{NCE-Fabric DC1} \& \textbf{NCE-Fabric DC2} managing local Spine-Leaf fabrics. \\ \tabhline
+      \textbf{2} & Register DC1 \& DC2 controllers as managed regions inside \textbf{iMaster NCE-Fabric MDC}. \\ \tabhline
+      \textbf{3} & Configure DCI Border Leaf links (EBGP EVPN) and orchestrate stretched L2/L3 VPCs from MDC GUI! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
 
 \clearpage
 
-\pageheader[15 Active-Active]{Multi-DC Solution II: Active-Active Dual-DC DCI \& Anti-Tromboning (Lab 3)}{Phase 3 Pending}
-\notebox[hybridbg]{ceeBlue}{Phase 2/3 Placeholder — Page 15: \normalfont Content and \cmd{hw\_tikz} vector diagrams will be populated in the next build phase.}
+% ==============================================================================
+% PAGE 15 [MDC2]: Multi-DC Solution II — Active-Active DCI & Anti-Tromboning
+% ==============================================================================
+\pageheader[15 Active-Active]{Multi-DC Solution II: Active-Active Dual-DC DCI \& Anti-Tromboning (Lab 3)}{Segmented EVPN DCI (Option B/C), VXLAN-to-VXLAN vs SRv6 DCI, North-South /32 Host Route Injection \& East-West Local GW}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeViolet]{Active-Active Dual-DC Segmented EVPN DCI \& Anti-Tromboning}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzHcieDcnDci}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{DCI Interconnection Models Comparison (HCIE-DCN Core!)}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} M{2.55cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{DCI Architecture} & \hdrtext{Encapsulation} & \hdrtext{Fault Isolation \& Best Fit} \\
+      \textbf{E2E VXLAN} & Single VXLAN domain & Poor isolation (BUM/ARP stretches across WAN); small metro DCs only! \\ \tabhline
+      \textbf{Segmented EVPN} & \textbf{VXLAN $\leftrightarrow$ VXLAN / SRv6} & \textbf{Best Practice!} Border Leafs terminate local VXLAN \& re-originate EVPN across DCI! \\ \tabhline
+      \textbf{L3-Only DCI} & EVPN Type 5 / L3VPN & Cleanest isolation (no L2 stretch); used when cross-DC live VM move is not required! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[wireOrange]{Solving Active-Active Dual-DC Traffic Traps}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Active-Active Trap} & \hdrtext{Huawei CloudFabric Solution} \\
+      \textbf{North-South Hairpin} & Border Leaf advertises \textbf{EVPN /32 Host Routes} (converted from Type 2) + \textbf{GSLB} so external traffic enters the VM's exact active DC! \\ \tabhline
+      \textbf{East-West Hairpin} & Deploy Distributed Anycast \cmd{Vbdif} gateways in BOTH DC1 \& DC2 so local VMs route locally! \\ \tabhline
+      \textbf{DCI BUM Flood} & Enable \textbf{ARP Broadcast Suppression} + Border Leaf BUM rate-limiting on DCI uplinks! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
 
 \clearpage
 
-\pageheader[16 Multi-Cloud]{Multi-Cloud Solution: Hybrid Public Cloud VPC Interworking (Lab 3)}{Phase 3 Pending}
-\notebox[hybridbg]{ceeBlue}{Phase 2/3 Placeholder — Page 16: \normalfont Content and \cmd{hw\_tikz} vector diagrams will be populated in the next build phase.}
+% ==============================================================================
+% PAGE 16 [MCloud]: Multi-Cloud Solution — Hybrid Public Cloud VPCs (Lab 3)
+% ==============================================================================
+\pageheader[16 Multi-Cloud]{Multi-Cloud Solution: Hybrid Public Cloud VPC Interworking (Lab 3)}{Connecting On-Prem CloudFabric to Public Cloud VPCs (Huawei Cloud / AWS / Azure), Unified Policy \& Direct Connect / IPsec}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeBlue]{Hybrid Multi-Cloud Architecture (On-Prem CloudFabric $\leftrightarrow$ Public VPCs)}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzHcieDcnMCloud}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeGreen]{Hybrid Multi-Cloud Connectivity Options}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Connectivity Mode} & \hdrtext{Performance, Security \& Use Case} \\
+      \textbf{Direct Connect} & Dedicated carrier private line (MSTP/WDM/MPLS) into cloud PoP: deterministic low latency, high BW (core production workloads!). \\ \tabhline
+      \textbf{IPsec VPN / vGW} & Encrypted overlay over Internet to cloud virtual gateway: fast low-cost rollout for dev/test or backup links! \\ \tabhline
+      \textbf{Unified MDC Policy} & NCE-Fabric MDC syncs security groups, NAT, and BGP routes consistently across on-prem \& public cloud VPCs! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeViolet]{Multi-Cloud Design Considerations}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.20cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Factor} & \hdrtext{Engineering Requirement} \\
+      \textbf{IP Address Plan} & Enforce strictly non-overlapping CIDR blocks across DC1, DC2, and all Public Cloud VPCs! \\ \tabhline
+      \textbf{Dual Cloud Links} & Terminate redundant Direct Connect circuits on dual Border Leafs (M-LAG) with BFD + EBGP! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}

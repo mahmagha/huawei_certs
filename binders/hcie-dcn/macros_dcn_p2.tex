@@ -1,1 +1,152 @@
-% macros_dcn_p2.tex — Populated in Phase 2 (Pages 08-13)
+% ==============================================================================
+% macros_dcn_p2.tex — Shared hw_tikz Diagrams for Pages 08-13 (Sec/AI/Lab 2)
+% ==============================================================================
+
+% ---- P08: EPG Microsegmentation (Same-Subnet East-West Zero Trust) -----------
+\newcommand{\tikzHcieDcnMicro}{%
+  \cachetikz{hciedcn-microseg}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{withdrawnred}{DCN Microsegmentation: Fine-Grained EPG Zero-Trust Isolation Inside the Same VXLAN Subnet}
+
+      \node[hw box, hw blue, minimum width=2.85cm, minimum height=1.18cm] (e1) at (1.72, 1.72)
+        {\textbf{EPG 1: Web Tier}\hwSub{Match: VM Name / IP}\hwSub{BD 100 / VNI 100}\hwSub{Public-Facing}};
+      \node[hw box, hw green, minimum width=2.85cm, minimum height=1.18cm] (e2) at (6.90, 1.72)
+        {\textbf{EPG 2: App Tier}\hwSub{Match: Subnet / MAC}\hwSub{Same BD 100 / VNI!}\hwSub{Internal Logic}};
+      \node[hw box, hw red, minimum width=2.85cm, minimum height=1.18cm] (e3) at (12.08, 1.72)
+        {\textbf{EPG 3: DB Tier}\hwSub{Match: Scattered IPs}\hwSub{Same BD 100 / VNI!}\hwSub{Core Sensitive Data}};
+
+      \draw[hw biarr, ceeGreen!80!black, line width=0.90pt] (e1.east) -- node[hw lbl, above=1pt, text=ceeGreen!80!black] {TCP 443 Permit} (e2.west);
+      \draw[hw biarr, ceeGreen!80!black, line width=0.90pt] (e2.east) -- node[hw lbl, above=1pt, text=ceeGreen!80!black] {TCP 3306 Permit} (e3.west);
+      \draw[hw dasharr, withdrawnred, line width=0.85pt] (e1.south) -- (1.72, 0.88) -- (12.08, 0.88) -- (e3.south);
+      \node[hw lbl, text=withdrawnred] at (6.90, 0.72) {Web $\leftrightarrow$ DB Direct Lateral Traffic DENIED on Server Leaf Hardware!};
+
+      \hwNoteStrip[hw red]{6.90, 0.28}{13.20cm}{\textbf{Key Advantage:} Policy binds to \textbf{EPG identity} (not static IP ACLs) — follows VMs automatically on live migration via NCE-Fabric!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P09: Service Function Chaining (SFC), USG vsys & SLB/GSLB ---------------
+\newcommand{\tikzHcieDcnSfc}{%
+  \cachetikz{hciedcn-sfc-vas}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeViolet}{Service Function Chaining (SFC): Ordered VAS Steering (USG \cmd{vsys} + IPS + SLB) on Service Leaf}
+
+      \node[hw dev, hw blue, minimum width=2.15cm, minimum height=0.66cm] (sl) at (1.42, 1.46) {Server Leaf\hwSub{VXLAN Fabric}\hwSub{Classifier / PBR}};
+      \node[hw dev, hw red, minimum width=2.35cm, minimum height=0.66cm] (fw) at (4.85, 2.20) {SF1: USG \cmd{vsys}\hwSub{Tenant FW Policy}\hwSub{NAT / Anti-DDoS}};
+      \node[hw dev, hw orange, minimum width=2.35cm, minimum height=0.66cm] (lb) at (8.75, 2.20) {SF2: SLB / IPS\hwSub{L4/L7 Load Balance}\hwSub{One-Arm Bypass}};
+      \node[hw dev, hw green, minimum width=2.25cm, minimum height=0.66cm] (bl) at (12.25, 1.46) {Border Leaf\hwSub{External WAN /}\hwSub{GSLB Multi-DC}};
+
+      \draw[hw arr, ceeViolet, line width=0.90pt] (sl.north) -- node[hw lbl, left=2pt, text=ceeViolet] {1. Divert} (fw.south west);
+      \draw[hw arr, wireOrange, line width=0.90pt] (fw.east) -- node[hw lbl, above=1pt, text=wireOrange] {2. Chain (PBR/NSH)} (lb.west);
+      \draw[hw arr, ceeGreen!80!black, line width=0.90pt] (lb.south east) -- node[hw lbl, right=2pt, text=ceeGreen!80!black] {3. Egress} (bl.north);
+      \draw[hw dasharr, shellline] (sl.east) -- node[hw lbl, below=1pt, text=headerbg] {Bypassed Direct Path (Non-VAS Traffic)} (bl.west);
+
+      \hwNoteStrip[hw violet]{6.90, 0.30}{13.20cm}{\textbf{USG \cmd{vsys} Mandatory Prep:} \cmd{vsys enable} + \cmd{firewall forward cross-vsys extended} + \cmd{interface Virtual-if api transform}!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P10: 5-Layer Intelligent Lossless AI/HPC/NVMe-oF Fabric -----------------
+\newcommand{\tikzHcieDcnLossless}{%
+  \cachetikz{hciedcn-lossless}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{withdrawnred}{Huawei 5-Layer Intelligent Lossless Fabric: Zero-Loss RoCEv2 Ethernet for AI Training, HPC \& NVMe-oF}
+
+      \node[hw box, hw violet, minimum width=8.05cm, minimum height=0.38cm] (l5) at (4.30, 2.34)
+        {\textbf{5. Application Acceleration:} \textbf{INC} (In-Network AllReduce) $\vert$ \textbf{iNoF} (Lossless NVMe-oF)};
+      \node[hw box, hw blue, minimum width=8.05cm, minimum height=0.38cm] (l4) at (4.30, 1.90)
+        {\textbf{4. Flow Control:} \textbf{PFC} (802.1Qbb) $\vert$ \textbf{PFC Deadlock Prevention} $\vert$ \textbf{PFC Storm Control}};
+      \node[hw box, hw green, minimum width=8.05cm, minimum height=0.38cm] (l3) at (4.30, 1.46)
+        {\textbf{3. Congestion Control:} \textbf{ECN} $\vert$ \textbf{AI ECN} (Dynamic Thresholds) $\vert$ \textbf{NPCC} (Switch CNP)};
+      \node[hw box, hw orange, minimum width=8.05cm, minimum height=0.38cm] (l2) at (4.30, 1.02)
+        {\textbf{2. Traffic Scheduling:} Dynamic Load Balancing (\textbf{DLB} Flowlets) $\vert$ Intelligent Queue Sched};
+      \node[hw box, hw dark, minimum width=8.05cm, minimum height=0.38cm] (l1) at (4.30, 0.58)
+        {\textbf{1. Hardware Layer:} CloudEngine AI Chips $\vert$ High-Buffer 100G/400G Switch ASICs};
+
+      \node[hw box, hw red, minimum width=4.95cm, minimum height=1.10cm, align=left] (r1) at (11.10, 2.00)
+        {\textbf{RoCEv2 (UDP 4791) Sensitivity:}\\
+         $\bullet$ 0.1\% loss drops RDMA throughput 50\%!\\
+         $\bullet$ \textbf{AI ECN} slows sender BEFORE PFC pauses\\
+         $\bullet$ \textbf{DLB} eliminates ECMP hash polarization};
+
+      \node[hw box, hw aqua, minimum width=4.95cm, minimum height=0.86cm, align=left] (r2) at (11.10, 0.88)
+        {\textbf{Long-Distance Dual-DC ($>$70km):}\\
+         $\bullet$ Buffer tuning + lossless RoCEv2\\
+         $\bullet$ Replaces FC (32G) \& InfiniBand};
+
+      \hwNoteStrip[hw muted]{6.90, 0.18}{13.20cm}{\textbf{iLossless Target:} 0\% Packet Loss + Ultra-Low Latency + 100\% Throughput on 1:1 Non-Blocking Ethernet Clos!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P11: CloudFabric I — NCE-Fabric V100R023 & Underlay Automation (Lab 2) --
+\newcommand{\tikzHcieDcnFabOne}{%
+  \cachetikz{hciedcn-fab1}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{wireOrange}{Lab 2: iMaster NCE-Fabric V100R023 Architecture — Auto ZTP Underlay $\to$ Logical VPC Orchestration}
+
+      \node[hw step, hw aqua, minimum width=2.35cm, minimum height=0.98cm] (f1) at (1.45, 1.74)
+        {\textbf{1. OOB / ZTP}\hwSub{MEth0/0/0 + LLDP}\hwSub{DHCP ZTP / Easy}\hwSub{NETCONF Callhome}};
+      \node[hw step, hw blue, minimum width=2.35cm, minimum height=0.98cm] (f2) at (4.18, 1.74)
+        {\textbf{2. Underlay}\hwSub{Auto M-LAG + P2P}\hwSub{OSPF / EBGP + RR}\hwSub{Loop0 / Loop1}};
+      \node[hw step, hw violet, minimum width=2.35cm, minimum height=0.98cm] (f3) at (6.90, 1.74)
+        {\textbf{3. Tenant VPC}\hwSub{VRF + L3 VNI}\hwSub{Logical SW (BD)}\hwSub{Logical Rtr (VBDIF)}};
+      \node[hw step, hw orange, minimum width=2.35cm, minimum height=0.98cm] (f4) at (9.62, 1.74)
+        {\textbf{4. VAS \& Ext}\hwSub{USG \cmd{vsys} Pool}\hwSub{External GW / NAT}\hwSub{SFC Steering}};
+      \node[hw step, hw green, minimum width=2.30cm, minimum height=0.98cm] (f5) at (12.35, 1.74)
+        {\textbf{5. Digital Twin}\hwSub{Pre-Change Verify}\hwSub{NETCONF XML Push}\hwSub{Atomic Rollback}};
+
+      \draw[hw arr, fiberAqua!85!black] (f1.east) -- (f2.west);
+      \draw[hw arr, ceeBlue] (f2.east) -- (f3.west);
+      \draw[hw arr, ceeViolet] (f3.east) -- (f4.west);
+      \draw[hw arr, wireOrange] (f4.east) -- (f5.west);
+
+      \hwNoteStrip[hw orange]{6.90, 0.40}{13.20cm}{\textbf{NETCONF XML/YANG:} Every logical VPC change is formally verified by the Digital Twin BEFORE atomic push to CloudEngine switches!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P12: CloudFabric II — Rack Leasing & Multi-Tenant FW vsys (Lab 2) -------
+\newcommand{\tikzHcieDcnFabTwo}{%
+  \cachetikz{hciedcn-fab2}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{wireOrange}{Lab 2: CloudFabric Rack Leasing Solution — Multi-Tenant VPCs, Logical Ports \& USG \cmd{vsys} Isolation}
+
+      \node[hw box, hw blue, minimum width=2.75cm, minimum height=1.24cm] (t1) at (1.72, 1.72)
+        {\textbf{Tenant A (VPC 1)}\hwSub{BD 100 / VRF 1}\hwSub{Bare-Metal / Coloc}\hwSub{Logical Port $\to$ Leaf1}};
+      \node[hw box, hw green, minimum width=2.75cm, minimum height=1.24cm] (t2) at (5.15, 1.72)
+        {\textbf{Tenant B (VPC 2)}\hwSub{BD 200 / VRF 2}\hwSub{Isolated Subnets}\hwSub{Logical Port $\to$ Leaf2}};
+      \node[hw dev, hw orange, minimum width=2.55cm, minimum height=1.24cm] (bl) at (8.55, 1.72)
+        {Border/Service Leaf\hwSub{Leaf3A/B (M-LAG)}\hwSub{VXLAN $\leftrightarrow$ USG}\hwSub{SFC Redirect}};
+      \node[hw dev, hw red, minimum width=2.55cm, minimum height=1.24cm] (fw) at (12.05, 1.72)
+        {USG FW Pool\hwSub{\cmd{vsys-A} + \cmd{vsys-B}}\hwSub{Inter-VPC Policy}\hwSub{SNAT/DNAT $\to$ AR}};
+
+      \draw[hw biarr, ceeBlue] (t1.east) -- (t2.west);
+      \draw[hw biarr, ceeGreen!80!black] (t2.east) -- node[hw lbl, above=1pt, text=ceeGreen!80!black] {VXLAN} (bl.west);
+      \draw[hw biarr, withdrawnred] (bl.east) -- node[hw lbl, above=1pt, text=withdrawnred] {M-LAG} (fw.west);
+
+      \hwNoteStrip[hw orange]{6.90, 0.34}{13.20cm}{\textbf{Zero Cross-Tenant Leak:} Tenant A \& Tenant B cannot communicate directly — NCE-Fabric steers inter-VPC traffic strictly through USG \cmd{vsys}!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P13: Computing Interworking (FusionCompute, OpenStack ML2 & K8s CNI) ----
+\newcommand{\tikzHcieDcnCompute}{%
+  \cachetikz{hciedcn-compute-k8s}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeBlue}{Lab 2: Cloud-Network Synergy — FusionCompute VRM, OpenStack Neutron ML2 \& Kubernetes CNI}
+
+      \node[hw box, hw violet, minimum width=3.95cm, minimum height=1.24cm] (cm) at (2.25, 1.72)
+        {\textbf{Cloud / Virt / K8s}\hwSub{1. \textbf{FusionCompute VRM} (DVS)}\hwSub{2. \textbf{OpenStack} (Neutron ML2)}\hwSub{3. \textbf{Kubernetes} (CNI Plugin)}};
+      \node[hw box, hw blue, minimum width=4.05cm, minimum height=1.24cm] (nc) at (6.90, 1.72)
+        {\textbf{iMaster NCE-Fabric}\hwSub{Syncs VM / Pod Lifecycle}\hwSub{LLDP Host-to-Leaf Discovery}\hwSub{Auto-Pushes BD / VNI / VLAN}};
+      \node[hw dev, hw green, minimum width=3.95cm, minimum height=1.24cm] (lf) at (11.55, 1.72)
+        {Server Leaf + Hosts\hwSub{Hardware Overlay (Line-Rate)}\hwSub{Zero-Touch Live Migration}\hwSub{Unified VM + Container VPC}};
+
+      \draw[hw biarr, ceeViolet, line width=0.90pt] (cm.east) -- node[hw lbl, above=1pt, text=ceeViolet] {REST} (nc.west);
+      \draw[hw biarr, ceeGreen!80!black, line width=0.90pt] (nc.east) -- node[hw lbl, above=1pt, text=ceeGreen!80!black] {NETCONF} (lf.west);
+
+      \hwNoteStrip[hw blue]{6.90, 0.34}{13.20cm}{\textbf{Hardware vs Software Overlay:} Hardware Overlay terminates VXLAN on CE Leaf ASICs (max throughput); Software terminates on host OVS!}
+    \end{tikzpicture}%
+  }%
+}
