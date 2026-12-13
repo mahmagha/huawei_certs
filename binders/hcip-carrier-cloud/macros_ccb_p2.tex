@@ -1,1 +1,165 @@
-% macros_ccb_p2.tex — Populated in Phase 2 (Pages 09-16)
+% ==============================================================================
+% macros_ccb_p2.tex — Shared hw_tikz Diagrams for Pages 09-15 (Ch 5-6 & O&M)
+% ==============================================================================
+
+% ---- P09: Firewall Security Zones, ASPF & Packet Forwarding Flow -------------
+\newcommand{\tikzCcbFwZones}{%
+  \cachetikz{ccb-fw-zones}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{withdrawnred}{Ch 5: Huawei USG / Eudemon Security Zones, ASPF State Table \& Packet Processing}
+
+      \node[hw box, hw blue, minimum width=2.45cm, minimum height=1.24cm] (z1) at (1.58, 1.72)
+        {\textbf{Default Zones}\hwSub{Local: \textbf{100}}\hwSub{Trust: \textbf{85}}\hwSub{DMZ: \textbf{50} $\vert$ Untrust: \textbf{5}}};
+      \node[hw box, hw orange, minimum width=3.25cm, minimum height=1.24cm] (z2) at (5.10, 1.72)
+        {\textbf{First-Packet Check}\hwSub{1. Session / Server-Map?}\hwSub{2. Route + Security Policy}\hwSub{3. Create Session Table}};
+      \node[hw box, hw violet, minimum width=3.25cm, minimum height=1.24cm] (z3) at (8.85, 1.72)
+        {\textbf{ASPF (Multi-Channel)}\hwSub{Inspects FTP / SIP / H.323}\hwSub{Auto-Creates Dynamic}\hwSub{Server-Map Pinholes!}};
+      \node[hw box, hw green, minimum width=2.45cm, minimum height=1.24cm] (z4) at (12.22, 1.72)
+        {\textbf{Subsequent Pkts}\hwSub{Match Session Table}\hwSub{Bypass Policy Lookup}\hwSub{Wire-Speed Forward!}};
+
+      \draw[hw arr, ceeBlue] (z1.east) -- (z2.west);
+      \draw[hw arr, wireOrange] (z2.east) -- (z3.west);
+      \draw[hw arr, ceeViolet] (z3.east) -- (z4.west);
+
+      \hwNoteStrip[hw red]{6.90, 0.34}{13.20cm}{\textbf{Direction Rule:} Higher $\to$ Lower priority = \textbf{Outbound}; Lower $\to$ Higher = \textbf{Inbound}; Default inter-zone policy = \textbf{DENY}!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P10: Firewall NAT (SNAT/DNAT) & HRP Dual-System HA ----------------------
+\newcommand{\tikzCcbNatHrp}{%
+  \cachetikz{ccb-nat-hrp}{%
+    \begin{tikzpicture}[hw pic]
+      % Left Pane: Firewall NAT Modes
+      \hwPane{0.00, 0.00}{6.65, 3.05}{withdrawnred}{Firewall NAT Modes \& Server-Map Table}
+
+      \node[hw box, hw blue, minimum width=2.85cm, minimum height=1.24cm] (sn) at (1.68, 1.72)
+        {\textbf{Source NAT}\hwSub{No-PAT / NAPT}\hwSub{Easy-IP / Smart-NAT}\hwSub{Outbound VNF $\to$ WAN}};
+      \node[hw box, hw orange, minimum width=2.85cm, minimum height=1.24cm] (dn) at (4.98, 1.72)
+        {\textbf{NAT Server (DNAT)}\hwSub{Public VIP $\to$ Private}\hwSub{Generates Static}\hwSub{Server-Map Entry!}};
+      \draw[hw biarr, headerbg] (sn.east) -- (dn.west);
+
+      \hwNoteStrip[hw red]{3.32, 0.34}{6.15cm}{Security Policy matches \textbf{Pre-NAT} Src IP \& \textbf{Post-NAT} Dst IP (or zone)!}
+
+      % Right Pane: HRP Dual-System Hot Standby
+      \hwPane{6.95, 0.00}{13.80, 3.05}{ceeBlue}{HRP (Huawei Redundancy Protocol) + VGMP HA}
+
+      \node[hw dev, hw green, minimum width=2.45cm, minimum height=0.68cm] (f1) at (8.45, 1.88)
+        {FW-1 (Active)\hwSub{VGMP Master}\hwSub{Syncs Sessions}};
+      \node[hw dev, hw aqua, minimum width=2.45cm, minimum height=0.68cm] (f2) at (12.30, 1.88)
+        {FW-2 (Standby)\hwSub{VGMP Backup}\hwSub{Real-Time Mirror}};
+      \draw[hw biarr, ceeViolet, line width=0.95pt] (f1.east) -- node[hw lbl, above=1pt, text=ceeViolet] {HRP Heartbeat} node[hw lbl, below=1pt, text=ceeBlue] {State Sync} (f2.west);
+
+      \hwNoteStrip[hw blue]{10.38, 0.34}{6.35cm}{\textbf{VGMP:} Unifies all VRRP groups so Active/Standby switch together cleanly!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P11: Multi-Tenant Virtual Firewalls (vsys) & SFC Steering ---------------
+\newcommand{\tikzCcbVsysSfc}{%
+  \cachetikz{ccb-vsys-sfc}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeViolet}{Ch 5: Multi-Tenant Virtual Firewalls (\cmd{vsys}) \& SFC Ordered VAS Steering}
+
+      \node[hw dev, hw blue, minimum width=2.35cm, minimum height=0.66cm] (sl) at (1.55, 1.72) {Server Leaf\hwSub{VNF VPC-A / B}\hwSub{VXLAN Fabric}};
+      \node[hw dev, hw orange, minimum width=2.45cm, minimum height=0.66cm] (sv) at (5.15, 1.72) {Service Leaf\hwSub{SFC Redirect}\hwSub{PBR / VRF Steer}};
+      \node[hw dev, hw red, minimum width=2.95cm, minimum height=0.88cm] (fw) at (9.05, 1.72) {USG6650E / Eudemon\hwSub{\cmd{vsys-A} (5GC) $\vert$ \cmd{vsys-B} (IMS)}\hwSub{Isolated VRFs, Zones \& Pol.}};
+      \node[hw dev, hw green, minimum width=2.05cm, minimum height=0.66cm] (dg) at (12.50, 1.72) {DCGW / PE\hwSub{External WAN}\hwSub{SRv6 / MPLS}};
+
+      \draw[hw biarr, ceeBlue] (sl.east) -- (sv.west);
+      \draw[hw biarr, withdrawnred, line width=0.90pt] (sv.east) -- node[hw lbl, above=1pt, text=withdrawnred] {M-LAG} (fw.west);
+      \draw[hw biarr, ceeGreen!80!black] (fw.east) -- (dg.west);
+
+      \hwNoteStrip[hw violet]{6.90, 0.34}{13.20cm}{\textbf{vsys Isolation:} One physical carrier FW splits into $N$ independent virtual firewalls with dedicated CPU/session quotas \& admins!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P12: E2E Cloud Bearer I — OpenStack / FusionSphere + NCE-Fabric ---------
+\newcommand{\tikzCcbEtoEOne}{%
+  \cachetikz{ccb-e2e-cloud1}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{wireOrange}{Ch 6: E2E Telco Cloud Orchestration — OpenStack / FusionSphere VIM $\leftrightarrow$ iMaster NCE-Fabric}
+
+      \node[hw step, hw violet, minimum width=2.85cm, minimum height=1.18cm] (e1) at (1.72, 1.74)
+        {\textbf{1. VIM API Call}\hwSub{OpenStack Neutron}\hwSub{Creates Network /}\hwSub{Subnet / Router}};
+      \node[hw step, hw blue, minimum width=2.85cm, minimum height=1.18cm] (e2) at (5.16, 1.74)
+        {\textbf{2. ML2 Plugin}\hwSub{Huawei ML2 Driver}\hwSub{Translates REST}\hwSub{$\to$ NCE-Fabric}};
+      \node[hw step, hw orange, minimum width=2.85cm, minimum height=1.18cm] (e3) at (8.60, 1.74)
+        {\textbf{3. NCE Mapping}\hwSub{Allocates BD / VNI}\hwSub{Matches Host Port}\hwSub{via LLDP Discovery}};
+      \node[hw step, hw green, minimum width=2.85cm, minimum height=1.18cm] (e4) at (12.04, 1.74)
+        {\textbf{4. NETCONF Push}\hwSub{Configures CE Leafs}\hwSub{\& USG \cmd{vsys} Pool}\hwSub{VNF Online!}};
+
+      \draw[hw arr, ceeViolet] (e1.east) -- (e2.west);
+      \draw[hw arr, ceeBlue] (e2.east) -- (e3.west);
+      \draw[hw arr, wireOrange] (e3.east) -- (e4.west);
+
+      \hwNoteStrip[hw orange]{6.90, 0.36}{13.20cm}{\textbf{Zero-Touch Sync:} When VNFM scales out a new vUPF instance, NCE-Fabric auto-provisions the Leaf M-LAG sub-interface in seconds!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P13: E2E Cloud Bearer II — North-South DCGW Egress & Multi-DC DCI -------
+\newcommand{\tikzCcbEtoETwo}{%
+  \cachetikz{ccb-e2e-cloud2}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{wireOrange}{Ch 6: North-South DCGW External Egress \& Multi-DC Telco Cloud DCI Interconnection}
+
+      \node[hw dev, hw blue, minimum width=2.45cm, minimum height=0.66cm] (lf) at (1.58, 1.72) {Server Leaf\hwSub{VNF Subnets}\hwSub{L3 VNI $\to$ Border}};
+      \node[hw dev, hw orange, minimum width=2.65cm, minimum height=0.66cm] (bl) at (5.15, 1.72) {Border Leaf\hwSub{EVPN Type 5}\hwSub{VRF-Lite / EBGP}};
+      \node[hw dev, hw violet, minimum width=2.75cm, minimum height=0.66cm] (dg) at (8.85, 1.72) {DCGW (NE8000)\hwSub{VXLAN $\leftrightarrow$ MPLS/SRv6}\hwSub{Dual-Homed HA}};
+      \node[hw dev, hw green, minimum width=2.35cm, minimum height=0.66cm] (wn) at (12.30, 1.72) {Carrier IP WAN\hwSub{5G Backhaul /}\hwSub{Remote DC2}};
+
+      \draw[hw biarr, ceeBlue, line width=0.90pt] (lf.east) -- (bl.west);
+      \draw[hw biarr, wireOrange, line width=0.90pt] (bl.east) -- node[hw lbl, above=1pt, text=wireOrange] {EBGP} (dg.west);
+      \draw[hw biarr, ceeGreen!80!black, line width=0.90pt] (dg.east) -- node[hw lbl, above=1pt, text=ceeGreen!80!black] {SRv6/VPN} (wn.west);
+
+      \hwNoteStrip[hw orange]{6.90, 0.34}{13.20cm}{\textbf{DCI Isolation:} Terminating VXLAN at Border Leaf / DCGW keeps intra-DC BUM floods strictly inside each Telco Cloud DC!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P14: E2E Cloud Bearer III — VNF High-Speed Access (OVS-DPDK vs SR-IOV) --
+\newcommand{\tikzCcbEtoEThree}{%
+  \cachetikz{ccb-e2e-cloud3}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeBlue}{Ch 6: High-Speed VNF Packet Forwarding — Legacy Virtio vs OVS-DPDK vs SR-IOV Hardware Passthrough}
+
+      \node[hw box, hw muted, minimum width=3.95cm, minimum height=1.24cm] (v1) at (2.25, 1.72)
+        {\textbf{1. Standard OVS (Kernel)}\hwSub{Linux Kernel Interrupts}\hwSub{High CPU Overhead}\hwSub{Mgmt / Low-Rate Only}};
+      \node[hw box, hw blue, minimum width=4.05cm, minimum height=1.24cm] (v2) at (6.90, 1.72)
+        {\textbf{2. OVS-DPDK (User Space)}\hwSub{Poll-Mode Kernel Bypass}\hwSub{5--10$\times$ Higher PPS!}\hwSub{Supports Live Migration}};
+      \node[hw box, hw green, minimum width=3.95cm, minimum height=1.24cm] (v3) at (11.55, 1.72)
+        {\textbf{3. SR-IOV (NIC Hardware)}\hwSub{Physical NIC Splits VFs}\hwSub{Direct VNF $\to$ NIC DMA}\hwSub{Line-Rate vUPF (100G+)!}};
+
+      \draw[hw arr, headerbg] (v1.east) -- (v2.west);
+      \draw[hw arr, ceeBlue] (v2.east) -- (v3.west);
+
+      \hwNoteStrip[hw blue]{6.90, 0.34}{13.20cm}{\textbf{Telco Cloud Rule:} Use \textbf{SR-IOV} for high-throughput user-plane VNFs (vUPF/vBRAS-UP); use \textbf{OVS-DPDK} for flexible control-plane VNFs!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P15: Telco Cloud O&M — FabricInsight Telemetry & 4-Layer Fault Tree -----
+\newcommand{\tikzCcbOps}{%
+  \cachetikz{ccb-cloud-ops}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{fiberAqua!85!black}{Telco Cloud O\&M: FabricInsight Sub-Second Telemetry, Digital Twin \& 4-Layer Fault Demarcation}
+
+      \node[hw step, hw blue, minimum width=2.95cm, minimum height=1.18cm] (f1) at (1.78, 1.74)
+        {\textbf{L1: Host / VNF}\hwSub{SR-IOV VF / OVS-DPDK}\hwSub{LACP Bond + LLDP}\hwSub{VLAN Tag Match}};
+      \node[hw step, hw green, minimum width=2.95cm, minimum height=1.18cm] (f2) at (5.20, 1.74)
+        {\textbf{L2: M-LAG / Underlay}\hwSub{DFS Active-Active}\hwSub{Loop0 VTEP ECMP}\hwSub{OSPF Hold-Max-Cost}};
+      \node[hw step, hw violet, minimum width=2.95cm, minimum height=1.18cm] (f3) at (8.62, 1.74)
+        {\textbf{L3: VXLAN / EVPN}\hwSub{Type 2/3/5 Routes}\hwSub{Unique RD + Match RT}\hwSub{Anycast VBDIF}};
+      \node[hw step, hw red, minimum width=2.95cm, minimum height=1.18cm] (f4) at (12.04, 1.74)
+        {\textbf{L4: FW / DCGW}\hwSub{HRP Active/Standby}\hwSub{USG \cmd{vsys} Policy}\hwSub{DCGW EBGP / SRv6}};
+
+      \draw[hw arr, ceeBlue] (f1.east) -- (f2.west);
+      \draw[hw arr, ceeGreen!80!black] (f2.east) -- (f3.west);
+      \draw[hw arr, ceeViolet] (f3.east) -- (f4.west);
+
+      \hwNoteStrip[hw aqua]{6.90, 0.36}{13.20cm}{\textbf{FabricInsight 1-3-5 O\&M:} Correlates VNF Overlay flows onto physical Spine-Leaf optics \& catches millisecond microbursts via gRPC!}
+    \end{tikzpicture}%
+  }%
+}

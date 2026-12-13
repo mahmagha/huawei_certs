@@ -1,12 +1,127 @@
-\pageheader[09 FW Security]{Ch 5: Firewall Fundamentals — Security Zones, ASPF \& Policies}{Phase 2 Pending}
-\notebox[hybridbg]{ceeBlue}{Phase 2 Placeholder — Page 09: \normalfont Content and \cmd{hw\_tikz} vector diagrams will be populated in Phase 2.}
+% ==============================================================================
+% sec_fw_sec.tex — Pages 9-11 [FW1, FW2, FW3]: Ch 5 Firewall Technology
+% ==============================================================================
+
+% ==============================================================================
+% PAGE 9 [FW1]: Ch 5 Firewall Fundamentals — Zones, ASPF & Policies
+% ==============================================================================
+\pageheader[09 FW Security]{Ch 5: Firewall Fundamentals — Security Zones, ASPF \& Policies}{Default Security Zones \& Priorities, Stateful Session Table, ASPF Multi-Channel Server-Map \& Security Policy Order}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[withdrawnred]{Huawei USG / Eudemon Security Zones, ASPF \& Packet Processing}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzCcbFwZones}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{Default Security Zones \& Stateful Inspection Rules}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.15cm} K{1.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Zone} & \hdrtext{Priority} & \hdrtext{Typical Telco Cloud Interface Binding} \\
+      \textbf{Local} & \textbf{100} & Firewall itself (mgmt, BGP/OSPF/HRP control packets!). \\ \tabhline
+      \textbf{Trust} & \textbf{85} & Internal Telco Cloud VNF service fabric (Service Leaf). \\ \tabhline
+      \textbf{DMZ} & \textbf{50} & Semi-trusted edge servers / external-facing portals. \\ \tabhline
+      \textbf{Untrust} & \textbf{5} & External carrier WAN / Internet / untrusted peers. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeViolet]{ASPF (Application Specific Packet Filter) Mechanics}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{ASPF Concept} & \hdrtext{Operational Function} \\
+      \textbf{Multi-Channel Apps} & Protocols like FTP, SIP, and H.323 negotiate dynamic data ports inside the control channel! \\ \tabhline
+      \textbf{Server-Map Table} & ASPF inspects control payloads and creates a temporary 3-tuple \textbf{Server-Map} pinhole so return/data flows pass safely! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
 
 \clearpage
 
-\pageheader[10 NAT \& HRP]{Ch 5: Firewall NAT (SNAT/DNAT/Server-Map) \& HRP Dual-System HA}{Phase 2 Pending}
-\notebox[hybridbg]{ceeBlue}{Phase 2 Placeholder — Page 10: \normalfont Content and \cmd{hw\_tikz} vector diagrams will be populated in Phase 2.}
+% ==============================================================================
+% PAGE 10 [FW2]: Ch 5 Firewall NAT & HRP Dual-System Hot Standby
+% ==============================================================================
+\pageheader[10 NAT \& HRP]{Ch 5: Firewall NAT (SNAT / DNAT / Server-Map) \& HRP Dual-System HA}{Source NAT Modes (No-PAT / NAPT / Easy-IP), NAT Server Static Server-Map, HRP State Sync \& VGMP Unified Switchover}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[withdrawnred]{Firewall NAT Modes \& HRP Dual-System Hot Standby (VGMP)}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzCcbNatHrp}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{HRP Active/Standby vs Active/Active Networking}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.10cm} M{3.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{HRP Mode} & \hdrtext{Traffic Forwarding} & \hdrtext{Session Sync \& Telco Cloud Fit} \\
+      \textbf{Active/Standby} & 100\% on Active FW; Standby mirrors state & Simple, zero asymmetric routing issues (most common!). \\ \tabhline
+      \textbf{Active/Active} & Both FWs forward different VRRP groups & Doubles throughput; requires HRP real-time session sync for asymmetric paths! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeGreen]{Mandatory HRP Pre-Checks (Exam Favorite!)}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{HRP Requirement} & \hdrtext{Exact Rule} \\
+      \textbf{Heartbeat Link} & Dedicated Eth-Trunk (add to a security zone!) carrying \cmd{hrp interface} state/config backups! \\ \tabhline
+      \textbf{VGMP Tracking} & VGMP monitors uplink/downlink interfaces \& BFD; any link failure lowers VGMP priority (-2) to trigger clean group failover! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
 
 \clearpage
 
-\pageheader[11 vsys \& SFC]{Ch 5: Multi-Tenant Virtual Firewalls (vsys) \& SFC VAS Steering}{Phase 2 Pending}
-\notebox[hybridbg]{ceeBlue}{Phase 2 Placeholder — Page 11: \normalfont Content and \cmd{hw\_tikz} vector diagrams will be populated in Phase 2.}
+% ==============================================================================
+% PAGE 11 [FW3]: Ch 5 Multi-Tenant Virtual Firewalls (vsys) & SFC Steering
+% ==============================================================================
+\pageheader[11 vsys \& SFC]{Ch 5: Multi-Tenant Virtual Firewalls (\cmd{vsys}) \& SFC VAS Steering}{One Physical FW Serving $N$ Telco Tenants, Resource Quotas, Inter-vsys Virtual-if Routing \& CloudFabric SFC Integration}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeViolet]{Multi-Tenant Virtual Firewalls (\cmd{vsys}) \& SFC Steering on Service Leaf}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzCcbVsysSfc}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{Virtual Firewall (\cmd{vsys}) Resource \& Routing Architecture}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{\cmd{vsys} Feature} & \hdrtext{Exact Huawei USG / Eudemon Capability} \\
+      \textbf{Complete Isolation} & Each \cmd{vsys} has its own VRF routing table, security zones, NAT policies, session table, and tenant administrator! \\ \tabhline
+      \textbf{Resource Classes} & Root admin assigns guaranteed/max quotas (sessions, policies, bandwidth) so one VNF tenant cannot starve another! \\ \tabhline
+      \textbf{Virtual-if Interconnect} & Cross-vsys traffic routes through logical \cmd{Virtual-if} interfaces (requires \cmd{firewall forward cross-vsys extended})! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[wireOrange]{NCE-Fabric USG \cmd{vsys} Prep Commands}
+  {%
+    \hwTabStyle{7.0}{8.9}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{1.90cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Step} & \hdrtext{Mandatory USG Pre-Onboarding CLI} \\
+      \textbf{1. Enable vsys} & \cmd{vsys enable} $\vert$ \cmd{firewall forward cross-vsys extended} \\ \tabhline
+      \textbf{2. API Transform} & \cmd{interface Virtual-if api transform} (required for NCE-Fabric automated SFC!) \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
