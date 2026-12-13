@@ -1,0 +1,127 @@
+% ==============================================================================
+% sec_slice_clock.tex — Pages 11-13 [FlexE, Clock, MCast]: Slicing, Clock & MC
+% ==============================================================================
+
+% ==============================================================================
+% PAGE 11 [FlexE]: Carrier Network Slicing — FlexE 2.0/2.1 & Slice-ID
+% ==============================================================================
+\pageheader[11 FlexE Slicing]{Carrier Network Slicing: FlexE 2.0/2.1 TDM 5G Slots \& Slice-ID}{L1.5 FlexE Shim (64B/66B Blocks), Bonding/Sub-Rating/Channelization, Hard vs Soft Slicing \& E2E SRv6 Slice-ID}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[wireOrange]{FlexE 2.0/2.1 L1.5 Hard TDM Slicing \& E2E SRv6 Slice-ID}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzCarFlexE}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{Three Core FlexE Interface Capabilities}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{FlexE Function} & \hdrtext{Carrier Transport Application} \\
+      \textbf{1. Bonding} & Combines multiple PHYs (e.g., 2$\times$100GE $\to$ 200GE logical pipe) without L2 LAG hash polarization! \\ \tabhline
+      \textbf{2. Sub-Rating} & Allocates fractional rate (e.g., 150GE over 2$\times$100GE) to match optical WDM wavelength capacity! \\ \tabhline
+      \textbf{3. Channelization} & Carves 100GE PHY into isolated \textbf{5\,Gbit/s} (or 1G sub-slot) TDM channels for hard 5G uRLLC / Finance slicing! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeGreen]{End-to-End 5G Network Slicing Architecture}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Slice Layer} & \hdrtext{Technology Binding} \\
+      \textbf{Data Plane} & FlexE Sub-Interfaces (hard isolation) + HQoS (soft isolation) + IPv6 \textbf{Slice-ID} HBH header! \\ \tabhline
+      \textbf{Control Plane} & Flex-Algo / SRv6 TE Policy steering each tenant VPN strictly into its assigned FlexE slice! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 12 [Clock]: Carrier Clock Synchronization (SyncE & IEEE 1588v2 PTP)
+% ==============================================================================
+\pageheader[12 Clock Sync]{Carrier Clock Synchronization: SyncE \& IEEE 1588v2 PTP ($\le \pm 1.5\,\mu$s)}{5G TDD Air-Interface Sync Demands, SyncE Physical Frequency vs 1588v2 Phase/Time, OC/BC/TC Clocks \& BMCA}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[wireOrange]{5G Carrier Clock Synchronization Pipeline (SyncE + IEEE 1588v2)}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzCarClockSync}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{IEEE 1588v2 PTP Clock Types \& 4-Message Delay Calculation}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{PTP Node / Msg} & \hdrtext{Exact Synchronization Function} \\
+      \textbf{OC / BC / TC} & \textbf{OC} (Ordinary: Grandmaster/Slave), \textbf{BC} (Boundary: terminates \& regenerates PTP hop-by-hop — carrier std!), \textbf{TC} (Transparent: updates residence time!). \\ \tabhline
+      \textbf{BMCA Election} & Best Master Clock Algorithm elects best clock source via \cmd{Priority1 $\to$ ClockClass $\to$ Accuracy $\to$ Priority2}! \\ \tabhline
+      \textbf{Offset Formula} & Exchanges \cmd{Sync} ($t_1, t_2$) + \cmd{Delay\_Req/Resp} ($t_3, t_4$) $\Rightarrow$ $\text{Offset} = \frac{(t_2 - t_1) - (t_4 - t_3)}{2}$! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeGreen]{SyncE + 1588v2 Hybrid Deployment Best Practice}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Best Practice} & \hdrtext{Why Carriers Combine Both} \\
+      \textbf{SyncE + 1588v2} & \textbf{SyncE} locks physical frequency stably immune to packet jitter; \textbf{1588v2} delivers exact phase/time ($\le \pm 1.5\,\mu$s) on top! \\ \tabhline
+      \textbf{Fiber Asymmetry} & Requires symmetric Tx/Rx optical fiber lengths (1\,m fiber mismatch $\approx 5$\,ns phase error — compensate manually if needed!). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 13 [MCast]: Carrier Multicast — NG-MVPN & BIER / BIERv6
+% ==============================================================================
+\pageheader[13 Carrier MCast]{Carrier Multicast Evolution: NG-MVPN, BIER / BIERv6 \& 4K IPTV}{Legacy PIM/mLDP/P2MP TE Stateful Trees vs Stateless BIER BitString Replication, BIFT Forwarding \& BIERv6}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeViolet]{Stateless BIER / BIERv6 Multicast Replication Architecture}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzCarMcast}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{NG-MVPN vs BIER / BIERv6 Comparison Matrix}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.10cm} M{3.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Dimension} & \hdrtext{NG-MVPN (mLDP / P2MP TE)} & \hdrtext{BIER / BIERv6 (RFC 8279)} \\
+      \textbf{Core State} & Per-tree stateful $(S,G)$ on every P router & \textbf{ZERO per-flow state} on transit BFRs! \\ \tabhline
+      \textbf{Control Plane} & BGP MVPN (Type 1--7) + PIM/mLDP & IGP (IS-IS/OSPF) floods \textbf{BFR-id} only! \\ \tabhline
+      \textbf{Convergence} & Slow tree rebuild on link failure & \textbf{Instant $<50$\,ms} via IGP / TI-LFA! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeGreen]{BIER Forwarding Mechanics (BFIR / BFR / BFER)}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{BIER Term} & \hdrtext{Exact Function} \\
+      \textbf{BitString (BS)} & Bitmask where each bit represents a unique egress \textbf{BFR-id} (e.g., 256-bit BSL = 256 egress PEs per Set!). \\ \tabhline
+      \textbf{BIFT Lookup} & Transit BFR performs bitwise \cmd{AND} between packet BitString \& neighbor F-BM to replicate without duplicates! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}

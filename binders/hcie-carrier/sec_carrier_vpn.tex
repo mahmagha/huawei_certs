@@ -1,0 +1,127 @@
+% ==============================================================================
+% sec_carrier_vpn.tex — Pages 5-7 [RtgSc, IntAS, EVPN]: Carrier Routing & VPNs
+% ==============================================================================
+
+% ==============================================================================
+% PAGE 5 [RtgSc]: Carrier-Scale Routing — ORR, Add-Path, BGP PIC & Security
+% ==============================================================================
+\pageheader[05 Carrier Rtg]{Carrier-Scale Routing: ORR, Add-Path, BGP PIC, RPKI \& FlowSpec}{Optimal Route Reflection (ORR), Add-Path ECMP, Prefix-Independent Convergence (PIC Core/Edge), RPKI ROA \& BGP FlowSpec}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeViolet]{Carrier-Scale BGP Architecture: ORR, Add-Path, PIC \& Hardening}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzCarRtgScale}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{BGP PIC Core vs BGP PIC Edge (Sub-50\,ms Million-Route Failover)}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.15cm} M{3.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{PIC Mode} & \hdrtext{Failure Protected} & \hdrtext{Hierarchical FIB Mechanism} \\
+      \textbf{BGP PIC Core} & Core link / P-router failure & Decouples BGP prefixes from IGP Next-Hop; IGP FRR updates 1 shared NH pointer for all 1M prefixes! \\ \tabhline
+      \textbf{BGP PIC Edge} & Egress PE or PE--CE link failure & Pre-installs backup PE path (via Add-Path / unique RD) in FIB for instant $<50$\,ms switchover! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[withdrawnred]{Carrier BGP Security: RPKI ROA \& BGP FlowSpec}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Security Tech} & \hdrtext{Carrier Protection Function} \\
+      \textbf{RPKI (RFC 6811)} & Validates BGP Origin AS against cryptographic \textbf{ROA} records (\cmd{Valid} / \cmd{Not-Found} / \cmd{Invalid} $\to$ drop!) to stop prefix hijacks! \\ \tabhline
+      \textbf{BGP FlowSpec} & Uses MP-BGP (RFC 5575) to push L3/L4 DDoS filter rules (drop / rate-limit / redirect to scrubbing center) across all ASBRs in seconds! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 6 [IntAS]: Inter-AS VPN (Option A/B/C), HoVPN & Carrier's Carrier (CSC)
+% ==============================================================================
+\pageheader[06 Inter-AS VPN]{Carrier Multi-Domain VPNs: Inter-AS Option A/B/C, HoVPN \& CSC}{Inter-AS Scaling Trade-Offs, HoVPN (UPE--SPE) Access Scaling, Carrier's Carrier (Level-1 / Level-2) \& Label Stacks}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeViolet]{Inter-AS Option C, HoVPN (UPE--SPE) \& Carrier's Carrier (CSC)}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzCarInterAs}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{Multi-Domain Carrier VPN Comparison Matrix}
+  {%
+    \hwTabStyle{7.0}{8.9}{1.32}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.05cm} M{2.55cm} M{2.55cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Architecture} & \hdrtext{Edge / ASBR State} & \hdrtext{Label Stack} & \hdrtext{Primary Carrier Use Case} \\
+      \textbf{Inter-AS Opt A/B} & VRF (A) / VPNv4 (B) & 2 Labels & Small/mid peering with strict border policy \\ \tabhline
+      \textbf{Inter-AS Opt C} & \textbf{ZERO VPNv4} on ASBR & 3 (C1) / 2 (C2) & Ultra-large multi-AS carrier backbones \\ \tabhline
+      \textbf{HoVPN} & UPE = default; SPE = full & 2 Labels & 100k+ low-end cell-site / metro UPEs \\ \tabhline
+      \textbf{CSC (L1/L2)} & L1 holds L2 PEs only & \textbf{3 Labels} & Wholesale L1 carrier transporting L2 ISP \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeGreen]{Carrier's Carrier (CSC) Control Plane Rules}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{CSC Layer} & \hdrtext{Exact Routing \& Label Exchange} \\
+      \textbf{L2-CE $\leftrightarrow$ L1-PE} & Exchanges L2-ISP internal PE Loopbacks via \textbf{BGP-LU} (or IGP + LDP) — NEVER customer end routes! \\ \tabhline
+      \textbf{L2-PE $\leftrightarrow$ L2-PE} & Runs direct multi-hop MP-BGP VPNv4 transparently across L1 backbone! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 7 [EVPN]: Carrier EVPN & Seamless MPLS End-to-End
+% ==============================================================================
+\pageheader[07 Carrier EVPN]{Carrier Unified EVPN (VPWS / ELAN / L3VPN) \& Seamless MPLS}{Unified EVPN Control Plane Replacing LDP-PW/VPLS/VPNv4, Multi-Homing ESI (All-Active/DF) \& Seamless MPLS BGP-LU Stitching}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeGreen]{Unified Carrier EVPN Over End-to-End Seamless MPLS / SRv6}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzCarEvpnSeamless}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{Carrier EVPN Service Suite (RFC 7432 / 8214 / 9136)}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.20cm} M{2.20cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{EVPN Service} & \hdrtext{Replaces Legacy} & \hdrtext{Key Carrier Advantage} \\
+      \textbf{EVPN VPWS} & LDP / BGP PWE3 & Uses Type 1 only; native \textbf{All-Active} dual-homing! \\ \tabhline
+      \textbf{EVPN ELAN} & VPLS & Control-plane MAC learning (Type 2) + DF Election (Type 4)! \\ \tabhline
+      \textbf{EVPN L3VPN} & BGP/MPLS VPNv4 & Type 5 IP Prefix routes; unifies L2 \& L3 in ONE family! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[wireOrange]{Seamless MPLS vs SRv6 End-to-End Evolution}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.20cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Architecture} & \hdrtext{How It Scales to 100,000+ Carrier Nodes} \\
+      \textbf{Seamless MPLS} & Isolates Access, Agg \& Core into separate small IGP areas; ABRs stitch end-to-end LSPs using \textbf{BGP-LU} (\cmd{next-hop-local})! \\ \tabhline
+      \textbf{SRv6 Replacement} & Eliminates BGP-LU stitching completely — summarizes \cmd{Locator} prefixes natively across domains via IPv6 LPM! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}

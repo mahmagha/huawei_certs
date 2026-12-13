@@ -1,0 +1,132 @@
+% ==============================================================================
+% sec_carrier_arch.tex — Pages 2-4 [CarArc, 5GBack, BNG]: Carrier Arch & BNG
+% ==============================================================================
+
+% ==============================================================================
+% PAGE 2 [CarArc]: End-to-End Carrier IP Network Architecture
+% ==============================================================================
+\pageheader[02 Carrier Arch]{End-to-End Carrier IP Network Architecture \& FMC Convergence}{4-Tier Carrier Hierarchy (Access/Metro/Backbone/DC), Fixed-Mobile Convergence (FMC), Hardware Portfolio \& IPv6+ Evolution}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeBlue]{End-to-End Carrier IP Network Panorama (MBB + FBB + B2B)}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzCarArch}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeGreen]{Carrier Network Tiers \& Huawei Hardware Mapping}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} M{2.45cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Carrier Tier} & \hdrtext{Huawei Hardware} & \hdrtext{Primary Responsibilities} \\
+      \textbf{Cell-Site / Access} & ATN 900 / NetEngine 8000 M & Base station (gNodeB) \& B2B private line access, 1588v2 clock, FlexE! \\ \tabhline
+      \textbf{Metro / BNG} & NetEngine 8000 / 40E & Broadband subscriber termination (PPPoE/IPoE), mobile aggregation, Edge DC! \\ \tabhline
+      \textbf{IP Backbone} & NetEngine 9000 / 5000E & Dual-plane ultra-high-capacity inter-city P/ASBR forwarding (400G/800G)! \\ \tabhline
+      \textbf{Control \& AI} & \textbf{iMaster NCE-IP} & Unified SDN control, BGP-LS/PCE path optimization, iFIT \& ADN autonomy! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeViolet]{Key Carrier Transformation Drivers (5G + Cloud Era)}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Carrier Driver} & \hdrtext{Architectural Shift} \\
+      \textbf{FMC (1 Network)} & Converges Mobile Backhaul (5G), Fixed Broadband (FTTH), and B2B Leased Lines onto one SRv6 + EVPN fabric! \\ \tabhline
+      \textbf{CO to Edge DC} & Traditional Central Offices (COs) evolve into Edge DCs hosting vBRAS-UP, MEC, and 5G UPF closer to users! \\ \tabhline
+      \textbf{IPv6+ Evolution} & Simplifies legacy LDP/RSVP-TE/MPLS silos into SRv6 + FlexE Slicing + iFIT + AI! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 3 [5GBack]: 5G Transport & Mobile Backhaul Architecture
+% ==============================================================================
+\pageheader[03 5G Transport]{5G Transport \& Mobile Backhaul Architecture (eMBB / uRLLC / mMTC)}{Fronthaul/Midhaul/Backhaul Split (AAU/DU/CU/5GC), L3-to-Edge Evolution, Xn East-West Traffic \& 5G Transport Slicing}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeBlue]{5G Transport Architecture: Fronthaul, Midhaul \& Backhaul}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzFiveGBackhaul}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeGreen]{5G Transport Demands vs Legacy 4G LTE Backhaul}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.10cm} M{2.85cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Dimension} & \hdrtext{4G LTE Backhaul} & \hdrtext{5G Transport (IPv6+ / SRv6)} \\
+      \textbf{Bandwidth} & GE access / 10GE agg & \textbf{10GE/25GE access} $\to$ \textbf{100GE/400GE core}! \\ \tabhline
+      \textbf{L3 Boundary} & L2 to CSG, L3 at ASG & \textbf{L3-to-Edge (CSG)} for flexible Xn East-West \& MEC! \\ \tabhline
+      \textbf{Latency / SLA} & Best-effort QoS & \textbf{uRLLC ($<$1--10ms)} via \textbf{FlexE Hard Slicing}! \\ \tabhline
+      \textbf{Clock Sync} & $\pm 1.5\,\mu$s (TDD) & $\pm 1.5\,\mu$s basic; \textbf{$\pm 130$\,ns} for CoMP / CA! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[wireOrange]{5G Interfaces \& Bearer VPN Mapping}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.20cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{5G Interface} & \hdrtext{Bearer Network Transport Role} \\
+      \textbf{N3 (User Plane)} & gNodeB $\leftrightarrow$ UPF (Edge/Core DC): highest bandwidth; carried over EVPN L3VPN / SRv6! \\ \tabhline
+      \textbf{N2 (Control Plane)} & gNodeB $\leftrightarrow$ AMF: low BW, ultra-high reliability ($<50$\,ms TI-LFA + VPN FRR)! \\ \tabhline
+      \textbf{Xn (Inter-gNodeB)} & Horizontal East-West handover between adjacent 5G cells $\to$ requires \textbf{L3-to-Edge} optimal routing! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 4 [BNG]: Carrier BNG / BRAS & vBRAS CUPS Architecture
+% ==============================================================================
+\pageheader[04 BNG \& vBRAS]{Carrier Broadband Access: BNG / BRAS \& vBRAS CUPS Architecture}{PPPoE vs IPoE Subscriber Access, QinQ VLAN Identification, RADIUS/CoA Integration \& vBRAS Control/User Plane Separation}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeViolet]{vBRAS CUPS (Control Plane / User Plane Separation) Architecture}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzBngCups}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{PPPoE vs IPoE Broadband Subscriber Access Comparison}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.10cm} M{3.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Criterion} & \hdrtext{PPPoE (Legacy Broadband)} & \hdrtext{IPoE (Modern FTTH / IPTV)} \\
+      \textbf{Encapsulation} & PPP over Ethernet (+8B overhead, MTU 1492) & Native Ethernet/IP (zero PPP overhead, MTU 1500!) \\ \tabhline
+      \textbf{Auth Trigger} & PADI/PADO/PADR/PADS + CHAP/PAP & \textbf{DHCP Option 82} (Port/VLAN ID) or Web Portal! \\ \tabhline
+      \textbf{Multicast / IPTV} & Poor (point-to-point session) & \textbf{Native IGMP / Multicast} (ideal for 4K IPTV!) \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeGreen]{vBRAS CUPS Three Standardized Interfaces}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{CUPS Interface} & \hdrtext{Protocol \& Exact Function} \\
+      \textbf{Mgmt Interface} & \textbf{NETCONF / YANG}: vBRAS-CP pushes static configuration \& resource templates to vBRAS-UP. \\ \tabhline
+      \textbf{Control Interface} & \textbf{CUSP} (Control/User Plane Separation Protocol): pushes dynamic user session tables, QoS \& routes! \\ \tabhline
+      \textbf{Service Interface} & \textbf{VXLAN}: punts subscriber auth packets (PPPoE/DHCP) from UP to CP for centralized processing! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}

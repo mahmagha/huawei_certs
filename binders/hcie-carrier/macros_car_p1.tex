@@ -1,0 +1,139 @@
+% ==============================================================================
+% macros_car_p1.tex — Shared hw_tikz Diagrams for Pages 02-07 (Arch/BNG/VPN)
+% ==============================================================================
+
+% ---- P02: End-to-End Carrier IP Network Panorama -----------------------------
+\newcommand{\tikzCarArch}{%
+  \cachetikz{car-e2e-arch}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeBlue}{End-to-End Carrier IP Network Architecture: Access $\to$ Metro / Backhaul $\to$ Backbone $\to$ Core DC}
+
+      \node[hw box, hw orange, minimum width=2.85cm, minimum height=1.22cm] (ac) at (1.72, 1.72)
+        {\textbf{1. Access / Cell-Site}\hwSub{FBB: OLT / GPON}\hwSub{MBB: gNodeB / ATN}\hwSub{Enterprise CPE}};
+      \node[hw box, hw green, minimum width=2.85cm, minimum height=1.22cm] (mt) at (5.16, 1.72)
+        {\textbf{2. Metro / Backhaul}\hwSub{BNG / vBRAS (FBB)}\hwSub{Agg / Core PE (NE8000)}\hwSub{Edge DC (MEC)}};
+      \node[hw box, hw blue, minimum width=2.85cm, minimum height=1.22cm] (bb) at (8.60, 1.72)
+        {\textbf{3. IP Backbone}\hwSub{Dual-Plane P (NE9000)}\hwSub{SRv6 / MPLS / FlexE}\hwSub{ASBR Peering}};
+      \node[hw box, hw violet, minimum width=2.85cm, minimum height=1.22cm] (dc) at (12.04, 1.72)
+        {\textbf{4. Core / Region DC}\hwSub{5GC (UPF/AMF/SMF)}\hwSub{IMS / Cloud Apps}\hwSub{iMaster NCE-IP}};
+
+      \draw[hw biarr, wireOrange, line width=0.90pt] (ac.east) -- (mt.west);
+      \draw[hw biarr, ceeGreen!80!black, line width=0.90pt] (mt.east) -- (bb.west);
+      \draw[hw biarr, ceeBlue, line width=0.90pt] (bb.east) -- (dc.west);
+
+      \hwNoteStrip[hw blue]{6.90, 0.34}{13.20cm}{\textbf{FMC Convergence:} Unified IPv6+ / SRv6 / EVPN metro-backbone carries \textbf{MBB} (5G), \textbf{FBB} (FTTH), and \textbf{B2B} private lines on one network!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P03: 5G Transport Architecture (Fronthaul / Midhaul / Backhaul) ---------
+\newcommand{\tikzFiveGBackhaul}{%
+  \cachetikz{car-5g-transport}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeBlue}{5G Transport Network Architecture: Fronthaul (AAU--DU), Midhaul (DU--CU) \& Backhaul (CU--5GC)}
+
+      \node[hw dev, hw orange, minimum width=1.85cm, minimum height=0.64cm] (aau) at (1.30, 1.72) {AAU / RRU\hwSub{RF Antenna}};
+      \node[hw dev, hw blue, minimum width=1.95cm, minimum height=0.64cm] (du) at (4.55, 1.72) {DU (CSG)\hwSub{Real-Time L1/L2}};
+      \node[hw dev, hw green, minimum width=2.05cm, minimum height=0.64cm] (cu) at (8.15, 1.72) {CU (ASG)\hwSub{Non-RT L3/PDCP}};
+      \node[hw dev, hw violet, minimum width=2.35cm, minimum height=0.64cm] (gc) at (12.10, 1.72) {5GC (UPF / AMF)\hwSub{Edge / Core DC}};
+
+      \draw[hw biarr, wireOrange, line width=0.90pt] (aau.east) -- node[hw lbl, above=1pt, text=wireOrange] {Fronthaul} node[hw lbl, below=1pt, text=headerbg] {eCPRI / WDM} (du.west);
+      \draw[hw biarr, ceeBlue, line width=0.90pt] (du.east) -- node[hw lbl, above=1pt, text=ceeBlue] {Midhaul (F1)} node[hw lbl, below=1pt, text=headerbg] {IP / FlexE} (cu.west);
+      \draw[hw biarr, ceeGreen!80!black, line width=0.90pt] (cu.east) -- node[hw lbl, above=1pt, text=ceeGreen!80!black] {Backhaul (N2/N3/Xn)} node[hw lbl, below=1pt, text=ceeViolet] {SRv6 + EVPN + Slice} (gc.west);
+
+      \hwNoteStrip[hw blue]{6.90, 0.34}{13.20cm}{\textbf{3 5G Service Slices:} \textbf{eMBB} (High BW) $\vert$ \textbf{uRLLC} ($<$1--10ms, FlexE Hard Slice) $\vert$ \textbf{mMTC} (Massive IoT)!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P04: Carrier BNG & vBRAS CUPS (Control / User Plane Separation) ---------
+\newcommand{\tikzBngCups}{%
+  \cachetikz{car-bng-cups}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeViolet}{Carrier Broadband Access: BNG / vBRAS CUPS (Control Plane / User Plane Separation)}
+
+      % Top: Centralized Control Plane (vBRAS-CP)
+      \node[hw box, hw violet, minimum width=6.65cm, minimum height=0.60cm] (cp) at (6.90, 2.28)
+        {\textbf{vBRAS-CP (Cloud Control Plane — Centralized)}\hwSub{PPPoE / IPoE Auth (RADIUS) $\vert$ IP Address Pool Mgmt $\vert$ User Policy}};
+
+      % Bottom: Distributed User Planes (vBRAS-UP)
+      \node[hw dev, hw orange, minimum width=2.25cm, minimum height=0.62cm] (olt) at (1.52, 1.08) {OLT / ONT\hwSub{QinQ VLAN}\hwSub{FTTH Users}};
+      \node[hw dev, hw blue, minimum width=2.85cm, minimum height=0.62cm] (up1) at (5.15, 1.08) {vBRAS-UP 1 (NE8000)\hwSub{High-Speed Forwarding}\hwSub{QoS / NAT / Accounting}};
+      \node[hw dev, hw green, minimum width=2.85cm, minimum height=0.62cm] (up2) at (9.05, 1.08) {vBRAS-UP 2 (NE8000)\hwSub{Pool-Based HA Backup}\hwSub{1:N Redundancy}};
+      \node[hw dev, hw red, minimum width=1.85cm, minimum height=0.62cm] (cr) at (12.60, 1.08) {Core CR\hwSub{Internet /}\hwSub{IPTV}};
+
+      \draw[hw biarr, wireOrange] (olt.east) -- (up1.west);
+      \draw[hw biarr, ceeGreen!80!black] (up1.east) -- (up2.west);
+      \draw[hw biarr, withdrawnred] (up2.east) -- (cr.west);
+      \draw[hw dasharr, ceeViolet] (cp.south) -- node[hw lbl, left=3pt, text=ceeViolet] {NETCONF / CUSP / VXLAN} (up1.north);
+      \draw[hw dasharr, ceeViolet] (cp.south) -- (up2.north);
+
+      \hwNoteStrip[hw violet]{6.90, 0.28}{13.20cm}{\textbf{CUPS Win:} Centralizes IP address pools (lifts utilization from 40\% $\to$ 80\%+) and scales CP \& UP independently!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P05: Carrier-Scale Routing (ORR, Add-Path, BGP PIC & RPKI/FlowSpec) -----
+\newcommand{\tikzCarRtgScale}{%
+  \cachetikz{car-rtg-scale}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeViolet}{Carrier-Scale BGP \& IGP Architecture: ORR, Add-Path, BGP PIC Edge/Core \& Security}
+
+      \node[hw box, hw blue, minimum width=3.95cm, minimum height=1.24cm] (r1) at (2.25, 1.72)
+        {\textbf{1. Scale \& Optimal}\hwSub{Hierarchical RRs + \textbf{ORR}}\hwSub{\textbf{Add-Path} (Multi-Path ECMP)}\hwSub{IS-IS Multi-Topology (MT)}};
+      \node[hw box, hw green, minimum width=4.05cm, minimum height=1.24cm] (r2) at (6.90, 1.72)
+        {\textbf{2. Sub-Sec BGP PIC}\hwSub{Hierarchical FIB (Prefix$\to$NH)}\hwSub{\textbf{PIC Core:} IGP NH Fail}\hwSub{\textbf{PIC Edge:} Egress PE Fail}};
+      \node[hw box, hw red, minimum width=3.95cm, minimum height=1.24cm] (r3) at (11.55, 1.72)
+        {\textbf{3. Carrier Hardening}\hwSub{\textbf{RPKI ROA} (Anti-Hijack)}\hwSub{\textbf{BGP FlowSpec} (DDoS Drop)}\hwSub{\textbf{BMP} + GTSM + Keychain}};
+
+      \draw[hw biarr, ceeBlue] (r1.east) -- (r2.west);
+      \draw[hw biarr, ceeGreen!80!black] (r2.east) -- (r3.west);
+
+      \hwNoteStrip[hw violet]{6.90, 0.34}{13.20cm}{\textbf{BGP PIC (Prefix-Independent Convergence):} Updates 1 shared Next-Hop pointer in FIB $\to$ converges 1M+ prefixes in \textbf{$<$50\,ms}!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P06: Inter-AS VPN (Option A/B/C), HoVPN & Carrier's Carrier (CSC) -------
+\newcommand{\tikzCarInterAs}{%
+  \cachetikz{car-interas-csc}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeViolet}{Carrier Multi-Domain VPNs: Inter-AS Option C, HoVPN (UPE--SPE) \& Carrier's Carrier (CSC)}
+
+      \node[hw box, hw blue, minimum width=3.95cm, minimum height=1.24cm] (c1) at (2.25, 1.72)
+        {\textbf{Inter-AS Option C}\hwSub{ASBRs: \textbf{ZERO VPNv4!}}\hwSub{BGP-LU for PE /32}\hwSub{RR--RR Multi-Hop VPNv4}};
+      \node[hw box, hw orange, minimum width=4.05cm, minimum height=1.24cm] (c2) at (6.90, 1.72)
+        {\textbf{HoVPN (UPE $\to$ SPE)}\hwSub{\textbf{UPE} (Access): Default Only}\hwSub{\textbf{SPE} (Core): Full VPNv4 RIB}\hwSub{Scales to 100k+ Cell Sites!}};
+      \node[hw box, hw green, minimum width=3.95cm, minimum height=1.24cm] (c3) at (11.55, 1.72)
+        {\textbf{Carrier's Carrier (CSC)}\hwSub{Level-1 Backbone Carrier}\hwSub{Carries Level-2 ISP Traffic}\hwSub{L1 PEs hold \textbf{ZERO} L2 End Routes!}};
+
+      \draw[hw biarr, ceeBlue] (c1.east) -- (c2.west);
+      \draw[hw biarr, wireOrange] (c2.east) -- (c3.west);
+
+      \hwNoteStrip[hw violet]{6.90, 0.34}{13.20cm}{\textbf{CSC Label Stack:} Uses \textbf{BGP-LU / LDP} between L2-CE and L1-PE so L1 backbone only learns L2-ISP PE Loopbacks (3-label stack)!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P07: Carrier EVPN & Seamless MPLS End-to-End Architecture ---------------
+\newcommand{\tikzCarEvpnSeamless}{%
+  \cachetikz{car-evpn-seamless}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeGreen!85!black}{Carrier Unified EVPN (VPWS / ELAN / L3VPN) Over Seamless MPLS / SRv6 End-to-End}
+
+      \node[hw dev, hw orange, minimum width=2.25cm, minimum height=0.64cm] (an) at (1.50, 1.72) {Access (CSG)\hwSub{IGP Area 1}\hwSub{EVPN Edge}};
+      \node[hw dev, hw blue, minimum width=2.55cm, minimum height=0.64cm] (ab1) at (4.95, 1.72) {Agg ABR (ASG)\hwSub{BGP-LU / SRv6}\hwSub{Stitches Domains}};
+      \node[hw dev, hw blue, minimum width=2.55cm, minimum height=0.64cm] (ab2) at (8.85, 1.72) {Core ABR (MASG)\hwSub{IGP Core Area}\hwSub{No VPN State!}};
+      \node[hw dev, hw green, minimum width=2.25cm, minimum height=0.64cm] (pe) at (12.30, 1.72) {DCGW / PE\hwSub{EVPN L3VPN /}\hwSub{VPWS / ELAN}};
+
+      \draw[hw biarr, wireOrange] (an.east) -- (ab1.west);
+      \draw[hw biarr, ceeBlue] (ab1.east) -- (ab2.west);
+      \draw[hw biarr, ceeGreen!80!black] (ab2.east) -- (pe.west);
+
+      \draw[hw dasharr, ceeViolet, line width=0.90pt] (an.north) -- (1.50, 2.46) -- (12.30, 2.46) -- (pe.north);
+      \node[hw pill, draw=ceeViolet, text=ceeViolet] at (6.90, 2.46) {End-to-End MP-BGP EVPN Service Plane (VPWS / ELAN / L3VPN)};
+
+      \hwNoteStrip[hw green]{6.90, 0.34}{13.20cm}{\textbf{Seamless MPLS:} Splits giant 100k-node carrier into small IGP domains stitched by \textbf{BGP-LU} (or replaced natively by \textbf{SRv6})!}
+    \end{tikzpicture}%
+  }%
+}

@@ -1,0 +1,129 @@
+% ==============================================================================
+% sec_adn_nce.tex — Pages 14-16 [ADN, NCEIP, iFIT]: ADN, NCE-IP & iFIT
+% ==============================================================================
+
+% ==============================================================================
+% PAGE 14 [ADN]: Autonomous Driving Network (ADN L0-L5), LEAN & Full-Stack AI
+% ==============================================================================
+\pageheader[14 ADN \& LEAN]{Autonomous Driving Network (ADN L0--L5), LEAN \& Full-Stack AI}{TM Forum Autonomy Levels L0--L5, LEAN Network Principles, 3-Tier Full-Stack AI (Device/Network/Cloud) \& Closed-Loop O\&M}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[fiberAqua]{ADN 3-Tier Full-Stack AI \& LEAN Target Architecture}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzCarAdnLean}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{Autonomous Driving Network Levels (L0--L5 Evolution)}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{K{1.15cm} M{2.55cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Level} & \hdrtext{Autonomy Tier} & \hdrtext{Operational Characteristics} \\
+      \textbf{L0 / L1} & Manual / Assisted & Human executes all O\&M; basic CLI scripts \& static NMS alarms. \\ \tabhline
+      \textbf{L2} & Partial Autonomous & Automated workflows for specific tasks; human handles complex fault locating. \\ \tabhline
+      \textbf{L3} & Conditional Auto & \textbf{Real-time perception} (iFIT/Telemetry) + self-healing in defined domains! \\ \tabhline
+      \textbf{L4 / L5} & High / Full Auto & \textbf{Intent-driven} predictive self-optimization across cross-domain networks! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeGreen]{Two Core ADN Architectural Innovations}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{ADN Innovation} & \hdrtext{Carrier Value} \\
+      \textbf{1. Full-Stack AI} & Device AI (ms sensing) + Network AI (online inference) + Cloud AI (model training-as-a-service)! \\ \tabhline
+      \textbf{2. Domain Autonomy} & Single-domain closed-loop autonomy (IP, Optical, Wireless) + cross-domain BSS/OSS orchestration! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 15 [NCEIP]: iMaster NCE-IP Carrier Controller & Global Path Optimization
+% ==============================================================================
+\pageheader[15 NCE-IP Ctrl]{iMaster NCE-IP Carrier Controller: BGP-LS, PCEP \& Global Optimization}{BGP-LS Topology/Delay Collection, PCEP vs BGP SR Policy Delivery, Multi-Constraint PCE Engine \& Automated Re-Optimization}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeBlue]{iMaster NCE-IP Carrier Control \& Optimization Architecture}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzCarNceIp}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeGreen]{NCE-IP Southbound Control Protocols Matrix}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Protocol} & \hdrtext{Exact Role Between NCE-IP and Carrier Routers} \\
+      \textbf{BGP-LS (RFC 7752)} & Collects live IGP topology, SR/SRv6 SIDs, FlexE slices, and TWAMP link delay from RRs! \\ \tabhline
+      \textbf{BGP SR Policy} & Standard scalable delivery of SR-MPLS / SRv6 Policies to headend PEs via RRs (preferred for large carriers!). \\ \tabhline
+      \textbf{PCEP (Stateful)} & Direct TCP 4189 session to headend PE for real-time bandwidth-constrained path delegation! \\ \tabhline
+      \textbf{NETCONF / gRPC} & NETCONF (XML/YANG) pushes service configs; gRPC Telemetry streams sub-second KPIs! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[wireOrange]{Carrier PCE Optimization Triggers}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Trigger} & \hdrtext{Automated NCE-IP Action} \\
+      \textbf{Congestion Threshold} & When trunk load exceeds threshold (e.g., 70\%), PCE shifts selected SR Policies to under-utilized paths! \\ \tabhline
+      \textbf{SLA Deterioration} & When iFIT/TWAMP reports delay or loss breach, PCE computes a compliant backup path and pushes it instantly! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 16 [iFIT]: iFIT (RFC 8321) In-Band Flow Telemetry & gRPC Push
+% ==============================================================================
+\pageheader[16 iFIT \& Telem]{iFIT (RFC 8321) In-Band Flow Telemetry ($10^{-6}$) \& gRPC Push}{Alternate-Marking Real-Flow Coloring, E2E vs Hop-by-Hop Measurement, Auto-Learning Flows \& gRPC/GPB Telemetry Pipeline}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[fiberAqua]{iFIT Alternate-Marking Coloring \& Hop-by-Hop Fault Isolation}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzCarIfit}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{iFIT vs Traditional Active OAM (TWAMP / NQA / Y.1731)}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.10cm} M{3.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Dimension} & \hdrtext{TWAMP / NQA (Active)} & \hdrtext{iFIT (In-Band — RFC 8321)} \\
+      \textbf{Measured Traffic} & Synthetic probe packets (can miss ECMP hash!) & \textbf{100\% real customer service packets!} \\ \tabhline
+      \textbf{Loss Precision} & Coarse ($10^{-3}$--$10^{-4}$) & \textbf{Ultra-high ($10^{-6}$)} per-flow precision! \\ \tabhline
+      \textbf{Fault Pinpoint} & E2E only (cannot locate transit drop hop) & \textbf{Hop-by-hop} demarcation in seconds! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeGreen]{iFIT Deployment Modes on SR-MPLS \& SRv6}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{iFIT Mode} & \hdrtext{Operational Scope} \\
+      \textbf{Static / Dynamic} & \textbf{Static}: configured per VPN/5-tuple; \textbf{Dynamic}: ingress PE auto-learns active flows and signals transit/egress! \\ \tabhline
+      \textbf{SRv6 iFIT Header} & Inserts iFIT Flow-ID + L/D coloring bits inside IPv6 \textbf{Hop-by-Hop / Destination Options} header! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
