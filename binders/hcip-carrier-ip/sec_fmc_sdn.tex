@@ -1,0 +1,86 @@
+% ==============================================================================
+% sec_fmc_sdn.tex — Pages 9-10 [FMC, SDN]: Ch 5-6 Converged Bearer & SDN
+% ==============================================================================
+
+% ==============================================================================
+% PAGE 9 [FMC]: Ch 5 Converged Service Bearer (FMC) & Seamless MPLS
+% ==============================================================================
+\pageheader[09 FMC Bearer]{Ch 5: Converged Service Bearer (FMC) \& Seamless MPLS}{Fixed-Mobile Convergence (MBB + FBB + B2B on 1 Network), Seamless MPLS BGP-LU Domain Stitching \& SRv6 Evolution}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[wireOrange]{Converged FMC Service Bearer \& End-to-End Seamless MPLS}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzCipFmc}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{Three Converged Carrier Services on One IPv6+ / MPLS Network}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} M{2.35cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Service Type} & \hdrtext{Access Edge} & \hdrtext{Bearer Technology \& SLA} \\
+      \textbf{MBB (5G Mobile)} & ATN / CSG & L3-to-Edge, FlexE Slicing, 1588v2 ($\le 1.5\,\mu$s), SRv6! \\ \tabhline
+      \textbf{FBB (FTTH/IPTV)} & OLT $\to$ BNG/vBRAS & IPoE/PPPoE, CGNAT/IPv6, BIERv6/NG-MVPN 4K IPTV! \\ \tabhline
+      \textbf{B2B Private Line} & Enterprise CPE & EVPN VPWS/L3VPN, FlexE Hard Slice, iFIT SLA! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeGreen]{Seamless MPLS Core Design Rules}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Design Rule} & \hdrtext{How It Scales to 100,000+ Carrier Routers} \\
+      \textbf{IGP Isolation} & Access, Aggregation, and Core run independent IGP processes so edge flaps never trigger core SPF! \\ \tabhline
+      \textbf{BGP-LU Stitching} & ABRs (ASG/MASG) redistribute PE Loopbacks via \textbf{BGP-LU} with \cmd{next-hop-local} (zero VPN state on ABRs!). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 10 [SDN]: Ch 6 Carrier SDN Technologies & iMaster NCE-IP
+% ==============================================================================
+\pageheader[10 SDN \& NCE-IP]{Ch 6: Carrier SDN Technologies — iMaster NCE-IP, BGP-LS \& PCEP}{SDN Control/Forwarding Separation, BGP-LS Topology/Delay Collection, PCEP vs BGP SR Policy, NETCONF/YANG \& gRPC}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[wireOrange]{Carrier SDN Architecture: iMaster NCE-IP Northbound \& Southbound Stack}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzCipSdn}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{NCE-IP Southbound Protocol Roles (Ch 6 Exam Matrix!)}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{SDN Protocol} & \hdrtext{Exact Function in Carrier IP Bearer} \\
+      \textbf{BGP-LS (RFC 7752)} & Exports IGP topology, SR/SRv6 SIDs, FlexE slices \& TWAMP link delay from RRs to NCE-IP! \\ \tabhline
+      \textbf{PCEP / BGP SR Pol} & Delivers centralized PCE-computed SR-MPLS / SRv6 Policies to headend PEs! \\ \tabhline
+      \textbf{NETCONF / YANG} & Stateful SSH 830 XML service provisioning with \cmd{<lock>}, \cmd{<validate>} \& atomic \cmd{<commit>}! \\ \tabhline
+      \textbf{gRPC Telemetry} & Sub-second push of interface KPIs, queue depth \& iFIT SLA counters to NCE-IP Analyzer! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeGreen]{PCEP vs BGP SR Policy Selection}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.20cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Protocol} & \hdrtext{Best Carrier Scenario} \\
+      \textbf{PCEP (TCP 4189)} & Direct controller-to-headend stateful delegation with strict bandwidth reservation. \\ \tabhline
+      \textbf{BGP SR Policy} & Large-scale carriers reusing existing BGP RRs (zero direct PCEP sessions to 1,000+ PEs!). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}

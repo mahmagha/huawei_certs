@@ -1,0 +1,84 @@
+% ==============================================================================
+% sec_wan_access.tex — Pages 2-3 [WANAcc, CGNAT]: Ch 1 WAN Access & CGNAT
+% ==============================================================================
+
+% ==============================================================================
+% PAGE 2 [WANAcc]: Carrier WAN Access — BNG / BRAS, PPPoE / IPoE & QinQ
+% ==============================================================================
+\pageheader[02 WAN Access]{Ch 1: Carrier WAN Access — BNG / BRAS, PPPoE / IPoE \& QinQ}{FTTH Access Chain (ONT $\to$ OLT $\to$ BNG), PPPoE vs IPoE (Option 82), Double-Tag QinQ Identification \& RADIUS / CoA}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeBlue]{Carrier Broadband Access Chain: ONT $\to$ OLT (QinQ) $\to$ BNG $\to$ RADIUS}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzCipBngAccess}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeGreen]{PPPoE vs IPoE Subscriber Access Comparison}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.10cm} M{3.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Dimension} & \hdrtext{PPPoE (RFC 2516)} & \hdrtext{IPoE (DHCP / Option 82)} \\
+      \textbf{Header / MTU} & +8B PPPoE/PPP (MTU \textbf{1492\,B}) & Native Ethernet/IP (MTU \textbf{1500\,B}) \\ \tabhline
+      \textbf{Session Auth} & PADI/PADO/PADR/PADS + PAP/CHAP & \textbf{DHCP Option 82} (Line ID) / Web Portal \\ \tabhline
+      \textbf{IPTV / Multicast} & Inefficient (unicast per session) & \textbf{Native IGMP / Multicast} (4K IPTV!) \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeViolet]{BNG Core Functions \& RADIUS CoA}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{BNG Function} & \hdrtext{Carrier Operation} \\
+      \textbf{BAS Interface} & Terminates subscriber QinQ VLANs, assigns IPv4/IPv6 PD prefixes, and enforces per-user HQoS! \\ \tabhline
+      \textbf{RADIUS / CoA} & UDP 1812 (Auth), 1813 (Acct), \textbf{3799 (CoA)}: dynamically boosts user bandwidth or disconnects sessions! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 3 [CGNAT]: CGNAT (NAT444 / DS-Lite) & vBRAS CUPS
+% ==============================================================================
+\pageheader[03 CGNAT \& CUPS]{Ch 1: CGNAT (NAT444 / DS-Lite) \& vBRAS CUPS Architecture}{Solving Carrier IPv4 Exhaustion, RFC 6598 Shared Space, Port-Block Logging, DS-Lite (B4/AFTR) \& vBRAS CUPS Interfaces}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeBlue]{CGNAT (NAT444 vs DS-Lite) \& vBRAS CUPS Architecture}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzCipCgnat}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeGreen]{Carrier IPv4 Exhaustion Solutions Comparison}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.10cm} M{3.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Solution} & \hdrtext{Mechanism} & \hdrtext{Carrier Benefit} \\
+      \textbf{CGNAT (NAT444)} & Home NAT + Carrier NAT (\cmd{100.64.0.0/10}) & Extends IPv4 lifespan; requires legal port-block Syslog! \\ \tabhline
+      \textbf{DS-Lite} & IPv4-in-IPv6 tunnel (CPE B4 $\to$ BNG AFTR) & Eliminates IPv4 from metro/access; pure IPv6 access! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeViolet]{vBRAS CUPS Standardized Control Interfaces}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Interface} & \hdrtext{Protocol \& Purpose} \\
+      \textbf{Mgmt / Control} & \textbf{NETCONF} (static config) + \textbf{CUSP} (dynamic subscriber session tables \& routes)! \\ \tabhline
+      \textbf{Service Punt} & \textbf{VXLAN} tunnel carries PPPoE/DHCP auth packets from distributed UP $\to$ central CP! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}

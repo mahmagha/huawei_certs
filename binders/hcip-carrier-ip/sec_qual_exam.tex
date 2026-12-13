@@ -1,0 +1,125 @@
+% ==============================================================================
+% sec_qual_exam.tex — Pages 14-16 [Qual1, Qual2, Traps]: Ch 8 Quality & Traps
+% ==============================================================================
+
+% ==============================================================================
+% PAGE 14 [Qual1]: Ch 8 Active Service Quality Measurement (TWAMP / Y.1731)
+% ==============================================================================
+\pageheader[14 Active OAM]{Ch 8: Active Service Quality Measurement (TWAMP, Y.1731 \& RFC 2544)}{L3 TWAMP Two-Way Probing, L2 IEEE 802.1ag / ITU-T Y.1731 Ethernet OAM, Huawei NQA \& RFC 2544 / Y.1564 Turn-Up}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[withdrawnred]{Carrier Active Service Quality Measurement Toolkit}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzCipActiveOam}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{Active OAM Protocol Selection by Layer \& Task}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} M{2.10cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{OAM Tool} & \hdrtext{Layer} & \hdrtext{Measured SLA Metrics} \\
+      \textbf{TWAMP (5357)} & L3 IP & Two-way delay, jitter \& packet loss (feeds BGP-LS / PCE!) \\ \tabhline
+      \textbf{802.1ag / Y.1731} & L2 Ethernet & Continuity (CCM), Loopback (LBM), Linktrace (LTM), LM/DM! \\ \tabhline
+      \textbf{RFC 2544 / Y.1564} & Pre-Service & Out-of-service throughput, burst \& multi-CoS SLA turn-up! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeGreen]{Y.1731 / 802.1ag Maintenance Points (MEP vs MIP)}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.20cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{OAM Entity} & \hdrtext{Role in Carrier Ethernet} \\
+      \textbf{MEP (Endpoint)} & Sits at domain edge; initiates/terminates CCM, LBM, LTM, ETH-LM \& ETH-DM frames! \\ \tabhline
+      \textbf{MIP (Intermediate)} & Sits on transit switches; responds to LBM/LTM for hop-by-hop fault isolation! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 15 [Qual2]: Ch 8 In-Band Flow Telemetry — iFIT (RFC 8321)
+% ==============================================================================
+\pageheader[15 iFIT Quality]{Ch 8: In-Band Flow Telemetry — iFIT (RFC 8321) \& gRPC Push}{Alternate-Marking Real-Flow Coloring ($10^{-6}$), E2E vs Hop-by-Hop Demarcation, Static vs Dynamic Flows \& gRPC Stream}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[withdrawnred]{iFIT Alternate-Marking Coloring \& Hop-by-Hop Fault Isolation}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzCipIfit}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{iFIT vs Active OAM (TWAMP / NQA) Comparison}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.10cm} M{3.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Criterion} & \hdrtext{Active OAM (TWAMP/NQA)} & \hdrtext{iFIT (In-Band — RFC 8321)} \\
+      \textbf{Traffic Measured} & Synthetic probe packets & \textbf{100\% real customer packets!} \\ \tabhline
+      \textbf{Loss Precision} & $10^{-3}$--$10^{-4}$ & \textbf{$10^{-6}$ per-flow precision!} \\ \tabhline
+      \textbf{Fault Pinpoint} & E2E only & \textbf{Hop-by-hop} in seconds via gRPC! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeGreen]{iFIT Coloring Bits (L-Bit \& D-Bit)}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.20cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Coloring Bit} & \hdrtext{Measurement Mechanism} \\
+      \textbf{L-Bit (Loss)} & Alternates 0/1 every fixed period (e.g., 10\,s); comparing Ingress vs Egress counts yields exact loss! \\ \tabhline
+      \textbf{D-Bit (Delay)} & Marks single sample packets per interval to record exact hardware ingress/egress timestamps! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 16 [Traps]: Top 10 HCIP-Datacom-Carrier IP Bearer Exam Traps
+% ==============================================================================
+\pageheader[16 Exam Traps]{Top 10 HCIP-Datacom-Carrier IP Bearer V1.0 Exam Traps}{Rapid-Fire Distinctions Across BNG/CGNAT, SRv6/G-SRv6, Inter-AS/CSC, BIERv6, Seamless MPLS, 5G/FlexE, 1588v2 \& iFIT}
+
+\noindent
+\begin{minipage}[t]{0.49\textwidth}
+  \sectitle[withdrawnred]{Traps 1--5: WAN Access, Tunnels, VPN \& Multicast}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.38}{2.8pt}
+    \begin{tabularx}{\linewidth}{K{0.65cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{\#} & \hdrtext{Critical Carrier IP Bearer Distinction} \\
+      \textbf{1} & \textbf{PPPoE vs IPoE:} PPPoE adds 8\,B overhead (MTU \textbf{1492}); \textbf{IPoE} uses DHCP Option 82 (MTU 1500) \& native IPTV multicast! \\ \tabhline
+      \textbf{2} & \textbf{CGNAT vs DS-Lite:} CGNAT uses RFC 6598 \cmd{100.64.0.0/10}; \textbf{DS-Lite} tunnels IPv4-in-IPv6 (B4 $\to$ AFTR) for pure IPv6 access! \\ \tabhline
+      \textbf{3} & \textbf{vBRAS CUPS Interfaces:} Mgmt = \textbf{NETCONF}; Control = \textbf{CUSP}; Service auth punt = \textbf{VXLAN}! \\ \tabhline
+      \textbf{4} & \textbf{G-SRv6 Compression:} Packs \textbf{4 $\times$ 32-bit C-SIDs} per 128-bit slot (cuts SRH overhead up to 75\%)! \\ \tabhline
+      \textbf{5} & \textbf{BIER / BIERv6:} Eliminates per-flow $(S,G)$ state on transit BFRs using a \textbf{BitString} + BIFT bitwise AND! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.49\textwidth}
+  \sectitle[ceeBlue]{Traps 6--10: Seamless MPLS, 5G, FlexE, Clock \& iFIT}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.38}{2.8pt}
+    \begin{tabularx}{\linewidth}{K{0.65cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{\#} & \hdrtext{Critical Carrier IP Bearer Distinction} \\
+      \textbf{6} & \textbf{Seamless MPLS:} Isolates Access/Agg/Core IGPs and stitches LSPs end-to-end via \textbf{BGP-LU} (zero VPN state on ABRs)! \\ \tabhline
+      \textbf{7} & \textbf{5G SA vs NSA:} \textbf{NSA} anchors control on 4G EPC; \textbf{SA} uses native 5GC (SBA) unlocking Network Slicing \& uRLLC! \\ \tabhline
+      \textbf{8} & \textbf{FlexE Slot Size:} L1.5 TDM shim carves 100GE into \textbf{20 $\times$ 5\,Gbit/s} hard-isolated calendar slots (zero burst cross-talk)! \\ \tabhline
+      \textbf{9} & \textbf{SyncE vs 1588v2:} \textbf{SyncE} syncs \textbf{Frequency ONLY}; \textbf{1588v2 PTP} syncs \textbf{Phase + Time} ($\le \pm 1.5\,\mu$s for 5G TDD)! \\ \tabhline
+      \textbf{10} & \textbf{iFIT vs TWAMP:} \textbf{iFIT} colors \textbf{100\% real customer packets} ($10^{-6}$ loss, hop-by-hop) vs synthetic TWAMP probes! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}

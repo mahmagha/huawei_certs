@@ -1,0 +1,129 @@
+% ==============================================================================
+% sec_vpn_mcast.tex — Pages 6-8 [AdvVPN, EVPN, MCast]: Ch 3-4 VPN & Multicast
+% ==============================================================================
+
+% ==============================================================================
+% PAGE 6 [AdvVPN]: Ch 3 Advanced VPNs — Inter-AS, HoVPN & CSC
+% ==============================================================================
+\pageheader[06 Adv VPNs]{Ch 3: Advanced VPNs — Inter-AS Option A/B/C, HoVPN \& CSC}{Inter-AS Scaling Trade-Offs (Option A/B/C1/C2), HoVPN (UPE--SPE) Edge Memory Optimization \& Carrier's Carrier (CSC)}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeGreen]{Carrier Multi-Domain VPNs: Inter-AS, HoVPN \& Carrier's Carrier}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzCipAdvVpn}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{Inter-AS Option A vs B vs C Comparison}
+  {%
+    \hwTabStyle{7.0}{8.9}{1.32}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{1.90cm} M{2.55cm} M{2.55cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Aspect} & \hdrtext{Option A} & \hdrtext{Option B} & \hdrtext{Option C (C1 / C2)} \\
+      \textbf{ASBR State} & Full VRF per VPN & All VPNv4 routes & \textbf{ZERO VPNv4 routes!} \\ \tabhline
+      \textbf{ASBR Link} & Plain IPv4 sub-IFs & EBGP VPNv4 & \textbf{BGP-LU} (PE /32 labels) \\ \tabhline
+      \textbf{Label Stack} & 2 per AS & 2 (swapped) & \textbf{3 (C1)} / \textbf{2 (C2)} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeViolet]{HoVPN \& CSC Scaling Rules}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Model} & \hdrtext{Key Carrier Rule} \\
+      \textbf{HoVPN} & UPEs hold only a default route to SPE; SPEs hold the full VPNv4 table (scales to 100k+ cell sites!). \\ \tabhline
+      \textbf{CSC (L1/L2)} & Level-1 backbone exchanges ONLY Level-2 PE Loopbacks via BGP-LU/LDP (zero L2 customer routes!). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 7 [EVPN]: Ch 3 Carrier EVPN (VPWS / ELAN / L3VPN & Multi-Homing)
+% ==============================================================================
+\pageheader[07 Carrier EVPN]{Ch 3: Carrier EVPN — Unified L2/L3 Control Plane \& Multi-Homing}{EVPN Route Types 1--5, EVPN VPWS/ELAN/L3VPN, 10-Byte ESI All-Active Homing, Type 4 DF Election \& Mass-Withdraw}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeGreen]{Carrier Unified EVPN \& All-Active ESI Multi-Homing}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzCipEvpn}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{EVPN Route Types 1--5 Quick Reference}
+  {%
+    \hwTabStyle{7.0}{8.9}{1.32}{2.4pt}
+    \begin{tabularx}{\linewidth}{K{0.95cm} M{2.45cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Type} & \hdrtext{Route Name} & \hdrtext{Carrier Control-Plane Role} \\
+      \textbf{Type 1} & \textbf{Ethernet A-D} & Per-ES: Split-Horizon + Mass-Withdraw; Per-EVI: Aliasing \& VPWS! \\ \tabhline
+      \textbf{Type 2} & \textbf{MAC / IP Adv} & Control-plane MAC/IP learning + ARP Suppression! \\ \tabhline
+      \textbf{Type 3} & \textbf{IMET} & Auto-discovers PEs for Ingress Replication BUM lists! \\ \tabhline
+      \textbf{Type 4} & \textbf{Ethernet Segment} & Auto-discovers shared-ESI PEs for \textbf{DF Election}! \\ \tabhline
+      \textbf{Type 5} & \textbf{IP Prefix Route} & Pure IPv4/IPv6 subnet routing for \textbf{EVPN L3VPN}! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[wireOrange]{Why Carriers Replace VPLS/PWE3 with EVPN}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Advantage} & \hdrtext{Operational Impact} \\
+      \textbf{All-Active ECMP} & Legacy VPLS blocks backup links (Active-Standby); EVPN forwards active-active on both links! \\ \tabhline
+      \textbf{Single Family} & Unifies P2P (VPWS), MP2MP (ELAN), and L3VPN under one MP-BGP EVPN family! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 8 [MCast]: Ch 4 Advanced Multicast — NG-MVPN & BIER / BIERv6
+% ==============================================================================
+\pageheader[08 Adv Multicast]{Ch 4: Advanced Multicast — NG-MVPN, BIER / BIERv6 \& 4K IPTV}{NG-MVPN BGP Type 1--7 \& I-PMSI/S-PMSI Trees vs Stateless BIER BitString Replication, BIFT \& IPv6 Native BIERv6}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeGreen]{Carrier Multicast Evolution: NG-MVPN $\to$ Stateless BIER / BIERv6}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzCipMcast}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{NG-MVPN vs BIER / BIERv6 Comparison}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.10cm} M{3.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Dimension} & \hdrtext{NG-MVPN (mLDP / P2MP TE)} & \hdrtext{BIER / BIERv6 (RFC 8279)} \\
+      \textbf{Core P State} & Per-tree $(S,G)$ state on every P router & \textbf{ZERO} per-flow state on transit BFRs! \\ \tabhline
+      \textbf{Signaling} & BGP MVPN Type 1--7 + PIM/mLDP & IGP floods \textbf{BFR-id} only! \\ \tabhline
+      \textbf{Failover} & Slow tree rebuild & \textbf{$<$50\,ms} via IGP / TI-LFA! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeViolet]{I-PMSI vs S-PMSI in NG-MVPN}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.20cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Tunnel Type} & \hdrtext{Carrier Multicast Usage} \\
+      \textbf{I-PMSI (Inclusive)} & Default multicast tree connecting ALL PEs in a VPN (carries low-rate/control traffic). \\ \tabhline
+      \textbf{S-PMSI (Selective)} & Dedicated high-bandwidth tree triggered ONLY for PEs with active 4K IPTV receivers (saves core BW)! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}

@@ -1,0 +1,76 @@
+% ==============================================================================
+% sec_index.tex — Page 1 [Idx]: Clickable 16-Sheet Directory & Carrier IP Map
+% ==============================================================================
+
+\pageheader[01 Index \& Directory]{Huawei HCIP-Datacom-Carrier IP Bearer V1.0 Reference Binder}{Clickable 16-Sheet Directory, 9-Chapter Carrier IP Bearer Syllabus, Key SLA Defaults \& Make Controls}
+
+\noindent
+\begin{minipage}[t]{0.565\textwidth}
+  \sectitle[ceeBlue]{Clickable 16-Sheet Directory (Tap Any Row to Jump)}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.48}{3.0pt}
+    \begin{tabularx}{\linewidth}{M{3.20cm} L K{1.34cm} M{2.25cm}}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Sheet / Jump} & \hdrtext{Core Carrier IP Bearer V1.0 Topics (9 Chapters)} & \hdrtext{Chapter} & \hdrtext{Source File} \\
+      \dirlink{1}{Master Index} & Clickable 16-sheet directory, 9-chapter map \& Make & \dombadge{headerbg}{INDEX} & \cmd{sec\_index} \\ \grprule
+      \dirlink{2}{WAN Access} & BNG/BRAS, PPPoE vs IPoE (Option 82), QinQ \& RADIUS/CoA & \dombadge{ceeBlue}{CH 1} & \cmd{sec\_wan\_access} \\ \dirhline
+      \dirlink{3}{CGNAT \& CUPS} & NAT444, DS-Lite, IPv6 Dual-Stack \& vBRAS CUPS (CP/UP) & \dombadge{ceeBlue}{CH 1} & \cmd{sec\_wan\_access} \\ \grprule
+      \dirlink{4}{Adv Tunnel} & MPLS RSVP-TE / CSPF / FRR vs SR-MPLS (SRGB/Policy/TI-LFA) & \dombadge{ceeViolet}{CH 2} & \cmd{sec\_adv\_tunnel} \\ \dirhline
+      \dirlink{5}{SRv6 Tunnel} & SRv6 SRH (Type 4), 128b SIDs, G-SRv6 \& Tunnel Policy & \dombadge{ceeViolet}{CH 2} & \cmd{sec\_adv\_tunnel} \\ \grprule
+      \dirlink{6}{Adv VPNs} & Inter-AS Option A/B/C, HoVPN (UPE--SPE) \& CSC (L1/L2) & \dombadge{ceeGreen}{CH 3} & \cmd{sec\_vpn\_mcast} \\ \dirhline
+      \dirlink{7}{Carrier EVPN} & EVPN VPWS/ELAN/L3VPN, Multi-Homing ESI \& DF Election & \dombadge{ceeGreen}{CH 3} & \cmd{sec\_vpn\_mcast} \\ \dirhline
+      \dirlink{8}{Adv Multicast} & NG-MVPN (mLDP / P2MP TE), BIER / BIERv6 \& 4K IPTV & \dombadge{ceeGreen}{CH 4} & \cmd{sec\_vpn\_mcast} \\ \grprule
+      \dirlink{9}{FMC Bearer} & Converged MBB + FBB + B2B Bearer \& Seamless MPLS & \dombadge{wireOrange}{CH 5} & \cmd{sec\_fmc\_sdn} \\ \dirhline
+      \dirlink{10}{SDN \& NCE-IP} & iMaster NCE-IP, BGP-LS, PCEP, NETCONF/YANG \& gRPC & \dombadge{wireOrange}{CH 6} & \cmd{sec\_fmc\_sdn} \\ \grprule
+      \dirlink{11}{5G Basics} & 5G SBA (AMF/SMF/UPF), SA vs NSA \& eMBB/uRLLC/mMTC & \dombadge{fiberAqua}{CH 9} & \cmd{sec\_5g\_trans} \\ \dirhline
+      \dirlink{12}{5G Transport} & Fronthaul/Midhaul/Backhaul, L3-to-Edge \& FlexE Slicing & \dombadge{fiberAqua}{CH 7} & \cmd{sec\_5g\_trans} \\ \dirhline
+      \dirlink{13}{Clock Sync} & SyncE (Freq) + IEEE 1588v2 PTP (Phase/Time, $\le 1.5\,\mu$s) & \dombadge{fiberAqua}{CH 7} & \cmd{sec\_5g\_trans} \\ \grprule
+      \dirlink{14}{Active OAM} & TWAMP, IEEE 802.1ag/Y.1731, NQA \& RFC 2544 Testing & \dombadge{withdrawnred}{CH 8} & \cmd{sec\_qual\_exam} \\ \dirhline
+      \dirlink{15}{iFIT Quality} & In-Band Flow Telemetry (RFC 8321 $10^{-6}$) \& Fault Pinpoint & \dombadge{withdrawnred}{CH 8} & \cmd{sec\_qual\_exam} \\ \dirhline
+      \dirlink{16}{Exam Traps} & Top 10 HCIP-Datacom-Carrier IP Bearer V1.0 Exam Traps & \dombadge{headerbg}{EXAM} & \cmd{sec\_qual\_exam} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.420\textwidth}
+  \sectitle[ceeGreen]{Carrier IP Bearer V1.0 Syllabus Weights (10 Days)}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.38}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{3.00cm} K{1.05cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Curriculum Module} & \hdrtext{Days} & \hdrtext{Primary Exam Focus} \\
+      \textbf{WAN Access \& Tunnels} & 2.0D & BNG/PPPoE/IPoE, MPLS TE, SRv6 \\ \tabhline
+      \textbf{Adv VPN \& Multicast} & 2.0D & Inter-AS/CSC, EVPN, NG-MVPN/BIER \\ \tabhline
+      \textbf{FMC \& SDN Control} & 2.5D & Seamless MPLS, NCE-IP, BGP-LS \\ \tabhline
+      \textbf{5G Transport \& Quality} & 3.5D & FlexE, 1588v2, TWAMP, Y.1731, iFIT \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{headerbg}{Target Track: \normalfont Built on \textbf{Carrier Core Technology} + \textbf{Carrier IP Bearer} for 5G, FTTH, and B2B carrier IP engineers.}
+
+  \vspace{6pt}
+  \sectitle[wireOrange]{Key Carrier IP Bearer Standards \& Benchmarks}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.38}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{3.00cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Protocol / Metric} & \hdrtext{Carrier Benchmark} \\
+      \textbf{PPPoE vs IPoE MTU} & PPPoE = \textbf{1492\,B} (+8B PPP) $\vert$ IPoE = \textbf{1500\,B} \\ \tabhline
+      \textbf{FlexE Calendar Slot} & \textbf{5\,Gbit/s} TDM slots (20 slots per 100GE PHY) \\ \tabhline
+      \textbf{5G 1588v2 Phase} & $\le \pm 1.5\,\mu$s (basic TDD) / $\pm 130$\,ns (CoMP) \\ \tabhline
+      \textbf{iFIT Loss Precision} & \textbf{$10^{-6}$} real-flow packet loss (RFC 8321) \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{6pt}
+  \sectitle[headerbg]{Shared Monorepo Build Controls (\cmd{common/binder.mk})}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.35}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.65cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Command} & \hdrtext{Action} \\
+      \cmd{make verify} & Lint (\cmd{validate\_tex.py}) + build duplex \& simplex + audit log/pages \\ \tabhline
+      \cmd{make} / \cmd{make duplex} & Fast cached simplex (\cmd{main.pdf}) or mirrored duplex (\cmd{main\_duplex.pdf}) \\ \tabhline
+      \cmd{make png-audit} & Render 150\,DPI PNGs into \cmd{audit\_png/} for visual inspection \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}

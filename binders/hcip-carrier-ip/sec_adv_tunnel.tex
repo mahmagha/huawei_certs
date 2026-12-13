@@ -1,0 +1,85 @@
+% ==============================================================================
+% sec_adv_tunnel.tex — Pages 4-5 [Tunnl, SRv6]: Ch 2 Advanced Tunneling
+% ==============================================================================
+
+% ==============================================================================
+% PAGE 4 [Tunnl]: Advanced Tunneling — MPLS RSVP-TE vs SR-MPLS
+% ==============================================================================
+\pageheader[04 Adv Tunnel]{Ch 2: Advanced Tunneling — MPLS RSVP-TE vs SR-MPLS \& TI-LFA}{RSVP-TE CSPF/FRR Soft-State Limitations, SR-MPLS Source Routing, Uniform SRGB, SR Policy, BSID \& 100\% TI-LFA}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeViolet]{Carrier Tunneling Evolution: MPLS RSVP-TE $\to$ SR-MPLS + TI-LFA}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzCipTunnel}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{MPLS RSVP-TE vs SR-MPLS Architectural Comparison}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.10cm} M{3.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Dimension} & \hdrtext{MPLS RSVP-TE} & \hdrtext{SR-MPLS (BE / Policy)} \\
+      \textbf{Transit P State} & High ($O(N^2)$ soft-state refresh) & \textbf{ZERO} per-tunnel state on P routers! \\ \tabhline
+      \textbf{Signaling} & RSVP Path/Resv + CSPF & IGP (IS-IS/OSPF) + BGP SR Policy / PCEP \\ \tabhline
+      \textbf{Fast Reroute} & Bypass TE FRR (manual/complex) & \textbf{TI-LFA} (automatic 100\% coverage, $<50$\,ms!) \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeGreen]{Key SR-MPLS Carrier Mechanisms}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Mechanism} & \hdrtext{Operational Role} \\
+      \textbf{SRGB vs SRLB} & \textbf{SRGB} = global Prefix/Node SIDs; \textbf{SRLB} = local static Adj-SIDs \& Binding SIDs (BSID)! \\ \tabhline
+      \textbf{Flex-Algo (128+)} & Computes delay- or affinity-constrained IGP slices using only 1 Prefix-SID! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 5 [SRv6]: SRv6 Network Programming & G-SRv6 Tunneling
+% ==============================================================================
+\pageheader[05 SRv6 Tunnel]{Ch 2: SRv6 Network Programming, G-SRv6 \& Tunnel Policy}{128-Bit SRv6 SIDs, SRH Header (NH 43 / Type 4), SRv6 BE vs Policy, G-SRv6 32-Bit Compression \& Tunnel Recursion}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeViolet]{SRv6 Network Programming \& G-SRv6 32-Bit Compression}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzCipSrvSix}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{Core SRv6 Behaviors \& Penultimate Flavors}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Behavior / Flavor} & \hdrtext{Forwarding Action on Carrier Router} \\
+      \textbf{\cmd{End} / \cmd{End.X}} & Decrement \cmd{SL}, copy next SID to IPv6 DA, forward via IGP FIB (\cmd{End}) or specific link (\cmd{End.X})! \\ \tabhline
+      \textbf{\cmd{End.DT4 / DT6}} & Decapsulate outer IPv6+SRH and perform IPv4/IPv6 VRF lookup (L3VPN egress!). \\ \tabhline
+      \textbf{PSP / USP / USD} & \textbf{PSP}: penultimate hop pops SRH at \cmd{SL=0}; \textbf{USD}: egress pops outer IPv6+SRH! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeGreen]{SRv6 Deployment Advantages in Carrier Networks}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Advantage} & \hdrtext{Why Carriers Standardize on SRv6} \\
+      \textbf{Zero MPLS Core} & Legacy IPv6 P routers forward SRv6 natively via standard IPv6 LPM (incremental rollout!). \\ \tabhline
+      \textbf{G-SRv6 Efficiency} & Packs 4 $\times$ 32-bit C-SIDs per 128-bit slot (cuts SRH overhead by up to 75\%)! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
