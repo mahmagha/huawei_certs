@@ -22,7 +22,7 @@
     \begin{tabularx}{\linewidth}{M{2.30cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Clos Parameter} & \hdrtext{Expert Engineering Rule} \\
-      \textbf{Oversubscription} & $\text{Ratio} = \frac{\text{Downlink Server BW}}{\text{Uplink Spine BW}}$. General Cloud = \textbf{3:1}; Storage/Database = \textbf{2:1}; AI/HPC = \textbf{1:1} (non-blocking)! \\ \tabhline
+      \textbf{Oversubscription} & \textbf{Ratio} = Downlink Server BW / Uplink Spine BW. General Cloud = \textbf{3:1}; Storage/Database = \textbf{2:1}; AI/HPC = \textbf{1:1} (non-blocking)! \\ \tabhline
       \textbf{Spine Capacity} & Number of Spines is bounded by Leaf uplink count (typically 2, 4, or 8 Spines); Spine failure reduces fabric capacity by only $1/N$! \\ \tabhline
       \textbf{3-Stage Super-Spine} & Interconnects multiple PoDs (each PoD = independent Spine-Leaf pod) with uniform East-West latency and fault containment! \\ \tabhline
       \textbf{Underlay Routing} & \textbf{OSPF Area 0 (P2P)} for single-PoD simplicity OR \textbf{EBGP Underlay} (unique ASN per Leaf, shared ASN on Spines) for hyperscale multi-PoD! \\ \tabbottomrule
