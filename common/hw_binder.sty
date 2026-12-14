@@ -300,3 +300,34 @@
   pdftitle=\hwTrackTitle,
   pdfsubject=\hwTrackSubject
 }
+
+
+% ---- Portrait Mode Support (full-width stacked + tab-safe margins) -----------
+\@ifundefined{ifportraitmode}{\newif\ifportraitmode\portraitmodefalse}{}
+\ifportraitmode
+  \ifduplexprint
+    \geometry{a4paper, portrait, inner=1.0cm, outer=1.45cm, top=0.95cm, bottom=0.95cm, includefoot=false}
+  \else
+    \geometry{a4paper, portrait, left=0.85cm, right=1.45cm, top=0.95cm, bottom=0.95cm, includefoot=false}
+  \fi
+  % Stack landscape side-by-side minipages into full-width vertical blocks
+  \let\hw@orig@minipage\minipage
+  \let\hw@orig@endminipage\endminipage
+  \renewenvironment{minipage}[2][t]{%
+    \par\noindent\hw@orig@minipage[#1]{\linewidth}%
+  }{%
+    \hw@orig@endminipage\par\vspace{6pt}%
+  }
+\fi
+
+
+% ---- 16:9 Widescreen Presentation Mode (320mm x 180mm) -----------------------
+\@ifundefined{ifslidesmode}{\newif\ifslidesmode\slidesmodefalse}{}
+\ifslidesmode
+  \geometry{paperwidth=320mm, paperheight=180mm, left=0.85cm, right=1.45cm, top=0.65cm, bottom=0.65cm, includefoot=false}
+  \renewcommand{\hwTabStyle}[4]{%
+    \fontsize{\fpeval{0.92*(#1)}}{\fpeval{0.90*(#2)}}\selectfont
+    \renewcommand{\arraystretch}{\fpeval{0.90*(#3)}}%
+    \setlength{\tabcolsep}{#4}%
+  }
+\fi

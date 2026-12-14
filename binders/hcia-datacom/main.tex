@@ -11,13 +11,18 @@
 \@ifundefined{ifdrafttabs}{\newif\ifdrafttabs\drafttabsfalse}{}
 \@ifundefined{ifextcache}{\newif\ifextcache\extcachetrue}{}
 \@ifundefined{ifduplexprint}{\newif\ifduplexprint\duplexprintfalse}{}
+\@ifundefined{ifportraitmode}{\newif\ifportraitmode\portraitmodefalse}{}
 \makeatother
 
 \ifduplexprint
   \PassOptionsToClass{twoside}{article}
 \fi
 
-\documentclass[10pt,a4paper,landscape]{article}
+\ifportraitmode
+  \documentclass[10pt,a4paper]{article}
+\else
+  \documentclass[10pt,a4paper,landscape]{article}
+\fi
 
 % ---- Core Preamble & Cached Vector Diagram Libraries -------------------------
 \input{track_config}

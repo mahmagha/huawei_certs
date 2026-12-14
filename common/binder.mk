@@ -1,93 +1,116 @@
 # ==============================================================================
-# common/binder.mk — Shared Makefile Engine for All Huawei Datacom Binders
-# Included by each binder's thin Makefile:
-#   TRACK_NAME     := HCIP-Datacom-Core (H12-821)
-#   EXPECTED_PAGES := 24
-#   include ../../common/binder.mk
+# common/binder.mk — Shared Build & Audit Engine for All 16 Huawei Binders
+# Outputs track-named PDFs:
+#   <track>.pdf                  (Landscape Simplex — default)
+#   <track>_duplex.pdf           (Landscape Duplex)
+#   <track>_portrait.pdf         (Portrait Simplex)
+#   <track>_portrait_duplex.pdf  (Portrait Duplex)
 # ==============================================================================
 
-COMMON_DIR := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
-export TEXINPUTS := $(COMMON_DIR)//:$(TEXINPUTS)
+SHELL := /bin/bash
+TRACK_SLUG := $(notdir $(CURDIR))
+COMMON_DIR := ../../common
+VALIDATOR  := $(COMMON_DIR)/validate_tex.py
 
-TARGET     := main
-PDF        := $(TARGET).pdf
-DUPLEX_PDF := $(TARGET)_duplex.pdf
-CACHE_DIR  := tikzcache
-AUDIT_DIR  := audit_png
+TEXINPUTS_ENV := TEXINPUTS="$(COMMON_DIR)//:"
+PDFLATEX      := $(TEXINPUTS_ENV) pdflatex -shell-escape -halt-on-error -interaction=nonstopmode
 
-PDFLATEX   := pdflatex
-FLAGS      := -shell-escape -interaction=nonstopmode -halt-on-error
+PDF_SIMPLEX         := $(TRACK_SLUG).pdf
+PDF_DUPLEX          := $(TRACK_SLUG)_duplex.pdf
+PDF_PORTRAIT        := $(TRACK_SLUG)_portrait.pdf
+PDF_PORTRAIT_DUPLEX := $(TRACK_SLUG)_portrait_duplex.pdf
+PDF_SLIDES          := $(TRACK_SLUG)_16x9.pdf
 
-COMMON_DEPS := $(wildcard $(COMMON_DIR)/*.sty)
-TEX_SRCS    := $(TARGET).tex $(wildcard track_config.tex preamble.tex macros_*.tex sec_*.tex) $(COMMON_DEPS)
-AUX_EXTS    := aux log out fls fdb_latexmk toc synctex.gz
+.PHONY: all simplex duplex portrait portrait-duplex slides all-variants verify png-audit clean clean-cache
 
-.PHONY: all pdf draft duplex validate verify png-audit clean clean-cache distclean help
+all: simplex
 
-all: $(PDF)
+simplex:
+	@mkdir -p tikzcache
+	@echo "==> Pass 1 ($(TRACK_SLUG) landscape simplex)"
+	@$(PDFLATEX) "\input{main.tex}" >/dev/null || { echo "Build failed — tail of main.log:"; tail -n 35 main.log; exit 1; }
+	@echo "==> Pass 2 ($(TRACK_SLUG) landscape simplex)"
+	@$(PDFLATEX) "\input{main.tex}" >/dev/null || { echo "Build failed — tail of main.log:"; tail -n 35 main.log; exit 1; }
+	@cp -f main.pdf "$(PDF_SIMPLEX)"
+	@echo "Built $(PDF_SIMPLEX)"
 
-pdf: $(PDF)
+duplex:
+	@mkdir -p tikzcache
+	@echo "==> Pass 1 ($(TRACK_SLUG) landscape duplex)"
+	@$(PDFLATEX) "\newif\ifduplexprint\duplexprinttrue\input{main.tex}" >/dev/null || { echo "Build failed — tail of main.log:"; tail -n 35 main.log; exit 1; }
+	@echo "==> Pass 2 ($(TRACK_SLUG) landscape duplex)"
+	@$(PDFLATEX) "\newif\ifduplexprint\duplexprinttrue\input{main.tex}" >/dev/null || { echo "Build failed — tail of main.log:"; tail -n 35 main.log; exit 1; }
+	@cp -f main.pdf "$(PDF_DUPLEX)"
+	@echo "Built $(PDF_DUPLEX)"
 
-$(CACHE_DIR):
-	@mkdir -p $(CACHE_DIR)
+portrait:
+	@mkdir -p tikzcache
+	@echo "==> Pass 1 ($(TRACK_SLUG) portrait simplex)"
+	@$(PDFLATEX) "\newif\ifportraitmode\portraitmodetrue\input{main.tex}" >/dev/null || { echo "Build failed — tail of main.log:"; tail -n 35 main.log; exit 1; }
+	@echo "==> Pass 2 ($(TRACK_SLUG) portrait simplex)"
+	@$(PDFLATEX) "\newif\ifportraitmode\portraitmodetrue\input{main.tex}" >/dev/null || { echo "Build failed — tail of main.log:"; tail -n 35 main.log; exit 1; }
+	@cp -f main.pdf "$(PDF_PORTRAIT)"
+	@echo "Built $(PDF_PORTRAIT)"
 
-validate:
-	@python3 "$(COMMON_DIR)/tools/validate_tex.py"
+portrait-duplex:
+	@mkdir -p tikzcache
+	@echo "==> Pass 1 ($(TRACK_SLUG) portrait duplex)"
+	@$(PDFLATEX) "\newif\ifportraitmode\portraitmodetrue\newif\ifduplexprint\duplexprinttrue\input{main.tex}" >/dev/null || { echo "Build failed — tail of main.log:"; tail -n 35 main.log; exit 1; }
+	@echo "==> Pass 2 ($(TRACK_SLUG) portrait duplex)"
+	@$(PDFLATEX) "\newif\ifportraitmode\portraitmodetrue\newif\ifduplexprint\duplexprinttrue\input{main.tex}" >/dev/null || { echo "Build failed — tail of main.log:"; tail -n 35 main.log; exit 1; }
+	@cp -f main.pdf "$(PDF_PORTRAIT_DUPLEX)"
+	@echo "Built $(PDF_PORTRAIT_DUPLEX)"
+
+slides:
+	@mkdir -p tikzcache
+	@echo "==> Pass 1 ($(TRACK_SLUG) 16:9 presentation)"
+	@$(PDFLATEX) "\newif\ifslidesmode\slidesmodetrue\input{main.tex}" >/dev/null || { echo "Build failed — tail of main.log:"; tail -n 35 main.log; exit 1; }
+	@echo "==> Pass 2 ($(TRACK_SLUG) 16:9 presentation)"
+	@$(PDFLATEX) "\newif\ifslidesmode\slidesmodetrue\input{main.tex}" >/dev/null || { echo "Build failed — tail of main.log:"; tail -n 35 main.log; exit 1; }
+	@cp -f main.pdf "$(PDF_SLIDES)"
+	@echo "Built $(PDF_SLIDES)"
+
+all-variants: simplex duplex portrait portrait-duplex slides
 
 verify:
-	@TRACK_NAME="$(TRACK_NAME)" EXPECTED_PAGES="$(EXPECTED_PAGES)" \
-		bash "$(COMMON_DIR)/tools/build_and_verify.sh"
+	@echo "================================================================"
+	@echo " $(TRACK_NAME) — Pre-Flight & Build Audit"
+	@echo "================================================================"
+	@echo "[1/5] Running pre-flight LaTeX hygiene validator..."
+	@python3 "$(VALIDATOR)" .
+	@echo "[2/5] Clearing TikZ external cache and building duplex $(PDF_DUPLEX)..."
+	@$(MAKE) clean-cache
+	@$(MAKE) duplex
+	@echo "[3/5] Building simplex $(PDF_SIMPLEX) (reusing tikzcache/)..."
+	@$(MAKE) simplex
+	@echo "[4/5] Auditing PDF page counts..."
+	@P_SIM=$$(pdfinfo "$(PDF_SIMPLEX)" | awk '/^Pages:/ {print $$2}'); \
+	 P_DUP=$$(pdfinfo "$(PDF_DUPLEX)"  | awk '/^Pages:/ {print $$2}'); \
+	 echo " -> $(PDF_SIMPLEX): $$P_SIM pages"; \
+	 echo " -> $(PDF_DUPLEX): $$P_DUP pages"; \
+	 if [ "$$P_SIM" != "$(EXPECTED_PAGES)" ] || [ "$$P_DUP" != "$(EXPECTED_PAGES)" ]; then \
+	   echo "ERROR: Expected $(EXPECTED_PAGES) pages!"; exit 1; \
+	 fi
+	@echo "[5/5] Auditing main.log for Overfull boxes and unresolved references..."
+	@OH=$$(grep -c "Overfull \\\\hbox" main.log || true); \
+	 OV=$$(grep -c "Overfull \\\\vbox" main.log || true); \
+	 UR=$$(grep -c "undefined on input line\|Reference .* undefined" main.log || true); \
+	 echo " -> Overfull \\hbox count : $$OH"; \
+	 echo " -> Overfull \\vbox count : $$OV"; \
+	 echo " -> Unresolved refs/??   : $$UR"
+	@echo "Done."
 
-define RUN_LATEX
-	@pass=1; \
-	while [ $$pass -le 3 ]; do \
-		echo "==> Pass $$pass ($(1))"; \
-		$(PDFLATEX) $(FLAGS) -jobname=$(TARGET) $(2) >/dev/null || \
-			{ echo "Build failed — tail of $(TARGET).log:"; tail -n 30 $(TARGET).log; exit 1; }; \
-		if grep -qE "Rerun to get|Label\(s\) may have changed|totalpages" $(TARGET).log || [ $$pass -eq 1 -a ! -f $(TARGET).aux ]; then \
-			pass=$$((pass + 1)); \
-		else \
-			break; \
-		fi; \
-	done
-endef
-
-$(PDF): $(TEX_SRCS) | $(CACHE_DIR)
-	$(call RUN_LATEX,simplex cached,$(TARGET).tex)
-	@if grep -q "Page [0-9]* of ??" $(TARGET).log; then \
-		$(PDFLATEX) $(FLAGS) -jobname=$(TARGET) $(TARGET).tex >/dev/null; \
-	fi
-	@echo "Built $(PDF) (cache: $(CACHE_DIR)/)"
-
-draft: | $(CACHE_DIR)
-	$(PDFLATEX) $(FLAGS) -jobname=$(TARGET) '\newif\ifdrafttabs\drafttabstrue\input{$(TARGET).tex}' >/dev/null || \
-		{ tail -n 30 $(TARGET).log; exit 1; }
-	@echo "Built draft $(PDF) (tabs disabled)"
-
-duplex: $(TEX_SRCS) | $(CACHE_DIR)
-	@rm -f $(TARGET).aux
-	$(call RUN_LATEX,duplex cached,'\newif\ifduplexprint\duplexprinttrue\input{$(TARGET).tex}')
-	@mv -f $(PDF) $(DUPLEX_PDF)
-	@rm -f $(TARGET).aux
-	@echo "Built $(DUPLEX_PDF)"
-
-png-audit: $(PDF)
-	@mkdir -p $(AUDIT_DIR)
-	@rm -f $(AUDIT_DIR)/page-*.png
-	@pdftoppm -png -r 150 $(PDF) $(AUDIT_DIR)/page
-	@echo "Rendered PNG audit sheets to $(AUDIT_DIR)/"
-
-clean:
-	@rm -f $(foreach ext,$(AUX_EXTS),$(TARGET).$(ext))
-	@echo "Cleaned auxiliary files (kept $(CACHE_DIR)/)"
+png-audit:
+	@mkdir -p audit_png
+	@rm -f audit_png/*.png
+	@pdftoppm -png -r 150 "$(PDF_SIMPLEX)" audit_png/page
+	@echo "Rendered PNG audit sheets to audit_png/"
 
 clean-cache:
-	@rm -rf $(CACHE_DIR)
-	@echo "Cleared $(CACHE_DIR)/"
+	@rm -rf tikzcache/*
+	@echo "Cleared tikzcache/"
 
-distclean: clean clean-cache
-	@rm -rf $(PDF) $(DUPLEX_PDF) $(AUDIT_DIR)
-	@echo "Removed PDFs and audit PNGs"
-
-help:
-	@echo "Targets: all | pdf | draft | duplex | validate | verify | png-audit | clean | clean-cache | distclean"
+clean:
+	@rm -f *.aux *.log *.out *.toc *.auxlock *.dpth *.md5 main.pdf \
+	       "$(PDF_SIMPLEX)" "$(PDF_DUPLEX)" "$(PDF_PORTRAIT)" "$(PDF_PORTRAIT_DUPLEX)" "$(PDF_SLIDES)"
+	@rm -rf tikzcache audit_png
