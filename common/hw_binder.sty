@@ -306,28 +306,57 @@
 \@ifundefined{ifportraitmode}{\newif\ifportraitmode\portraitmodefalse}{}
 \ifportraitmode
   \ifduplexprint
-    \geometry{a4paper, portrait, inner=1.0cm, outer=1.45cm, top=0.95cm, bottom=0.95cm, includefoot=false}
+    \geometry{a4paper, portrait, inner=0.95cm, outer=1.45cm, top=0.72cm, bottom=0.72cm, includefoot=false}
   \else
-    \geometry{a4paper, portrait, left=0.85cm, right=1.45cm, top=0.95cm, bottom=0.95cm, includefoot=false}
+    \geometry{a4paper, portrait, left=0.80cm, right=1.45cm, top=0.72cm, bottom=0.72cm, includefoot=false}
   \fi
+  \renewcommand{\hwTabStyle}[4]{%
+    \fontsize{\fpeval{0.90*(#1)}}{\fpeval{0.88*(#2)}}\selectfont
+    \renewcommand{\arraystretch}{\fpeval{0.90*(#3)}}%
+    \setlength{\tabcolsep}{#4}%
+  }
   % Stack landscape side-by-side minipages into full-width vertical blocks
   \let\hw@orig@minipage\minipage
   \let\hw@orig@endminipage\endminipage
   \renewenvironment{minipage}[2][t]{%
     \par\noindent\hw@orig@minipage[#1]{\linewidth}%
   }{%
-    \hw@orig@endminipage\par\vspace{6pt}%
+    \hw@orig@endminipage\par\vspace{3pt}%
+  }
+  % Prevent full-width TikZ diagrams from inflating +24% taller in portrait
+  \let\hw@orig@resizebox\resizebox
+  \def\hw@bang{!}
+  \renewcommand{\resizebox}[3]{%
+    \def\hw@argtwo{#2}%
+    \ifx\hw@argtwo\hw@bang
+      \ifdim\dimexpr#1\relax>12cm
+        \hw@orig@resizebox{0.80\dimexpr#1\relax}{!}{#3}%
+      \else
+        \hw@orig@resizebox{#1}{#2}{#3}%
+      \fi
+    \else
+      \hw@orig@resizebox{#1}{#2}{#3}%
+    \fi
   }
 \fi
 
-
-% ---- 16:9 Widescreen Presentation Mode (320mm x 180mm) -----------------------
+% ---- 16:9 Widescreen Presentation Mode (373.33mm x 210mm — exact 16:9) -------
 \@ifundefined{ifslidesmode}{\newif\ifslidesmode\slidesmodefalse}{}
 \ifslidesmode
-  \geometry{paperwidth=320mm, paperheight=180mm, left=0.85cm, right=1.45cm, top=0.65cm, bottom=0.65cm, includefoot=false}
-  \renewcommand{\hwTabStyle}[4]{%
-    \fontsize{\fpeval{0.92*(#1)}}{\fpeval{0.90*(#2)}}\selectfont
-    \renewcommand{\arraystretch}{\fpeval{0.90*(#3)}}%
-    \setlength{\tabcolsep}{#4}%
+  \geometry{paperwidth=373.33mm, paperheight=210mm}
+  % Keep diagrams at exact A4 height while tables expand across the 16:9 width
+  \let\hw@orig@resizebox\resizebox
+  \def\hw@bang{!}
+  \renewcommand{\resizebox}[3]{%
+    \def\hw@argtwo{#2}%
+    \ifx\hw@argtwo\hw@bang
+      \ifdim\dimexpr#1\relax>6cm
+        \hw@orig@resizebox{0.79\dimexpr#1\relax}{!}{#3}%
+      \else
+        \hw@orig@resizebox{#1}{#2}{#3}%
+      \fi
+    \else
+      \hw@orig@resizebox{#1}{#2}{#3}%
+    \fi
   }
 \fi

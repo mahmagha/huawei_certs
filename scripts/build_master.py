@@ -115,7 +115,7 @@ def main() -> None:
             f"\\includepdf[pages={{{page_spec}}},fitpaper=true]{{{pdf_path.as_posix()}}}\n"
         )
 
-    geom_pkg = r"\usepackage[paperwidth=320mm,paperheight=180mm,margin=0.9cm]{geometry}" if orient == "slides" else r"\usepackage[margin=1.1cm]{geometry}"
+    geom_pkg = r"\usepackage[paperwidth=373.33mm,paperheight=210mm,margin=1.1cm]{geometry}" if orient == "slides" else r"\usepackage[margin=1.1cm]{geometry}"
     duplex_blank = "\\clearpage\\thispagestyle{empty}\\mbox{}\\clearpage\n" if "duplex" in args.mode else "\\clearpage\n"
 
     tex = rf"""\documentclass[{doc_opts}]{{article}}
