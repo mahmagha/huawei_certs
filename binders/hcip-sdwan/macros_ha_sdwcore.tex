@@ -20,7 +20,7 @@
       \draw[rulegray, dashed] (3.75, 0.88) -- (3.75, 1.82);
 
       \node[hw lbl, text=withdrawnred, align=left] at (2.55, 2.15) {AF31 (40--60\%)};
-      \node[hw lbl, text=ceeBlue, align=left] at (5.35, 1.60) {AF43 (60--80\%)};
+      \node[hw lbl, text=ceeBlue, anchor=west, fill=white, inner sep=1pt] at (4.94, 1.56) {AF43 (60--80\%)};
       \node[hw lbl, text=headerbg] at (4.90, 2.50) {100\% Tail Drop};
 
       \hwNoteStrip[hw orange]{3.32, 0.30}{6.15cm}{Below \cmd{low-limit}: 0\% drop $\vert$ Between: linear WRED $\vert$ Above \cmd{high-limit}: 100\%!}
@@ -28,8 +28,8 @@
       % Right Pane: 3-Level Nested HQoS Tree (Lab 3.5)
       \hwPane{6.95, 0.00}{13.80, 3.05}{ceeViolet}{3-Level Nested HQoS Scheduling Tree (Lab 3.5)}
 
-      \node[hw box, hw dark, minimum width=2.25cm, minimum height=0.52cm] (l1) at (10.38, 2.32)
-        {\textbf{L1: Port Queue}\hwSub{GE0/0/3 (\cmd{enterprise})}};
+      \node[hw box, hw dark, minimum width=2.50cm, minimum height=0.52cm] (l1) at (10.38, 2.32)
+        {\textbf{L1: Port Queue}\hwSub{GE0/0/3 (\texttt{enterprise})}};
       \node[hw box, hw blue, minimum width=2.55cm, minimum height=0.52cm] (l2a) at (8.65, 1.52)
         {\textbf{L2: Subscriber A}\hwSub{VLAN 10 (GTS 20M)}};
       \node[hw box, hw green, minimum width=2.55cm, minimum height=0.52cm] (l2b) at (12.10, 1.52)
@@ -66,8 +66,8 @@
       \node[hw box, hw aqua, minimum width=2.55cm, minimum height=0.44cm] (h5) at (10.60, 0.62)
         {\textbf{Host R5} $\to$ GW \cmd{.1.254} (VRID 2)};
 
-      \draw[hw link, ceeBlue] (r1.south west) -- node[hw lbl, left=2pt, text=withdrawnred] {Track GE0/0/0} (r2.north);
-      \draw[hw link, ceeGreen!80!black] (r1.south east) -- node[hw lbl, right=2pt, text=withdrawnred] {Track GE0/0/0} (r3.north);
+      \draw[hw link, ceeBlue] (r1.south west) -- node[hw lbl, above=3pt, pos=0.45, fill=white, inner sep=1pt, text=withdrawnred] {Track GE0/0/0} (r2.north);
+      \draw[hw link, ceeGreen!80!black] (r1.south east) -- node[hw lbl, above=3pt, pos=0.45, fill=white, inner sep=1pt, text=withdrawnred] {Track GE0/0/0} (r3.north);
       \draw[hw biarr, ceeViolet, dashed] (r2.east) -- node[hw lbl, above=1pt, text=ceeViolet] {VRRP Adv (1\,s, 224.0.0.18)} node[hw lbl, below=1pt, text=headerbg] {VMAC: \cmd{0000-5e00-01XX}} (r3.west);
       \draw[hw arr, wireOrange] (h4.north) -- (r2.south);
       \draw[hw arr, fiberAqua!85!black] (h5.north) -- (r3.south);

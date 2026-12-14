@@ -36,7 +36,7 @@ DEDUP_CURRICULUM = [
     ("3. Campus",       "hcip-sa",            "5",       "Wi-Fi 7 (802.11be) \\& AirEngine AP Selection"),
 
     # 4. Enterprise WAN & SD-WAN
-    ("4. WAN/SD-WAN",   "hcip-wan",           "2-14",    "Enterprise IP WAN: SR-MPLS, SRv6, QoS \\& iMaster NCE-WAN"),
+    ("4. WAN/SD-WAN",   "hcip-wan",           "2-14",    "Enterprise IP WAN: SR-MPLS, SRv6, QoS \\& iMaster NCE-IP"),
     ("4. WAN/SD-WAN",   "hcip-sdwan",         "2-14",    "SD-WAN Overlay, App-ID, A-FEC, Dual-CPE \\& Multi-PoP"),
 
     # 5. Data Center & AI Fabric (HCIE-DCN supersedes HCIP-DCN)
@@ -97,7 +97,7 @@ def main() -> None:
         cur_page += pages
 
     total_pages = cur_page - 1
-    doc_opts = "10pt,a4paper,landscape" if orient in ("landscape", "slides") else "10pt,a4paper"
+    doc_opts = "10pt,a4paper,landscape" if orient == "landscape" else "10pt,a4paper"
 
     rows = []
     for idx, domain, slug, page_spec, title, _, start_p, pages in entries:

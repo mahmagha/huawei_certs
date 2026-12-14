@@ -212,7 +212,7 @@
   \fi
   \drawpagetabs{\the\value{page}}%
   {\Large\bfseries\color{headerbg}#2}\par\vspace{1.2pt}%
-  \noindent{\small\color{black!65}#3}\hfill\mbox{\small\bfseries\color{headerbg}Page~\thepage\ of~\totalpages}\par
+  \noindent\parbox[b]{\dimexpr\linewidth-2.45cm\relax}{\raggedright\ifportraitmode\footnotesize\else\small\fi\color{black!65}#3}\hfill\mbox{\small\bfseries\color{headerbg}Page~\thepage\ of~\totalpages}\par
   \vspace{2.2pt}{\color{headerbg}\hrule height 0.8pt}\vspace{4.5pt}%
 }
 
@@ -343,7 +343,7 @@
 % ---- 16:9 Widescreen Presentation Mode (373.33mm x 210mm — exact 16:9) -------
 \@ifundefined{ifslidesmode}{\newif\ifslidesmode\slidesmodefalse}{}
 \ifslidesmode
-  \geometry{paperwidth=373.33mm, paperheight=210mm}
+  \geometry{landscape=false, paperwidth=373.33mm, paperheight=210mm, left=0.85cm, right=1.35cm, top=0.70cm, bottom=0.70cm, includefoot=false}
   % Keep diagrams at exact A4 height while tables expand across the 16:9 width
   \let\hw@orig@resizebox\resizebox
   \def\hw@bang{!}

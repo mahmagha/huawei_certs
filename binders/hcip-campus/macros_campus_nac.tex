@@ -72,13 +72,13 @@
       \draw[hw arr, wireOrange] (trk.east) -- (app.west);
 
       % Bottom loop: Device -> Telemetry -> Analyzer -> Controller -> NETCONF -> Device
-      \node[hw box, hw muted, minimum width=1.80cm, minimum height=0.58cm] (dev) at (8.20, 1.02) {\textbf{Campus NE}\hwSub{Opt 148 + LLDP}};
-      \node[hw box, hw violet, minimum width=2.00cm, minimum height=0.58cm] (col) at (10.50, 1.02) {\textbf{Analyzer}\hwSub{Collector + AI}};
-      \node[hw box, hw blue, minimum width=1.85cm, minimum height=0.58cm] (ctl) at (12.68, 1.02) {\textbf{Controller}\hwSub{iMaster NCE}};
+      \node[hw box, hw muted, minimum width=1.62cm, minimum height=0.58cm] (dev) at (8.00, 1.02) {\textbf{Campus NE}\hwSub{Opt 148 + LLDP}};
+      \node[hw box, hw violet, minimum width=1.72cm, minimum height=0.58cm] (col) at (10.42, 1.02) {\textbf{Analyzer}\hwSub{Collector + AI}};
+      \node[hw box, hw blue, minimum width=1.65cm, minimum height=0.58cm] (ctl) at (12.74, 1.02) {\textbf{Controller}\hwSub{iMaster NCE}};
 
-      \draw[hw arr, ceeViolet] (dev.east) -- node[hw lbl, above=1pt, text=ceeViolet] {gRPC} (col.west);
+      \draw[hw arr, ceeViolet] (dev.east) -- node[hw lbl, above=2pt, text=ceeViolet] {gRPC} (col.west);
       \draw[hw arr, ceeBlue] (col.east) -- (ctl.west);
-      \draw[hw dasharr, ceeGreen!80!black] (ctl.south) -- (12.68, 0.56) -- (8.20, 0.56) -- (dev.south);
+      \draw[hw dasharr, ceeGreen!80!black] (ctl.south) -- (12.74, 0.56) -- (8.00, 0.56) -- (dev.south);
       \node[hw lbl, text=ceeGreen!80!black] at (10.44, 0.36) {NETCONF Config Push (Closed-Loop Optimization)};
     \end{tikzpicture}%
   }%

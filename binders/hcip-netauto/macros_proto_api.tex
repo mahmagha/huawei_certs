@@ -86,7 +86,7 @@
       \hwPane{0.00, 0.00}{13.80, 3.05}{ceeViolet}{YANG 1.1 Data Modeling Language (RFC 7950): Schema Tree $\to$ XML (NETCONF) \& JSON (RESTCONF)}
 
       % Left: YANG Tree Nodes
-      \node[hw box, hw dark, minimum width=2.45cm, minimum height=0.52cm] (mod) at (1.58, 2.18) {\textbf{\cmd{module huawei-ifm}}\hwSub{namespace + prefix}};
+      \node[hw box, hw dark, minimum width=2.45cm, minimum height=0.52cm] (mod) at (1.58, 2.18) {\textbf{\texttt{module huawei-ifm}}\hwSub{namespace + prefix}};
       \node[hw box, hw blue, minimum width=2.45cm, minimum height=0.50cm] (con) at (4.95, 2.18) {\textbf{\cmd{container interfaces}}\hwSub{Logical grouping node}};
       \node[hw box, hw green, minimum width=2.55cm, minimum height=0.50cm] (lst) at (4.95, 1.32) {\textbf{\cmd{list interface}}\hwSub{\cmd{key "name";}}};
       \node[hw box, hw orange, minimum width=2.45cm, minimum height=0.50cm] (lf1) at (1.58, 1.32) {\textbf{\cmd{leaf name} (string)}\hwSub{\cmd{leaf status} (enum)}};
@@ -126,7 +126,7 @@
       \node[hw step, hw green, minimum width=2.35cm, minimum height=0.98cm] (n4) at (9.62, 1.74)
         {\textbf{4. Commit}\hwSub{\cmd{m.validate()}}\hwSub{\cmd{m.commit()}}\hwSub{Atomic Apply!}};
       \node[hw step, hw dark, minimum width=2.30cm, minimum height=0.98cm] (n5) at (12.35, 1.74)
-        {\textbf{5. Close}\hwSub{Auto Unlock}\hwSub{\cmd{<close-session>}}\hwSub{via \cmd{with} block}};
+        {\textbf{5. Close}\hwSub{Auto Unlock}\hwSub{\texttt{<close-session>}}\hwSub{via \cmd{with} block}};
 
       \draw[hw arr, ceeBlue] (n1.east) -- (n2.west);
       \draw[hw arr, fiberAqua!85!black] (n2.east) -- (n3.west);

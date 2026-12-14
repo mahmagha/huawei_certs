@@ -31,14 +31,14 @@
     \begin{tikzpicture}[hw pic]
       \hwPane{0.00, 0.00}{13.80, 3.05}{ceeViolet}{Service Function Chaining (SFC): Ordered VAS Steering (USG \cmd{vsys} + IPS + SLB) on Service Leaf}
 
-      \node[hw dev, hw blue, minimum width=2.15cm, minimum height=0.66cm] (sl) at (1.42, 1.46) {Server Leaf\hwSub{VXLAN Fabric}\hwSub{Classifier / PBR}};
-      \node[hw dev, hw red, minimum width=2.35cm, minimum height=0.66cm] (fw) at (4.85, 2.20) {SF1: USG \cmd{vsys}\hwSub{Tenant FW Policy}\hwSub{NAT / Anti-DDoS}};
-      \node[hw dev, hw orange, minimum width=2.35cm, minimum height=0.66cm] (lb) at (8.75, 2.20) {SF2: SLB / IPS\hwSub{L4/L7 Load Balance}\hwSub{One-Arm Bypass}};
-      \node[hw dev, hw green, minimum width=2.25cm, minimum height=0.66cm] (bl) at (12.25, 1.46) {Border Leaf\hwSub{External WAN /}\hwSub{GSLB Multi-DC}};
+      \node[hw dev, hw blue, minimum width=2.15cm, minimum height=0.64cm] (sl) at (1.42, 1.24) {Server Leaf\hwSub{VXLAN Fabric}\hwSub{Classifier / PBR}};
+      \node[hw dev, hw red, minimum width=2.20cm, minimum height=0.64cm] (fw) at (4.65, 2.26) {SF1: USG \cmd{vsys}\hwSub{Tenant FW Policy}\hwSub{NAT / Anti-DDoS}};
+      \node[hw dev, hw orange, minimum width=2.20cm, minimum height=0.64cm] (lb) at (9.15, 2.26) {SF2: SLB / IPS\hwSub{L4/L7 Load Balance}\hwSub{One-Arm Bypass}};
+      \node[hw dev, hw green, minimum width=2.25cm, minimum height=0.64cm] (bl) at (12.25, 1.24) {Border Leaf\hwSub{External WAN /}\hwSub{GSLB Multi-DC}};
 
-      \draw[hw arr, ceeViolet, line width=0.90pt] (sl.north) -- node[hw lbl, left=2pt, text=ceeViolet] {1. Divert} (fw.south west);
-      \draw[hw arr, wireOrange, line width=0.90pt] (fw.east) -- node[hw lbl, above=1pt, text=wireOrange] {2. Chain (PBR/NSH)} (lb.west);
-      \draw[hw arr, ceeGreen!80!black, line width=0.90pt] (lb.south east) -- node[hw lbl, right=2pt, text=ceeGreen!80!black] {3. Egress} (bl.north);
+      \draw[hw arr, ceeViolet, line width=0.90pt] (sl.north) -- node[hw lbl, above left=0pt, pos=0.48, fill=white, inner sep=1pt, text=ceeViolet] {1. Divert} (fw.west);
+      \draw[hw arr, wireOrange, line width=0.90pt] (fw.east) -- node[hw lbl, above=2pt, text=wireOrange] {2. Chain (PBR/NSH)} (lb.west);
+      \draw[hw arr, ceeGreen!80!black, line width=0.90pt] (lb.east) -- node[hw lbl, above right=0pt, pos=0.52, fill=white, inner sep=1pt, text=ceeGreen!80!black] {3. Egress} (bl.north);
       \draw[hw dasharr, shellline] (sl.east) -- node[hw lbl, below=1pt, text=headerbg] {Bypassed Direct Path (Non-VAS Traffic)} (bl.west);
 
       \hwNoteStrip[hw violet]{6.90, 0.30}{13.20cm}{\textbf{USG \cmd{vsys} Mandatory Prep:} \cmd{vsys enable} + \cmd{firewall forward cross-vsys extended} + \cmd{interface Virtual-if api transform}!}

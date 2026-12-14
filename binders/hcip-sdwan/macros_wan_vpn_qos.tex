@@ -46,15 +46,15 @@
       % Left Pane: ONF 3-Layer SDN Architecture
       \hwPane{0.00, 0.00}{6.65, 3.05}{ceeBlue}{ONF 3-Layer SDN Architecture \& Huawei SD-WAN Mapping}
 
-      \node[hw box, hw violet, minimum width=5.95cm, minimum height=0.52cm] (l3) at (3.32, 2.30)
+      \node[hw box, hw violet, minimum width=5.95cm, minimum height=0.42cm] (l3) at (3.32, 2.42)
         {\textbf{Service / Application Layer:} OSS/BSS, Self-Service Portal, VAS Store};
-      \node[hw box, hw blue, minimum width=5.95cm, minimum height=0.56cm] (l2) at (3.32, 1.54)
+      \node[hw box, hw blue, minimum width=5.95cm, minimum height=0.44cm] (l2) at (3.32, 1.62)
         {\textbf{Control Layer (iMaster NCE-WAN + RR):} Centralized Orchestration};
-      \node[hw box, hw green, minimum width=5.95cm, minimum height=0.52cm] (l1) at (3.32, 0.78)
+      \node[hw box, hw green, minimum width=5.95cm, minimum height=0.42cm] (l1) at (3.32, 0.82)
         {\textbf{Infrastructure Layer:} AR CPE (CPU+NP), vCPE, SD-WAN Gateway (IWG)};
 
-      \draw[hw biarr, ceeViolet] (l3.south) -- node[hw lbl, right=2pt, text=ceeViolet] {Northbound: RESTful API} (l2.north);
-      \draw[hw biarr, ceeGreen!80!black] (l2.south) -- node[hw lbl, right=2pt, text=ceeGreen!80!black] {Southbound: NETCONF / BGP / DTLS / HTTP2} (l1.north);
+      \draw[hw biarr, ceeViolet] ([xshift=-2.15cm]l3.south) -- node[hw lbl, right=4pt, text=ceeViolet] {Northbound: RESTful API} ([xshift=-2.15cm]l2.north);
+      \draw[hw biarr, ceeGreen!80!black] ([xshift=-2.15cm]l2.south) -- node[hw lbl, right=4pt, text=ceeGreen!80!black] {Southbound: NETCONF / BGP / DTLS / HTTP2} ([xshift=-2.15cm]l1.north);
 
       \hwNoteStrip[hw blue]{3.32, 0.24}{6.15cm}{Decouples Control \& Forwarding $\to$ intent-driven, zero-touch branch rollout!}
 
@@ -70,8 +70,8 @@
 
       \draw[hw biarr, wireOrange] (c1.east) -- (ul.west);
       \draw[hw biarr, wireOrange] (ul.east) -- (c2.west);
-      \draw[hw dasharr, ceeViolet, line width=0.85pt] (c1.north) |- (ov1.west);
-      \draw[hw dasharr, ceeViolet, line width=0.85pt] (ov1.east) -| (c2.north);
+      \draw[hw dasharr, ceeViolet, line width=0.85pt] (c1.north) -- (c1.north |- ov1.south);
+      \draw[hw dasharr, ceeViolet, line width=0.85pt] (c2.north |- ov1.south) -- (c2.north);
 
       \hwNoteStrip[hw green]{10.38, 0.30}{6.35cm}{\textbf{4 Core Values:} Powerful Interconnect $\vert$ Optimal Experience $\vert$ High Perf $\vert$ Easy O\&M.}
     \end{tikzpicture}%

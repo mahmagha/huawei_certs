@@ -201,8 +201,8 @@
       \node[hw box, hw aqua, minimum width=2.10cm, minimum height=0.40cm] (acc1) at (2.45, 0.24) {\textbf{ACC1} (Ext) $\to$ Wired PC};
       \node[hw box, hw aqua, minimum width=2.10cm, minimum height=0.40cm] (acc2) at (8.25, 0.24) {\textbf{ACC2} (PoE) $\to$ AP + STA};
 
-      \draw[hw biarr, ceeViolet] (core.south west) -- node[hw lbl, left=2pt, text=ceeViolet] {EVPN} (agg1.north);
-      \draw[hw biarr, ceeViolet] (core.south east) -- node[hw lbl, right=2pt, text=ceeViolet] {EVPN} (agg2.north);
+      \draw[hw biarr, ceeViolet] (core.south west) -- node[hw lbl, above=3pt, fill=white, inner sep=1pt, text=ceeViolet] {EVPN} (agg1.north);
+      \draw[hw biarr, ceeViolet] (core.south east) -- node[hw lbl, above=3pt, fill=white, inner sep=1pt, text=ceeViolet] {EVPN} (agg2.north);
       \draw[hw link, fiberAqua!85!black] (agg1.south) -- (acc1.north);
       \draw[hw link, fiberAqua!85!black] (agg2.south) -- (acc2.north);
       \draw[hw biarr, withdrawnred] (core.east) -- (ar1.west);

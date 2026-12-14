@@ -43,7 +43,7 @@
       \node[hw dec, minimum width=1.45cm, minimum height=0.56cm] (er) at (2.88, 1.85) {Error?};
       \node[hw box, hw red, minimum width=1.75cm, minimum height=0.50cm] (ex) at (5.15, 2.26) {\textbf{\cmd{except E:}}\hwSub{Handle Error}};
       \node[hw box, hw green, minimum width=1.75cm, minimum height=0.50cm] (el) at (5.15, 1.44) {\textbf{\cmd{else:}}\hwSub{If No Error}};
-      \node[hw box, hw dark, minimum width=5.65cm, minimum height=0.44cm] (fn) at (3.32, 0.72) {\textbf{\cmd{finally:}} ALWAYS Executes (Close SSH / File Handles!)};
+      \node[hw box, hw dark, minimum width=5.65cm, minimum height=0.44cm] (fn) at (3.32, 0.72) {\textbf{\texttt{finally:}} ALWAYS Executes (Close SSH / File Handles!)};
 
       \draw[hw arr] (tr.east) -- (er.west);
       \draw[hw arr, withdrawnred] (er.east) -- node[hw lbl, above=1pt, text=withdrawnred] {Yes} (ex.west);
