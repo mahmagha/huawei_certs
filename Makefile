@@ -1,14 +1,8 @@
 # ==============================================================================
-# Root Makefile — mahmagha/huawei_certs (All 16 Huawei Datacom & CT Binders)
+# Root Makefile — Incremental & Parallel Build Engine (mahmagha/huawei_certs)
 #
-# Common Targets:
-#   make all              Build all 16 tracks (Landscape Simplex + Duplex) -> dist/
-#   make portrait         Build all 16 tracks (Portrait Simplex + Duplex)  -> dist/
-#   make master           Build comprehensive dist/huawei-all-tracks*.pdf (Landscape)
-#   make master-portrait  Build comprehensive dist/huawei-all-tracks_portrait*.pdf
-#   make release          Build EVERYTHING (16 tracks + Master, all 4 modes) -> dist/
-#   make verify-all       Run full pre-flight lint + build audit on all 16 tracks
-#   make clean-all        Clean all 16 binders and dist/
+# Supports parallel execution:  make -j$(nproc) release
+# Only rebuilds tracks whose .tex or common/ dependencies actually changed.
 # ==============================================================================
 
 SHELL := /bin/bash
@@ -19,63 +13,93 @@ TRACKS := \
   hcip-netauto hcip-ensd hcip-sa hcip-carrier-ip hcip-carrier-cloud \
   hcie-datacom hcie-dcn hcie-carrier
 
-DIST_DIR := dist
+DIST_DIR      := dist
+COMMON_DEPS   := $(wildcard common/*.sty) common/binder.mk
+MASTER_SCRIPT := scripts/build_master.py
 
-.PHONY: all simplex duplex portrait portrait-duplex slides master master-portrait master-slides release verify-all clean-all
+SIMPLEX_PDFS         := $(foreach t,$(TRACKS),$(DIST_DIR)/$(t).pdf)
+DUPLEX_PDFS          := $(foreach t,$(TRACKS),$(DIST_DIR)/$(t)_duplex.pdf)
+PORTRAIT_PDFS        := $(foreach t,$(TRACKS),$(DIST_DIR)/$(t)_portrait.pdf)
+PORTRAIT_DUPLEX_PDFS := $(foreach t,$(TRACKS),$(DIST_DIR)/$(t)_portrait_duplex.pdf)
+SLIDES_PDFS          := $(foreach t,$(TRACKS),$(DIST_DIR)/$(t)_16x9.pdf)
+
+.PHONY: all simplex duplex portrait portrait-duplex slides \
+        master master-portrait master-slides release verify-all clean-all
 
 all: simplex duplex
+simplex: $(SIMPLEX_PDFS)
+duplex: $(DUPLEX_PDFS)
+portrait: $(PORTRAIT_PDFS)
+portrait-duplex: $(PORTRAIT_DUPLEX_PDFS)
+slides: $(SLIDES_PDFS)
 
-simplex:
-	@mkdir -p $(DIST_DIR)
-	@for t in $(TRACKS); do \
-	  echo ">>> [SIMPLEX] $$t"; \
-	  $(MAKE) -C binders/$$t simplex && cp -f binders/$$t/$$t.pdf $(DIST_DIR)/; \
-	done
-
-duplex:
-	@mkdir -p $(DIST_DIR)
-	@for t in $(TRACKS); do \
-	  echo ">>> [DUPLEX] $$t"; \
-	  $(MAKE) -C binders/$$t duplex && cp -f binders/$$t/$${t}_duplex.pdf $(DIST_DIR)/; \
-	done
-
-portrait:
-	@mkdir -p $(DIST_DIR)
-	@for t in $(TRACKS); do \
-	  echo ">>> [PORTRAIT SIMPLEX] $$t"; \
-	  $(MAKE) -C binders/$$t portrait && cp -f binders/$$t/$${t}_portrait.pdf $(DIST_DIR)/; \
-	done
-
-portrait-duplex:
-	@mkdir -p $(DIST_DIR)
-	@for t in $(TRACKS); do \
-	  echo ">>> [PORTRAIT DUPLEX] $$t"; \
-	  $(MAKE) -C binders/$$t portrait-duplex && cp -f binders/$$t/$${t}_portrait_duplex.pdf $(DIST_DIR)/; \
-	done
-
-master: simplex duplex
-	@python3 scripts/build_master.py --mode simplex
-	@python3 scripts/build_master.py --mode duplex
-
-master-portrait: portrait portrait-duplex
-	@python3 scripts/build_master.py --mode portrait
-	@python3 scripts/build_master.py --mode portrait-duplex
-
-slides:
-	@mkdir -p $(DIST_DIR)
-	@for t in $(TRACKS); do \
-	  echo ">>> [16:9 SLIDES] $$t"; \
-	  $(MAKE) -C binders/$$t slides && cp -f binders/$$t/$${t}_16x9.pdf $(DIST_DIR)/; \
-	done
-
-master-slides: slides
-	@python3 scripts/build_master.py --mode slides
+master: $(DIST_DIR)/huawei-all-tracks.pdf $(DIST_DIR)/huawei-all-tracks_duplex.pdf
+master-portrait: $(DIST_DIR)/huawei-all-tracks_portrait.pdf $(DIST_DIR)/huawei-all-tracks_portrait_duplex.pdf
+master-slides: $(DIST_DIR)/huawei-all-tracks_16x9.pdf
 
 release: master master-portrait master-slides
 	@echo "================================================================"
-	@echo " Release Complete! All PDFs exported to $(DIST_DIR)/"
+	@echo " Release Up-to-Date in $(DIST_DIR)/"
 	@echo "================================================================"
-	@ls -lh $(DIST_DIR)/*.pdf
+
+$(DIST_DIR):
+	@mkdir -p $(DIST_DIR)
+
+define track_rules
+TRACK_DEPS_$(1) := $$(wildcard binders/$(1)/*.tex) $$(COMMON_DEPS)
+
+binders/$(1)/$(1).pdf: $$(TRACK_DEPS_$(1))
+	@echo ">>> [SIMPLEX] $(1)"
+	@$$(MAKE) -C binders/$(1) simplex
+
+binders/$(1)/$(1)_duplex.pdf: $$(TRACK_DEPS_$(1))
+	@echo ">>> [DUPLEX] $(1)"
+	@$$(MAKE) -C binders/$(1) duplex
+
+binders/$(1)/$(1)_portrait.pdf: $$(TRACK_DEPS_$(1))
+	@echo ">>> [PORTRAIT SIMPLEX] $(1)"
+	@$$(MAKE) -C binders/$(1) portrait
+
+binders/$(1)/$(1)_portrait_duplex.pdf: $$(TRACK_DEPS_$(1))
+	@echo ">>> [PORTRAIT DUPLEX] $(1)"
+	@$$(MAKE) -C binders/$(1) portrait-duplex
+
+binders/$(1)/$(1)_16x9.pdf: $$(TRACK_DEPS_$(1))
+	@echo ">>> [16:9 SLIDES] $(1)"
+	@$$(MAKE) -C binders/$(1) slides
+
+$(DIST_DIR)/$(1).pdf: binders/$(1)/$(1).pdf | $(DIST_DIR)
+	@cp -f $$< $$@
+
+$(DIST_DIR)/$(1)_duplex.pdf: binders/$(1)/$(1)_duplex.pdf | $(DIST_DIR)
+	@cp -f $$< $$@
+
+$(DIST_DIR)/$(1)_portrait.pdf: binders/$(1)/$(1)_portrait.pdf | $(DIST_DIR)
+	@cp -f $$< $$@
+
+$(DIST_DIR)/$(1)_portrait_duplex.pdf: binders/$(1)/$(1)_portrait_duplex.pdf | $(DIST_DIR)
+	@cp -f $$< $$@
+
+$(DIST_DIR)/$(1)_16x9.pdf: binders/$(1)/$(1)_16x9.pdf | $(DIST_DIR)
+	@cp -f $$< $$@
+endef
+
+$(foreach t,$(TRACKS),$(eval $(call track_rules,$(t))))
+
+$(DIST_DIR)/huawei-all-tracks.pdf: $(SIMPLEX_PDFS) $(MASTER_SCRIPT)
+	@python3 $(MASTER_SCRIPT) --mode simplex
+
+$(DIST_DIR)/huawei-all-tracks_duplex.pdf: $(DUPLEX_PDFS) $(MASTER_SCRIPT)
+	@python3 $(MASTER_SCRIPT) --mode duplex
+
+$(DIST_DIR)/huawei-all-tracks_portrait.pdf: $(PORTRAIT_PDFS) $(MASTER_SCRIPT)
+	@python3 $(MASTER_SCRIPT) --mode portrait
+
+$(DIST_DIR)/huawei-all-tracks_portrait_duplex.pdf: $(PORTRAIT_DUPLEX_PDFS) $(MASTER_SCRIPT)
+	@python3 $(MASTER_SCRIPT) --mode portrait-duplex
+
+$(DIST_DIR)/huawei-all-tracks_16x9.pdf: $(SLIDES_PDFS) $(MASTER_SCRIPT)
+	@python3 $(MASTER_SCRIPT) --mode slides
 
 verify-all:
 	@for t in $(TRACKS); do \

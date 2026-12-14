@@ -1,10 +1,11 @@
 # ==============================================================================
-# common/binder.mk — Shared Build & Audit Engine for All 16 Huawei Binders
-# Outputs track-named PDFs:
+# common/binder.mk — Incremental Build & Audit Engine for All 16 Huawei Binders
+# Outputs track-named PDFs (rebuilt ONLY when .tex or common/ sources change):
 #   <track>.pdf                  (Landscape Simplex — default)
 #   <track>_duplex.pdf           (Landscape Duplex)
 #   <track>_portrait.pdf         (Portrait Simplex)
 #   <track>_portrait_duplex.pdf  (Portrait Duplex)
+#   <track>_16x9.pdf             (16:9 Presentation)
 # ==============================================================================
 
 SHELL := /bin/bash
@@ -21,56 +22,48 @@ PDF_PORTRAIT        := $(TRACK_SLUG)_portrait.pdf
 PDF_PORTRAIT_DUPLEX := $(TRACK_SLUG)_portrait_duplex.pdf
 PDF_SLIDES          := $(TRACK_SLUG)_16x9.pdf
 
+TRACK_SRCS  := $(wildcard *.tex)
+COMMON_SRCS := $(wildcard $(COMMON_DIR)/*.sty) $(COMMON_DIR)/binder.mk
+DEPS        := $(TRACK_SRCS) $(COMMON_SRCS)
+
+define build_variant
+	@mkdir -p tikzcache
+	@( \
+	  flock -x 9; \
+	  echo "==> Pass 1 ($(TRACK_SLUG) $(1))"; \
+	  $(PDFLATEX) '$(2)' >/dev/null || { echo "Build failed — tail of main.log:"; tail -n 35 main.log; exit 1; }; \
+	  echo "==> Pass 2 ($(TRACK_SLUG) $(1))"; \
+	  $(PDFLATEX) '$(2)' >/dev/null || { echo "Build failed — tail of main.log:"; tail -n 35 main.log; exit 1; }; \
+	  cp -f main.pdf "$(3)"; \
+	  echo "Built $(3)"; \
+	) 9>.build.lock
+endef
+
 .PHONY: all simplex duplex portrait portrait-duplex slides all-variants verify png-audit clean clean-cache
 
 all: simplex
 
-simplex:
-	@mkdir -p tikzcache
-	@echo "==> Pass 1 ($(TRACK_SLUG) landscape simplex)"
-	@$(PDFLATEX) "\input{main.tex}" >/dev/null || { echo "Build failed — tail of main.log:"; tail -n 35 main.log; exit 1; }
-	@echo "==> Pass 2 ($(TRACK_SLUG) landscape simplex)"
-	@$(PDFLATEX) "\input{main.tex}" >/dev/null || { echo "Build failed — tail of main.log:"; tail -n 35 main.log; exit 1; }
-	@cp -f main.pdf "$(PDF_SIMPLEX)"
-	@echo "Built $(PDF_SIMPLEX)"
+simplex: $(PDF_SIMPLEX)
+duplex: $(PDF_DUPLEX)
+portrait: $(PDF_PORTRAIT)
+portrait-duplex: $(PDF_PORTRAIT_DUPLEX)
+slides: $(PDF_SLIDES)
+all-variants: $(PDF_SIMPLEX) $(PDF_DUPLEX) $(PDF_PORTRAIT) $(PDF_PORTRAIT_DUPLEX) $(PDF_SLIDES)
 
-duplex:
-	@mkdir -p tikzcache
-	@echo "==> Pass 1 ($(TRACK_SLUG) landscape duplex)"
-	@$(PDFLATEX) "\newif\ifduplexprint\duplexprinttrue\input{main.tex}" >/dev/null || { echo "Build failed — tail of main.log:"; tail -n 35 main.log; exit 1; }
-	@echo "==> Pass 2 ($(TRACK_SLUG) landscape duplex)"
-	@$(PDFLATEX) "\newif\ifduplexprint\duplexprinttrue\input{main.tex}" >/dev/null || { echo "Build failed — tail of main.log:"; tail -n 35 main.log; exit 1; }
-	@cp -f main.pdf "$(PDF_DUPLEX)"
-	@echo "Built $(PDF_DUPLEX)"
+$(PDF_SIMPLEX): $(DEPS)
+	$(call build_variant,landscape simplex,\input{main.tex},$@)
 
-portrait:
-	@mkdir -p tikzcache
-	@echo "==> Pass 1 ($(TRACK_SLUG) portrait simplex)"
-	@$(PDFLATEX) "\newif\ifportraitmode\portraitmodetrue\input{main.tex}" >/dev/null || { echo "Build failed — tail of main.log:"; tail -n 35 main.log; exit 1; }
-	@echo "==> Pass 2 ($(TRACK_SLUG) portrait simplex)"
-	@$(PDFLATEX) "\newif\ifportraitmode\portraitmodetrue\input{main.tex}" >/dev/null || { echo "Build failed — tail of main.log:"; tail -n 35 main.log; exit 1; }
-	@cp -f main.pdf "$(PDF_PORTRAIT)"
-	@echo "Built $(PDF_PORTRAIT)"
+$(PDF_DUPLEX): $(DEPS)
+	$(call build_variant,landscape duplex,\newif\ifduplexprint\duplexprinttrue\input{main.tex},$@)
 
-portrait-duplex:
-	@mkdir -p tikzcache
-	@echo "==> Pass 1 ($(TRACK_SLUG) portrait duplex)"
-	@$(PDFLATEX) "\newif\ifportraitmode\portraitmodetrue\newif\ifduplexprint\duplexprinttrue\input{main.tex}" >/dev/null || { echo "Build failed — tail of main.log:"; tail -n 35 main.log; exit 1; }
-	@echo "==> Pass 2 ($(TRACK_SLUG) portrait duplex)"
-	@$(PDFLATEX) "\newif\ifportraitmode\portraitmodetrue\newif\ifduplexprint\duplexprinttrue\input{main.tex}" >/dev/null || { echo "Build failed — tail of main.log:"; tail -n 35 main.log; exit 1; }
-	@cp -f main.pdf "$(PDF_PORTRAIT_DUPLEX)"
-	@echo "Built $(PDF_PORTRAIT_DUPLEX)"
+$(PDF_PORTRAIT): $(DEPS)
+	$(call build_variant,portrait simplex,\newif\ifportraitmode\portraitmodetrue\input{main.tex},$@)
 
-slides:
-	@mkdir -p tikzcache
-	@echo "==> Pass 1 ($(TRACK_SLUG) 16:9 presentation)"
-	@$(PDFLATEX) "\newif\ifslidesmode\slidesmodetrue\input{main.tex}" >/dev/null || { echo "Build failed — tail of main.log:"; tail -n 35 main.log; exit 1; }
-	@echo "==> Pass 2 ($(TRACK_SLUG) 16:9 presentation)"
-	@$(PDFLATEX) "\newif\ifslidesmode\slidesmodetrue\input{main.tex}" >/dev/null || { echo "Build failed — tail of main.log:"; tail -n 35 main.log; exit 1; }
-	@cp -f main.pdf "$(PDF_SLIDES)"
-	@echo "Built $(PDF_SLIDES)"
+$(PDF_PORTRAIT_DUPLEX): $(DEPS)
+	$(call build_variant,portrait duplex,\newif\ifportraitmode\portraitmodetrue\newif\ifduplexprint\duplexprinttrue\input{main.tex},$@)
 
-all-variants: simplex duplex portrait portrait-duplex slides
+$(PDF_SLIDES): $(DEPS)
+	$(call build_variant,16:9 presentation,\newif\ifslidesmode\slidesmodetrue\input{main.tex},$@)
 
 verify:
 	@echo "================================================================"
@@ -80,9 +73,9 @@ verify:
 	@python3 "$(VALIDATOR)" .
 	@echo "[2/5] Clearing TikZ external cache and building duplex $(PDF_DUPLEX)..."
 	@$(MAKE) clean-cache
-	@$(MAKE) duplex
+	@$(MAKE) -B duplex
 	@echo "[3/5] Building simplex $(PDF_SIMPLEX) (reusing tikzcache/)..."
-	@$(MAKE) simplex
+	@$(MAKE) -B simplex
 	@echo "[4/5] Auditing PDF page counts..."
 	@P_SIM=$$(pdfinfo "$(PDF_SIMPLEX)" | awk '/^Pages:/ {print $$2}'); \
 	 P_DUP=$$(pdfinfo "$(PDF_DUPLEX)"  | awk '/^Pages:/ {print $$2}'); \
@@ -100,7 +93,7 @@ verify:
 	 echo " -> Unresolved refs/??   : $$UR"
 	@echo "Done."
 
-png-audit:
+png-audit: $(PDF_SIMPLEX)
 	@mkdir -p audit_png
 	@rm -f audit_png/*.png
 	@pdftoppm -png -r 150 "$(PDF_SIMPLEX)" audit_png/page
@@ -111,6 +104,6 @@ clean-cache:
 	@echo "Cleared tikzcache/"
 
 clean:
-	@rm -f *.aux *.log *.out *.toc *.auxlock *.dpth *.md5 main.pdf \
+	@rm -f *.aux *.log *.out *.toc *.auxlock *.dpth *.md5 .build.lock main.pdf \
 	       "$(PDF_SIMPLEX)" "$(PDF_DUPLEX)" "$(PDF_PORTRAIT)" "$(PDF_PORTRAIT_DUPLEX)" "$(PDF_SLIDES)"
 	@rm -rf tikzcache audit_png
