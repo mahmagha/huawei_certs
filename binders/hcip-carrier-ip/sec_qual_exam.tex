@@ -1,11 +1,11 @@
 % ==============================================================================
-% sec_qual_exam.tex — Pages 14-16 [Qual1, Qual2, Traps]: Ch 8 Quality & Traps
+% sec_qual_exam.tex — Pages 13-16 [Qual1, Qual2, 5GBas, Traps]: Ch 8, Ch 9 & Traps
 % ==============================================================================
 
 % ==============================================================================
-% PAGE 14 [Qual1]: Ch 8 Active Service Quality Measurement (TWAMP / Y.1731)
+% PAGE 13 [Qual1]: Ch 8 Active Service Quality Measurement (TWAMP / Y.1731)
 % ==============================================================================
-\pageheader[14 Active OAM]{Ch 8: Active Service Quality Measurement (TWAMP, Y.1731 \& RFC 2544)}{L3 TWAMP Two-Way Probing, L2 IEEE 802.1ag / ITU-T Y.1731 Ethernet OAM, Huawei NQA \& RFC 2544 / Y.1564 Turn-Up}
+\pageheader[13 Active OAM]{Ch 8: Active Service Quality Measurement (TWAMP, Y.1731 \& RFC 2544)}{L3 TWAMP Two-Way Probing, L2 IEEE 802.1ag / ITU-T Y.1731 Ethernet OAM, Huawei NQA \& RFC 2544 / Y.1564 Turn-Up}
 
 \noindent
 \begin{minipage}[t]{0.55\textwidth}
@@ -45,9 +45,9 @@
 \clearpage
 
 % ==============================================================================
-% PAGE 15 [Qual2]: Ch 8 In-Band Flow Telemetry — iFIT (RFC 8321)
+% PAGE 14 [Qual2]: Ch 8 In-Band Flow Telemetry — iFIT (RFC 9341)
 % ==============================================================================
-\pageheader[15 iFIT Quality]{Ch 8: In-Band Flow Telemetry — iFIT (RFC 8321) \& gRPC Push}{Alternate-Marking Real-Flow Coloring ($10^{-6}$), E2E vs Hop-by-Hop Demarcation, Static vs Dynamic Flows \& gRPC Stream}
+\pageheader[14 iFIT Quality]{Ch 8: In-Band Flow Telemetry — iFIT (RFC 9341) \& gRPC Push}{Alternate-Marking Real-Flow Coloring ($10^{-6}$), E2E vs Hop-by-Hop Demarcation, Static vs Dynamic Flows \& gRPC Stream}
 
 \noindent
 \begin{minipage}[t]{0.55\textwidth}
@@ -63,7 +63,7 @@
     \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
     \begin{tabularx}{\linewidth}{M{2.10cm} M{3.30cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{Criterion} & \hdrtext{Active OAM (TWAMP/NQA)} & \hdrtext{iFIT (In-Band — RFC 8321)} \\
+      \hdrstrut\hdrtext{Criterion} & \hdrtext{Active OAM (TWAMP/NQA)} & \hdrtext{iFIT (In-Band — RFC 9341)} \\
       \textbf{Traffic Measured} & Synthetic probe packets & \textbf{100\% real customer packets!} \\ \tabhline
       \textbf{Loss Precision} & $10^{-3}$--$10^{-4}$ & \textbf{$10^{-6}$ per-flow precision!} \\ \tabhline
       \textbf{Fault Pinpoint} & E2E only & \textbf{Hop-by-hop} in seconds via gRPC! \\ \tabbottomrule
@@ -87,9 +87,51 @@
 \clearpage
 
 % ==============================================================================
+% PAGE 15 [5GBas]: Ch 9 5G Related Knowledge — SBA, SA/NSA & 3 Slices
+% ==============================================================================
+\pageheader[15 5G Basics]{Ch 9: 5G Core Architecture (SBA), SA / NSA \& 3 Service Slices}{5G Service-Based Architecture (AMF/SMF/UPF), SA vs NSA Evolution, eMBB / uRLLC / mMTC KPIs \& MEC Edge Computing}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[fiberAqua]{5G Service-Based Architecture (SBA) \& Control/User Plane Separation}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzCipFiveGBas}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{Three 5G Application Scenarios (ITU IMT-2020 Benchmarks)}
+  {%
+    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.10cm} M{2.55cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{5G Slice} & \hdrtext{Target KPI} & \hdrtext{Typical Use Cases \& Bearer Needs} \\
+      \textbf{eMBB} & 10--20\,Gbps peak & 4K/8K VR, Cloud Gaming (ultra-broadband 100G/400G core). \\ \tabhline
+      \textbf{uRLLC} & \textbf{$<$1\,ms air / 99.999\%} & Autonomous driving, Smart Grid, Tele-surgery (\textbf{FlexE Hard Slice!}). \\ \tabhline
+      \textbf{mMTC} & \textbf{1M devices / km$^2$} & Smart meters, industrial IoT sensors (massive signaling scale). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeGreen]{Key 5GC Network Functions (SBA)}
+  {%
+    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \begin{tabularx}{\linewidth}{M{2.15cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{5GC NF} & \hdrtext{Core Responsibility} \\
+      \textbf{AMF / SMF} & \textbf{AMF}: Access \& Mobility Mgmt (N2); \textbf{SMF}: Session Mgmt \& UPF control (N4 PFCP)! \\ \tabhline
+      \textbf{UPF (User Plane)} & High-speed packet forwarding (N3/N6); deployed at \textbf{Edge MEC} for ultra-low latency! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
 % PAGE 16 [Traps]: Top 10 HCIP-Datacom-Carrier IP Bearer Exam Traps
 % ==============================================================================
-\pageheader[16 Exam Traps]{Top 10 HCIP-Datacom-Carrier IP Bearer V1.0 Exam Traps}{Rapid-Fire Distinctions Across BNG/CGNAT, SRv6/G-SRv6, Inter-AS/CSC, BIERv6, Seamless MPLS, 5G/FlexE, 1588v2 \& iFIT}
+\pageheader[16 Exam Traps]{Top 10 HCIP-Datacom-Carrier IP Bearer V1.0 (H35-822) Exam Traps}{Rapid-Fire Distinctions Across BNG/CGNAT, SRv6/G-SRv6, Inter-AS/CSC, BIERv6, Seamless MPLS, 5G/FlexE, 1588v2 \& iFIT}
 
 \noindent
 \begin{minipage}[t]{0.49\textwidth}

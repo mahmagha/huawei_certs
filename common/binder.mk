@@ -11,7 +11,7 @@
 SHELL := /bin/bash
 TRACK_SLUG := $(notdir $(CURDIR))
 COMMON_DIR := ../../common
-VALIDATOR  := $(COMMON_DIR)/validate_tex.py
+VALIDATOR  := $(COMMON_DIR)/tools/validate_tex.py
 
 TEXINPUTS_ENV := TEXINPUTS="$(COMMON_DIR)//:"
 PDFLATEX      := $(TEXINPUTS_ENV) pdflatex -shell-escape -halt-on-error -interaction=nonstopmode

@@ -1,8 +1,8 @@
 % ==============================================================================
-% sec_index.tex — Page 1 [Idx]: Clickable 20-Sheet Directory & H12-891 Defaults
+% sec_index.tex — Page 1 [Idx]: Clickable 20-Sheet Directory & H12-881 Defaults
 % ==============================================================================
 
-\pageheader[01 Index \& Directory]{Huawei HCIP-Datacom-Network Automation Developer V1.0 (H12-891) Reference Binder}{Clickable 20-Sheet Directory, Python / Git / NETCONF / RESTCONF / gRPC / AOC Stack, Key Ports \& Make Controls}
+\pageheader[01 Index \& Directory]{Huawei HCIP-Datacom-Network Automation Developer V1.0 (H12-881) Reference Binder}{Clickable 20-Sheet Directory, Python / Git / NETCONF / RESTCONF / gRPC / AOC Stack, Key Ports \& Make Controls}
 
 \noindent
 \begin{minipage}[t]{0.565\textwidth}
@@ -11,8 +11,8 @@
     \hwTabStyle{6.8}{8.5}{1.44}{3.0pt}
     \begin{tabularx}{\linewidth}{M{3.20cm} L K{1.34cm} M{2.42cm}}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{Sheet / Jump} & \hdrtext{Core H12-891 Topics, Protocols \& Python / Git / API Code} & \hdrtext{Domain} & \hdrtext{Source File} \\
-      \dirlink{1}{Master Index} & Clickable 20-sheet directory, H12-891 stack, ports \& Make & \dombadge{headerbg}{INDEX} & \cmd{sec\_index} \\ \grprule
+      \hdrstrut\hdrtext{Sheet / Jump} & \hdrtext{Core H12-881 Topics, Protocols \& Python / Git / API Code} & \hdrtext{Domain} & \hdrtext{Source File} \\
+      \dirlink{1}{Master Index} & Clickable 20-sheet directory, H12-881 stack, ports \& Make & \dombadge{headerbg}{INDEX} & \cmd{sec\_index} \\ \grprule
       \dirlink{2}{Python Basics} & Mutable vs Immutable, Lists/Dicts/Sets, Shallow vs Deep Copy, Loops & \dombadge{ceeBlue}{PYTHON} & \cmd{sec\_python} \\ \dirhline
       \dirlink{3}{Func, I/O \& OOP} & \cmd{*args/**kwargs}, File \cmd{with}, \cmd{try/except}, Class/Encap/Inherit & \dombadge{ceeBlue}{PYTHON} & \cmd{sec\_python} \\ \dirhline
       \dirlink{4}{Python Advanced} & Regex (\cmd{re}), Decorators (\cmd{@}), Generators (\cmd{yield}), Threads/Proc & \dombadge{ceeBlue}{PYTHON} & \cmd{sec\_python} \\ \grprule
@@ -31,13 +31,13 @@
       \dirlink{17}{Huawei AOC I} & Agile Open Container: Architecture, SND (South) vs SSP (Service) & \dombadge{withdrawnred}{AOC} & \cmd{sec\_nce\_aoc} \\ \dirhline
       \dirlink{18}{Huawei AOC II} & Jinja2 template mapping, Dry-Run diff, Transaction commit/rollback & \dombadge{withdrawnred}{AOC} & \cmd{sec\_nce\_aoc} \\ \grprule
       \dirlink{19}{NetDevOps CI/CD} & Git $\to$ Lint/Pytest $\to$ Dry-Run $\to$ Deploy, Ansible \& Jinja2 & \dombadge{headerbg}{DEVOPS} & \cmd{sec\_devops\_exam} \\ \dirhline
-      \dirlink{20}{H12-891 Traps} & Protocol selection matrix \& Top 8 High-Frequency H12-891 Exam Traps & \dombadge{headerbg}{EXAM} & \cmd{sec\_devops\_exam} \\ \tabbottomrule
+      \dirlink{20}{H12-881 Traps} & Protocol selection matrix \& Top 8 High-Frequency H12-881 Exam Traps & \dombadge{headerbg}{EXAM} & \cmd{sec\_devops\_exam} \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
 \hfill
 \begin{minipage}[t]{0.420\textwidth}
-  \sectitle[ceeGreen]{H12-891 V1.0 Core Automation Stack}
+  \sectitle[ceeGreen]{H12-881 V1.0 Core Automation Stack}
   {%
     \hwTabStyle{7.2}{9.2}{1.38}{2.8pt}
     \begin{tabularx}{\linewidth}{M{2.70cm} K{1.60cm} L}
@@ -76,7 +76,7 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Command} & \hdrtext{Action} \\
       \cmd{make verify} & Lint (\cmd{validate\_tex.py}) + build duplex \& simplex + audit log/pages \\ \tabhline
-      \cmd{make} / \cmd{make duplex} & Fast cached simplex (\cmd{main.pdf}) or mirrored duplex (\cmd{main\_duplex.pdf}) \\ \tabhline
+      \cmd{make} / \cmd{make duplex} & Fast cached simplex (\cmd{hcip-netauto.pdf}) or mirrored duplex (\cmd{hcip-netauto\_duplex.pdf}) \\ \tabhline
       \cmd{make png-audit} & Render 150\,DPI PNGs into \cmd{audit\_png/} for visual inspection \\ \tabbottomrule
     \end{tabularx}\par
   }

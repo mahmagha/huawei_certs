@@ -89,9 +89,9 @@
 \clearpage
 
 % ==============================================================================
-% PAGE 16 [iFIT]: iFIT (RFC 8321) In-Band Flow Telemetry & gRPC Push
+% PAGE 16 [iFIT]: iFIT (RFC 9341) In-Band Flow Telemetry & gRPC Push
 % ==============================================================================
-\pageheader[16 iFIT \& Telem]{iFIT (RFC 8321) In-Band Flow Telemetry ($10^{-6}$) \& gRPC Push}{Alternate-Marking Real-Flow Coloring, E2E vs Hop-by-Hop Measurement, Auto-Learning Flows \& gRPC/GPB Telemetry Pipeline}
+\pageheader[16 iFIT \& Telem]{iFIT (RFC 9341) In-Band Flow Telemetry ($10^{-6}$) \& gRPC Push}{Alternate-Marking Real-Flow Coloring, E2E vs Hop-by-Hop Measurement, Auto-Learning Flows \& gRPC/GPB Telemetry Pipeline}
 
 \noindent
 \begin{minipage}[t]{0.55\textwidth}
@@ -107,7 +107,7 @@
     \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
     \begin{tabularx}{\linewidth}{M{2.10cm} M{3.30cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{Dimension} & \hdrtext{TWAMP / NQA (Active)} & \hdrtext{iFIT (In-Band — RFC 8321)} \\
+      \hdrstrut\hdrtext{Dimension} & \hdrtext{TWAMP / NQA (Active)} & \hdrtext{iFIT (In-Band — RFC 9341)} \\
       \textbf{Measured Traffic} & Synthetic probe packets (can miss ECMP hash!) & \textbf{100\% real customer service packets!} \\ \tabhline
       \textbf{Loss Precision} & Coarse ($10^{-3}$--$10^{-4}$) & \textbf{Ultra-high ($10^{-6}$)} per-flow precision! \\ \tabhline
       \textbf{Fault Pinpoint} & E2E only (cannot locate transit drop hop) & \textbf{Hop-by-hop} demarcation in seconds! \\ \tabbottomrule

@@ -44,11 +44,11 @@
   }%
 }
 
-% ---- P16: iFIT (RFC 8321) In-Band Flow Telemetry & gRPC Push -----------------
+% ---- P16: iFIT (RFC 9341) In-Band Flow Telemetry & gRPC Push -----------------
 \newcommand{\tikzCarIfit}{%
   \cachetikz{car-ifit-telem}{%
     \begin{tikzpicture}[hw pic]
-      \hwPane{0.00, 0.00}{13.80, 3.05}{fiberAqua!85!black}{iFIT (In-Situ Flow Information Telemetry — RFC 8321): Real-Flow Coloring ($10^{-6}$) \& Hop-by-Hop Pinpoint}
+      \hwPane{0.00, 0.00}{13.80, 3.05}{fiberAqua!85!black}{iFIT (In-Situ Flow Information Telemetry — RFC 9341): Real-Flow Coloring ($10^{-6}$) \& Hop-by-Hop Pinpoint}
 
       \node[hw dev, hw blue, minimum width=2.25cm, minimum height=0.66cm] (in) at (1.50, 1.66) {Ingress PE\hwSub{Colors Real Pkts}\hwSub{Marks Loss/Delay}};
       \node[hw dev, hw violet, minimum width=2.45cm, minimum height=0.66cm] (p1) at (5.10, 1.66) {Transit P1\hwSub{Counts Color Block}\hwSub{Zero Drop (0)}};

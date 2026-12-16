@@ -2,7 +2,7 @@
 % sec_index.tex — Page 1 [Idx]: Clickable 16-Sheet Directory & Carrier IP Map
 % ==============================================================================
 
-\pageheader[01 Index \& Directory]{Huawei HCIP-Datacom-Carrier IP Bearer V1.0 Reference Binder}{Clickable 16-Sheet Directory, 9-Chapter Carrier IP Bearer Syllabus, Key SLA Defaults \& Make Controls}
+\pageheader[01 Index \& Directory]{Huawei HCIP-Datacom-Carrier IP Bearer V1.0 (H35-822) Reference Binder}{Clickable 16-Sheet Directory, 9-Chapter Carrier IP Bearer Syllabus, Key SLA Defaults \& Make Controls}
 
 \noindent
 \begin{minipage}[t]{0.565\textwidth}
@@ -22,11 +22,11 @@
       \dirlink{8}{Adv Multicast} & NG-MVPN (mLDP / P2MP TE), BIER / BIERv6 \& 4K IPTV & \dombadge{ceeGreen}{CH 4} & \cmd{sec\_vpn\_mcast} \\ \grprule
       \dirlink{9}{FMC Bearer} & Converged MBB + FBB + B2B Bearer \& Seamless MPLS & \dombadge{wireOrange}{CH 5} & \cmd{sec\_fmc\_sdn} \\ \dirhline
       \dirlink{10}{SDN \& NCE-IP} & iMaster NCE-IP, BGP-LS, PCEP, NETCONF/YANG \& gRPC & \dombadge{wireOrange}{CH 6} & \cmd{sec\_fmc\_sdn} \\ \grprule
-      \dirlink{11}{5G Basics} & 5G SBA (AMF/SMF/UPF), SA vs NSA \& eMBB/uRLLC/mMTC & \dombadge{fiberAqua}{CH 9} & \cmd{sec\_5g\_trans} \\ \dirhline
-      \dirlink{12}{5G Transport} & Fronthaul/Midhaul/Backhaul, L3-to-Edge \& FlexE Slicing & \dombadge{fiberAqua}{CH 7} & \cmd{sec\_5g\_trans} \\ \dirhline
-      \dirlink{13}{Clock Sync} & SyncE (Freq) + IEEE 1588v2 PTP (Phase/Time, $\le 1.5\,\mu$s) & \dombadge{fiberAqua}{CH 7} & \cmd{sec\_5g\_trans} \\ \grprule
-      \dirlink{14}{Active OAM} & TWAMP, IEEE 802.1ag/Y.1731, NQA \& RFC 2544 Testing & \dombadge{withdrawnred}{CH 8} & \cmd{sec\_qual\_exam} \\ \dirhline
-      \dirlink{15}{iFIT Quality} & In-Band Flow Telemetry (RFC 8321 $10^{-6}$) \& Fault Pinpoint & \dombadge{withdrawnred}{CH 8} & \cmd{sec\_qual\_exam} \\ \dirhline
+      \dirlink{11}{5G Transport} & Fronthaul/Midhaul/Backhaul, L3-to-Edge \& FlexE Slicing & \dombadge{fiberAqua}{CH 7} & \cmd{sec\_5g\_trans} \\ \dirhline
+      \dirlink{12}{Clock Sync} & SyncE (Freq) + IEEE 1588v2 PTP (Phase/Time, $\le 1.5\,\mu$s) & \dombadge{fiberAqua}{CH 7} & \cmd{sec\_5g\_trans} \\ \grprule
+      \dirlink{13}{Active OAM} & TWAMP, IEEE 802.1ag/Y.1731, NQA \& RFC 2544 Testing & \dombadge{withdrawnred}{CH 8} & \cmd{sec\_qual\_exam} \\ \dirhline
+      \dirlink{14}{iFIT Quality} & In-Band Flow Telemetry (RFC 9341 $10^{-6}$) \& Fault Pinpoint & \dombadge{withdrawnred}{CH 8} & \cmd{sec\_qual\_exam} \\ \grprule
+      \dirlink{15}{5G Basics} & 5G SBA (AMF/SMF/UPF), SA vs NSA \& eMBB/uRLLC/mMTC & \dombadge{fiberAqua}{CH 9} & \cmd{sec\_qual\_exam} \\ \dirhline
       \dirlink{16}{Exam Traps} & Top 10 HCIP-Datacom-Carrier IP Bearer V1.0 Exam Traps & \dombadge{headerbg}{EXAM} & \cmd{sec\_qual\_exam} \\ \tabbottomrule
     \end{tabularx}\par
   }
@@ -57,7 +57,7 @@
       \textbf{PPPoE vs IPoE MTU} & PPPoE = \textbf{1492\,B} (+8B PPP) $\vert$ IPoE = \textbf{1500\,B} \\ \tabhline
       \textbf{FlexE Calendar Slot} & \textbf{5\,Gbit/s} TDM slots (20 slots per 100GE PHY) \\ \tabhline
       \textbf{5G 1588v2 Phase} & $\le \pm 1.5\,\mu$s (basic TDD) / $\pm 130$\,ns (CoMP) \\ \tabhline
-      \textbf{iFIT Loss Precision} & \textbf{$10^{-6}$} real-flow packet loss (RFC 8321) \\ \tabbottomrule
+      \textbf{iFIT Loss Precision} & \textbf{$10^{-6}$} real-flow packet loss (RFC 9341) \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -69,7 +69,7 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Command} & \hdrtext{Action} \\
       \cmd{make verify} & Lint (\cmd{validate\_tex.py}) + build duplex \& simplex + audit log/pages \\ \tabhline
-      \cmd{make} / \cmd{make duplex} & Fast cached simplex (\cmd{main.pdf}) or mirrored duplex (\cmd{main\_duplex.pdf}) \\ \tabhline
+      \cmd{make} / \cmd{make duplex} & Fast cached simplex (\cmd{hcip-carrier-ip.pdf}) or mirrored duplex (\cmd{hcip-carrier-ip\_duplex.pdf}) \\ \tabhline
       \cmd{make png-audit} & Render 150\,DPI PNGs into \cmd{audit\_png/} for visual inspection \\ \tabbottomrule
     \end{tabularx}\par
   }

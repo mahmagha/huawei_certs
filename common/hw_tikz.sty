@@ -24,7 +24,7 @@
   hw red/.style={fill=withdrawnred!12, draw=withdrawnred},
   hw yellow/.style={fill=ceeYellow!18, draw=wireBrown!75},
   hw muted/.style={fill=shellfill, draw=shellline},
-  hw dark/.style={fill=headerbg, draw=headerbg, text=white},
+  hw dark/.style={fill=headerbg, draw=headerbg, text=white, execute at begin node={\let\cmd\hw@cmd@inherit}},
   % Core node primitives (all explicitly align=center to satisfy validator #6)
   hw box/.style={
     draw=headerbg, fill=white, line width=0.55pt, rounded corners=2pt,

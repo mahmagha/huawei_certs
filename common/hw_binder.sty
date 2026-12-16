@@ -80,10 +80,11 @@
   decorations.pathreplacing
 }
 
+\newif\ifhc@ext
 \ifextcache
   \usetikzlibrary{external}
   \tikzexternalize[prefix=tikzcache/, optimize=false]
-  \newif\ifhc@ext\tikzifexternalizing{\hc@exttrue}{\hc@extfalse}
+  \tikzifexternalizing{\hc@exttrue}{\hc@extfalse}
   \newcommand{\hc@ifext}{\ifhc@ext\expandafter\@firstoftwo\else\expandafter\@secondoftwo\fi}
 \else
   \newcommand{\hc@ifext}{\@secondoftwo}
@@ -134,13 +135,13 @@
 \pgfmathsetmacro{\hc@tabw}{10.2}
 \pgfmathsetmacro{\hc@tabwact}{11.2}
 
+\newif\ifhc@leftedge
 \newcommand{\drawpagetabs}[1]{%
   \ifdrafttabs
   \else
     \hc@ifext{}{%
       \ifextcache\tikzexternaldisable\fi
       \begin{tikzpicture}[remember picture, overlay]
-        \newif\ifhc@leftedge
         \hc@leftedgefalse
         \ifduplexprint
           \ifodd\value{page}\else\hc@leftedgetrue\fi
@@ -246,6 +247,7 @@
 }
 \newcommand{\dirhline}{\arrayrulecolor{rulegray!65}\hline\arrayrulecolor{rulegray}}
 
+\newcommand{\hw@cmd@inherit}[1]{{\ttfamily #1}}
 \newcommand{\cmd}[1]{{\ttfamily\color{headerbg}#1}}
 \newcommand{\trap}[1]{\rpbadge{white}{withdrawnred}{TRAP}\hspace{3pt}{\color{withdrawnred}\bfseries #1}}
 
@@ -269,7 +271,7 @@
 
 \newcommand{\hdrstrut}{\rule[-3.2pt]{0pt}{11.2pt}}
 \newcommand{\subhdrstrut}{\rule[-2.4pt]{0pt}{9.2pt}}
-\newcommand{\hdrtext}[1]{{\color{white}\bfseries #1}}
+\newcommand{\hdrtext}[1]{{\let\cmd\hw@cmd@inherit\color{white}\bfseries #1}}
 \newcommand{\tabhline}{\arrayrulecolor{rulegray}\hline}
 \newcommand{\grprule}{\arrayrulecolor{headerbg!55}\specialrule{0.75pt}{0pt}{0pt}\arrayrulecolor{rulegray}}
 \newcommand{\tabbottomrule}{\arrayrulecolor{headerbg}\specialrule{0.95pt}{0pt}{0pt}\arrayrulecolor{rulegray}}
@@ -310,6 +312,10 @@
   \else
     \geometry{a4paper, portrait, left=0.80cm, right=1.45cm, top=0.72cm, bottom=0.72cm, includefoot=false}
   \fi
+  % Scale edge tabs across full A4 portrait height (297mm)
+  \pgfmathsetmacro{\hc@tabspan}{278.0}
+  \pgfmathsetmacro{\hc@tabh}{(\hc@tabspan - (\the\hc@tabcount - 1)*\hc@tabgap)/\the\hc@tabcount}
+  \pgfmathsetmacro{\hc@tabstep}{\hc@tabh + \hc@tabgap}
   \renewcommand{\hwTabStyle}[4]{%
     \fontsize{\fpeval{0.90*(#1)}}{\fpeval{0.88*(#2)}}\selectfont
     \renewcommand{\arraystretch}{\fpeval{0.90*(#3)}}%
@@ -340,18 +346,148 @@
   }
 \fi
 
-% ---- 16:9 Widescreen Presentation Mode (373.33mm x 210mm — exact 16:9) -------
+% ---- 16:9 Widescreen Presentation Mode (Option A: Single-Column Slides) ------
 \@ifundefined{ifslidesmode}{\newif\ifslidesmode\slidesmodefalse}{}
+\newif\ifhw@isslidecol
 \ifslidesmode
-  \geometry{landscape=false, paperwidth=373.33mm, paperheight=210mm, left=0.85cm, right=1.35cm, top=0.70cm, bottom=0.70cm, includefoot=false}
-  % Keep diagrams at exact A4 height while tables expand across the 16:9 width
+  \geometry{landscape=false, paperwidth=288mm, paperheight=162mm, left=11mm, right=11mm, top=7.5mm, bottom=8.5mm, includefoot=false}
+
+  % Replace right-edge binder tabs with a clean presentation footer
+  \renewcommand{\drawpagetabs}[1]{%
+    \hc@ifext{}{%
+      {\ifextcache\tikzset{external/export=false}\fi
+      \begin{tikzpicture}[remember picture, overlay]
+        \node[anchor=south west, inner sep=0pt, font=\scriptsize\color{black!45}]
+          at ([xshift=11mm, yshift=3.2mm]current page.south west) {\hwBinderRev};
+      \end{tikzpicture}}%
+    }%
+  }
+
+  % Track original sheet numbers for accurate directory hyperlinks + slide headers
+  \newcounter{hw@sheet}
+  \newcount\hw@mpdepth
+  \newcount\hw@slidecol
+  \def\hw@curtitle{}
+  \def\hw@cursub{}
+
+  \newcommand{\hw@slidecontheader}{%
+    \drawpagetabs{\the\value{page}}%
+    {\Large\bfseries\color{headerbg}\hw@curtitle\ {\normalsize\mdseries\color{black!45}(Cont.)}}\par\vspace{1.5pt}%
+    \noindent\parbox[b]{\dimexpr\linewidth-2.75cm\relax}{\raggedright\small\color{black!65}\hw@cursub}\hfill\mbox{\small\bfseries\color{headerbg}Slide~\thepage\ of~\totalpages}\par
+    \vspace{2.5pt}{\color{headerbg}\hrule height 0.8pt}\vspace{5.5pt}%
+  }
+
+  \renewcommand{\pageheader}[3][]{%
+    \stepcounter{hw@sheet}%
+    \global\hw@slidecol=0\relax
+    \gdef\hw@curtitle{#2}%
+    \gdef\hw@cursub{#3}%
+    \noindent\hypertarget{tabpage:\the\value{hw@sheet}}{}%
+    \if\relax\detokenize{#1}\relax
+      \pdfbookmark[1]{#2}{bm:s\the\value{hw@sheet}}%
+    \else
+      \pdfbookmark[1]{#1}{bm:s\the\value{hw@sheet}}%
+    \fi
+    \drawpagetabs{\the\value{page}}%
+    {\Large\bfseries\color{headerbg}#2}\par\vspace{1.5pt}%
+    \noindent\parbox[b]{\dimexpr\linewidth-2.75cm\relax}{\raggedright\small\color{black!65}#3}\hfill\mbox{\small\bfseries\color{headerbg}Slide~\thepage\ of~\totalpages}\par
+    \vspace{2.5pt}{\color{headerbg}\hrule height 0.8pt}\vspace{5.5pt}%
+  }
+
+  % Projector-friendly section titles & table typography
+  \renewcommand{\sectitle}[2][headerbg]{%
+    \par\vspace{4pt}%
+    \noindent{\color{#1}\rule[-2pt]{3pt}{11pt}}\hspace{5pt}%
+    {\normalsize\bfseries\color{headerbg}#2}\par\vspace{3pt}%
+  }
+  \renewcommand{\hwTabStyle}[4]{%
+    \fontsize{\fpeval{1.15*(#1)}}{\fpeval{1.15*(#2)}}\selectfont
+    \setlength{\tabcolsep}{\dimexpr#4+1.5pt\relax}%
+    \renewcommand{\arraystretch}{\fpeval{1.05*(#3)}}%
+    \rowcolors{2}{rowalt}{white}%
+  }
+  % Scale fixed-width table columns to match the 1.15x slide font boost
+  \newcolumntype{M}[1]{>{\raggedright\arraybackslash}m{\dimexpr1.15\dimexpr#1\relax\relax}}
+  \newcolumntype{N}[1]{>{\raggedleft\arraybackslash}m{\dimexpr1.15\dimexpr#1\relax\relax}}
+  \newcolumntype{K}[1]{>{\centering\arraybackslash}m{\dimexpr1.15\dimexpr#1\relax\relax}}
+
+  % Smart Auto-Fit: box & fit both Col 1 and Col 2 so no slide clips or loses its header
+  \newsavebox\hw@colbox
+  \newdimen\hw@colh
+  \newdimen\hw@avail
   \let\hw@orig@resizebox\resizebox
+  \newcommand{\hw@emitcolbox}{%
+    \hw@colh=\dimexpr\ht\hw@colbox+\dp\hw@colbox\relax
+    \hw@avail=\dimexpr\textheight-\pagetotal-14pt\relax
+    \ifdim\hw@avail<60pt \hw@avail=\dimexpr\textheight-54pt\relax \fi
+    \ifdim\hw@colh>\hw@avail
+      \edef\hw@colscale{\fpeval{\strip@pt\hw@avail/\strip@pt\hw@colh}}%
+      \noindent\scalebox{\hw@colscale}{\usebox{\hw@colbox}}\par\vspace{2pt}%
+    \else
+      \noindent\usebox{\hw@colbox}\par\vspace{4pt}%
+    \fi
+  }
+  \let\hw@orig@minipage\minipage
+  \let\hw@orig@endminipage\endminipage
+  \renewenvironment{minipage}[2][t]{%
+    \advance\hw@mpdepth by 1\relax
+    \hw@isslidecolfalse
+    \ifnum\hw@mpdepth=1\relax
+      \ifdim\dimexpr#2\relax<0.80\textwidth\relax
+        \hw@isslidecoltrue
+        \global\advance\hw@slidecol by 1\relax
+      \fi
+    \fi
+    \ifhw@isslidecol
+      \ifhmode\unskip\unskip\fi\par
+      \setbox\hw@colbox=\hbox\bgroup\hw@orig@minipage[#1]{\linewidth}%
+    \else
+      \hw@orig@minipage[#1]{#2}%
+    \fi
+  }{%
+    \hw@orig@endminipage
+    \ifhw@isslidecol
+      \egroup
+      \ifnum\hw@slidecol>1\relax
+        \hw@colh=\dimexpr\ht\hw@colbox+\dp\hw@colbox\relax
+        \ifdim\dimexpr\hw@colh+16pt\relax>\dimexpr\textheight-\pagetotal\relax
+          \clearpage
+          \hw@slidecontheader
+          \hw@emitcolbox
+        \else
+          \vspace{4pt}\noindent\usebox{\hw@colbox}\par\vspace{4pt}%
+        \fi
+      \else
+        \hw@emitcolbox
+      \fi
+    \fi
+    \advance\hw@mpdepth by -1\relax
+  }
+
+  % Fit wide TikZ diagrams within 86% width AND 72mm height (preserving aspect ratio)
+  \newsavebox\hw@sbox
+  \newdimen\hw@swd
+  \newdimen\hw@sht
+  \newdimen\hw@stgt
   \def\hw@bang{!}
   \renewcommand{\resizebox}[3]{%
     \def\hw@argtwo{#2}%
     \ifx\hw@argtwo\hw@bang
-      \ifdim\dimexpr#1\relax>6cm
-        \hw@orig@resizebox{0.79\dimexpr#1\relax}{!}{#3}%
+      \ifdim\dimexpr#1\relax>8cm
+        \sbox\hw@sbox{#3}%
+        \hw@swd=\wd\hw@sbox
+        \hw@sht=\dimexpr\ht\hw@sbox+\dp\hw@sbox\relax
+        \hw@stgt=\dimexpr#1\relax
+        \ifdim\hw@swd>0pt
+          \ifdim\hw@sht>0pt
+            \edef\hw@sw{\fpeval{min(0.86*\strip@pt\hw@stgt/\strip@pt\hw@swd, 204/\strip@pt\hw@sht)}}%
+            \scalebox{\hw@sw}{\usebox\hw@sbox}%
+          \else
+            \hw@orig@resizebox{#1}{#2}{#3}%
+          \fi
+        \else
+          \hw@orig@resizebox{#1}{#2}{#3}%
+        \fi
       \else
         \hw@orig@resizebox{#1}{#2}{#3}%
       \fi
@@ -360,3 +496,4 @@
     \fi
   }
 \fi
+

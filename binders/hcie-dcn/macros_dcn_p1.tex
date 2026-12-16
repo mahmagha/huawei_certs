@@ -90,8 +90,8 @@
     \begin{tikzpicture}[hw pic]
       \hwPane{0.00, 0.00}{13.80, 3.05}{ceeViolet}{EVPN Active-Active Multi-Homing (10-Byte ESI, Type 1 Aliasing/Mass-Withdraw \& Type 4 DF Election)}
 
-      \node[hw dev, hw blue, minimum width=2.35cm, minimum height=0.64cm] (pe1) at (2.10, 2.08) {Leaf1 (DF — Active)\hwSub{ESI: \cmd{0001.0001...}}\hwSub{Forwards BUM to Host}};
-      \node[hw dev, hw aqua, minimum width=2.35cm, minimum height=0.64cm] (pe2) at (2.10, 1.04) {Leaf2 (Non-DF — Active)\hwSub{Same ESI (No Peer-Link!)}\hwSub{Drops BUM to Host}};
+      \node[hw dev, hw blue, minimum width=2.35cm, minimum height=0.64cm] (pe1) at (2.10, 2.13) {Leaf1 (DF — Active)\hwSub{ESI: \cmd{0001.0001...}}\hwSub{Forwards BUM to Host}};
+      \node[hw dev, hw aqua, minimum width=2.35cm, minimum height=0.64cm] (pe2) at (2.10, 0.99) {Leaf2 (Non-DF — Active)\hwSub{Same ESI (No Peer-Link!)}\hwSub{Drops BUM to Host}};
       \node[hw dev, hw orange, minimum width=1.65cm, minimum height=0.78cm] (sv) at (5.45, 1.56) {Server\hwSub{LACP Bond}};
 
       \node[hw box, hw green, minimum width=6.15cm, minimum height=1.50cm, align=left] (tb) at (10.35, 1.62)
@@ -103,7 +103,7 @@
 
       \draw[hw link, ceeBlue] (pe1.east) -- (sv.north west);
       \draw[hw link, fiberAqua!85!black] (pe2.east) -- (sv.south west);
-      \draw[hw biarr, ceeViolet, dashed] (pe1.south) -- node[hw lbl, left=1pt, text=ceeViolet] {Type 4} (pe2.north);
+      \draw[hw biarr, ceeViolet, dashed] (pe1.south) -- node[hw lbl, left=3.5pt, text=ceeViolet] {Type 4} (pe2.north);
 
       \hwNoteStrip[hw violet]{6.90, 0.26}{13.20cm}{\textbf{When to Choose:} Use \textbf{M-LAG} for standard 2-Leaf CloudEngine ToRs; use \textbf{EVPN Multi-Homing} for multi-vendor or $>$2-Leaf homing!}
     \end{tikzpicture}%

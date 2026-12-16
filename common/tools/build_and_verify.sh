@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-TRACK_NAME="${TRACK_NAME:-$(basename "$PWD")}"
+TRACK_SLUG="$(basename "$PWD")"
+TRACK_NAME="${TRACK_NAME:-${TRACK_SLUG}}"
 EXPECTED_PAGES="${EXPECTED_PAGES:-}"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
@@ -12,15 +13,15 @@ echo "================================================================"
 echo "[1/5] Running pre-flight LaTeX hygiene validator..."
 python3 "${SCRIPT_DIR}/validate_tex.py"
 
-echo "[2/5] Clearing TikZ external cache and building duplex main_duplex.pdf..."
+echo "[2/5] Clearing TikZ external cache and building duplex ${TRACK_SLUG}_duplex.pdf..."
 make clean-cache
 make duplex
 
-echo "[3/5] Building simplex main.pdf (reusing tikzcache/)..."
+echo "[3/5] Building simplex ${TRACK_SLUG}.pdf (reusing tikzcache/)..."
 make
 
 echo "[4/5] Auditing PDF page counts..."
-for f in main.pdf main_duplex.pdf; do
+for f in "${TRACK_SLUG}.pdf" "${TRACK_SLUG}_duplex.pdf"; do
   if command -v pdfinfo >/dev/null 2>&1; then
     PAGES=$(pdfinfo "$f" | awk '/^Pages:/ {print $2}')
     echo " -> $f: $PAGES pages"

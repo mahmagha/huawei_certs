@@ -1,3 +1,3 @@
-TRACK_NAME     := Huawei HCIP-Datacom-WAN V1.0 (H12-871)
+TRACK_NAME     := Huawei HCIP-Datacom-WAN V1.0 (H12-861)
 EXPECTED_PAGES := 20
 include ../../common/binder.mk

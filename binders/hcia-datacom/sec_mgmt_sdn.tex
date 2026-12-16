@@ -125,7 +125,7 @@
     \begin{tabularx}{\linewidth}{M{1.80cm} K{1.35cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Library} & \hdrtext{Protocol} & \hdrtext{Strengths \& Typical VRP Use Case} \\
-      \textbf{\cmd{telnetlib}} & Telnet (23) & Built into Python stdlib (legacy/lab); plaintext screen-scraping CLI. \\ \tabhline
+      \textbf{\cmd{telnetlib}} & Telnet (23) & Legacy Python stdlib (removed in Python 3.13; use \cmd{paramiko}/SSH in prod); plaintext CLI. \\ \tabhline
       \textbf{\cmd{paramiko}} & \textbf{SSH (22)} & Secure encrypted CLI (\cmd{SSHClient}, \cmd{invoke\_shell}); production batch push. \\ \tabhline
       \textbf{\cmd{ncclient}} & \textbf{NETCONF} & Structured \textbf{XML/YANG} RPC over SSH 830; ideal for Huawei CE/NE devices. \\ \tabhline
       \textbf{\cmd{requests}} & HTTP/REST & Interacts with iMaster NCE \textbf{RESTful Northbound APIs} (JSON payload). \\ \tabbottomrule

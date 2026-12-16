@@ -51,11 +51,11 @@
     \rowcolors{2}{rowalt}{white}
     \begin{tabularx}{\linewidth}{M{2.8cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{Make Target} & \hdrtext{Action \& WSL Ubuntu Output (\texttt{\textasciitilde/Projects/hcip-core})} \\
-      \cmd{make} / \cmd{make pdf} & Smart 1--3 pass simplex build (\cmd{main.pdf}) using \cmd{tikzcache/} externalization \\ \tabhline
-      \cmd{make draft} & Fast single-pass preview skipping edge-tab overlays while reusing \cmd{tikzcache/} \\ \tabhline
-      \cmd{make duplex} & Two-sided build mirroring even-page tabs to left outer edge (\cmd{main\_duplex.pdf}, 12 sheets) \\ \tabhline
-      \cmd{make validate} & Runs \cmd{validate\_tex.py} (braces, \cmd{tabularx} cols/\cmd{\textbackslash par}, \cmd{\&}, TikZ \cmd{\#\#1} \& \cmd{align=}) \\ \tabbottomrule
+      \hdrstrut\hdrtext{Make Target} & \hdrtext{Action \& Output (\texttt{binders/hcip-core})} \\
+      \cmd{make} / \cmd{make duplex} & Cached simplex (\cmd{hcip-core.pdf}) or mirrored duplex (\cmd{hcip-core\_duplex.pdf}) \\ \tabhline
+      \cmd{make portrait} / \cmd{slides} & Stacked portrait (\cmd{hcip-core\_portrait.pdf}) or 16:9 slides (\cmd{hcip-core\_16x9.pdf}) \\ \tabhline
+      \cmd{make png-audit} & Render 150\,DPI PNGs into \cmd{audit\_png/} for visual inspection \\ \tabhline
+      \cmd{make verify} & Lint (\cmd{validate\_tex.py}) + rebuild duplex \& simplex + audit log/pages \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%

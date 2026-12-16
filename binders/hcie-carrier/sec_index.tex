@@ -2,7 +2,7 @@
 % sec_index.tex — Page 1 [Idx]: Clickable 20-Sheet Directory & Carrier Defaults
 % ==============================================================================
 
-\pageheader[01 Index \& Directory]{Huawei HCIE-Datacom-Carrier V1.0 Expert Reference Binder}{Clickable 20-Sheet Directory, Carrier IP / 5G Transport / ADN Stack, Key Benchmarks \& Make Controls}
+\pageheader[01 Index \& Directory]{Huawei HCIE-Datacom-Carrier V1.0 (H35-831 / H35-832) Expert Reference Binder}{Clickable 20-Sheet Directory, Carrier IP / 5G Transport / ADN Stack, Key Benchmarks \& Make Controls}
 
 \noindent
 \begin{minipage}[t]{0.565\textwidth}
@@ -27,7 +27,7 @@
       \dirlink{13}{Carrier MCast} & NG-MVPN (mLDP/P2MP TE), BIER / BIERv6 \& IPTV & \dombadge{wireOrange}{MCAST} & \cmd{sec\_slice\_clock} \\ \grprule
       \dirlink{14}{ADN \& LEAN} & Autonomous Driving Network (L0--L5), LEAN \& Full-Stack AI & \dombadge{fiberAqua}{ADN} & \cmd{sec\_adn\_nce} \\ \dirhline
       \dirlink{15}{NCE-IP Ctrl} & iMaster NCE-IP: BGP-LS, PCEP, BGP SR Policy \& Opt & \dombadge{fiberAqua}{NCE-IP} & \cmd{sec\_adn\_nce} \\ \dirhline
-      \dirlink{16}{iFIT \& Telem} & iFIT (RFC 8321 $10^{-6}$ Coloring) \& gRPC/GPB Telemetry & \dombadge{fiberAqua}{iFIT} & \cmd{sec\_adn\_nce} \\ \grprule
+      \dirlink{16}{iFIT \& Telem} & iFIT (RFC 9341 $10^{-6}$ Coloring) \& gRPC/GPB Telemetry & \dombadge{fiberAqua}{iFIT} & \cmd{sec\_adn\_nce} \\ \grprule
       \dirlink{17}{Carrier Auto} & NETCONF/YANG, OpenConfig, Huawei AOC (SSP/SND) & \dombadge{withdrawnred}{AUTO} & \cmd{sec\_ops\_exam} \\ \dirhline
       \dirlink{18}{Sec \& O\&M} & BGP FlowSpec, Anti-DDoS, GTSM \& Carrier Fault Trees & \dombadge{withdrawnred}{SEC/OM} & \cmd{sec\_ops\_exam} \\ \dirhline
       \dirlink{19}{Carrier Design} & End-to-End 5G / FBB / Cloud-Era Carrier IP Blueprint & \dombadge{headerbg}{DESIGN} & \cmd{sec\_ops\_exam} \\ \dirhline
@@ -60,7 +60,7 @@
       \hdrstrut\hdrtext{Metric / Standard} & \hdrtext{Carrier Target Value} \\
       \textbf{5G Time Sync (1588v2)} & Phase accuracy \textbf{$\le \pm 1.5\,\mu$s} (E2E) / $\pm 130$\,ns (CoMP)! \\ \tabhline
       \textbf{Carrier Failover} & \textbf{$<50$\,ms} (TI-LFA + VPN FRR + S-BFD) \\ \tabhline
-      \textbf{iFIT Loss Precision} & \textbf{$10^{-6}$} real-flow packet loss (RFC 8321) \\ \tabhline
+      \textbf{iFIT Loss Precision} & \textbf{$10^{-6}$} real-flow packet loss (RFC 9341) \\ \tabhline
       \textbf{FlexE Slot Size} & \textbf{5\,Gbit/s} TDM calendar slots (64B/66B blocks) \\ \tabhline
       \textbf{G-SRv6 Compression} & Compresses 128-bit SIDs $\to$ \textbf{32-bit C-SIDs} (75\% less OH!) \\ \tabbottomrule
     \end{tabularx}\par
@@ -74,7 +74,7 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Command} & \hdrtext{Action} \\
       \cmd{make verify} & Lint (\cmd{validate\_tex.py}) + build duplex \& simplex + audit log/pages \\ \tabhline
-      \cmd{make} / \cmd{make duplex} & Fast cached simplex (\cmd{main.pdf}) or mirrored duplex (\cmd{main\_duplex.pdf}) \\ \tabhline
+      \cmd{make} / \cmd{make duplex} & Fast cached simplex (\cmd{hcie-carrier.pdf}) or mirrored duplex (\cmd{hcie-carrier\_duplex.pdf}) \\ \tabhline
       \cmd{make png-audit} & Render 150\,DPI PNGs into \cmd{audit\_png/} for visual inspection \\ \tabbottomrule
     \end{tabularx}\par
   }

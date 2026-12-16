@@ -1,53 +1,11 @@
 % ==============================================================================
-% sec_5g_trans.tex — Pages 11-13 [5GBas, 5GTrn, Clock]: Ch 7 & 9 (5G & Clock)
+% sec_5g_trans.tex — Pages 11-12 [5GTrn, Clock]: Ch 7 (5G Transport & Clock)
 % ==============================================================================
 
 % ==============================================================================
-% PAGE 11 [5GBas]: Ch 9 5G Related Knowledge — SBA, SA/NSA & 3 Slices
+% PAGE 11 [5GTrn]: Ch 7 5G Transport Technologies & FlexE Slicing
 % ==============================================================================
-\pageheader[11 5G Basics]{Ch 9: 5G Core Architecture (SBA), SA / NSA \& 3 Service Slices}{5G Service-Based Architecture (AMF/SMF/UPF), SA vs NSA Evolution, eMBB / uRLLC / mMTC KPIs \& MEC Edge Computing}
-
-\noindent
-\begin{minipage}[t]{0.55\textwidth}
-  \sectitle[fiberAqua]{5G Service-Based Architecture (SBA) \& Control/User Plane Separation}
-  \begin{center}
-    \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzCipFiveGBas}
-    \vspace{-4pt}
-  \end{center}
-
-  \sectitle[ceeBlue]{Three 5G Application Scenarios (ITU IMT-2020 Benchmarks)}
-  {%
-    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
-    \begin{tabularx}{\linewidth}{M{2.10cm} M{2.55cm} L}
-      \rowcolor{headerbg}
-      \hdrstrut\hdrtext{5G Slice} & \hdrtext{Target KPI} & \hdrtext{Typical Use Cases \& Bearer Needs} \\
-      \textbf{eMBB} & 10--20\,Gbps peak & 4K/8K VR, Cloud Gaming (ultra-broadband 100G/400G core). \\ \tabhline
-      \textbf{uRLLC} & \textbf{$<$1\,ms air / 99.999\%} & Autonomous driving, Smart Grid, Tele-surgery (\textbf{FlexE Hard Slice!}). \\ \tabhline
-      \textbf{mMTC} & \textbf{1M devices / km$^2$} & Smart meters, industrial IoT sensors (massive signaling scale). \\ \tabbottomrule
-    \end{tabularx}\par
-  }
-\end{minipage}%
-\hfill
-\begin{minipage}[t]{0.435\textwidth}
-  \sectitle[ceeGreen]{Key 5GC Network Functions (SBA)}
-  {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.15cm} L}
-      \rowcolor{headerbg}
-      \hdrstrut\hdrtext{5GC NF} & \hdrtext{Core Responsibility} \\
-      \textbf{AMF / SMF} & \textbf{AMF}: Access \& Mobility Mgmt (N2); \textbf{SMF}: Session Mgmt \& UPF control (N4 PFCP)! \\ \tabhline
-      \textbf{UPF (User Plane)} & High-speed packet forwarding (N3/N6); deployed at \textbf{Edge MEC} for ultra-low latency! \\ \tabbottomrule
-    \end{tabularx}\par
-  }
-\end{minipage}
-
-\clearpage
-
-% ==============================================================================
-% PAGE 12 [5GTrn]: Ch 7 5G Transport Technologies & FlexE Slicing
-% ==============================================================================
-\pageheader[12 5G Transport]{Ch 7: 5G Transport Technologies — L3-to-Edge \& FlexE Slicing}{AAU/DU/CU Split (Fronthaul/Midhaul/Backhaul), L3-to-Edge Xn Routing, FlexE 2.0/2.1 Hard TDM Slicing \& Slice-ID}
+\pageheader[11 5G Transport]{Ch 7: 5G Transport Technologies — L3-to-Edge \& FlexE Slicing}{AAU/DU/CU Split (Fronthaul/Midhaul/Backhaul), L3-to-Edge Xn Routing, FlexE 2.0/2.1 Hard TDM Slicing \& Slice-ID}
 
 \noindent
 \begin{minipage}[t]{0.55\textwidth}
@@ -87,9 +45,9 @@
 \clearpage
 
 % ==============================================================================
-% PAGE 13 [Clock]: Ch 7 Carrier Clock Synchronization (SyncE & 1588v2 PTP)
+% PAGE 12 [Clock]: Ch 7 Carrier Clock Synchronization (SyncE & 1588v2 PTP)
 % ==============================================================================
-\pageheader[13 Clock Sync]{Ch 7: Carrier Clock Synchronization — SyncE \& IEEE 1588v2 PTP}{5G TDD Phase Accuracy ($\le \pm 1.5\,\mu$s), SyncE Frequency vs 1588v2 Phase/Time, OC/BC/TC Roles, BMCA \& Offset Math}
+\pageheader[12 Clock Sync]{Ch 7: Carrier Clock Synchronization — SyncE \& IEEE 1588v2 PTP}{5G TDD Phase Accuracy ($\le \pm 1.5\,\mu$s), SyncE Frequency vs 1588v2 Phase/Time, OC/BC/TC Roles, BMCA \& Offset Math}
 
 \noindent
 \begin{minipage}[t]{0.55\textwidth}

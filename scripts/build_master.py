@@ -9,9 +9,11 @@ Usage:
     python3 scripts/build_master.py --mode duplex           # dist/huawei-all-tracks_duplex.pdf
     python3 scripts/build_master.py --mode portrait         # dist/huawei-all-tracks_portrait.pdf
     python3 scripts/build_master.py --mode portrait-duplex  # dist/huawei-all-tracks_portrait_duplex.pdf
+    python3 scripts/build_master.py --mode slides           # dist/huawei-all-tracks_16x9.pdf
 """
 
 import argparse
+import json
 import subprocess
 from pathlib import Path
 
@@ -24,36 +26,37 @@ BUILD = ROOT / ".master_build"
 # Every page range below is curated to avoid duplicating topics covered deeper elsewhere.
 DEDUP_CURRICULUM = [
     # 1. Networking Foundations
-    ("1. Foundations",  "hcia-datacom",       "2-11",    "TCP/IP, Ethernet, VLAN, STP, IPv4/IPv6 \\& VRP Basics"),
+    ("1. Foundations",  "hcia-datacom",       "2-18,21-22",    "TCP/IP, VRP/YunShan, VLAN/STP, Eth-Trunk, ACL/NAT, DHCP/PPP \\& IPv6"),
 
     # 2. Core & Expert Routing / Switching
-    ("2. Routing",      "hcip-core",          "2-16",    "OSPF, IS-IS, BGP, Route Control, Multicast \\& MPLS Core"),
-    ("2. Routing",      "hcip-arst",          "2-10",    "Advanced IGP/BGP Optimization, HA \\& Security"),
-    ("2. Routing",      "hcie-datacom",       "2-7",     "Expert Routing, MPLS L3VPN \\& EVPN Control Plane"),
+    ("2. Routing",      "hcip-core",          "2-21",          "OSPF, IS-IS, BGP, Policy, MSTP, Multicast, IPv6, FW, VPN, BFD \\& VRRP"),
+    ("2. Routing",      "hcip-arst",          "2-17,20",       "Advanced IGP/BGP, OSPFv3/IS-IS MT, L2 Sec, MPLS/LDP/VPN \\& Cutover"),
+    ("2. Routing",      "hcie-datacom",       "2-7,16,23",     "Expert Routing, Inter-AS VPN, EVPN, TI-LFA \\& H12-892 Lab Strategy"),
 
     # 3. Campus & Wi-Fi 7
-    ("3. Campus",       "hcip-campus",        "2-16",    "CloudCampus VXLAN Fabric, Native AC, NAC \\& Free Mobility"),
-    ("3. Campus",       "hcip-sa",            "5",       "Wi-Fi 7 (802.11be) \\& AirEngine AP Selection"),
+    ("3. Campus",       "hcip-campus",        "2-19",          "CloudCampus VXLAN/EVPN Fabric, NAC, Free Mobility, Native AC \\& Insight"),
+    ("3. Campus",       "hcip-sa",            "5",             "Wi-Fi 7 (802.11be) \\& AirEngine AP Selection"),
 
     # 4. Enterprise WAN & SD-WAN
-    ("4. WAN/SD-WAN",   "hcip-wan",           "2-14",    "Enterprise IP WAN: SR-MPLS, SRv6, QoS \\& iMaster NCE-IP"),
-    ("4. WAN/SD-WAN",   "hcip-sdwan",         "2-14",    "SD-WAN Overlay, App-ID, A-FEC, Dual-CPE \\& Multi-PoP"),
+    ("4. WAN/SD-WAN",   "hcip-wan",           "2-18",          "Enterprise IP WAN: MPLS-TE, SR-MPLS, SRv6, QoS, FlexE, NCE-IP \\& iFIT"),
+    ("4. WAN/SD-WAN",   "hcip-sdwan",         "2-18",          "SD-WAN Overlay, GRE/IPsec, HQoS, App-ID, A-FEC, Cloud vCPE \\& O\\&M"),
 
-    # 5. Data Center & AI Fabric (HCIE-DCN supersedes HCIP-DCN)
-    ("5. Data Center",  "hcie-dcn",           "2-19",    "Clos, M-LAG, VXLAN/EVPN, Microseg, SFC, iLossless AI, MDC \\& Insight"),
+    # 5. Data Center & AI Fabric (HCIP-DCN unique IT/Lab CLI + HCIE-DCN Expert)
+    ("5. Data Center",  "hcip-dcn",           "3-5,7,14-15",   "Server Virt, Cloud/AI IT, SLB/GSLB, M-LAG Lab CLI \\& Rack Leasing"),
+    ("5. Data Center",  "hcie-dcn",           "2-19",          "Clos, M-LAG, VXLAN/EVPN, Microseg, SFC, iLossless AI, MDC \\& Lab"),
 
     # 6. Carrier IP, 5G & Telco Cloud (HCIE-Carrier + unique HCIP Carrier pages)
-    ("6. Carrier/5G",   "hcie-carrier",       "2-19",    "5G Transport, vBRAS CUPS, Inter-AS/CSC, G-SRv6, FlexE, 1588v2, BIERv6 \\& ADN"),
-    ("6. Carrier/5G",   "hcip-carrier-ip",    "3,11,14", "CGNAT/DS-Lite, 5G Core SBA \\& Active OAM (TWAMP / Y.1731)"),
+    ("6. Carrier/5G",   "hcie-carrier",       "2-19",          "5G Transport, vBRAS CUPS, Inter-AS/CSC, G-SRv6, FlexE, 1588v2, BIERv6 \\& ADN"),
+    ("6. Carrier/5G",   "hcip-carrier-ip",    "3,13,15",       "CGNAT/DS-Lite, Active OAM (TWAMP / Y.1731) \\& 5G Core SBA"),
     ("6. Carrier/5G",   "hcip-carrier-cloud", "2-3,5,9-11,14", "ETSI NFV MANO, SDN Protos, USG Firewall/NAT/HRP/vsys \\& SR-IOV/DPDK"),
 
     # 7. Optical & Enterprise Wireless (CT)
-    ("7. Optical/CT",   "hcia-ct",            "4-9,11",  "PON/POL, DWDM/OTN/fgOTN, F5G-A Sensing, 5G Private, Microwave \\& DIS"),
+    ("7. Optical/CT",   "hcia-ct",            "4-9,11",        "PON/POL, DWDM/OTN/fgOTN, F5G-A Sensing, 5G Private, Microwave \\& DIS"),
 
     # 8. Automation, Security & Solution Architecture
-    ("8. Auto/Arch",    "hcip-netauto",       "2-14",    "Python, NETCONF/YANG, RESTCONF, gRPC Telemetry \\& Huawei AOC"),
-    ("8. Auto/Arch",    "hcip-sa",            "3,9-14",  "Industry Mapping, SASE Security, HW Portfolio, HLD/LLD \\& BoQ/N1"),
-    ("8. Auto/Arch",    "hcip-ensd",          "2-6",     "Enterprise Network Solution Design Methodology \\& Cutover"),
+    ("8. Auto/Arch",    "hcip-netauto",       "2-19",          "Python, Git, NETCONF/YANG, RESTCONF, gRPC, OPS, NCE API, AOC \\& CI/CD"),
+    ("8. Auto/Arch",    "hcip-sa",            "3,9-14",        "Industry Mapping, SASE Security, HW Portfolio, HLD/LLD \\& BoQ/N1"),
+    ("8. Auto/Arch",    "hcip-ensd",          "2-6,12",        "Enterprise Network Solution Design Architecture, Methodology \\& Cutover"),
 ]
 
 MODE_MAP = {
@@ -65,16 +68,93 @@ MODE_MAP = {
 }
 
 
-def count_spec_pages(spec: str) -> int:
-    total = 0
+def expand_spec(spec: str) -> list[int]:
+    pages: list[int] = []
     for part in spec.split(","):
         part = part.strip()
         if "-" in part:
             a, b = part.split("-", 1)
-            total += int(b) - int(a) + 1
+            pages.extend(range(int(a), int(b) + 1))
         else:
-            total += 1
-    return total
+            pages.append(int(part))
+    return pages
+
+
+def compress_pages(pages: list[int]) -> str:
+    if not pages:
+        return ""
+    ranges: list[str] = []
+    start = prev = pages[0]
+    for p in pages[1:]:
+        if p == prev + 1:
+            prev = p
+        else:
+            ranges.append(f"{start}-{prev}" if start != prev else str(start))
+            start = prev = p
+    ranges.append(f"{start}-{prev}" if start != prev else str(start))
+    return ",".join(ranges)
+
+
+def count_spec_pages(spec: str) -> int:
+    return len(expand_spec(spec))
+
+
+def resolve_slide_spec(pdf_path: Path, sheet_spec: str) -> tuple[str, int]:
+    """Map logical sheet numbers (tabpage:<N>) in an auto-split 16:9 PDF to exact slide ranges."""
+    out = subprocess.check_output(
+        ["qpdf", "--json", "--json-key=pages", "--json-key=qpdf", str(pdf_path)],
+        text=True,
+    )
+    data = json.loads(out)
+    total_pages = len(data["pages"])
+    page_map = {p["object"]: idx for idx, p in enumerate(data["pages"], 1)}
+    objs = data["qpdf"][1]
+
+    sheet_start: dict[int, int] = {}
+    for obj in objs.values():
+        val = obj.get("value")
+        if not (isinstance(val, dict) and isinstance(val.get("/Names"), list)):
+            continue
+        names = val["/Names"]
+        for i in range(0, len(names) - 1, 2):
+            key, ref = names[i], names[i + 1]
+            if not isinstance(key, str):
+                continue
+            if key.startswith("u:tabpage:"):
+                sheet_num = int(key.split(":")[-1])
+            elif key.startswith("tabpage:"):
+                sheet_num = int(key.split(":")[-1])
+            else:
+                continue
+
+            target = ref
+            if isinstance(ref, str):
+                obj_key = ref if ref.startswith("obj:") else f"obj:{ref}"
+                if obj_key in objs:
+                    target = objs[obj_key].get("value")
+            if isinstance(target, dict) and "/D" in target:
+                target = target["/D"]
+            if isinstance(target, list) and target and target[0] in page_map:
+                sheet_start[sheet_num] = page_map[target[0]]
+
+    if not sheet_start:
+        return sheet_spec, count_spec_pages(sheet_spec)
+
+    ordered_sheets = sorted(sheet_start)
+    sheet_spans: dict[int, tuple[int, int]] = {}
+    for idx, s in enumerate(ordered_sheets):
+        start_p = sheet_start[s]
+        end_p = (sheet_start[ordered_sheets[idx + 1]] - 1) if idx + 1 < len(ordered_sheets) else total_pages
+        sheet_spans[s] = (start_p, max(start_p, end_p))
+
+    slide_pages: list[int] = []
+    for s in expand_spec(sheet_spec):
+        if s not in sheet_spans:
+            raise SystemExit(f"ERROR: Sheet {s} not found in named destinations of {pdf_path}")
+        lo, hi = sheet_spans[s]
+        slide_pages.extend(range(lo, hi + 1))
+
+    return compress_pages(slide_pages), len(slide_pages)
 
 
 def main() -> None:
@@ -92,31 +172,40 @@ def main() -> None:
         pdf_path = BINDERS / slug / f"{slug}{suffix}.pdf"
         if not pdf_path.exists():
             raise SystemExit(f"ERROR: Missing {pdf_path}. Run 'make {args.mode}' first.")
-        pages = count_spec_pages(page_spec)
-        entries.append((idx, domain, slug, page_spec, title, pdf_path.resolve(), cur_page, pages))
+        if orient == "slides":
+            include_spec, pages = resolve_slide_spec(pdf_path, page_spec)
+        else:
+            include_spec, pages = page_spec, count_spec_pages(page_spec)
+        entries.append((idx, domain, slug, page_spec, include_spec, title, pdf_path.resolve(), cur_page, pages))
         cur_page += pages
 
     total_pages = cur_page - 1
     doc_opts = "10pt,a4paper,landscape" if orient == "landscape" else "10pt,a4paper"
 
     rows = []
-    for idx, domain, slug, page_spec, title, _, start_p, pages in entries:
+    for idx, domain, slug, page_spec, _, title, _, start_p, pages in entries:
         rows.append(
             f"\\textbf{{{domain}}} & \\hyperlink{{sec:{idx}}}{{\\textbf{{{title}}}}} & "
             f"\\texttt{{{slug}}} (p.\\,{page_spec}) & {pages} & \\hyperlink{{sec:{idx}}}{{p.\\,{start_p}}} \\\\ \\hline"
         )
 
     includes = []
-    for idx, domain, slug, page_spec, title, pdf_path, _, _ in entries:
+    for idx, domain, slug, _, include_spec, title, pdf_path, _, _ in entries:
         bm_title = title.replace(r"\&", "&")
         includes.append(
             f"\\phantomsection\\hypertarget{{sec:{idx}}}{{}}\n"
             f"\\pdfbookmark[1]{{{domain} — {bm_title}}}{{bm:{idx}}}\n"
-            f"\\includepdf[pages={{{page_spec}}},fitpaper=true]{{{pdf_path.as_posix()}}}\n"
+            f"\\includepdf[pages={{{include_spec}}},fitpaper=true]{{{pdf_path.as_posix()}}}\n"
         )
 
-    geom_pkg = r"\usepackage[paperwidth=373.33mm,paperheight=210mm,margin=1.1cm]{geometry}" if orient == "slides" else r"\usepackage[margin=1.1cm]{geometry}"
+    geom_pkg = (
+        r"\usepackage[paperwidth=288mm,paperheight=162mm,left=11mm,right=11mm,top=8mm,bottom=8mm]{geometry}"
+        if orient == "slides"
+        else r"\usepackage[margin=1.1cm]{geometry}"
+    )
     duplex_blank = "\\clearpage\\thispagestyle{empty}\\mbox{}\\clearpage\n" if "duplex" in args.mode else "\\clearpage\n"
+    unit_label = "Slides" if orient == "slides" else "Unique Pages"
+    table_stretch = "1.14" if orient == "slides" else "1.24"
 
     tex = rf"""\documentclass[{doc_opts}]{{article}}
 {geom_pkg}
@@ -135,14 +224,14 @@ def main() -> None:
 \thispagestyle{{empty}}
 \begin{{center}}
   {{\LARGE\bfseries Huawei Complete Datacom \& CT Master Compendium (Deduplicated)}}\\[4pt]
-  {{\normalsize Mode: \texttt{{{args.mode}}} \textbullet\ 8 Unified Domains (Curated from 16 Tracks) \textbullet\ {total_pages} Unique Pages}}
+  {{\normalsize Mode: \texttt{{{args.mode}}} \textbullet\ 8 Unified Domains (Curated from 16 Tracks) \textbullet\ {total_pages} {unit_label}}}
 \end{{center}}
 \vspace{{6pt}}
-\renewcommand{{\arraystretch}}{{1.24}}
+\renewcommand{{\arraystretch}}{{{table_stretch}}}
 \footnotesize
 \begin{{tabularx}}{{\linewidth}}{{|l|X|l|r|r|}}
   \hline
-  \textbf{{Domain}} & \textbf{{Unified Topic Module (Click to Jump)}} & \textbf{{Source (Pages)}} & \textbf{{Qty}} & \textbf{{Start}} \\ \hline
+  \textbf{{Domain}} & \textbf{{Unified Topic Module (Click to Jump)}} & \textbf{{Source (Sheets)}} & \textbf{{Qty}} & \textbf{{Start}} \\ \hline
   {chr(10).join(rows)}
 \end{{tabularx}}
 {duplex_blank}
@@ -163,7 +252,7 @@ def main() -> None:
 
     out_pdf = DIST / out_name
     out_pdf.write_bytes((BUILD / f"master_{args.mode}.pdf").read_bytes())
-    print(f" [OK] Built deduplicated {out_pdf} ({total_pages} unique pages)")
+    print(f" [OK] Built deduplicated {out_pdf} ({total_pages} {unit_label.lower()})")
 
 
 if __name__ == "__main__":

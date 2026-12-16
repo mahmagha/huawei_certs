@@ -124,11 +124,11 @@
   }%
 }
 
-% ---- P18: iFIT (RFC 8321) In-Band Flow Coloring & Hop-by-Hop Telemetry -------
+% ---- P18: iFIT (RFC 9341) In-Band Flow Coloring & Hop-by-Hop Telemetry -------
 \newcommand{\tikzIfitFlow}{%
   \cachetikz{wan-ifit-flow}{%
     \begin{tikzpicture}[hw pic]
-      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeGreen!85!black}{iFIT (In-Situ Flow Information Telemetry — RFC 8321): Real-Service Hop-by-Hop SLA ($10^{-6}$ Loss Precision)}
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeGreen!85!black}{iFIT (In-Situ Flow Information Telemetry — RFC 9341): Real-Service Hop-by-Hop SLA ($10^{-6}$ Loss Precision)}
 
       \node[hw dev, hw blue, minimum width=2.25cm, minimum height=0.66cm] (ing) at (1.52, 1.32)
         {Ingress PE1\hwSub{1. Identify Service}\hwSub{2. Set Color Bits (L/D)}};

@@ -1,8 +1,8 @@
 % ==============================================================================
-% sec_index.tex — Page 1 [Idx]: Clickable 20-Sheet Directory & H12-881 Defaults
+% sec_index.tex — Page 1 [Idx]: Clickable 20-Sheet Directory & H12-893 Defaults
 % ==============================================================================
 
-\pageheader[01 Index \& Directory]{Huawei HCIP-Data Center Network V1.0 (H12-881) Field \& Exam Reference Binder}{Clickable 20-Sheet Directory, CloudFabric Lab Hardware Stack (CE8861 / CE6857 / USG6650E), DCN Defaults \& Make Controls}
+\pageheader[01 Index \& Directory]{Huawei HCIP-Data Center Network V1.0 (H12-893) Field \& Exam Reference Binder}{Clickable 20-Sheet Directory, CloudFabric Lab Hardware Stack (CE8861 / CE6857 / USG6650E), DCN Defaults \& Make Controls}
 
 \noindent
 \begin{minipage}[t]{0.565\textwidth}
@@ -11,7 +11,7 @@
     \hwTabStyle{6.8}{8.5}{1.44}{3.0pt}
     \begin{tabularx}{\linewidth}{M{3.20cm} L K{1.34cm} M{2.42cm}}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{Sheet / Jump} & \hdrtext{Core H12-881 Topics, CloudFabric Labs \& CE VRP CLI} & \hdrtext{Domain} & \hdrtext{Source File} \\
+      \hdrstrut\hdrtext{Sheet / Jump} & \hdrtext{Core H12-893 Topics, CloudFabric Labs \& CE VRP CLI} & \hdrtext{Domain} & \hdrtext{Source File} \\
       \dirlink{1}{Master Index} & Clickable 20-sheet directory, 4-lab stack, DCN defaults \& Make & \dombadge{headerbg}{INDEX} & \cmd{sec\_index} \\ \grprule
       \dirlink{2}{DC Architecture} & Spine-Leaf Clos, Server/Service/Border Leaf, ToR/EoR/MoR, PoD, CE & \dombadge{ceeBlue}{ARCH} & \cmd{sec\_dc\_found} \\ \dirhline
       \dirlink{3}{Server Virt} & Type 1/2 Hypervisor, CPU Rings, VA$\to$PA$\to$MA, KVM/Xen, vSwitch & \dombadge{ceeBlue}{DC IT} & \cmd{sec\_dc\_found} \\ \dirhline
@@ -31,13 +31,13 @@
       \dirlink{17}{Multi-DC DCI} & Multi-Site Active-Active DC, EVPN DCI (VXLAN-to-VXLAN / SRv6) & \dombadge{fiberAqua}{DCI} & \cmd{sec\_cloudfabric} \\ \grprule
       \dirlink{18}{FabricInsight} & Lab 4: Telemetry ($<1$\,s), NetStream, 1-3-5 AI O\&M \& Path Trace & \dombadge{wireBrown}{LAB 4} & \cmd{sec\_dcn\_ops} \\ \dirhline
       \dirlink{19}{DCN O\&M / Tshoot} & Digital Twin Verification, M-LAG/VXLAN/EVPN/FW Fault Trees & \dombadge{wireBrown}{O\&M} & \cmd{sec\_dcn\_ops} \\ \dirhline
-      \dirlink{20}{DCN Design/Exam} & Spine-Leaf Oversubscription, Sizing, HA Rules \& Top H12-881 Traps & \dombadge{headerbg}{DESIGN} & \cmd{sec\_dcn\_ops} \\ \tabbottomrule
+      \dirlink{20}{DCN Design/Exam} & Spine-Leaf Oversubscription, Sizing, HA Rules \& Top H12-893 Traps & \dombadge{headerbg}{DESIGN} & \cmd{sec\_dcn\_ops} \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
 \hfill
 \begin{minipage}[t]{0.420\textwidth}
-  \sectitle[ceeGreen]{H12-881 V1.0 4-Lab CloudFabric Stack}
+  \sectitle[ceeGreen]{H12-893 V1.0 4-Lab CloudFabric Stack}
   {%
     \hwTabStyle{7.2}{9.2}{1.38}{2.8pt}
     \begin{tabularx}{\linewidth}{M{2.85cm} K{1.30cm} L}
@@ -75,7 +75,7 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Command} & \hdrtext{Action} \\
       \cmd{make verify} & Lint (\cmd{validate\_tex.py}) + build duplex \& simplex + audit log/pages \\ \tabhline
-      \cmd{make} / \cmd{make duplex} & Fast cached simplex (\cmd{main.pdf}) or mirrored duplex (\cmd{main\_duplex.pdf}) \\ \tabhline
+      \cmd{make} / \cmd{make duplex} & Fast cached simplex (\cmd{hcip-dcn.pdf}) or mirrored duplex (\cmd{hcip-dcn\_duplex.pdf}) \\ \tabhline
       \cmd{make png-audit} & Render 150\,DPI PNGs into \cmd{audit\_png/} for visual inspection \\ \tabbottomrule
     \end{tabularx}\par
   }

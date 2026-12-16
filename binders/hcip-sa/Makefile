@@ -1,3 +1,3 @@
-TRACK_NAME     := Huawei HCIP-Datacom Solution Architect V1.0
+TRACK_NAME     := Huawei HCIP-Datacom Solution Architect V1.0 (H12-822)
 EXPECTED_PAGES := 16
 include ../../common/binder.mk
