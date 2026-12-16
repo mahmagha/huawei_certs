@@ -33,8 +33,8 @@
 \begin{minipage}[t]{0.435\textwidth}
   \sectitle[wireOrange]{Physical Cabling (ToR / MoR / EoR) \& CloudEngine Portfolio}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Design Choice} & \hdrtext{Enterprise Cloud DC Standard} \\
       \textbf{ToR vs MoR vs EoR} & \textbf{ToR} (42U rack top): shortest server cables, easiest horizontal scaling (Cloud DC default!). \textbf{EoR}: legacy centralized row-end cabling. \\ \tabhline
@@ -42,6 +42,21 @@
       \textbf{OOB BMC Network} & Always isolate switch \cmd{MEth0/0/0} + server iBMC on a separate L3 management switch from the in-band VXLAN fabric! \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{4pt}
+  \sectitle[ceeBlue]{Worked Clos Oversubscription \& Underlay OSPF/EBGP CLI}
+  {%
+    \hwTabStyle{6.8}{8.6}{1.25}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.05cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Calc / Step} & \hdrtext{Worked Formula \& CloudEngine VRPv8 Config} \\
+      \textbf{3:1 vs 1:1 Math} & 48$\times$25GE servers ($1200$\,G) / 4$\times$100GE uplinks ($400$\,G) = \textbf{3:1}; for AI \textbf{1:1} non-blocking need $12\times$100GE (or $3\times$400GE) uplinks! \\ \tabhline
+      \textbf{1. L3 Port Prep} & \cmd{system-view immediately} $\to$ \cmd{vlan reserved for main-interface 3800 to 3999} $\to$ \cmd{int 100GE1/0/1} $\to$ \cmd{undo portswitch} $\to$ \cmd{mtu 9216} \\ \tabhline
+      \textbf{2. OSPF Underlay} & \cmd{ospf 1 router-id 10.1.1.1} $\to$ \cmd{area 0} $\to$ \cmd{int 100GE1/0/1} $\to$ \cmd{ospf network-type p2p} $\to$ \cmd{ospf enable 1 area 0} \\ \tabhline
+      \textbf{3. Verify CLI} & \cmd{display ospf peer brief} (\cmd{Full}) $\vert$ \cmd{display ip routing-table} (ECMP across all Spines!) $\vert$ \cmd{display lldp neighbor brief} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{CloudEngine L3 Sub-Interface / Main-IF VLAN:} \normalfont On CE6800/8800, switching a port to L3 (\cmd{undo portswitch}) allocates an internal VLAN—always run \cmd{vlan reserved for main-interface} BEFORE building P2P links!}
 \end{minipage}
 
 \clearpage
@@ -77,8 +92,8 @@
 \begin{minipage}[t]{0.435\textwidth}
   \sectitle[ceeViolet]{M-LAG Verification \& Consistency Check Reference}
   {%
-    \hwTabStyle{7.1}{9.1}{1.35}{2.6pt}
-    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.45cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Command / Code} & \hdrtext{Diagnostic Meaning} \\
       \cmd{display dfs-group 1 m-lag} & Verify DFS Master/Backup election \& \cmd{Heart beat state : OK}. \\ \tabhline
@@ -86,6 +101,21 @@
       \textbf{Error Codes 1--6} & 1=VLAN mismatch, 2/3=STP/Pri mismatch, 4=LACP mode, 5=M-LAG cfg, 6=member count mismatch! \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{4pt}
+  \sectitle[ceeBlue]{CloudEngine M-LAG DFS, DAD \& OSPF Hold-Max-Cost CLI}
+  {%
+    \hwTabStyle{6.8}{8.6}{1.25}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.00cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{M-LAG Block} & \hdrtext{Huawei CloudEngine VRPv8 Syntax (Leaf1A)} \\
+      \textbf{1. DFS + DAD} & \cmd{dfs-group 1} $\to$ \cmd{source ip 10.1.1.3} $\to$ \cmd{priority 150} (Master) $\to$ \cmd{dual-active detection source ip 192.168.0.3 peer 192.168.0.4} \\ \tabhline
+      \textbf{2. Peer-Link} & \cmd{int Eth-Trunk0} $\to$ \cmd{mode lacp-static} $\to$ \cmd{port link-type trunk} $\to$ \cmd{peer-link 1} (min 2 physical ports!) \\ \tabhline
+      \textbf{3. Member Port} & \cmd{int Eth-Trunk1} $\to$ \cmd{mode lacp-static} $\to$ \cmd{dfs-group 1 m-lag 1} (matching ID on Leaf1A \& Leaf1B!) \\ \tabhline
+      \textbf{4. Recovery Guard} & \cmd{int 100GE1/0/1} $\to$ \cmd{ospf peer hold-max-cost timer 300000} $\vert$ \cmd{display m-lag error-down} (checks DAD isolation) \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{Peer-Link Service Exclusion:} \normalfont Never bind a \cmd{peer-link} trunk to a VPN/VBDIF or assign it an IP; reserve DAD on OOB \cmd{MEth0/0/0} or a dedicated L3 link with \cmd{dual-active exclude interface} for Mgmt!}
 \end{minipage}
 
 \clearpage
@@ -121,8 +151,8 @@
 \begin{minipage}[t]{0.435\textwidth}
   \sectitle[ceeGreen]{CloudEngine VXLAN Distributed GW Core CLI (Lab 1)}
   {%
-    \hwTabStyle{7.0}{8.9}{1.32}{2.5pt}
-    \begin{tabularx}{\linewidth}{M{1.90cm} L}
+    \hwTabStyle{6.8}{8.6}{1.25}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{1.85cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Block} & \hdrtext{Exact CloudEngine Commands (Leaf1A)} \\
       \textbf{1. Global} & \cmd{evpn-overlay enable} $\vert$ \cmd{vlan reserved for main-interface 3800 to 3999} \\ \tabhline
@@ -131,7 +161,22 @@
         \cmd{vpn-target 1000:1 export-extcommunity} \\ \tabhline
       \textbf{3. VRF + VBDIF} & \cmd{ip vpn-instance vpn1} $\to$ \cmd{vxlan vni 10000} $\vert$ \cmd{vpn-target 1000:1 evpn}\newline
         \cmd{int Vbdif100} $\to$ \cmd{ip binding vpn-instance vpn1} $\vert$ \cmd{mac-address ...}\newline
-        \cmd{arp collect host enable} $\vert$ \cmd{arp distribute-gateway enable} \\ \tabbottomrule
+        \cmd{arp collect host enable} $\vert$ \cmd{arp distribute-gateway enable} \\ \tabhline
+      \textbf{4. NVE + BGP} & \cmd{int Nve1} $\to$ \cmd{source 10.0.0.10} $\to$ \cmd{vni 100 head-end peer-list protocol bgp}; \cmd{bgp 100} $\to$ \cmd{l2vpn-family evpn} $\to$ \cmd{peer 10.1.1.1 advertise irb} \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{4pt}
+  \sectitle[wireOrange]{VXLAN / EVPN Tunnel Verification (\cmd{display} Outputs)}
+  {%
+    \hwTabStyle{6.8}{8.6}{1.25}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{3.55cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{CloudEngine Command} & \hdrtext{Expected Healthy Output} \\
+      \cmd{display vxlan tunnel} & State=\cmd{up}, Type=\cmd{dynamic}, Src/Dst = shared \cmd{LoopBack0} \\ \tabhline
+      \cmd{display vxlan vni} & L2 VNI \cmd{100} \& L3 VNI \cmd{10000} both \cmd{up} \\ \tabhline
+      \cmd{display bgp evpn all routing-table imet-route} & Type 3 IMET peers match all remote VTEPs \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{Symmetric IRB RT Export:} \normalfont On Spine RRs, run \cmd{undo policy vpn-target} under \cmd{l2vpn-family evpn}; on Leafs, BD EVPN \cmd{export-extcommunity} MUST match VRF \cmd{import-extcommunity evpn} for /32 IRB routes!}
 \end{minipage}

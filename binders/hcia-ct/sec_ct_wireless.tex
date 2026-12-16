@@ -1,11 +1,11 @@
 % ==============================================================================
-% sec_ct_wireless.tex — Pages 7-9 [5GPrv, Micro, DIS]: Enterprise Wireless
+% sec_ct_wireless.tex — Pages 11-13 [5GPrv, Micro, DIS]: Enterprise Wireless
 % ==============================================================================
 
 % ==============================================================================
-% PAGE 7 [5GPrv]: Enterprise 5G / 5.5G Private Networks
+% PAGE 11 [5GPrv]: Enterprise 5G / 5.5G Private Networks
 % ==============================================================================
-\pageheader[07 5G Private]{Enterprise 5G / 5.5G Private Networks \& Local UPF Sinking}{Three 5G Private Deployment Models (Shared / Hybrid / Standalone), Local Edge UPF Breakout, MEC \& Industrial Use Cases}
+\pageheader[11 5G Private]{Enterprise 5G / 5.5G Private Networks \& Local UPF Sinking}{Three 5G Private Deployment Models, 3GPP SBA Interfaces (N1--N6), TDD UL/DL Slot Ratios, RedCap \& Wi-Fi 7 Comparison}
 
 \noindent
 \begin{minipage}[t]{0.55\textwidth}
@@ -18,36 +18,50 @@
 
   \sectitle[ceeBlue]{Three Enterprise 5G Private Network Deployment Models}
   {%
-    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
-    \begin{tabularx}{\linewidth}{M{2.25cm} M{2.45cm} L}
+    \hwTabStyle{6.9}{8.7}{1.28}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.15cm} M{2.45cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Deploy Model} & \hdrtext{Dedicated Assets} & \hdrtext{Security, Latency \& Cost Fit} \\
       \textbf{1. Shared Slice} & Virtual E2E Slice & Lowest CAPEX; carrier public 5G + QoS slicing. \\ \tabhline
-      \textbf{2. Hybrid (UPF)} & \textbf{Local UPF + MEC} & \textbf{Most Popular!} Data stays on-campus; $<10$\,ms! \\ \tabhline
-      \textbf{3. Standalone} & Full 5GC + gNodeB & Air-gapped security (mines, ports, defense)! \\ \tabbottomrule
+      \textbf{2. Hybrid (UPF)} & \textbf{Local UPF + MEC} & \textbf{Most Common:} Data stays on-campus; $<10$\,ms RTT. \\ \tabhline
+      \textbf{3. Standalone} & Dedicated 5GC + gNodeB & Air-gapped isolation (mines, ports, energy, defense). \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
 \hfill
 \begin{minipage}[t]{0.435\textwidth}
-  \sectitle[ceeGreen]{5G Private vs Wi-Fi 7 in Industrial Campuses}
+  \sectitle[ceeViolet]{5G Core Interfaces, TDD Slot Ratios \& 5G-A Specs}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.20cm} L}
+    \hwTabStyle{6.9}{8.7}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.35cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{Scenario Fit} & \hdrtext{Best Wireless Choice} \\
-      \textbf{Office / Indoor} & \textbf{Wi-Fi 7}: lowest cost per Gbps, unlicensed spectrum, massive laptop/phone ecosystem! \\ \tabhline
-      \textbf{Wide Outdoor / AGV} & \textbf{5G Private}: licensed interference-free spectrum, seamless high-speed handover (ports/mines)! \\ \tabbottomrule
+      \hdrstrut\hdrtext{Technical Element} & \hdrtext{Specification / Industrial Significance} \\
+      \textbf{Key 3GPP Links} & \textbf{N2}: gNodeB--AMF (control); \textbf{N3}: gNodeB--UPF (GTP-U user); \textbf{N4}: SMF--UPF (PFCP); \textbf{N6}: UPF--Data Network/MEC. \\ \tabhline
+      \textbf{TDD Slot Ratio} & Public 5G uses DL-heavy \textbf{4:1 (DDDSU)}; industrial video/AI inspection uses UL-heavy \textbf{1:3 (DSUUU)} or \textbf{2:3} for $>$1\,Gbps UL. \\ \tabhline
+      \textbf{3 5G Triangles} & \textbf{eMBB} (high BW), \textbf{uRLLC} ($<10$\,ms, 99.999\%), \textbf{mMTC} ($10^6$/km$^2$); 5.5G adds \textbf{RedCap} (mid-speed IoT) \& Passive IoT. \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{4pt}
+  \sectitle[ceeGreen]{5G Private vs Wi-Fi 7 in Industrial Campuses}
+  {%
+    \hwTabStyle{6.9}{8.7}{1.27}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.20cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Scenario Fit} & \hdrtext{Best Wireless Choice \& Rationale} \\
+      \textbf{Office / Indoor} & \textbf{Wi-Fi 7}: lowest cost/Gbps, unlicensed 2.4/5/6\,GHz, universal laptop/phone ecosystem. \\ \tabhline
+      \textbf{Outdoor / AGV} & \textbf{5G Private}: licensed interference-free spectrum, seamless high-speed handover \& wide cell radius. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{Local UPF Sinking:} \normalfont Control plane (AMF/SMF) can remain in the carrier core while the \textbf{UPF} sinks to the factory MEC — keeping production traffic 100\% on-premise via \textbf{N6} breakout.}
 \end{minipage}
 
 \clearpage
 
 % ==============================================================================
-% PAGE 8 [Micro]: Enterprise Microwave Backhaul & eLTE Private Wireless
+% PAGE 12 [Micro]: Enterprise Microwave Backhaul & eLTE Private Wireless
 % ==============================================================================
-\pageheader[08 Micro \& eLTE]{Enterprise Microwave Backhaul (OptiX RTN) \& eLTE Private Wireless}{Line-of-Sight E-Band / Traditional Microwave Wireless Fiber, eLTE Broadband Trunking (Voice+Video+Data) \& Use Cases}
+\pageheader[12 Micro \& eLTE]{Enterprise Microwave Backhaul (OptiX RTN) \& eLTE Private Wireless}{Fresnel Zone Clearance Formula, E-Band vs Traditional Band Rain Fade, Super Dual-Band/AMC/XPIC \& eLTE Trunking}
 
 \noindent
 \begin{minipage}[t]{0.55\textwidth}
@@ -58,37 +72,43 @@
     \vspace{-4pt}
   \end{center}
 
-  \sectitle[ceeBlue]{Microwave vs Fiber vs eLTE Selection Matrix}
+  \sectitle[ceeBlue]{Microwave (OptiX RTN) vs eLTE Private Wireless Comparison}
   {%
-    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
-    \begin{tabularx}{\linewidth}{M{2.15cm} M{2.55cm} L}
+    \hwTabStyle{6.9}{8.7}{1.28}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.10cm} M{2.55cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{Wireless Tech} & \hdrtext{Primary Role} & \hdrtext{Key Advantage} \\
-      \textbf{Microwave (RTN)} & P2P Long-Haul Backhaul & 10--25\,Gbps wireless fiber; zero trenching across rivers/deserts! \\ \tabhline
-      \textbf{eLTE Private} & Wide-Area Trunking & Dedicated spectrum unifying PTT voice, HD video \& IoT telemetry! \\ \tabbottomrule
+      \hdrstrut\hdrtext{Wireless Tech} & \hdrtext{Spectrum / Role} & \hdrtext{Key Engineering Capability} \\
+      \textbf{Microwave (RTN)} & 6--42\,GHz \& 71--86\,GHz P2P & 10--25\,Gbps wireless fiber; zero trenching across rivers, deserts, offshore rigs. \\ \tabhline
+      \textbf{eLTE Private} & 400M / 1.4G / 1.8G / 2.3G & Dedicated broadband trunking: PTT voice ($<$300\,ms call setup) + HD video + SCADA IoT. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
 \hfill
 \begin{minipage}[t]{0.435\textwidth}
-  \sectitle[ceeViolet]{Key Microwave Design Considerations}
+  \sectitle[ceeViolet]{Microwave RF Link Engineering \& Formulas}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+    \hwTabStyle{6.9}{8.7}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.35cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{Factor} & \hdrtext{Engineering Requirement} \\
-      \textbf{Line-of-Sight} & Requires clear Fresnel zone between antennas; rain fade impacts E-band ($>$60\,GHz) more than 6--23\,GHz! \\ \tabhline
-      \textbf{Super Dual-Band} & Combines E-band (high BW) + traditional band (long range) for 99.999\% all-weather backhaul! \\ \tabbottomrule
+      \hdrstrut\hdrtext{Design Factor} & \hdrtext{Formula / Engineering Rule} \\
+      \textbf{1st Fresnel Zone} & $R_1 = 17.32\sqrt{\frac{d_1 \cdot d_2}{f \cdot D}}$ ($R_1$ in m, $d_1,d_2,D$ in km, $f$ in GHz); require $\ge \mathbf{60\%}$ obstacle clearance. \\ \tabhline
+      \textbf{Free-Space Loss} & $\text{FSPL (dB)} = 92.45 + 20\log_{10}(D_{\text{km}}) + 20\log_{10}(f_{\text{GHz}})$. \\ \tabhline
+      \textbf{Rain Fade} & Severe above 10\,GHz and dominant in E-band (71--86\,GHz); limits E-band hops to $\sim$2--5\,km vs 20--50\,km at 6--11\,GHz. \\ \tabhline
+      \textbf{Super Dual-Band} & Aggregates E-band (high capacity) + 6--23\,GHz (long range, rain-resilient) for 99.999\% availability. \\ \tabhline
+      \textbf{XPIC \& AMC} & \textbf{XPIC} doubles capacity via H+V polarization on 1 channel; \textbf{AMC} steps QAM down smoothly during rain fade. \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{4pt}
+  \notebox[hybridbg]{withdrawnred}{\trap{Microwave vs eLTE Trap:} \normalfont Use \textbf{OptiX RTN Microwave} for fixed point-to-point high-capacity backhaul; use \textbf{eLTE} for mobile point-to-multipoint voice dispatch, video \& telemetry in ports, grids, and metros.}
 \end{minipage}
 
 \clearpage
 
 % ==============================================================================
-% PAGE 9 [DIS]: Digital Indoor System (LampSite DIS)
+% PAGE 13 [DIS]: Digital Indoor System (LampSite DIS)
 % ==============================================================================
-\pageheader[09 Indoor DIS]{Digital Indoor System (Huawei LampSite DIS) for 5G Indoor Coverage}{Why 80\%+ Mobile Traffic Is Indoor, BBU $\to$ RHUB $\to$ pRRU Digital Architecture \& DIS vs Legacy Coaxial DAS}
+\pageheader[13 Indoor DIS]{Digital Indoor System (Huawei LampSite DIS) for 5G Indoor Coverage}{Why 80\%+ Mobile Traffic Is Indoor, BBU $\to$ RHUB $\to$ pRRU Cabling/PoE, Cell Merging/Splitting \& DIS vs Legacy DAS}
 
 \noindent
 \begin{minipage}[t]{0.55\textwidth}
@@ -101,26 +121,42 @@
 
   \sectitle[ceeBlue]{Digital Indoor System (DIS) vs Legacy Coaxial DAS}
   {%
-    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
-    \begin{tabularx}{\linewidth}{M{2.10cm} M{3.30cm} L}
+    \hwTabStyle{6.9}{8.7}{1.28}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.05cm} M{3.25cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{Dimension} & \hdrtext{Legacy Coaxial DAS} & \hdrtext{Digital Indoor System (DIS)} \\
-      \textbf{Cabling} & Thick RF coaxial cable (high loss) & \textbf{Fiber + Cat6A / Hybrid} (PoE powered!) \\ \tabhline
-      \textbf{5G / MIMO} & Poor (requires full recabling) & \textbf{Native 4T4R 5G + Multi-Band!} \\ \tabhline
-      \textbf{O\&M Visibility} & Blind (passive RF components) & \textbf{Fully visualized} down to every pRRU! \\ \tabbottomrule
+      \hdrstrut\hdrtext{Dimension} & \hdrtext{Legacy Coaxial DAS} & \hdrtext{Digital Indoor System (LampSite DIS)} \\
+      \textbf{Cabling} & Thick RF coax (high loss at 3.5\,GHz) & \textbf{Fiber (BBU--RHUB) + Cat6A/Hybrid (PoE)} \\ \tabhline
+      \textbf{5G / MIMO} & Poor (1T1R/2T2R; recable needed) & \textbf{Native 4T4R 5G + Multi-Band} (1.8/2.6/3.5\,GHz) \\ \tabhline
+      \textbf{O\&M Visibility} & Passive RF splitters (blind to faults) & \textbf{End-to-end digital monitoring} per pRRU \\ \tabhline
+      \textbf{Capacity Scale} & Fixed cell; manual RF re-split & \textbf{Software cell splitting} \& distributed MIMO \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
 \hfill
 \begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeViolet]{LampSite DIS Hardware \& Transmission Specs}
+  {%
+    \hwTabStyle{6.9}{8.7}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Component / Link} & \hdrtext{Engineering Specification} \\
+      \textbf{BBU $\to$ RHUB} & Optical fiber carrying CPRI / eCPRI baseband signals (up to several km; up to 6--8 RHUBs per BBU). \\ \tabhline
+      \textbf{RHUB $\to$ pRRU} & Cat6A (up to 100\,m, PoE) or Photoelectric Hybrid cable (up to 300\,m, fiber + DC power) to 8 pRRUs/RHUB. \\ \tabhline
+      \textbf{Distributed MIMO} & Adjacent pRRUs coordinate beams to eliminate edge interference and boost indoor peak throughput. \\ \tabhline
+      \textbf{5G Positioning} & Multi-pRRU UTDOA/AoA supports 1--3\,m indoor asset/AGV localization in factories and warehouses. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{4pt}
   \sectitle[ceeGreen]{Target Venues for LampSite DIS}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \hwTabStyle{6.9}{8.7}{1.27}{2.5pt}
     \begin{tabularx}{\linewidth}{M{2.25cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Venue Type} & \hdrtext{DIS Value} \\
-      \textbf{Airports / Stadiums} & High-density multi-operator 5G coverage with seamless cell splitting! \\ \tabhline
-      \textbf{Smart Factories} & Ultra-reliable indoor 5G positioning \& low-latency AGV/robot control! \\ \tabbottomrule
+      \textbf{Airports / Stadiums} & High-density multi-operator 5G capacity with dynamic software cell splitting during peak events. \\ \tabhline
+      \textbf{Smart Factories} & Deterministic indoor 5G coverage, 4T4R UL capacity \& meter-level AGV positioning. \\ \tabbottomrule
     \end{tabularx}\par
   }
+  \notebox[hybridbg]{withdrawnred}{\trap{Why Legacy DAS Fails at 5G C-Band:} \normalfont 3.5\,GHz suffers far higher coaxial attenuation than 800/1800\,MHz and requires 4T4R MIMO (4 parallel coax feeds), making fiber/Cat6A \textbf{DIS} mandatory.}
 \end{minipage}

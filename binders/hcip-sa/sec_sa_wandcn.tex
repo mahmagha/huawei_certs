@@ -22,9 +22,9 @@
     \begin{tabularx}{\linewidth}{M{2.30cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Customer Pain Point} & \hdrtext{Huawei Intelligent IP WAN Fix} \\
-      \textbf{Multiple Siloed WANs} & \textbf{FlexE Hard Slicing} merges Prod, OA \& Video onto 1 optical backbone with 100\% TDM isolation! \\ \tabhline
-      \textbf{Slow Cloud Access} & \textbf{SRv6 One-Hop Cloud} replaces complex MPLS LDP/RSVP-TE with native IPv6 service programming! \\ \tabhline
-      \textbf{Blind SLA Outages} & \textbf{iFIT} measures real customer flows ($10^{-6}$ loss) and pinpoints faulty hops in seconds! \\ \tabbottomrule
+      \textbf{Multiple Siloed WANs} & \textbf{FlexE Hard Slicing} merges Prod, OA \& Video onto 1 optical backbone with 100\% TDM isolation. \\ \tabhline
+      \textbf{Slow Cloud Access} & \textbf{SRv6 One-Hop Cloud} replaces complex MPLS LDP/RSVP-TE with native IPv6 service programming. \\ \tabhline
+      \textbf{Blind SLA Outages} & \textbf{iFIT} measures real customer flows ($10^{-6}$ loss) and pinpoints faulty hops in seconds. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
@@ -32,14 +32,29 @@
 \begin{minipage}[t]{0.435\textwidth}
   \sectitle[ceeGreen]{NetEngine 8000 Series Positioning}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+    \hwTabStyle{7.0}{8.8}{1.26}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Router Tier} & \hdrtext{Typical Enterprise WAN Role} \\
-      \textbf{NE8000 M1/M4/M8} & Compact access / metro PE / branch aggregation (SRv6 + FlexE ready!). \\ \tabhline
-      \textbf{NE8000 F1A / X4 / X8} & High-capacity provincial / national core P \& DC-PE routers (400G/800G)! \\ \tabbottomrule
+      \textbf{NE8000 M1/M4/M8} & Compact access / metro PE / branch aggregation (SRv6 + FlexE + 1588v2 ready). \\ \tabhline
+      \textbf{NE8000 F1A / X4 / X8} & High-capacity provincial / national core P \& DC-PE routers (400G/800G line cards). \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{5pt}
+  \sectitle[wireOrange]{End-to-End QoS \& Traffic Optimization Blueprint (DiffServ/HQoS)}
+  {%
+    \hwTabStyle{6.8}{8.5}{1.24}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{1.65cm} M{1.65cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Traffic Class} & \hdrtext{DSCP / EXP} & \hdrtext{Queue Scheduling \& SLA Guarantee} \\
+      \textbf{Control / Net} & CS6 (48) / 6 & Strict PQ for IGP/BGP/BFD keepalives (never dropped). \\ \tabhline
+      \textbf{Voice / RealT} & EF (46) / 5 & LLQ / PQ capped at $\le 20\%$ link BW ($<30$\,ms jitter). \\ \tabhline
+      \textbf{Video / ERP} & AF41 / AF31 & CBWFQ guaranteed CIR + WRED early congestion drop. \\ \tabhline
+      \textbf{Bulk / Web} & BE (0) / 0 & WFQ remaining BW + ingress CAR policing. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{headerbg}{HQoS vs FlexE Slicing: \normalfont Use \textbf{HQoS} (Port $\to$ VPN $\to$ Flow) for statistical multi-tenant SLA shaping; use \textbf{FlexE 5\,Gbps TDM slots} when zero-interference hard bandwidth isolation is mandatory.}
 \end{minipage}
 
 \clearpage
@@ -64,9 +79,9 @@
     \begin{tabularx}{\linewidth}{M{2.30cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Design Factor} & \hdrtext{Solution Architect Rule} \\
-      \textbf{Throughput Sizing} & Always size AR6000 CPEs by \textbf{SD-WAN IPsec + App-ID + Security} throughput (NOT raw forwarding rate!). \\ \tabhline
-      \textbf{Hardware Offload} & Huawei \textbf{AR6000 (CPU+NP)} offloads IPsec/DPI to NP ASICs (prevents 80\% L7 performance collapse on x86 CPEs!). \\ \tabhline
-      \textbf{Topology Fit} & Hub-Spoke (central FW/POS), Full-Mesh (low-latency voice), Multi-PoP (global 1,000+ branches), IWG (legacy MPLS)! \\ \tabbottomrule
+      \textbf{Throughput Sizing} & Always size AR6000 CPEs by \textbf{SD-WAN IPsec + App-ID + Security} throughput (not raw L3 forwarding rate). \\ \tabhline
+      \textbf{Hardware Offload} & Huawei \textbf{AR6000 (CPU+NP)} offloads IPsec/DPI to NP ASICs (avoids the 80\% L7 throughput drop on pure x86 CPEs). \\ \tabhline
+      \textbf{Topology Fit} & Hub-Spoke (central FW/POS), Full-Mesh (low-latency voice), Multi-PoP (global 1,000+ branches), IWG (legacy MPLS). \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
@@ -74,12 +89,25 @@
 \begin{minipage}[t]{0.435\textwidth}
   \sectitle[ceeGreen]{NetEngine AR6000 CPE Positioning}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+    \hwTabStyle{7.0}{8.8}{1.26}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{AR6000 Series} & \hdrtext{Target Branch Scale} \\
       \textbf{AR651 / AR6121} & Small branch / retail store (5G/LTE + dual GE/10GE, desktop/1U). \\ \tabhline
-      \textbf{AR6280 / AR6300} & Mid/Large branch \& HQ Hub HQ Hub (modular SIC/WSIC slots, dual PSU, multi-Gbps IPsec!). \\ \tabbottomrule
+      \textbf{AR6280 / AR6300} & Mid/Large branch \& HQ Hub (modular SIC/WSIC slots, dual PSU, multi-Gbps IPsec). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{5pt}
+  \sectitle[ceeViolet]{WAN Traffic Optimization Toolkit \& Worked CPE Sizing}
+  {%
+    \hwTabStyle{6.8}{8.5}{1.24}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.05cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Mechanism} & \hdrtext{Engineering Function \& Sizing Math} \\
+      \textbf{A-FEC / Packet Dup} & \textbf{A-FEC} inserts adaptive parity blocks to recover up to 20\% video loss; \textbf{Packet Duplication} protects VoIP/POS across dual links. \\ \tabhline
+      \textbf{TCP WAN Opt} & Proxy ACK + dynamic window scaling accelerates ERP/file transfers over $>100$\,ms cross-border WAN RTT. \\ \tabhline
+      \textbf{Worked Branch CPE} & 150-user branch: 200\,M MPLS + 500\,M Internet ($700$\,M total) + 30\% growth $= \mathbf{910\,\text{Mbps}}$ $\to$ dual \textbf{AR6280} ($\ge 1$\,Gbps IMIX IPsec+DPI). \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}
@@ -107,8 +135,8 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{DC Workload} & \hdrtext{Oversub / Speed} & \hdrtext{Recommended CloudFabric Stack} \\
       \textbf{General Cloud} & 3:1 (25G / 100G) & Spine-Leaf VXLAN/EVPN + M-LAG + NCE-Fabric + USG \cmd{vsys} \\ \tabhline
-      \textbf{AI / HPC Cluster} & \textbf{1:1 (100G / 400G)} & Dedicated \textbf{iLossless} Clos (PFC + AI ECN + DLB + INC)! \\ \tabhline
-      \textbf{All-Flash SAN} & 1:1 / 2:1 (RoCEv2) & \textbf{iNoF} Lossless NVMe-oF replacing 32G Fibre Channel! \\ \tabbottomrule
+      \textbf{AI / HPC Cluster} & \textbf{1:1 (100G / 400G)} & Dedicated \textbf{iLossless} Clos (PFC + AI ECN + DLB + INC) \\ \tabhline
+      \textbf{All-Flash SAN} & 1:1 / 2:1 (RoCEv2) & \textbf{iNoF} Lossless NVMe-oF replacing 32G Fibre Channel \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
@@ -116,12 +144,27 @@
 \begin{minipage}[t]{0.435\textwidth}
   \sectitle[ceeGreen]{CloudEngine Data Center Switch Portfolio}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+    \hwTabStyle{7.0}{8.8}{1.26}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Switch Series} & \hdrtext{DC Fabric Role} \\
-      \textbf{CE16800 / CE12800} & Modular Spine / Core (400G/800G line cards, embedded AI chips!). \\ \tabhline
-      \textbf{CE6866 / CE6885} & High-density 25G/100G Server Leaf ToRs (M-LAG + VXLAN + iLossless!). \\ \tabbottomrule
+      \textbf{CE16800 / CE12800} & Modular Spine / Core (400G/800G line cards, embedded AI chips). \\ \tabhline
+      \textbf{CE6866 / CE6885} & High-density 25G/100G Server Leaf ToRs (M-LAG + VXLAN + iLossless). \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{5pt}
+  \sectitle[ceeBlue]{Optical Transceiver \& Form-Factor Selection by Distance}
+  {%
+    \hwTabStyle{6.8}{8.5}{1.24}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{1.65cm} M{1.90cm} M{1.70cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Optic Code} & \hdrtext{Fiber / Reach} & \hdrtext{Form Factor} & \hdrtext{Typical Deployment Role} \\
+      \textbf{DAC / AOC} & Copper / MMF $\le 30$\,m & SFP28 / QSFP28 & Intra-rack server-to-ToR Leaf (lowest cost/power). \\ \tabhline
+      \textbf{SR / SR4} & OM3/OM4 \textbf{100\,m} & SFP+ / QSFP28 & Intra-hall Leaf-to-Spine \& Campus closet uplinks. \\ \tabhline
+      \textbf{LR / LR4} & OS2 SMF \textbf{10\,km} & SFP28 / QSFP-DD & Multi-building campus core \& metro DC access. \\ \tabhline
+      \textbf{ER / ZR} & OS2 SMF \textbf{40 / 80\,km} & SFP+ / QSFP28 & Intra-city Active-Active DCI (40\,km) \& long-haul (80\,km). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{headerbg}{Port Speed Map: \normalfont \textbf{SFP+} = 10G, \textbf{SFP28} = 25G, \textbf{QSFP28} = 100G, \textbf{QSFP-DD / OSFP} = 400G/800G (always match SMF vs MMF wavelength on both ends).}
 \end{minipage}

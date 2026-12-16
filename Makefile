@@ -10,7 +10,7 @@ SHELL := /bin/bash
 TRACKS := \
   hcia-datacom hcia-ct \
   hcip-core hcip-arst hcip-campus hcip-wan hcip-dcn hcip-sdwan \
-  hcip-netauto hcip-ensd hcip-sa hcip-carrier-ip hcip-carrier-cloud \
+  hcip-netauto hcip-ensd hcip-sa hcip-carrier-core hcip-carrier-ip hcip-carrier-cloud \
   hcie-datacom hcie-dcn hcie-carrier
 
 DIST_DIR      := dist
@@ -105,7 +105,7 @@ verify-all:
 	@for t in $(TRACKS); do \
 	  $(MAKE) -C binders/$$t verify || exit 1; \
 	done
-	@echo "ALL 16 TRACKS VERIFIED SUCCESSFULLY!"
+	@echo "ALL 17 TRACKS VERIFIED SUCCESSFULLY!"
 
 clean-all:
 	@for t in $(TRACKS); do \

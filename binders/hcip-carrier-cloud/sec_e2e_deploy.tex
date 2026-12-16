@@ -5,7 +5,7 @@
 % ==============================================================================
 % PAGE 12 [E2E1]: Ch 6 E2E Cloud Bearer I — OpenStack + NCE-Fabric Synergy
 % ==============================================================================
-\pageheader[12 E2E Cloud I]{Ch 6: E2E Cloud Bearer I — OpenStack / FusionSphere + NCE-Fabric}{Automated VIM-to-SDN Orchestration, Neutron ML2 Driver, LLDP Host Discovery, Auto BD/VNI Provisioning \& VNF Scaling}
+\pageheader[12 E2E Cloud I]{Ch 6: E2E Cloud Bearer I — OpenStack / FusionSphere + NCE-Fabric}{Automated VIM-to-SDN Orchestration, Neutron ML2 Driver, LLDP Host Discovery, Auto BD/VNI Provisioning \& CLI}
 
 \noindent
 \begin{minipage}[t]{0.55\textwidth}
@@ -18,29 +18,37 @@
 
   \sectitle[ceeBlue]{OpenStack Neutron $\to$ NCE-Fabric $\to$ CloudEngine Object Map}
   {%
-    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \hwTabStyle{6.9}{8.7}{1.28}{2.4pt}
     \begin{tabularx}{\linewidth}{M{2.30cm} M{2.45cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{OpenStack Object} & \hdrtext{NCE-Fabric Object} & \hdrtext{Physical Switch Config} \\
       \textbf{Project / Tenant} & Tenant / VPC & IP VPN-Instance (VRF) + L3 VNI \\ \tabhline
       \textbf{Neutron Network} & Logical Switch & Bridge Domain (BD) + L2 VNI \\ \tabhline
       \textbf{Neutron Router} & Logical Router & Distributed Anycast \cmd{Vbdif} GW \\ \tabhline
-      \textbf{VNF Port} & Logical Port & Leaf M-LAG L2 Sub-IF (\cmd{dot1q})! \\ \tabbottomrule
+      \textbf{VNF Port} & Logical Port & Leaf M-LAG L2 Sub-IF (\cmd{dot1q}) \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
 \hfill
 \begin{minipage}[t]{0.435\textwidth}
-  \sectitle[ceeGreen]{Mandatory VIM-SDN Interworking Pre-Checks}
+  \sectitle[wireOrange]{Auto-Provisioned Leaf Sub-IF \& VIM Pre-Check CLI}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.20cm} L}
+    \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{4.95cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{Pre-Check} & \hdrtext{Why Interworking Fails Without It} \\
-      \textbf{LLDP on Both Ends} & NCE-Fabric relies on LLDP between Server Leaf and compute host NICs to auto-discover physical port bindings! \\ \tabhline
-      \textbf{VLAN Range Match} & OpenStack Neutron VLAN pool MUST match the dynamic VLAN range allocated in NCE-Fabric! \\ \tabbottomrule
+      \hdrstrut\hdrtext{Leaf / OpenStack Command} & \hdrtext{Auto-Orchestrated State} \\
+      \cmd{interface Eth-Trunk 10.100 mode l2} & NCE-pushed L2 sub-IF per VNF VLAN \\ \tabhline
+      \cmd{encapsulation dot1q vid 100} & Matches Neutron dynamic VLAN ID \\ \tabhline
+      \cmd{bridge-domain 10} (sub-IF view) & Binds VNF VLAN into VXLAN BD/VNI \\ \tabhline
+      \cmd{display lldp neighbor brief} & Verify Leaf$\leftrightarrow$Compute NIC mapping \\ \tabhline
+      \cmd{display bridge-domain 10} & Confirm auto-bound sub-IFs \& VNI \\ \tabhline
+      \cmd{openstack network agent list} & Confirm Neutron ML2 driver \cmd{UP} \\ \tabhline
+      \cmd{openstack port show <port-id>} & Check \cmd{binding:vif\_type} \& VLAN seg \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{4pt}
+  \notebox[hybridbg]{withdrawnred}{\trap{Top 2 VIM-SDN Failures:} \normalfont (1) \textbf{LLDP disabled} on compute host NICs breaks NCE-Fabric automatic Server Leaf port binding; (2) \textbf{VLAN pool mismatch} between OpenStack Neutron and NCE-Fabric drops all VNF traffic.}
 \end{minipage}
 
 \clearpage
@@ -48,7 +56,7 @@
 % ==============================================================================
 % PAGE 13 [E2E2]: Ch 6 E2E Cloud Bearer II — DCGW Egress & Multi-DC DCI
 % ==============================================================================
-\pageheader[13 E2E Cloud II]{Ch 6: E2E Cloud Bearer II — North-South DCGW Egress \& Multi-DC DCI}{Border Leaf to DCGW Peering (EBGP / VRF-Lite), VXLAN-to-SRv6 / MPLS Bridging, Segmented EVPN DCI \& Anti-Tromboning}
+\pageheader[13 E2E Cloud II]{Ch 6: E2E Cloud Bearer II — North-South DCGW Egress \& Multi-DC DCI}{Border Leaf to DCGW Peering (EBGP / BFD), VXLAN-to-SRv6 / MPLS Bridging, Segmented EVPN DCI \& VRPv8 CLI}
 
 \noindent
 \begin{minipage}[t]{0.55\textwidth}
@@ -61,28 +69,47 @@
 
   \sectitle[ceeBlue]{North-South Egress \& Multi-DC DCI Design Rules}
   {%
-    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \hwTabStyle{6.9}{8.7}{1.28}{2.4pt}
     \begin{tabularx}{\linewidth}{M{2.30cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Boundary} & \hdrtext{Carrier Cloud Bearer Standard} \\
-      \textbf{Border $\leftrightarrow$ DCGW} & Per-VRF EBGP (or Option B/C EVPN) over dual M-LAG links with BFD ($<50$\,ms failover)! \\ \tabhline
-      \textbf{DCGW $\leftrightarrow$ WAN} & Translates intra-DC VXLAN / EVPN routes into Carrier IP Backbone \textbf{SRv6 / MPLS L3VPN}! \\ \tabhline
-      \textbf{Active-Active DCI} & Border/DCGW advertises \textbf{EVPN /32 Host Routes} so external 5G/IMS traffic enters the VNF's active DC directly! \\ \tabbottomrule
+      \textbf{Border $\leftrightarrow$ DCGW} & Per-VRF EBGP (or Option B/C EVPN) over dual M-LAG links with BFD ($<$50\,ms failover). \\ \tabhline
+      \textbf{DCGW $\leftrightarrow$ WAN} & Translates intra-DC VXLAN/EVPN routes into Carrier IP Backbone \textbf{SRv6 / MPLS L3VPN}. \\ \tabhline
+      \textbf{Active-Active DCI} & Border/DCGW advertises \textbf{EVPN /32 Host Routes} so 5G/IMS traffic enters the active DC directly. \\ \tabhline
+      \textbf{Sep vs Integrated} & Separated (CE Border + NE8000 DCGW) for high WAN scale; Integrated for compact Edge MEC. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
 \hfill
 \begin{minipage}[t]{0.435\textwidth}
-  \sectitle[ceeViolet]{Separated vs Integrated Border Leaf + DCGW}
+  \sectitle[wireOrange]{Border Leaf $\leftrightarrow$ DCGW Peering \& DCI CLI}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.20cm} L}
+    \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{4.95cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{Topology Option} & \hdrtext{When to Choose Each} \\
-      \textbf{Separated (Def)} & CloudEngine Border Leaf + NetEngine 8000 DCGW: highest WAN routing table scale \& SRv6/FlexE! \\ \tabhline
-      \textbf{Integrated} & Single high-end CE16800/NE8000 acts as both Border \& DCGW for compact Edge MEC DCs! \\ \tabbottomrule
+      \hdrstrut\hdrtext{Border Leaf / DCGW Command} & \hdrtext{Function} \\
+      \cmd{bgp 65001} / \cmd{ipv4-family vpn-instance T1} & Enter tenant VRF BGP view \\ \tabhline
+      \cmd{peer 10.99.0.2 as-number 65100} & Peer Border Leaf $\leftrightarrow$ DCGW \\ \tabhline
+      \cmd{peer 10.99.0.2 bfd enable} & Sub-50\,ms North-South link failover \\ \tabhline
+      \cmd{advertise l2vpn evpn} & Inject WAN/DCGW routes into EVPN Type 5 \\ \tabhline
+      \cmd{import-route direct} & Advertise connected DCGW/VRF links \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{4pt}
+  \sectitle[ceeViolet]{North-South \& DCI \cmd{display} Verification}
+  {%
+    \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{4.90cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Verification Command} & \hdrtext{Key Output Checked} \\
+      \cmd{display bgp vpnv4 vpn-instance T1 peer} & Border$\leftrightarrow$DCGW EBGP \cmd{Established} \\ \tabhline
+      \cmd{display bfd session all} & Active BFD session \cmd{Up} (30--50\,ms) \\ \tabhline
+      \cmd{display bgp evpn all routing-table prefix-route} & EVPN Type 5 default/external routes \\ \tabhline
+      \cmd{display ip routing-table vpn-instance T1} & Verify /32 host routes (anti-tromboning) \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{Anti-Tromboning:} \normalfont Without \textbf{/32 host-route injection} at the Border Leaf/DCGW, external traffic for a migrated VNF enters the wrong DC and hairpins across the DCI link.}
 \end{minipage}
 
 \clearpage
@@ -90,7 +117,7 @@
 % ==============================================================================
 % PAGE 14 [E2E3]: Ch 6 E2E Cloud Bearer III — VNF Access (OVS-DPDK vs SR-IOV)
 % ==============================================================================
-\pageheader[14 E2E Cloud III]{Ch 6: E2E Cloud Bearer III — VNF Onboarding, SR-IOV / DPDK \& Verify}{Comparing Kernel OVS, OVS-DPDK \& SR-IOV Hardware Passthrough, NUMA Pinning, Bonding Modes \& E2E Traffic Verification}
+\pageheader[14 E2E Cloud III]{Ch 6: E2E Cloud Bearer III — VNF Onboarding, SR-IOV / DPDK \& Verify}{Comparing Kernel OVS, OVS-DPDK \& SR-IOV Hardware Passthrough, NUMA Pinning \& Linux/VRPv8 Verification CLI}
 
 \noindent
 \begin{minipage}[t]{0.55\textwidth}
@@ -103,27 +130,43 @@
 
   \sectitle[ceeGreen]{OVS-DPDK vs SR-IOV Comparison for Telecom VNFs}
   {%
-    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
-    \begin{tabularx}{\linewidth}{M{2.10cm} M{3.30cm} L}
+    \hwTabStyle{6.9}{8.7}{1.28}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.10cm} M{3.25cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Criterion} & \hdrtext{OVS-DPDK (User Space)} & \hdrtext{SR-IOV (Hardware VF)} \\
-      \textbf{Throughput} & High (5--10$\times$ kernel OVS) & \textbf{Line-Rate (100G+)} with lowest jitter! \\ \tabhline
+      \textbf{Throughput} & High (5--10$\times$ kernel OVS) & \textbf{Line-Rate (100G+)} with lowest jitter \\ \tabhline
       \textbf{Live Migration} & \textbf{Supported natively} & Complex (bound to physical NIC VF) \\ \tabhline
-      \textbf{Best VNF Fit} & Control-plane VNFs (AMF/SMF/vIMS) & \textbf{User-plane VNFs (vUPF / vBRAS-UP)!} \\ \tabbottomrule
+      \textbf{Best VNF Fit} & Control-plane VNFs (AMF/SMF/vIMS) & \textbf{User-plane VNFs (vUPF / vBRAS-UP)} \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
 \hfill
 \begin{minipage}[t]{0.435\textwidth}
-  \sectitle[wireOrange]{E2E Telco Cloud Traffic Verification Path}
+  \sectitle[wireOrange]{Compute Host SR-IOV / DPDK Verification CLI}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.6pt}
-    \begin{tabularx}{\linewidth}{K{0.65cm} L}
+    \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{4.85cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{\#} & \hdrtext{Hop-by-Hop Verification Gate} \\
-      \textbf{1} & VNF NIC / SR-IOV VF $\to$ Server Leaf M-LAG sub-IF (\cmd{display mac-address bd}). \\ \tabhline
-      \textbf{2} & Server Leaf $\to$ Spine $\to$ Border/Service Leaf (\cmd{display vxlan tunnel} + EVPN Type 2/5). \\ \tabhline
-      \textbf{3} & USG \cmd{vsys} session table (\cmd{display firewall session table}) $\to$ DCGW WAN ping! \\ \tabbottomrule
+      \hdrstrut\hdrtext{Host Linux / DPDK Command} & \hdrtext{Verified VNF Datapath Gate} \\
+      \cmd{ethtool -i ens3f0} & Physical NIC driver, firmware \& PCI bus \\ \tabhline
+      \cmd{ip link show ens3f0} & Active SR-IOV VFs, VLAN tag, spoofchk \\ \tabhline
+      \cmd{dpdk-devbind.py --status} & NICs bound to \cmd{vfio-pci} / DPDK PMD \\ \tabhline
+      \cmd{ovs-vsctl list-ports br-int} & OVS-DPDK vhost-user VNF port bindings \\ \tabhline
+      \cmd{numactl --hardware} & Align vCPU, Hugepages \& NIC PCIe NUMA \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{4pt}
+  \sectitle[ceeBlue]{Fabric-to-WAN E2E \cmd{display} Verification Chain}
+  {%
+    \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
+    \begin{tabularx}{\linewidth}{K{0.55cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{\#} & \hdrtext{Hop-by-Hop Verification Command} \\
+      \textbf{1} & Leaf M-LAG access: \cmd{display mac-address bd 10} (VNF MAC learned on sub-IF). \\ \tabhline
+      \textbf{2} & Overlay tunnel: \cmd{display vxlan tunnel} \& \cmd{display bgp evpn all routing-table}. \\ \tabhline
+      \textbf{3} & USG \cmd{vsys} + DCGW: \cmd{display firewall session table} $\to$ WAN PE \cmd{ping -vpn-instance}. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{NUMA \& Bonding Rule:} \normalfont Pin VNF vCPUs, 1\,GB Hugepages, and SR-IOV/DPDK NICs to the \textbf{same NUMA node} to avoid QPI/UPI cross-socket latency spikes. Use active-backup bonding inside SR-IOV VNFs.}
 \end{minipage}

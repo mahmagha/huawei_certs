@@ -33,8 +33,8 @@
 \begin{minipage}[t]{0.435\textwidth}
   \sectitle[wireOrange]{Key HCIE IGP Troubleshooting \& Design Rules}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Rule} & \hdrtext{Expert Impact in Lab 1 \& Production} \\
       \textbf{OSPF vLink / NSSA} & Virtual-Link traverses a non-stub transit area; NSSA converts Type 7 $\to$ Type 5 on ABR with \textbf{highest Router-ID}! \\ \tabhline
@@ -42,6 +42,21 @@
       \textbf{LDP-IGP Sync} & Holds OSPF/IS-IS link at max-cost until LDP session converges (prevents MPLS blackholes on link recovery!). \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{4pt}
+  \sectitle[ceeBlue]{IGP Fast Convergence, Route Leaking \& Verify CLI (Lab 1)}
+  {%
+    \hwTabStyle{6.8}{8.6}{1.25}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.00cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Task / CLI} & \hdrtext{Huawei VRPv8 Config \& Expected Output} \\
+      \textbf{1. OSPF Fast} & \cmd{ospf 1} $\to$ \cmd{bfd all-interfaces enable} $\to$ \cmd{stub-router on-startup 60} $\to$ \cmd{spf-schedule-interval intelligent-timer 500 50 100} \\ \tabhline
+      \textbf{2. IS-IS Leak} & \cmd{isis 1} $\to$ \cmd{cost-style wide} $\to$ \cmd{import-route isis level-2 into level-1 filter-policy 2000} (sets Up/Down bit!) \\ \tabhline
+      \textbf{3. Verify OSPF} & \cmd{display ospf routing} (check \cmd{Type: Intra/Inter/ASE} \& cost) $\vert$ \cmd{display ospf lsdb} (verify Type 1/2/3/5/7!) \\ \tabhline
+      \textbf{4. Verify IS-IS} & \cmd{display isis route} (check \cmd{L1/L2} + \cmd{Up/Down} flag) $\vert$ \cmd{display isis peer} (\cmd{Up}) $\vert$ \cmd{display isis lsdb} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{OSPF NSSA No-Summary:} \normalfont On a Totally NSSA ABR (\cmd{nssa no-summary}), ABR injects a Type 3 \cmd{0/0} automatically; on a normal NSSA ABR, you MUST add \cmd{nssa default-route-advertise} for Type 7 \cmd{0/0}!}
 \end{minipage}
 
 \clearpage
@@ -78,8 +93,8 @@
 \begin{minipage}[t]{0.435\textwidth}
   \sectitle[ceeViolet]{HCIE BGP Expert Features (Add-Path, ORR, RPKI, BMP)}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Expert Feature} & \hdrtext{Problem Solved on Large Networks} \\
       \textbf{BGP Add-Path} & Standard RR reflects ONLY 1 best path (breaks ECMP/FRR) $\to$ Add-Path advertises multiple paths with unique Path IDs! \\ \tabhline
@@ -88,6 +103,20 @@
       \textbf{BGP Graceful Rest.} & \cmd{graceful-restart} preserves FIB forwarding during MPU switchover while peers re-sync RIB! \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{4pt}
+  \sectitle[ceeBlue]{BGP RR, Add-Path, GTSM \& Verification VRPv8 CLI}
+  {%
+    \hwTabStyle{6.8}{8.6}{1.25}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.00cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Feature} & \hdrtext{Huawei VRPv8 Config \& Diagnostics} \\
+      \textbf{1. RR + Add-Path} & \cmd{peer 10.0.1.1 reflect-client} $\to$ \cmd{peer 10.0.1.1 capability-advertise add-path send} $\to$ \cmd{advertise add-path path-number 2} \\ \tabhline
+      \textbf{2. GTSM + Auth} & \cmd{peer 10.1.1.2 valid-ttl-hops 1} (BOTH sides!) $\vert$ \cmd{peer 10.1.1.2 keychain kc1} (hitless SHA-256 rollover) \\ \tabhline
+      \textbf{3. Verify BGP} & \cmd{display bgp peer} (\cmd{Established}) $\vert$ \cmd{display bgp routing-table <pfx>} (confirm \cmd{*>} + \cmd{Originator/Cluster\_List}!) \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{BGP Cluster-ID Loop Guard:} \normalfont RR rejects updates containing its own \cmd{Cluster\_List} ID or \cmd{Originator\_ID} = local RID; always assign unique \cmd{reflector cluster-id} in dual-RR designs unless full-mesh clients!}
 \end{minipage}
 
 \clearpage
@@ -125,8 +154,8 @@
 \begin{minipage}[t]{0.435\textwidth}
   \sectitle[ceeGreen]{IPv6 Transition Technologies (Enterprise \& Carrier)}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.15cm} L}
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.10cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Transition Tech} & \hdrtext{Mechanism \& Target Scenario} \\
       \textbf{Dual-Stack} & Runs IPv4 + IPv6 natively in parallel (preferred long-term campus/DCN/WAN model!). \\ \tabhline
@@ -134,4 +163,19 @@
       \textbf{NAT64 + DNS64} & Translates IPv6-only clients to legacy IPv4 servers at egress (\cmd{64:ff9b::/96} well-known prefix!). \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{4pt}
+  \sectitle[ceeBlue]{IPv6 Verification (\cmd{display} Expected Outputs — Lab 4)}
+  {%
+    \hwTabStyle{6.8}{8.6}{1.25}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{3.55cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{VRPv8 Command} & \hdrtext{Expected Healthy Lab 4 State} \\
+      \cmd{display ospfv3 peer} & State=\cmd{Full}, Next-Hop is \cmd{FE80::} link-local address \\ \tabhline
+      \cmd{display isis route ipv6} & Separate IPv6 MT SPT routes (TLVs 236/237 active) \\ \tabhline
+      \cmd{display bgp ipv6 routing-table} & Valid \cmd{*>} IPv6 prefixes + global unicast Next-Hop \\ \tabhline
+      \cmd{display ipv6 routing-table} & All LoopBack0 \cmd{/128} + SRv6 Locators reachable \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{OSPFv3 \& IS-ISv6 MT Gotchas:} \normalfont OSPFv3 refuses to start without a manual 32-bit \cmd{router-id} on IPv6-only routers! In IS-ISv6, always add \cmd{ipv6 enable topology ipv6}—standard mode shares IPv4 SPT and breaks partial-IPv6 paths!}
 \end{minipage}

@@ -33,8 +33,8 @@
 \begin{minipage}[t]{0.435\textwidth}
   \sectitle[wireOrange]{Mandatory Distributed GW EVPN Rules (Lab 5 Verification)}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Expert Rule} & \hdrtext{Exact Huawei VRP Requirement} \\
       \textbf{EVPN $\to$ VRF RT} & L2 EVPN \cmd{export-extcommunity} MUST match L3 IP VPN \cmd{import-extcommunity evpn} so Type 2 IRB /32 routes enter VRF! \\ \tabhline
@@ -42,6 +42,20 @@
       \textbf{ARP Suppression} & Enable \cmd{[bd] arp broadcast-suppress enable} to answer local ARP Requests from EVPN Type 2 host cache without flooding! \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{4pt}
+  \sectitle[ceeBlue]{VXLAN Distributed GW CLI \& Verification (Lab 5)}
+  {%
+    \hwTabStyle{6.8}{8.6}{1.25}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.00cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Stage / CLI} & \hdrtext{Huawei CloudEngine / S-Series VRPv8 Config} \\
+      \textbf{1. BD + NVE} & \cmd{evpn-overlay enable} $\to$ \cmd{bridge-domain 10} $\to$ \cmd{vxlan vni 10} $\to$ \cmd{int Nve1} $\to$ \cmd{source 10.0.0.1} $\to$ \cmd{vni 10 head-end peer-list protocol bgp} \\ \tabhline
+      \textbf{2. VRF + IRB} & \cmd{ip vpn-instance v1} $\to$ \cmd{vxlan vni 1000} $\vert$ \cmd{int Vbdif10} $\to$ \cmd{arp distribute-gateway enable} $\vert$ \cmd{peer <rr> advertise irb} \\ \tabhline
+      \textbf{3. Verify CLI} & \cmd{display vxlan tunnel} (\cmd{up}) $\vert$ \cmd{display bgp evpn all routing-table mac-route} (check \cmd{L3 VNI} + \cmd{Router-MAC}!) \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{IRB Missing \cmd{advertise irb}:} \normalfont Without \cmd{peer <rr> advertise irb} on BOTH Edge VTEPs AND Spine/Border RRs, BGP EVPN strips the L3 VNI \& IP /32 from Type 2 routes—intra-subnet works, inter-subnet fails!}
 \end{minipage}
 
 \clearpage
@@ -77,8 +91,8 @@
 \begin{minipage}[t]{0.435\textwidth}
   \sectitle[ceeViolet]{CloudCampus 3 Pillars \& Automated Provisioning Sequence}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Stage / Pillar} & \hdrtext{Key Capability (Lab 6 Sequence)} \\
       \textbf{3 Pillars} & \textbf{Full Scenarios} (SM/Large/Multi-Branch), \textbf{Full Lifecycle} (Day 0--N), \textbf{Full Convergence} (1 NCE for LAN+WAN)! \\ \tabhline
@@ -86,6 +100,20 @@
       \textbf{Reverse Teardown} & NCE enforces strict reverse dependency order when deleting: Auth $\to$ Users $\to$ Policy Matrix $\to$ VNs $\to$ Fabric $\to$ Devices! \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{4pt}
+  \sectitle[withdrawnred]{Inter-VN USG Firewall Policy \& Verification (H12-891 Domain 1)}
+  {%
+    \hwTabStyle{6.8}{8.6}{1.25}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.00cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{USG Block} & \hdrtext{Huawei USG6000E Inter-VN Config \& Check} \\
+      \textbf{1. Security Zone} & \cmd{firewall zone trust} $\to$ \cmd{add int GE1/0/1.10} (VN1); \cmd{firewall zone dmz} $\to$ \cmd{add int GE1/0/1.20} (VN2) \\ \tabhline
+      \textbf{2. Policy Rule} & \cmd{security-policy} $\to$ \cmd{rule name vn1\_to\_vn2} $\to$ \cmd{source-zone trust} $\to$ \cmd{destination-zone dmz} $\to$ \cmd{action permit} \\ \tabhline
+      \textbf{3. Verify FW} & \cmd{display firewall session table verbose} (5-tuple + NAT + Zone) $\vert$ \cmd{display security-policy hit-count} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{Default Inter-Zone Deny:} \normalfont Huawei USG drops ALL traffic between different zones (and even intra-zone on newer VRPv8) unless an explicit \cmd{security-policy} rule matches—and \cmd{local} zone needs ping/OSPF/BGP permit!}
 \end{minipage}
 
 \clearpage
@@ -120,8 +148,8 @@
 \begin{minipage}[t]{0.435\textwidth}
   \sectitle[wireOrange]{Native AC WLAN \& CampusInsight 7-Dim AI O\&M}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Capability} & \hdrtext{Engineering Value} \\
       \textbf{Native AC + 11k/v/r} & Core switch runs built-in AC (unified wired/Wi-Fi PEP); \textbf{802.11k/v/r} delivers $<50$\,ms VoIP roaming + Smart Roaming! \\ \tabhline
@@ -129,4 +157,19 @@
       \textbf{Predictive RF} & Uses 7-day historical load to simulate global channel/power optimization BEFORE pushing (20--50\%+ throughput gain)! \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{4pt}
+  \sectitle[ceeBlue]{NAC, Free Mobility \& Native AC Verification (\cmd{display})}
+  {%
+    \hwTabStyle{6.8}{8.6}{1.25}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{3.55cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Campus Switch / AC CLI} & \hdrtext{Healthy Lab 6 Signal} \\
+      \cmd{display access-user} & Wired/Wi-Fi users \cmd{Normal}, correct \cmd{UCL-Group} (SG) assigned \\ \tabhline
+      \cmd{display aaa online-fail-record all} & Diagnoses exact 802.1X / RADIUS / Portal auth failure reason \\ \tabhline
+      \cmd{display ap all} / \cmd{display station all} & AP state = \cmd{nor} (normal); STAs associated on 5\,GHz/6\,GHz \\ \tabhline
+      \cmd{display policy-matrix} & Free Mobility SG$\to$SG permit/deny hit counts rising \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{Pre-Auth ACL DNS/DHCP Leak:} \normalfont Always permit UDP 67/68 (DHCP), UDP 53 (DNS), and Portal Server HTTPS/TCP in the Pre-Auth domain—otherwise Portal clients cannot obtain an IP or redirect!}
 \end{minipage}

@@ -5,7 +5,7 @@
 % ==============================================================================
 % PAGE 11 [5GTrn]: Ch 7 5G Transport Technologies & FlexE Slicing
 % ==============================================================================
-\pageheader[11 5G Transport]{Ch 7: 5G Transport Technologies — L3-to-Edge \& FlexE Slicing}{AAU/DU/CU Split (Fronthaul/Midhaul/Backhaul), L3-to-Edge Xn Routing, FlexE 2.0/2.1 Hard TDM Slicing \& Slice-ID}
+\pageheader[11 5G Transport]{Ch 7: 5G Transport Technologies — L3-to-Edge \& FlexE Slicing}{AAU/DU/CU Split (Fronthaul/Midhaul/Backhaul), L3-to-Edge Xn Routing, FlexE 2.0/2.1 Hard TDM Slicing \& VRPv8 CLI}
 
 \noindent
 \begin{minipage}[t]{0.55\textwidth}
@@ -18,28 +18,48 @@
 
   \sectitle[ceeBlue]{FlexE Hard Slicing vs HQoS Soft Slicing}
   {%
-    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
-    \begin{tabularx}{\linewidth}{M{2.10cm} M{3.30cm} L}
+    \hwTabStyle{6.9}{8.7}{1.28}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.10cm} M{3.25cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Criterion} & \hdrtext{HQoS (Soft Slicing)} & \hdrtext{FlexE 2.0/2.1 (Hard Slicing)} \\
-      \textbf{Isolation Layer} & L2/L3 Packet Queues (shared PHY) & \textbf{L1.5 TDM 64B/66B Calendar Slots!} \\ \tabhline
-      \textbf{Congestion Impact} & Bursts can still add jitter/delay & \textbf{ZERO cross-slice interference!} \\ \tabhline
-      \textbf{Granularity} & Flexible (Mbps/Gbps) & \textbf{5\,Gbit/s} slots (or 1G sub-slots) \\ \tabbottomrule
+      \textbf{Isolation Layer} & L2/L3 Packet Queues (shared PHY) & \textbf{L1.5 TDM 64B/66B Calendar Slots} \\ \tabhline
+      \textbf{Congestion Impact} & Bursts can still add jitter/delay & \textbf{ZERO cross-slice interference} \\ \tabhline
+      \textbf{Granularity} & Flexible (Mbps/Gbps) & \textbf{5\,Gbit/s} slots (or 1G sub-slots) \\ \tabhline
+      \textbf{L3-to-Edge (CSG)} & \multicolumn{2}{L}{Enables direct Xn handover routing \& dynamic N3 steering to local Edge UPFs.} \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
 \hfill
 \begin{minipage}[t]{0.435\textwidth}
-  \sectitle[wireOrange]{Why 5G Requires L3-to-Edge (CSG)}
+  \sectitle[wireOrange]{NE8000 / ATN FlexE Group \& Network Slice CLI}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+    \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{4.95cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{Driver} & \hdrtext{Architectural Impact} \\
-      \textbf{Xn Handover} & Inter-gNodeB East-West traffic routes directly at CSG/ASG without hairpining to core! \\ \tabhline
-      \textbf{Edge UPF / MEC} & Dynamic N3 steering to local Edge DC UPFs requires L3 EVPN/SRv6 right at the cell site! \\ \tabbottomrule
+      \hdrstrut\hdrtext{VRPv8 FlexE / Slice Command} & \hdrtext{Function} \\
+      \cmd{flexe-group 1} & Create FlexE Group (binds 100GE PHYs) \\ \tabhline
+      \cmd{flexe-port 100GE0/1/0} (group view) & Add physical 100GE member PHY \\ \tabhline
+      \cmd{flexe-client-id 10} & Create FlexE client interface ID 10 \\ \tabhline
+      \cmd{flexe-bandwidth 25g} & Carve 5 $\times$ 5\,Gbit/s TDM calendar slots \\ \tabhline
+      \cmd{interface FlexE-100G0/1/0.10} & Assign L3 IP/SRv6 to FlexE client \\ \tabhline
+      \cmd{network-slice 100 flex-channel 25} & Bind Slice-ID 100 (uRLLC) to 25G pipe \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{4pt}
+  \sectitle[ceeGreen]{FlexE \& Network Slice \cmd{display} Verification}
+  {%
+    \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{4.70cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Verification Command} & \hdrtext{Key Output Checked} \\
+      \cmd{display flexe group} & Group ID, member 100GE PHYs, sync state \\ \tabhline
+      \cmd{display flexe client} & Client ID, allocated 5G slots, status Up \\ \tabhline
+      \cmd{display network-slice} & Slice-ID, FlexE channel BW, Flex-Algo map \\ \tabhline
+      \cmd{display interface FlexE-100G0/1/0.10} & Line rate, CRC, traffic utilization \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{FlexE Modes:} \normalfont FlexE supports \textbf{Bonding} (e.g., 2$\times$100GE = 200G), \textbf{Sub-Rating} (e.g., 50G over 100GE), and \textbf{Channelization} (multiple hard-isolated slices on 1 PHY).}
 \end{minipage}
 
 \clearpage
@@ -47,7 +67,7 @@
 % ==============================================================================
 % PAGE 12 [Clock]: Ch 7 Carrier Clock Synchronization (SyncE & 1588v2 PTP)
 % ==============================================================================
-\pageheader[12 Clock Sync]{Ch 7: Carrier Clock Synchronization — SyncE \& IEEE 1588v2 PTP}{5G TDD Phase Accuracy ($\le \pm 1.5\,\mu$s), SyncE Frequency vs 1588v2 Phase/Time, OC/BC/TC Roles, BMCA \& Offset Math}
+\pageheader[12 Clock Sync]{Ch 7: Carrier Clock Synchronization — SyncE \& IEEE 1588v2 PTP}{5G TDD Phase Accuracy ($\le \pm 1.5\,\mu$s), SyncE Frequency vs 1588v2 Phase/Time, OC/BC/TC, BMCA \& VRPv8 CLI}
 
 \noindent
 \begin{minipage}[t]{0.55\textwidth}
@@ -60,26 +80,46 @@
 
   \sectitle[ceeBlue]{IEEE 1588v2 PTP Clock Types \& Synchronization Formulas}
   {%
-    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
-    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+    \hwTabStyle{6.9}{8.7}{1.28}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.20cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{PTP Concept} & \hdrtext{Exact Carrier Definition} \\
-      \textbf{OC / BC / TC} & \textbf{OC}: Grandmaster/Slave; \textbf{BC}: terminates \& regenerates PTP hop-by-hop (carrier std); \textbf{TC}: corrects residence time in transit! \\ \tabhline
-      \textbf{BMCA Election} & Selects best clock via \cmd{Priority1 $\to$ ClockClass $\to$ Accuracy $\to$ Variance $\to$ Priority2}! \\ \tabhline
-      \textbf{Offset Math} & \cmd{Sync} ($t_1, t_2$) + \cmd{Delay\_Req/Resp} ($t_3, t_4$) $\Rightarrow$ $\text{Offset} = \frac{(t_2-t_1)-(t_4-t_3)}{2}$! \\ \tabbottomrule
+      \textbf{OC / BC / TC} & \textbf{OC}: GM/Slave; \textbf{BC}: terminates \& regenerates PTP hop-by-hop (carrier std); \textbf{TC}: corrects residence time in transit. \\ \tabhline
+      \textbf{BMCA Election} & Selects best clock: \cmd{Priority1 $\to$ ClockClass $\to$ Accuracy $\to$ Variance $\to$ Priority2}. \\ \tabhline
+      \textbf{Offset Math} & \cmd{Sync} ($t_1, t_2$) + \cmd{Delay\_Req/Resp} ($t_3, t_4$) $\Rightarrow$ $\text{Offset} = \frac{(t_2-t_1)-(t_4-t_3)}{2}$. \\ \tabhline
+      \textbf{Fiber Symmetry} & 1\,m Tx/Rx fiber length mismatch causes $\sim 5$\,ns phase error (compensate manually). \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
 \hfill
 \begin{minipage}[t]{0.435\textwidth}
-  \sectitle[ceeGreen]{SyncE + 1588v2 Hybrid Deployment Rules}
+  \sectitle[wireOrange]{NE8000 / ATN SyncE \& 1588v2 PTP VRPv8 CLI}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+    \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{4.95cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{Rule} & \hdrtext{Engineering Requirement} \\
-      \textbf{Hybrid Sync} & \textbf{SyncE} locks physical frequency (SSM QL); \textbf{1588v2} locks phase/time ($\le \pm 1.5\,\mu$s) on top! \\ \tabhline
-      \textbf{Fiber Symmetry} & 1\,m Tx/Rx fiber length mismatch causes $\sim 5$\,ns phase error — compensate asymmetric links manually! \\ \tabbottomrule
+      \hdrstrut\hdrtext{VRPv8 SyncE / PTP Command} & \hdrtext{Function} \\
+      \cmd{clock ssm-control on} & Enable SyncE SSM QL loop prevention \\ \tabhline
+      \cmd{clock synchronization enable} (IF) & Recover L1 frequency on 100GE port \\ \tabhline
+      \cmd{ptp enable} / \cmd{ptp device-type bc} & Activate 1588v2 Boundary Clock \\ \tabhline
+      \cmd{ptp profile g-8275-1} & Apply ITU-T G.8275.1 L2 5G profile \\ \tabhline
+      \cmd{ptp domain 24} & Set telecom PTP domain (24--43) \\ \tabhline
+      \cmd{ptp asym-correction 50} (IF view) & Compensate +50\,ns fiber asymmetry \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{4pt}
+  \sectitle[ceeGreen]{SyncE \& PTP \cmd{display} Verification}
+  {%
+    \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{4.70cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Verification Command} & \hdrtext{Key Output Checked} \\
+      \cmd{display clock source} & Active SyncE source, SSM QL (\cmd{PRC}) \\ \tabhline
+      \cmd{display ptp all} & GM ClockID, BC lock state, offset (ns) \\ \tabhline
+      \cmd{display ptp interface 100GE0/1/0} & Port state (\cmd{Master}/\cmd{Slave}), mean delay \\ \tabhline
+      \cmd{display ptp statistics} & Sync / Delay\_Req / Announce packet counts \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{Hybrid Sync Rule:} \normalfont \textbf{SyncE} stabilizes physical frequency (prevents oscillator drift); \textbf{1588v2 PTP} delivers phase/time ($\le \pm 1.5\,\mu$s TDD, $\pm 130$\,ns CoMP). Always run both together!}
 \end{minipage}

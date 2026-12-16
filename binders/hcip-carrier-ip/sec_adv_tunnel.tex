@@ -5,7 +5,7 @@
 % ==============================================================================
 % PAGE 4 [Tunnl]: Advanced Tunneling — MPLS RSVP-TE vs SR-MPLS
 % ==============================================================================
-\pageheader[04 Adv Tunnel]{Ch 2: Advanced Tunneling — MPLS RSVP-TE vs SR-MPLS \& TI-LFA}{RSVP-TE CSPF/FRR Soft-State Limitations, SR-MPLS Source Routing, Uniform SRGB, SR Policy, BSID \& 100\% TI-LFA}
+\pageheader[04 Adv Tunnel]{Ch 2: Advanced Tunneling — MPLS RSVP-TE vs SR-MPLS \& TI-LFA}{RSVP-TE CSPF/FRR Soft-State Limitations, SR-MPLS Source Routing, Uniform SRGB, SR Policy, TI-LFA \& VRPv8 CLI}
 
 \noindent
 \begin{minipage}[t]{0.55\textwidth}
@@ -18,28 +18,49 @@
 
   \sectitle[ceeBlue]{MPLS RSVP-TE vs SR-MPLS Architectural Comparison}
   {%
-    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
-    \begin{tabularx}{\linewidth}{M{2.10cm} M{3.30cm} L}
+    \hwTabStyle{6.9}{8.7}{1.28}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.10cm} M{3.25cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Dimension} & \hdrtext{MPLS RSVP-TE} & \hdrtext{SR-MPLS (BE / Policy)} \\
-      \textbf{Transit P State} & High ($O(N^2)$ soft-state refresh) & \textbf{ZERO} per-tunnel state on P routers! \\ \tabhline
+      \textbf{Transit P State} & High ($O(N^2)$ soft-state refresh) & \textbf{ZERO} per-tunnel state on P routers \\ \tabhline
       \textbf{Signaling} & RSVP Path/Resv + CSPF & IGP (IS-IS/OSPF) + BGP SR Policy / PCEP \\ \tabhline
-      \textbf{Fast Reroute} & Bypass TE FRR (manual/complex) & \textbf{TI-LFA} (automatic 100\% coverage, $<50$\,ms!) \\ \tabbottomrule
+      \textbf{Fast Reroute} & Bypass TE FRR (manual/complex) & \textbf{TI-LFA} (automatic 100\% coverage, $<$50\,ms) \\ \tabhline
+      \textbf{SRGB / SRLB} & N/A (dynamic LDP/RSVP labels) & SRGB = Global Prefix-SID; SRLB = Adj/BSID \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
 \hfill
 \begin{minipage}[t]{0.435\textwidth}
-  \sectitle[ceeGreen]{Key SR-MPLS Carrier Mechanisms}
+  \sectitle[wireOrange]{NE8000 RSVP-TE \& SR-MPLS VRPv8 CLI}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+    \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{4.95cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{Mechanism} & \hdrtext{Operational Role} \\
-      \textbf{SRGB vs SRLB} & \textbf{SRGB} = global Prefix/Node SIDs; \textbf{SRLB} = local static Adj-SIDs \& Binding SIDs (BSID)! \\ \tabhline
-      \textbf{Flex-Algo (128+)} & Computes delay- or affinity-constrained IGP slices using only 1 Prefix-SID! \\ \tabbottomrule
+      \hdrstrut\hdrtext{VRPv8 Tunnel Command} & \hdrtext{Function} \\
+      \cmd{mpls te} / \cmd{mpls rsvp-te} & Enable global MPLS TE \& RSVP \\ \tabhline
+      \cmd{interface Tunnel0/0/1} & Create RSVP-TE or SR-TE tunnel \\ \tabhline
+      \cmd{tunnel-protocol mpls te} & Bind MPLS TE encapsulation \\ \tabhline
+      \cmd{segment-routing} (global) & Enable Segment Routing process \\ \tabhline
+      \cmd{segment-routing mpls} (IS-IS view) & Activate SR-MPLS inside IS-IS \\ \tabhline
+      \cmd{segment-routing global-block 16000 23999} & Set uniform SRGB range \\ \tabhline
+      \cmd{frr} / \cmd{ti-lfa} / \cmd{avoid-microloop sr} & Enable 100\% TI-LFA \& loop avoidance \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{4pt}
+  \sectitle[ceeGreen]{RSVP-TE \& SR-MPLS \cmd{display} Verification}
+  {%
+    \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{4.90cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Verification Command} & \hdrtext{Key Output Checked} \\
+      \cmd{display mpls te tunnel-interface} & RSVP-TE LSP state, bandwidth, FRR \\ \tabhline
+      \cmd{display segment-routing prefix mpls forwarding} & Prefix-SID labels \& primary/backup NHLFE \\ \tabhline
+      \cmd{display isis segment-routing prefix-sid} & Flooded Node-SIDs \& SRGB consistency \\ \tabhline
+      \cmd{display sr-te policy} & Active SR-MPLS Policy, Color, BSID \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{SRGB \& Flex-Algo:} \normalfont Keep \textbf{SRGB identical} across all routers in an SR-MPLS domain to simplify troubleshooting. \textbf{Flex-Algo (128--255)} computes delay/affinity slices using a single Prefix-SID.}
 \end{minipage}
 
 \clearpage
@@ -47,7 +68,7 @@
 % ==============================================================================
 % PAGE 5 [SRv6]: SRv6 Network Programming & G-SRv6 Tunneling
 % ==============================================================================
-\pageheader[05 SRv6 Tunnel]{Ch 2: SRv6 Network Programming, G-SRv6 \& Tunnel Policy}{128-Bit SRv6 SIDs, SRH Header (NH 43 / Type 4), SRv6 BE vs Policy, G-SRv6 32-Bit Compression \& Tunnel Recursion}
+\pageheader[05 SRv6 Tunnel]{Ch 2: SRv6 Network Programming, G-SRv6 \& Tunnel Policy}{128-Bit SRv6 SIDs, SRH Header (NH 43 / Type 4), SRv6 BE vs Policy, G-SRv6 32-Bit Compression \& NE8000 CLI}
 
 \noindent
 \begin{minipage}[t]{0.55\textwidth}
@@ -58,28 +79,49 @@
     \vspace{-4pt}
   \end{center}
 
-  \sectitle[ceeBlue]{Core SRv6 Behaviors \& Penultimate Flavors}
+  \sectitle[ceeBlue]{Core SRv6 Behaviors, Flavors \& G-SRv6 Efficiency}
   {%
-    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
-    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+    \hwTabStyle{6.9}{8.7}{1.28}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{Behavior / Flavor} & \hdrtext{Forwarding Action on Carrier Router} \\
-      \textbf{\cmd{End} / \cmd{End.X}} & Decrement \cmd{SL}, copy next SID to IPv6 DA, forward via IGP FIB (\cmd{End}) or specific link (\cmd{End.X})! \\ \tabhline
-      \textbf{\cmd{End.DT4 / DT6}} & Decapsulate outer IPv6+SRH and perform IPv4/IPv6 VRF lookup (L3VPN egress!). \\ \tabhline
-      \textbf{PSP / USP / USD} & \textbf{PSP}: penultimate hop pops SRH at \cmd{SL=0}; \textbf{USD}: egress pops outer IPv6+SRH! \\ \tabbottomrule
+      \hdrstrut\hdrtext{Behavior / Feature} & \hdrtext{Forwarding Action on Carrier Router} \\
+      \textbf{\cmd{End} / \cmd{End.X}} & Decrement \cmd{SL}, copy next SID to IPv6 DA, forward via IGP FIB (\cmd{End}) or specific link (\cmd{End.X}). \\ \tabhline
+      \textbf{\cmd{End.DT4 / DT6}} & Decapsulate outer IPv6+SRH and perform IPv4/IPv6 VRF lookup (L3VPN egress). \\ \tabhline
+      \textbf{PSP / USP / USD} & \textbf{PSP}: penultimate hop pops SRH at \cmd{SL=0}; \textbf{USD}: egress pops outer IPv6+SRH. \\ \tabhline
+      \textbf{G-SRv6 (C-SID)} & Packs 4 $\times$ 32-bit C-SIDs per 128-bit slot, cutting SRH header overhead by up to 75\%. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
 \hfill
 \begin{minipage}[t]{0.435\textwidth}
-  \sectitle[ceeGreen]{SRv6 Deployment Advantages in Carrier Networks}
+  \sectitle[wireOrange]{NE8000 SRv6 Locator \& SRv6 TE Policy CLI}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+    \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{4.95cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{Advantage} & \hdrtext{Why Carriers Standardize on SRv6} \\
-      \textbf{Zero MPLS Core} & Legacy IPv6 P routers forward SRv6 natively via standard IPv6 LPM (incremental rollout!). \\ \tabhline
-      \textbf{G-SRv6 Efficiency} & Packs 4 $\times$ 32-bit C-SIDs per 128-bit slot (cuts SRH overhead by up to 75\%)! \\ \tabbottomrule
+      \hdrstrut\hdrtext{VRPv8 SRv6 Command} & \hdrtext{Function} \\
+      \cmd{segment-routing ipv6} & Enter global SRv6 view \\ \tabhline
+      \cmd{encapsulation source-address 2001:db8::1} & Set outer IPv6 source address \\ \tabhline
+      \cmd{locator LOC1 ipv6-prefix 2001:db8:1:: 64 static 32} & Define routable Locator block \\ \tabhline
+      \cmd{opcode ::10 end psp} & Allocate static \cmd{End} SID (PSP) \\ \tabhline
+      \cmd{segment-routing ipv6 locator LOC1} & Advertise Locator in IS-ISv6 \\ \tabhline
+      \cmd{segment-list SL1} / \cmd{index 10 sid ipv6 ...} & Build explicit SRv6 TE SID list \\ \tabhline
+      \cmd{segment-routing ipv6 best-effort} & Enable SRv6 BE in BGP VPNv4 \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{4pt}
+  \sectitle[ceeGreen]{SRv6 \cmd{display} Verification Commands}
+  {%
+    \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{4.95cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Verification Command} & \hdrtext{Key Output Checked} \\
+      \cmd{display segment-routing ipv6 locator} & Locator prefix, static/dynamic SID blocks \\ \tabhline
+      \cmd{display segment-routing ipv6 local-sid} & Active \cmd{End}, \cmd{End.X}, \cmd{End.DT4/6} table \\ \tabhline
+      \cmd{display sr-te policy} & SRv6 Policy endpoint, Color, CP, SIDs \\ \tabhline
+      \cmd{display ipv6 routing-table} & Reachability of remote Locator prefixes \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{Zero MPLS Core:} \normalfont Standard IPv6 P routers forward SRv6 packets natively via IPv6 LPM (Locator prefix), enabling incremental deployment without MPLS LDP/RSVP.}
 \end{minipage}

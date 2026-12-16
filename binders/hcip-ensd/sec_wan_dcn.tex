@@ -22,24 +22,37 @@
     \begin{tabularx}{\linewidth}{M{2.35cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Design Feature} & \hdrtext{Architectural Mechanism \& Business Value} \\
-      \textbf{Service Abstraction} & Model-driven templates for EVPN, L3VPN \& PWE3 auto-verify parameters and trigger tunnel setup in minutes (cuts OPEX!). \\ \tabhline
-      \textbf{Path Navigation} & NCE-IP PCE computes global optimal MPLS TE / SRv6 paths, avoiding SPF congestion \& providing one-hop DC egress scheduling! \\ \tabhline
-      \textbf{Network Slicing} & FlexE physical slicing isolates production, office, and video on one optical backbone with deterministic bandwidth \& latency! \\ \tabhline
-      \textbf{iFIT + Telemetry} & In-band flow coloring measures real packet loss ($10^{-6}$) \& delay per hop; triggers automatic path self-healing on SLA breach! \\ \tabbottomrule
+      \textbf{Service Abstraction} & Model-driven templates for EVPN, L3VPN \& PWE3 auto-verify parameters and trigger tunnel setup in minutes. \\ \tabhline
+      \textbf{Path Navigation} & NCE-IP PCE computes global optimal MPLS TE / SRv6 paths, avoiding SPF congestion \& enabling one-hop DC egress scheduling. \\ \tabhline
+      \textbf{Network Slicing} & FlexE physical slicing isolates production, office, and video on one optical backbone with deterministic bandwidth \& latency. \\ \tabhline
+      \textbf{iFIT + Telemetry} & In-band flow coloring measures real packet loss ($10^{-6}$) \& delay per hop; triggers automatic path self-healing on SLA breach. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
 \hfill
 \begin{minipage}[t]{0.435\textwidth}
-  \sectitle[ceeGreen]{Traditional WAN vs Intelligent IP WAN Targets}
+  \sectitle[ceeGreen]{WAN Tunnel Decision Tree (MPLS-TE vs SR-MPLS vs SRv6)}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.6pt}
-    \begin{tabularx}{\linewidth}{M{2.20cm} L}
+    \hwTabStyle{6.9}{8.6}{1.26}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{1.65cm} M{2.10cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{Design Metric} & \hdrtext{Upgrade Delivered by NCE-IP} \\
-      \textbf{Failover Speed} & Legacy 10\,s reconvergence $\to$ \textbf{$<1$\,s} (50\,ms TI-LFA / TE FRR)! \\ \tabhline
-      \textbf{SLA Commitment} & Guarantees \textbf{$>99.99\%$} availability and $<30$\,min fault response via open RESTful/SNMP/XML/FTP northbound APIs! \\ \tabhline
-      \textbf{Evolution Path} & Smooth migration from legacy MPLS LDP/RSVP-TE $\to$ SR-MPLS $\to$ native IPv6 \textbf{SRv6}! \\ \tabbottomrule
+      \hdrstrut\hdrtext{Tunnel Tech} & \hdrtext{Control / P State} & \hdrtext{Best Enterprise WAN Fit} \\
+      \textbf{MPLS-TE (RSVP)} & Heavy RSVP refresh; per-LSP state on P & Legacy networks needing strict hop-by-hop hard BW reservation on existing MPLS cores. \\ \tabhline
+      \textbf{SR-MPLS} & IGP SRGB + BGP/PCEP; zero P-node state & Brownfield MPLS upgrades keeping existing IPv4 MPLS data plane + $<50$\,ms TI-LFA. \\ \tabhline
+      \textbf{SRv6} & Native IPv6 SRH; zero LDP/RSVP/MPLS & Greenfield IPv6+ backbones, one-hop multi-cloud, and unified WAN-to-DCN programming. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{5pt}
+  \sectitle[wireOrange]{WAN Bandwidth Sizing Formula \& Worked Example}
+  {%
+    \hwTabStyle{6.8}{8.5}{1.24}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.15cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Sizing Parameter} & \hdrtext{Formula \& Concrete Calculation} \\
+      \textbf{Core Formula} & $BW_{\text{WAN}} = (N_{\text{users}} \times C_{\text{conc}} \times R_{\text{avg}} \times K_{\text{peak}}) / U_{\text{target}}$ (add +15\% protocol/IPsec overhead). \\ \tabhline
+      \textbf{Worked Branch} & 500 users, $C_{\text{conc}}=30\%$, $R_{\text{avg}}=2$\,Mbps, $K_{\text{peak}}=1.5$, target util $U=70\%$ $\to$ $(500\times 0.3\times 2\times 1.5)/0.7 = \mathbf{643\,\text{Mbps}}$ $\to$ provision \textbf{1\,Gbps} (dual 500\,M/1\,G active-active). \\ \tabhline
+      \textbf{SLA Targets} & Legacy 10\,s failover $\to$ \textbf{$<50$\,ms} (TI-LFA/FRR); availability \textbf{$>99.99\%$}; NCE-IP RESTful/YANG API automation. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}
@@ -66,11 +79,11 @@
     \begin{tabularx}{\linewidth}{M{2.30cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Branch Pain Point} & \hdrtext{Huawei SD-WAN Design Countermeasure} \\
-      \textbf{1. High Line Cost} & Combines cheap Internet + 5G with MPLS (hybrid WAN); steers bulk/SaaS to Internet and VIP apps to MPLS! \\ \tabhline
-      \textbf{2. Slow Rollout} & ZTP (Email / USB / DHCP) replaces weeks of onsite CLI commissioning with minute-level plug-and-play! \\ \tabhline
-      \textbf{3. Poor App SLA} & L3--L7 App-ID (6,000+ apps + FPI) + SLA steering + \textbf{A-FEC} (recovers 20\% video packet loss)! \\ \tabhline
-      \textbf{4. Complex O\&M} & NCE-WAN central GIS map, 45+ app/link views, and remote diagnostics eliminate onsite branch IT staff! \\ \tabhline
-      \textbf{5. Siloed LAN/WAN} & Unified controller (NCE-Campus / NCE-WAN) manages both branch LAN/Wi-Fi and WAN overlays together! \\ \tabbottomrule
+      \textbf{1. High Line Cost} & Combines broadband Internet + 5G with MPLS (hybrid WAN); steers bulk/SaaS to Internet and VIP apps to MPLS. \\ \tabhline
+      \textbf{2. Slow Rollout} & ZTP (Email / USB / DHCP) replaces weeks of onsite CLI commissioning with minute-level plug-and-play. \\ \tabhline
+      \textbf{3. Poor App SLA} & L3--L7 App-ID (6,000+ apps + FPI) + SLA steering + \textbf{A-FEC} (recovers up to 20\% video packet loss). \\ \tabhline
+      \textbf{4. Complex O\&M} & NCE-WAN central GIS map, 45+ app/link views, and remote diagnostics eliminate onsite branch IT staff. \\ \tabhline
+      \textbf{5. Siloed LAN/WAN} & Unified controller (NCE-Campus / NCE-WAN) manages both branch LAN/Wi-Fi and WAN overlays together. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
@@ -78,15 +91,30 @@
 \begin{minipage}[t]{0.435\textwidth}
   \sectitle[ceeGreen]{SD-WAN Key Architecture Choices (ENSD)}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.6pt}
-    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Design Decision} & \hdrtext{Best-Practice Recommendation} \\
-      \textbf{Topology} & Hub-Spoke for centralized FW/POS; Full/Partial-Mesh for low-latency VoIP/Video; Multi-PoP for global 1,000+ sites! \\ \tabhline
-      \textbf{Cloud Access} & Auto-deploy NFV \textbf{vCPE} for IaaS VPCs; use \textbf{Local Internet Breakout + FPI} for Office 365 / SaaS! \\ \tabhline
-      \textbf{Legacy Interwork} & Deploy \textbf{IWG (SD-WAN Gateway)} to bridge new SD-WAN sites with existing MPLS branches seamlessly! \\ \tabbottomrule
+      \textbf{Topology} & Hub-Spoke for centralized FW/POS; Full/Partial-Mesh for low-latency VoIP/Video; Multi-PoP for global 1,000+ sites. \\ \tabhline
+      \textbf{Cloud Access} & Auto-deploy NFV \textbf{vCPE} for IaaS VPCs; use \textbf{Local Internet Breakout + FPI} for Microsoft 365 / SaaS. \\ \tabhline
+      \textbf{Legacy Interwork} & Deploy \textbf{IWG (SD-WAN Gateway)} to bridge new SD-WAN sites with existing MPLS branches seamlessly. \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{5pt}
+  \sectitle[ceeViolet]{SD-WAN QoS \& SLA Steering Threshold Matrix}
+  {%
+    \hwTabStyle{6.8}{8.5}{1.24}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{1.65cm} M{1.45cm} M{2.05cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{App Class} & \hdrtext{DSCP / Q} & \hdrtext{SLA Trigger} & \hdrtext{Steering \& Optimization Action} \\
+      \textbf{Voice / VoIP} & EF (46) PQ & Delay $>150$\,ms, Jit $>30$\,ms & Primary MPLS; auto-switch to 5G/Inet on breach; strict LLQ priority. \\ \tabhline
+      \textbf{HD Video} & AF41 (34) & Loss $>1\%$, Delay $>150$\,ms & MPLS/Inet active-active; enable \textbf{A-FEC} + packet duplication on loss. \\ \tabhline
+      \textbf{ERP / POS} & AF31 (26) & Loss $>2\%$, Delay $>200$\,ms & Steer to lowest-loss tunnel; guarantee 30\% CBWFQ min bandwidth. \\ \tabhline
+      \textbf{Bulk / Web} & BE (0) WFQ & Best-effort & Local Internet breakout; apply WRED + ingress CAR policing. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{headerbg}{Overlay MTU Rule: \normalfont SD-WAN IPsec ESP + GRE + UDP adds 84--100\,B overhead; set tunnel MTU to 1400\,B and clamp TCP MSS to 1360\,B to eliminate fragmentation.}
 \end{minipage}
 
 \clearpage
@@ -111,23 +139,36 @@
     \begin{tabularx}{\linewidth}{M{2.40cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Full-Ethernet Challenge} & \hdrtext{Huawei CloudFabric Solution} \\
-      \textbf{1. HPC / AI Zero Loss} & Packet loss grows exponentially with node count on legacy Ethernet $\to$ \textbf{iLossless (AI ECN + PFC + DLB)} achieves 0 loss at 100G/400G! \\ \tabhline
-      \textbf{2. Dual-Active DC ($>70$\,km)} & Long-distance intra-city fiber suffers 0.2--0.3\% loss \& flow-control lag $\to$ \textbf{Long-Distance Lossless RoCEv2 + iNoF}! \\ \tabhline
-      \textbf{3. Million-Line O\&M} & 1,000+ nodes overwhelm manual CLI $\to$ \textbf{iMaster NCE-Fabric} (ZTP, Digital Twin change simulation, AI knowledge-graph O\&M)! \\ \tabbottomrule
+      \textbf{1. HPC / AI Zero Loss} & Packet loss grows exponentially with node count on legacy Ethernet $\to$ \textbf{iLossless (AI ECN + PFC + DLB)} achieves 0 loss at 100G/400G. \\ \tabhline
+      \textbf{2. Dual-Active DC ($>70$\,km)} & Long-distance intra-city fiber suffers 0.2--0.3\% loss \& flow-control lag $\to$ \textbf{Long-Distance Lossless RoCEv2 + iNoF}. \\ \tabhline
+      \textbf{3. Million-Line O\&M} & 1,000+ nodes overwhelm manual CLI $\to$ \textbf{iMaster NCE-Fabric} (ZTP, Digital Twin change simulation, AI knowledge-graph O\&M). \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
 \hfill
 \begin{minipage}[t]{0.435\textwidth}
-  \sectitle[ceeGreen]{AI-Driven Closed-Loop DCN O\&M (Collect $\to$ Analyze $\to$ Decide)}
+  \sectitle[ceeGreen]{Centralized vs Distributed VXLAN Gateway Decision Tree}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.6pt}
-    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+    \hwTabStyle{6.9}{8.6}{1.26}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{1.90cm} M{2.55cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{O\&M Phase} & \hdrtext{CloudFabric Intelligence} \\
-      \textbf{1. Collect} & Multi-dimensional Telemetry ($<1$\,s) + ERSPAN + service flow stats across all Spine/Leaf/VAS nodes. \\ \tabhline
-      \textbf{2. Analyze} & Combines AI anomaly detection with Huawei's \textbf{30+ years O\&M knowledge graph} for instant root-cause inference! \\ \tabhline
-      \textbf{3. Decide \& Heal} & Recommends or executes optimal remediation: \textbf{Port Isolation}, \textbf{1-Click Config Rollback}, or \textbf{Capacity Expansion}! \\ \tabbottomrule
+      \hdrstrut\hdrtext{Dimension} & \hdrtext{Centralized VXLAN GW} & \hdrtext{Distributed EVPN GW (Rec.)} \\
+      \textbf{East-West L3} & Hairpins via Spine/GW Leaf & Optimal Leaf-to-Leaf via Anycast GW \\ \tabhline
+      \textbf{ARP / Scale} & Limited by central GW table & Distributed across all Leaf VTEPs \\ \tabhline
+      \textbf{Best Fit} & Small/legacy DCs, central FW & Large multi-tenant cloud \& active-active DC \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{5pt}
+  \sectitle[ceeViolet]{Clos Oversubscription Math \& AI Closed-Loop O\&M}
+  {%
+    \hwTabStyle{6.8}{8.5}{1.24}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.05cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Design Aspect} & \hdrtext{Engineering Formula / Mechanism} \\
+      \textbf{Clos Ratio Math} & $\text{Oversub} = \text{Downlink BW} / \text{Uplink BW}$. Ex: $48\times 25$\,GE ($1.2$\,Tbps) over $8\times 100$\,GE ($800$\,G) $= \mathbf{1.5{:}1}$ (General $\le 3{:}1$; AI/RoCEv2 $= \mathbf{1{:}1}$ via $32\times 100$\,G down / $32\times 100$\,G up). \\ \tabhline
+      \textbf{Collect (O\&M)} & Sub-second gRPC Telemetry ($<1$\,s) + ERSPAN + flow stats across Spine/Leaf/VAS. \\ \tabhline
+      \textbf{Analyze \& Heal} & AI anomaly baseline + 30+ yr Huawei knowledge graph drives \textbf{Port Isolation}, \textbf{1-Click Rollback}, or \textbf{Capacity Expansion}. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}

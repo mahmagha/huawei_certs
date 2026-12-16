@@ -32,8 +32,8 @@
 \begin{minipage}[t]{0.435\textwidth}
   \sectitle[ceeGreen]{1-3-5 Intelligent O\&M Targets (Lab 4)}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.15cm} L}
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.10cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Target} & \hdrtext{Automated Capability} \\
       \textbf{1-Min Detect} & Dynamic AI baselines flag anomalies immediately without static threshold floods. \\ \tabhline
@@ -41,6 +41,21 @@
       \textbf{5-Min Heal} & 1-click Port Isolation or NETCONF Config Rollback via NCE-Fabric! \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{4pt}
+  \sectitle[ceeBlue]{CloudEngine gRPC Telemetry, Microburst \& ERSPAN CLI}
+  {%
+    \hwTabStyle{6.8}{8.6}{1.25}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.00cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{O\&M Tool} & \hdrtext{Huawei CloudEngine VRPv8 Config \& Verify} \\
+      \textbf{1. gRPC Push} & \cmd{telemetry} $\to$ \cmd{destination-group fi1} $\to$ \cmd{ipv4-address 192.168.10.20 port 50051 protocol grpc} \\ \tabhline
+      \textbf{2. Sensor Sub} & \cmd{sensor-group s1} $\to$ \cmd{sensor-path huawei-devm:devm/cpuInfos} $\to$ \cmd{subscription sub1} $\to$ \cmd{sample-interval 1000} \\ \tabhline
+      \textbf{3. ERSPAN} & \cmd{observe-port 1 destination-ip 192.168.10.20 source-ip 10.1.1.3} (GRE remote mirror to FabricInsight!) \\ \tabhline
+      \textbf{4. Verify CLI} & \cmd{display telemetry subscription} $\vert$ \cmd{display qos queue statistics interface 100GE1/0/1} (microburst drops!) \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{SNMP vs Telemetry Blindspot:} \normalfont A 5\,ms microburst overflows Leaf egress buffers and causes TCP incast drops while 5-minute SNMP interface counters still look $<$20\% utilized—always check \cmd{display qos queue statistics} + gRPC!}
 \end{minipage}
 
 \clearpage
@@ -73,18 +88,22 @@
 \end{minipage}%
 \hfill
 \begin{minipage}[t]{0.435\textwidth}
-  \sectitle[ceeBlue]{Essential CloudEngine Verification CLI}
+  \sectitle[ceeBlue]{Essential CloudEngine \& USG Verification CLI}
   {%
-    \hwTabStyle{7.0}{8.9}{1.32}{2.5pt}
-    \begin{tabularx}{\linewidth}{M{3.85cm} L}
+    \hwTabStyle{6.8}{8.6}{1.25}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{3.65cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{CloudEngine Command} & \hdrtext{Diagnostic Check} \\
+      \hdrstrut\hdrtext{CloudEngine / USG Command} & \hdrtext{Expected Healthy Diagnostic} \\
       \cmd{display dfs-group node 1 m-lag brief} & \cmd{active(*)-active} \& Consistency \cmd{success} \\ \tabhline
-      \cmd{display vxlan tunnel / vni} & Dynamic VXLAN tunnels \cmd{up} \\ \tabhline
-      \cmd{display bgp evpn all routing-table mac-route} & Type 2 MAC/IP IRB routes \& unique RDs \\ \tabhline
-      \cmd{display ip routing-table vpn-instance vpn1} & Remote /32 host routes + \cmd{0/0} via Border \\ \tabbottomrule
+      \cmd{display ospf peer brief} & All Spine-Leaf P2P links \cmd{Full} (ECMP equal cost) \\ \tabhline
+      \cmd{display vxlan tunnel / vni} & Dynamic VXLAN tunnels \cmd{up}; L2/L3 VNI \cmd{up} \\ \tabhline
+      \cmd{display bgp evpn all routing-table mac-route} & Type 2 MAC/IP IRB routes + unique RDs per Leaf \\ \tabhline
+      \cmd{display bgp evpn all routing-table prefix-route} & Type 5 \cmd{0/0} + external prefixes from Border Leaf \\ \tabhline
+      \cmd{display ip routing-table vpn-instance vpn1} & Remote /32 host routes + \cmd{0/0} via Border VTEP \\ \tabhline
+      \cmd{display firewall session table vsys vsys-A} & Bidirectional TCP/ICMP sessions hit permit rule \\ \tabbottomrule
     \end{tabularx}\par
   }
+  \notebox[hybridbg]{withdrawnred}{\trap{Digital Twin 3-Stage Verification:} \normalfont NCE-Fabric Digital Twin validates (1) \textbf{Static Config Consistency}, (2) \textbf{Control-Plane Routing/EVPN Simulation}, and (3) \textbf{Data-Plane Reachability} BEFORE pushing XML to production!}
 \end{minipage}
 
 \clearpage
@@ -120,8 +139,8 @@
 \begin{minipage}[t]{0.435\textwidth}
   \sectitle[withdrawnred]{Top 4 HCIE-DCN Lab Pitfalls to Avoid}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.6pt}
-    \begin{tabularx}{\linewidth}{K{0.65cm} L}
+    \hwTabStyle{6.9}{8.7}{1.27}{2.5pt}
+    \begin{tabularx}{\linewidth}{K{0.55cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{\#} & \hdrtext{Pitfall \& Prevention} \\
       \textbf{1} & \textbf{Two-Stage Commit:} Run \cmd{system-view immediately} on CloudEngine (or explicitly type \cmd{commit}!). \\ \tabhline
@@ -130,6 +149,21 @@
       \textbf{4} & \textbf{Skipping Digital Twin:} Always run NCE pre-verification before pushing MDC changes to DC1/DC2! \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{4pt}
+  \sectitle[ceeBlue]{8-Hour Lab Module Budget \& Final Sign-Off Gates}
+  {%
+    \hwTabStyle{6.8}{8.6}{1.25}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{1.65cm} M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Window} & \hdrtext{Lab Module} & \hdrtext{Exit Gate Before Next Phase} \\
+      \textbf{Hr 0--2.5} & Lab 1: Underlay/EVPN & M-LAG \cmd{active(*)}, VXLAN \cmd{up}, Border \cmd{0/0} ping OK \\ \tabhline
+      \textbf{Hr 2.5--5} & Lab 2: CloudFabric & NCE-Fabric VPC/Rack Leasing + USG \cmd{vsys} pass \\ \tabhline
+      \textbf{Hr 5--6.5} & Lab 3: MDC / DCI & Cross-DC L2/L3 ping + zero North-South hairpin \\ \tabhline
+      \textbf{Hr 6.5--8} & Lab 4: O\&M + Audit & FabricInsight telemetry \cmd{Active}, TS fixed, \cmd{save} ALL! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{NCE-Fabric Consistency Audit:} \normalfont Never modify NCE-managed Leafs manually via CLI after Lab 2 starts—it causes \textbf{Config Drift}! Always push overlay changes via NCE GUI or run \cmd{Sync-From} first!}
 \end{minipage}
 
 \clearpage
@@ -143,8 +177,8 @@
 \begin{minipage}[t]{0.49\textwidth}
   \sectitle[withdrawnred]{Traps 1--5: Fabric, M-LAG, VXLAN \& EVPN}
   {%
-    \hwTabStyle{7.2}{9.2}{1.38}{2.8pt}
-    \begin{tabularx}{\linewidth}{K{0.65cm} L}
+    \hwTabStyle{7.0}{8.8}{1.28}{2.6pt}
+    \begin{tabularx}{\linewidth}{K{0.60cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{\#} & \hdrtext{Critical Expert Distinction} \\
       \textbf{1} & \textbf{M-LAG vs iStack:} M-LAG has \textbf{independent control planes} (hitless ISSU upgrade); Peer-Link down + DAD OK puts Backup into \cmd{Error-Down}! \\ \tabhline
@@ -154,13 +188,28 @@
       \textbf{5} & \textbf{Border Inter-VPN Leak:} Static VRF$\leftrightarrow$Public leak without next-hop IP requires an internal \cmd{service type tunnel} loopback trunk! \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{5pt}
+  \sectitle[ceeGreen]{Rapid-Fire CloudEngine Numbers, Timers \& Ratios}
+  {%
+    \hwTabStyle{6.8}{8.6}{1.25}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{3.00cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{DCN Parameter} & \hdrtext{Exact Value / Standard to Memorize} \\
+      \textbf{Clos Oversubscription} & General Cloud \textbf{3:1} $\vert$ Storage/DB \textbf{2:1} $\vert$ AI/HPC \textbf{1:1} \\ \tabhline
+      \textbf{M-LAG Recovery Timer} & \cmd{hold-max-cost 300000\,ms} (240\,s M-LAG Up + 60\,s sync) \\ \tabhline
+      \textbf{Dup MAC Threshold} & $>5$ MAC moves in \textbf{180\,s} freezes MAC to block L2 loops \\ \tabhline
+      \textbf{RoCEv2 Lossless Order} & \cmd{ECN Kmin $<$ Kmax $<$ PFC XOFF} (Queue 3, DSCP 26) \\ \tabhline
+      \textbf{NCE / Telemetry Ports} & NETCONF SSH \textbf{830} (XML); Call-Home \textbf{10020}; gRPC \textbf{50051} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{minipage}%
 \hfill
 \begin{minipage}[t]{0.49\textwidth}
   \sectitle[ceeBlue]{Traps 6--10: Lossless AI, CloudFabric, MDC \& O\&M}
   {%
-    \hwTabStyle{7.2}{9.2}{1.38}{2.8pt}
-    \begin{tabularx}{\linewidth}{K{0.65cm} L}
+    \hwTabStyle{7.0}{8.8}{1.28}{2.6pt}
+    \begin{tabularx}{\linewidth}{K{0.60cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{\#} & \hdrtext{Critical Expert Distinction} \\
       \textbf{6} & \textbf{RoCEv2 Lossless:} 0.1\% loss cuts RDMA throughput 50\%; \textbf{AI ECN} slows sender BEFORE \textbf{PFC} triggers; \textbf{iNoF} accelerates NVMe-oF! \\ \tabhline
@@ -168,6 +217,21 @@
       \textbf{8} & \textbf{USG \cmd{vsys} Prep:} Requires \cmd{vsys enable}, \cmd{firewall forward cross-vsys extended}, and \cmd{interface Virtual-if api transform}! \\ \tabhline
       \textbf{9} & \textbf{Active-Active Anti-Tromboning:} Border Leafs inject \textbf{EVPN /32 Host Routes} + \textbf{GSLB} so ingress hits the VM's exact active DC! \\ \tabhline
       \textbf{10} & \textbf{FabricInsight Microbursts:} Sub-second \textbf{gRPC Telemetry} catches millisecond incast drops invisible to 5-minute SNMP polling! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{5pt}
+  \sectitle[wireOrange]{Master CloudEngine / USG Final-Audit \cmd{display} One-Liners}
+  {%
+    \hwTabStyle{6.8}{8.6}{1.25}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{4.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Verification Command} & \hdrtext{Must-See Healthy Signal} \\
+      \cmd{display dfs-group node 1 m-lag brief} & \cmd{active(*)-active}, Consistency \cmd{success} \\ \tabhline
+      \cmd{display vxlan tunnel} / \cmd{vxlan vni} & All dynamic tunnels \cmd{up}, L2/L3 VNIs \cmd{up} \\ \tabhline
+      \cmd{display bgp evpn all routing-table} & Type 1/2/3/4/5 routes valid + unique RDs \\ \tabhline
+      \cmd{display qos pfc} / \cmd{qos ecn statistics} & Zero queue discards, zero PFC deadlocks \\ \tabhline
+      \cmd{display vsys} / \cmd{firewall session table} & Active \cmd{vsys} pools + bidirectional sessions \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}

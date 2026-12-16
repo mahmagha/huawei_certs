@@ -34,8 +34,8 @@
 \begin{minipage}[t]{0.435\textwidth}
   \sectitle[ceeGreen]{EVPN Multi-Homing vs M-LAG Selection Matrix}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.5pt}
-    \begin{tabularx}{\linewidth}{M{2.05cm} M{2.65cm} L}
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.00cm} M{2.55cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Criterion} & \hdrtext{M-LAG (Peer-Link)} & \hdrtext{EVPN Multi-Homing (ESI)} \\
       \textbf{Leaf Count} & Strictly 2 Leafs & \textbf{2, 3, or 4+ Leafs (N-way)!} \\ \tabhline
@@ -43,6 +43,21 @@
       \textbf{Interoperability} & Single vendor (Huawei DFS) & \textbf{Standard RFC 7432} (multi-vendor) \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{4pt}
+  \sectitle[ceeBlue]{CloudEngine EVPN Multi-Homing (ESI) VRPv8 Config CLI}
+  {%
+    \hwTabStyle{6.8}{8.6}{1.25}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.00cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{ESI Step} & \hdrtext{Huawei CloudEngine VRPv8 Syntax} \\
+      \textbf{1. EVPN Src} & \cmd{evpn source-address 10.1.1.3} (originator IP for Type 4 ES routes!) \\ \tabhline
+      \textbf{2. Bind ESI} & \cmd{int Eth-Trunk10} $\to$ \cmd{mode lacp-static} $\to$ \cmd{esi 0000.0000.0001.0000.0001} $\to$ \cmd{evpn redundancy all-active} \\ \tabhline
+      \textbf{3. Local Pref} & \cmd{evpn} $\to$ \cmd{local-remote-frr enable} (fast reroute to peer Leaf if access link fails!) \\ \tabhline
+      \textbf{4. Verify CLI} & \cmd{display bgp evpn all routing-table ad-route} $\vert$ \cmd{display bgp evpn all routing-table es-route} $\vert$ \cmd{display evpn df} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{ESI LACP System-ID:} \normalfont All Leafs sharing an All-Active ESI MUST configure the same \cmd{lacp system-id} on the server-facing \cmd{Eth-Trunk}, otherwise the server sees two switches and puts one uplink into Standby!}
 \end{minipage}
 
 \clearpage
@@ -77,8 +92,8 @@
 \begin{minipage}[t]{0.435\textwidth}
   \sectitle[ceeViolet]{VM Migration Verification Commands (CloudEngine)}
   {%
-    \hwTabStyle{7.1}{9.1}{1.35}{2.6pt}
-    \begin{tabularx}{\linewidth}{M{3.85cm} L}
+    \hwTabStyle{6.9}{8.7}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{3.55cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{CloudEngine Command} & \hdrtext{What It Confirms} \\
       \cmd{display bgp evpn all routing-table mac-route} & Check updated \cmd{NextHop} VTEP \& Mobility Seq \\ \tabhline
@@ -86,6 +101,21 @@
       \cmd{display mac-address bridge-domain 100} & Confirm local sub-IF vs remote VTEP MACs \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{4pt}
+  \sectitle[ceeBlue]{ARP Suppression, ND Proxy \& MAC-Flap CloudEngine CLI}
+  {%
+    \hwTabStyle{6.8}{8.6}{1.25}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.00cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Feature} & \hdrtext{Huawei CloudEngine VRPv8 Config} \\
+      \textbf{1. ARP Supp} & \cmd{bridge-domain 100} $\to$ \cmd{arp broadcast-suppress enable} (requires \cmd{arp collect host enable} on \cmd{Vbdif100}!) \\ \tabhline
+      \textbf{2. ND Proxy} & \cmd{bridge-domain 100} $\to$ \cmd{nd broadcast-suppress enable}; \cmd{int Vbdif100} $\to$ \cmd{ipv6 nd collect host enable} \\ \tabhline
+      \textbf{3. Dup MAC} & \cmd{evpn} $\to$ \cmd{mac-duplication} $\to$ \cmd{period 180} $\to$ \cmd{detect-threshold 5} (auto-freezes flapping MAC!) \\ \tabhline
+      \textbf{4. Host Ping} & \cmd{display arp all} + \cmd{display bgp evpn all routing-table mac-route <mac>} (verify \cmd{Seq} incremented $+1$!) \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{Silent Host Migration:} \normalfont If a migrated VM sends no GARP/traffic immediately, its old Leaf holds the stale /32 host route until ARP aging expires—enable \cmd{arp direct-route probe} so the old Leaf probes \& withdraws fast!}
 \end{minipage}
 
 \clearpage
@@ -120,15 +150,30 @@
 \begin{minipage}[t]{0.435\textwidth}
   \sectitle[ceeGreen]{Border Leaf Core Egress CLI (Lab 1 — Leaf3A)}
   {%
-    \hwTabStyle{7.0}{8.9}{1.32}{2.5pt}
-    \begin{tabularx}{\linewidth}{M{1.90cm} L}
+    \hwTabStyle{6.8}{8.6}{1.25}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{1.85cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Step} & \hdrtext{Exact CloudEngine Border Commands} \\
       \textbf{1. Tunnel Trunk} & \cmd{int Eth-Trunk10} $\to$ \cmd{trunkport 100GE 1/0/1} $\vert$ \cmd{service type tunnel} \\ \tabhline
       \textbf{2. Static Leak} & \cmd{ip route-static vpn-instance vpn1 0.0.0.0 0 public pref 120}\newline
         \cmd{ip route-static 192.168.20.0 24 vpn-instance vpn1 pref 120} \\ \tabhline
       \textbf{3. EVPN T5 Adv} & \cmd{bgp 100} $\to$ \cmd{ipv4-family vpn-instance vpn1}\newline
-        \cmd{default-route imported} $\vert$ \cmd{import-route static} $\vert$ \cmd{advertise l2vpn evpn} \\ \tabbottomrule
+        \cmd{default-route imported} $\vert$ \cmd{import-route static} $\vert$ \cmd{advertise l2vpn evpn} \\ \tabhline
+      \textbf{4. Backup Link} & \cmd{int Vlanif1000} (between 3A/3B) $\to$ \cmd{ip route-static 0.0.0.0 0 10.99.0.2 pref 150} (Best-Effort detour!) \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{4pt}
+  \sectitle[ceeBlue]{Border Egress Verification (\cmd{display} Expected Outputs)}
+  {%
+    \hwTabStyle{6.8}{8.6}{1.25}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{3.55cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{CloudEngine Command} & \hdrtext{Healthy Lab 1 State} \\
+      \cmd{display bgp evpn all routing-table prefix-route} & Type 5 \cmd{0.0.0.0/0} with Border L3 VNI \cmd{10000} \\ \tabhline
+      \cmd{display ip routing-table vpn-instance vpn1} & On Server Leaf: \cmd{0.0.0.0/0} recurses to Border VTEP \\ \tabhline
+      \cmd{display eth-trunk 10} & \cmd{Service Type: Tunnel}, member port \cmd{Up} (required for leak!) \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{Missing \cmd{default-route imported}:} \normalfont BGP \cmd{import-route static} IGNORES \cmd{0.0.0.0/0} by default on Huawei VRP—without \cmd{default-route imported}, Server Leafs never receive the EVPN Type 5 default route!}
 \end{minipage}

@@ -25,7 +25,7 @@
       \textbf{Campus Network} & 2- or 3-Tier (Core/Agg/Acc) & Connects internal wired/wireless/IoT terminals to apps \& egress. \\ \tabhline
       \textbf{Enterprise MAN} & Metro Core + Metro Agg & Connects multiple campuses/schools/hospitals within one city/region. \\ \tabhline
       \textbf{Enterprise WAN} & National / Prov / County & Cross-region backbone linking HQ, branches, DCs \& clouds via leased/self-built lines. \\ \tabhline
-      \textbf{Enterprise DCN} & Spine-Leaf + VXLAN/EVPN & High-BW non-blocking ECMP fabric interconnecting servers, storage \& HPC/AI! \\ \tabbottomrule
+      \textbf{Enterprise DCN} & Spine-Leaf + VXLAN/EVPN & High-BW non-blocking ECMP fabric interconnecting servers, storage \& HPC/AI. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
@@ -33,16 +33,32 @@
 \begin{minipage}[t]{0.435\textwidth}
   \sectitle[ceeViolet]{Enterprise DCN Functional Zone Partitioning (Financial Example)}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.45cm} L}
+    \hwTabStyle{7.0}{8.8}{1.28}{2.6pt}
+    \begin{tabularx}{\linewidth}{M{2.35cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{DCN Security Zone} & \hdrtext{Role \& Isolation Boundary} \\
-      \textbf{WAN / Campus Access} & Connects self-built enterprise WAN and internal HQ campus users into DC core. \\ \tabhline
-      \textbf{Extranet / Internet} & Connects external partners/banks (Extranet) and public online-banking users (Internet) via strict \textbf{Firewall} borders! \\ \tabhline
-      \textbf{Production Zone} & Carries live revenue-generating core services (VXLAN domain isolated from non-prod!). \\ \tabhline
-      \textbf{Test / O\&M Zones} & \textbf{Test Zone}: dev/staging verification before prod launch. \textbf{O\&M Zone}: centralized NMS, auth, and logging servers. \\ \tabbottomrule
+      \textbf{WAN / Campus Access} & Connects enterprise WAN and internal HQ campus users into the DC core. \\ \tabhline
+      \textbf{Extranet / Internet} & Connects external partners (Extranet) and public users (Internet) via strict \textbf{Firewall} borders. \\ \tabhline
+      \textbf{Production Zone} & Carries live revenue-generating core services in an isolated VXLAN/VRF domain. \\ \tabhline
+      \textbf{Test / O\&M Zones} & \textbf{Test}: dev/staging validation. \textbf{O\&M}: isolated NMS, AAA, syslog, and bastion hosts. \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{5pt}
+  \sectitle[ceeBlue]{Enterprise IPv4 / VLAN / Subnet Block Allocation Plan}
+  {%
+    \hwTabStyle{6.9}{8.6}{1.26}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.05cm} M{1.85cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Functional Block} & \hdrtext{Mask / VLAN} & \hdrtext{Summarization \& Engineering Rule} \\
+      \textbf{Loopbacks / Mgmt} & \cmd{/32} (from \cmd{/22}) & Contiguous per-site OSPF/BGP RIDs, VTEPs, and OOB \cmd{MEth0/0/0} pool. \\ \tabhline
+      \textbf{P2P Interconnect} & \cmd{/30} or \cmd{/31} & Dedicated transit block (\cmd{/22}); \cmd{/31} (RFC 3021) halves link waste. \\ \tabhline
+      \textbf{Campus Users} & \cmd{/24} (V100--199) & Caps broadcast domain at $\le 250$ hosts; summarize per building as \cmd{/20}. \\ \tabhline
+      \textbf{Voice / IoT / Guest} & \cmd{/24} (V200--399) & Dedicated VRFs/VNs; separate DHCP scopes and ACL/Free Mobility groups. \\ \tabhline
+      \textbf{DCN Prod / DMZ} & \cmd{/24} / \cmd{/27} & Prod server VLANs/BDs (\cmd{/24}--\cmd{/22}); DMZ VIPs (\cmd{/27}); reserve 50\% growth. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{headerbg}{Addressing Rule: \normalfont Assign power-of-2 contiguous supernets per region (e.g., \cmd{10.<Region>.<Zone>.0/24}) so ABRs/ASBRs advertise single summary routes and prevent FIB bloat.}
 \end{minipage}
 
 \clearpage
@@ -67,10 +83,10 @@
     \begin{tabularx}{\linewidth}{M{2.10cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Industry} & \hdrtext{Exact Hierarchical Design \& Service Isolation Rules} \\
-      \textbf{Education} & 4 tiers: \textbf{Education Backbone (CERNET)} $\to$ \textbf{Education MAN} (Prov/Muni/County) $\to$ \textbf{Higher-Ed Campus} (Dorm/Teaching/Research) \& \textbf{K-12 Schools} (connect via MAN, not directly to backbone!). \\ \tabhline
-      \textbf{Finance} & Centralized DC + National Backbone + L1/L2/Sub-branches. Two models: \textbf{Two Physical Networks} (Production vs OA/Video, cross-access via FW only!) OR \textbf{One Converged Network} (VPN/Slice isolation). \\ \tabhline
-      \textbf{Railway} & 2-layer: \textbf{Backbone AS} (Regional Nodes; \textbf{HQ Node aggregates services ONLY — does NOT transit!}) + \textbf{Regional Network} (Core/Agg/Access, dual-homed routers for CTC, RBC, TCC, PIS \& GSM-R!). \\ \tabhline
-      \textbf{Electric Power} & Two physically independent parallel networks: \textbf{Dispatching Network} (power grid control) + \textbf{Integrated Data Network} (OA, weather, unmanned substation monitoring: National $\to$ Prov $\to$ Muni!). \\ \tabbottomrule
+      \textbf{Education} & 4 tiers: \textbf{Education Backbone (CERNET)} $\to$ \textbf{Education MAN} (Prov/Muni/County) $\to$ \textbf{Higher-Ed Campus} (Dorm/Teaching/Research) \& \textbf{K-12 Schools} (connect via MAN, not directly to backbone). \\ \tabhline
+      \textbf{Finance} & Centralized DC + National Backbone + L1/L2/Sub-branches. Two models: \textbf{Two Physical Networks} (Production vs OA/Video, cross-access via FW only) OR \textbf{One Converged Network} (VPN/Slice isolation). \\ \tabhline
+      \textbf{Railway} & 2-layer: \textbf{Backbone AS} (Regional Nodes; \textbf{HQ Node aggregates services ONLY — does NOT transit}) + \textbf{Regional Network} (Core/Agg/Access, dual-homed routers for CTC, RBC, TCC, PIS \& GSM-R). \\ \tabhline
+      \textbf{Electric Power} & Two physically independent parallel networks: \textbf{Dispatching Network} (power grid control) + \textbf{Integrated Data Network} (OA, weather, unmanned substation monitoring: National $\to$ Prov $\to$ Muni). \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
@@ -78,14 +94,29 @@
 \begin{minipage}[t]{0.435\textwidth}
   \sectitle[wireOrange]{Key Industry Acronyms \& Design Takeaways}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.6pt}
-    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.20cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Acronym / Rule} & \hdrtext{Definition \& Exam Significance} \\
-      \textbf{CERNET} & China Education \& Research Network (national education backbone). \\ \tabhline
+      \textbf{CERNET} & China Education \& Research Network (national education IPv4/IPv6 backbone). \\ \tabhline
       \textbf{CTC / RBC / PIS / TCC} & Railway mission-critical systems: Centralized Traffic Control, Radio Block Center, Passenger Info System, Track Comms Center. \\ \tabhline
-      \textbf{GSM-R / GPRS} & Railway wireless signaling \& mobile data access (requires dual-homed access routers!). \\ \tabhline
-      \textbf{Digital Drivers} & IDC/Gartner: 55\%+ digital enterprises, 84.9\% digital manufacturing, 86\% higher-ed CIOs rely on IT for transformation! \\ \tabbottomrule
+      \textbf{GSM-R / GPRS} & Railway wireless signaling \& mobile data access (requires dual-homed access routers). \\ \tabhline
+      \textbf{Dual-Net Boundary} & Finance and Power strictly separate production/dispatch from OA; any permitted cross-zone flow traverses an NGFW/gap device. \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{5pt}
+  \sectitle[ceeGreen]{Industry SLA, Convergence \& Isolation Engineering Targets}
+  {%
+    \hwTabStyle{6.9}{8.6}{1.26}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{1.65cm} M{1.75cm} M{1.75cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Industry} & \hdrtext{Delay / SLA} & \hdrtext{Failover} & \hdrtext{Isolation \& Topology Rule} \\
+      \textbf{Finance} & $<2$\,ms intra-DC; 99.999\% & $<50$\,ms WAN / RPO=0 & Dual-plane WAN + FlexE/VRF; Two-City 3-Center DC. \\ \tabhline
+      \textbf{Power Grid} & $<5$--$10$\,ms relay; $<3\,\mu$s clk & $<50$\,ms (TI-LFA) & Physical Dispatch net or FlexE 5G hard TDM slices. \\ \tabhline
+      \textbf{Railway} & $<50$\,ms CTC / RBC control & $<50$\,ms dual-home & Backbone AS + Regional AS; HQ aggregates, never transits. \\ \tabhline
+      \textbf{Education} & High burst / 99.99\% & $<1$\,s Core / VRRP & 3-VN Campus VXLAN; CERNET + Commercial ISP PBR. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{headerbg}{Design Rule: \normalfont Always map industry compliance constraints (regulatory isolation, RPO/RTO, clock sync) before choosing shared VRF vs FlexE hard slice vs physical air-gap.}
 \end{minipage}

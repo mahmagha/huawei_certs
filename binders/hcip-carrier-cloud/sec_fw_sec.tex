@@ -5,7 +5,7 @@
 % ==============================================================================
 % PAGE 9 [FW1]: Ch 5 Firewall Fundamentals — Zones, ASPF & Policies
 % ==============================================================================
-\pageheader[09 FW Security]{Ch 5: Firewall Fundamentals — Security Zones, ASPF \& Policies}{Default Security Zones \& Priorities, Stateful Session Table, ASPF Multi-Channel Server-Map \& Security Policy Order}
+\pageheader[09 FW Security]{Ch 5: Firewall Fundamentals — Security Zones, ASPF \& Policies}{Default Security Zones \& Priorities, Stateful Session Table, ASPF Multi-Channel Server-Map \& USG VRPv8 CLI}
 
 \noindent
 \begin{minipage}[t]{0.55\textwidth}
@@ -16,13 +16,13 @@
     \vspace{-4pt}
   \end{center}
 
-  \sectitle[ceeBlue]{Default Security Zones \& Stateful Inspection Rules}
+  \sectitle[ceeBlue]{Default Security Zones \& ASPF Multi-Channel Mechanics}
   {%
-    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
-    \begin{tabularx}{\linewidth}{M{2.15cm} K{1.30cm} L}
+    \hwTabStyle{6.9}{8.7}{1.28}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.00cm} K{1.25cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Zone} & \hdrtext{Priority} & \hdrtext{Typical Telco Cloud Interface Binding} \\
-      \textbf{Local} & \textbf{100} & Firewall itself (mgmt, BGP/OSPF/HRP control packets!). \\ \tabhline
+      \textbf{Local} & \textbf{100} & Firewall itself (mgmt, BGP/OSPF/HRP control packets). \\ \tabhline
       \textbf{Trust} & \textbf{85} & Internal Telco Cloud VNF service fabric (Service Leaf). \\ \tabhline
       \textbf{DMZ} & \textbf{50} & Semi-trusted edge servers / external-facing portals. \\ \tabhline
       \textbf{Untrust} & \textbf{5} & External carrier WAN / Internet / untrusted peers. \\ \tabbottomrule
@@ -31,16 +31,35 @@
 \end{minipage}%
 \hfill
 \begin{minipage}[t]{0.435\textwidth}
-  \sectitle[ceeViolet]{ASPF (Application Specific Packet Filter) Mechanics}
+  \sectitle[wireOrange]{USG / Eudemon Security Zone, Policy \& ASPF CLI}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+    \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{4.95cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{ASPF Concept} & \hdrtext{Operational Function} \\
-      \textbf{Multi-Channel Apps} & Protocols like FTP, SIP, and H.323 negotiate dynamic data ports inside the control channel! \\ \tabhline
-      \textbf{Server-Map Table} & ASPF inspects control payloads and creates a temporary 3-tuple \textbf{Server-Map} pinhole so return/data flows pass safely! \\ \tabbottomrule
+      \hdrstrut\hdrtext{USG VRPv8 Command} & \hdrtext{Function} \\
+      \cmd{firewall zone trust} / \cmd{add int GE1/0/1} & Bind interface to Trust zone \\ \tabhline
+      \cmd{security-policy} / \cmd{rule name VNF-OUT} & Create inter-zone policy rule \\ \tabhline
+      \cmd{source-zone trust} / \cmd{destination-zone untrust} & Define directional zone match \\ \tabhline
+      \cmd{service http} / \cmd{action permit} & Match app/port \& allow first packet \\ \tabhline
+      \cmd{firewall detect ftp} / \cmd{sip} & Enable ASPF dynamic pinhole inspection \\ \tabhline
+      \cmd{firewall session aging-time service-set} & Tune TCP/UDP state table timeout \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{4pt}
+  \sectitle[ceeViolet]{Firewall State \& Policy \cmd{display} Verification}
+  {%
+    \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{4.85cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Verification Command} & \hdrtext{Key Output Checked} \\
+      \cmd{display zone} & Zone priorities \& member interfaces \\ \tabhline
+      \cmd{display security-policy all} & Rule order, action \& packet hit counts \\ \tabhline
+      \cmd{display firewall session table} & Active 5-tuple flows, zones, TTL \\ \tabhline
+      \cmd{display firewall server-map} & Dynamic ASPF 3-tuple data pinholes \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{First-Packet vs Subsequent:} \normalfont Only the \textbf{first packet} traverses security policy; subsequent \& return packets fast-path via the \textbf{Session Table}. Default inter-zone action is \textbf{DENY}.}
 \end{minipage}
 
 \clearpage
@@ -48,7 +67,7 @@
 % ==============================================================================
 % PAGE 10 [FW2]: Ch 5 Firewall NAT & HRP Dual-System Hot Standby
 % ==============================================================================
-\pageheader[10 NAT \& HRP]{Ch 5: Firewall NAT (SNAT / DNAT / Server-Map) \& HRP Dual-System HA}{Source NAT Modes (No-PAT / NAPT / Easy-IP), NAT Server Static Server-Map, HRP State Sync \& VGMP Unified Switchover}
+\pageheader[10 NAT \& HRP]{Ch 5: Firewall NAT (SNAT / DNAT / Server-Map) \& HRP Dual-System HA}{Source NAT Modes, NAT Server Static Server-Map, HRP State Sync, VGMP Priority Tracking \& USG VRPv8 CLI}
 
 \noindent
 \begin{minipage}[t]{0.55\textwidth}
@@ -61,27 +80,47 @@
 
   \sectitle[ceeBlue]{HRP Active/Standby vs Active/Active Networking}
   {%
-    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
-    \begin{tabularx}{\linewidth}{M{2.10cm} M{3.30cm} L}
+    \hwTabStyle{6.9}{8.7}{1.28}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.10cm} M{3.25cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{HRP Mode} & \hdrtext{Traffic Forwarding} & \hdrtext{Session Sync \& Telco Cloud Fit} \\
-      \textbf{Active/Standby} & 100\% on Active FW; Standby mirrors state & Simple, zero asymmetric routing issues (most common!). \\ \tabhline
-      \textbf{Active/Active} & Both FWs forward different VRRP groups & Doubles throughput; requires HRP real-time session sync for asymmetric paths! \\ \tabbottomrule
+      \textbf{Active/Standby} & 100\% on Active FW; Standby mirrors state & Simple, zero asymmetric routing issues (most common). \\ \tabhline
+      \textbf{Active/Active} & Both FWs forward different VRRP groups & Doubles throughput; requires real-time HRP session sync. \\ \tabhline
+      \textbf{VGMP Track} & Monitors uplink/downlink IFs \& BFD & Any link failure lowers VGMP priority (-2) for unified failover. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
 \hfill
 \begin{minipage}[t]{0.435\textwidth}
-  \sectitle[ceeGreen]{Mandatory HRP Pre-Checks (Exam Favorite!)}
+  \sectitle[wireOrange]{USG NAT Policy, NAT Server \& HRP/VGMP CLI}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+    \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{4.95cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{HRP Requirement} & \hdrtext{Exact Rule} \\
-      \textbf{Heartbeat Link} & Dedicated Eth-Trunk (add to a security zone!) carrying \cmd{hrp interface} state/config backups! \\ \tabhline
-      \textbf{VGMP Tracking} & VGMP monitors uplink/downlink interfaces \& BFD; any link failure lowers VGMP priority (-2) to trigger clean group failover! \\ \tabbottomrule
+      \hdrstrut\hdrtext{USG VRPv8 Command} & \hdrtext{Function} \\
+      \cmd{nat-policy} / \cmd{rule name SNAT1} & Create outbound Source NAT rule \\ \tabhline
+      \cmd{action source-nat easy-ip} (or \cmd{nat-group}) & Translate Trust$\to$Untrust IP:Port \\ \tabhline
+      \cmd{nat server WEB protocol tcp global ... inside ...} & Create static DNAT Server-Map \\ \tabhline
+      \cmd{hrp interface GE1/0/7 remote 10.255.0.2} & Bind heartbeat Eth-Trunk (in a zone!) \\ \tabhline
+      \cmd{hrp track interface GE1/0/1} & VGMP link/BFD health tracking (-2) \\ \tabhline
+      \cmd{hrp enable} / \cmd{hrp standby-device} & Activate HRP Active/Standby pair \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{4pt}
+  \sectitle[ceeGreen]{NAT \& HRP \cmd{display} Verification}
+  {%
+    \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{4.80cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Verification Command} & \hdrtext{Key Output Checked} \\
+      \cmd{display hrp state} & Role (\cmd{HRP\_M}/\cmd{HRP\_S}), VGMP priority (45000) \\ \tabhline
+      \cmd{display hrp group} & Heartbeat state (\cmd{running}), config sync \\ \tabhline
+      \cmd{display firewall server-map} & Static \cmd{Nat Server} \& reverse entries \\ \tabhline
+      \cmd{display nat-policy all} & Active SNAT rules \& hit counters \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{NAT \& HRP Rules:} \normalfont Security policy evaluates the \textbf{post-DNAT} (private inside) IP for \cmd{nat server} and \textbf{pre-SNAT} IP for Source NAT. Always place the \cmd{hrp interface} inside a security zone!}
 \end{minipage}
 
 \clearpage
@@ -89,7 +128,7 @@
 % ==============================================================================
 % PAGE 11 [FW3]: Ch 5 Multi-Tenant Virtual Firewalls (vsys) & SFC Steering
 % ==============================================================================
-\pageheader[11 vsys \& SFC]{Ch 5: Multi-Tenant Virtual Firewalls (\cmd{vsys}) \& SFC VAS Steering}{One Physical FW Serving $N$ Telco Tenants, Resource Quotas, Inter-vsys Virtual-if Routing \& CloudFabric SFC Integration}
+\pageheader[11 vsys \& SFC]{Ch 5: Multi-Tenant Virtual Firewalls (\cmd{vsys}) \& SFC VAS Steering}{One Physical FW Serving $N$ Telco Tenants, Resource Quotas, Inter-vsys Virtual-if Routing \& USG VRPv8 CLI}
 
 \noindent
 \begin{minipage}[t]{0.55\textwidth}
@@ -102,26 +141,46 @@
 
   \sectitle[ceeBlue]{Virtual Firewall (\cmd{vsys}) Resource \& Routing Architecture}
   {%
-    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \hwTabStyle{6.9}{8.7}{1.28}{2.4pt}
     \begin{tabularx}{\linewidth}{M{2.25cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{\cmd{vsys} Feature} & \hdrtext{Exact Huawei USG / Eudemon Capability} \\
-      \textbf{Complete Isolation} & Each \cmd{vsys} has its own VRF routing table, security zones, NAT policies, session table, and tenant administrator! \\ \tabhline
-      \textbf{Resource Classes} & Root admin assigns guaranteed/max quotas (sessions, policies, bandwidth) so one VNF tenant cannot starve another! \\ \tabhline
-      \textbf{Virtual-if Interconnect} & Cross-vsys traffic routes through logical \cmd{Virtual-if} interfaces (requires \cmd{firewall forward cross-vsys extended})! \\ \tabbottomrule
+      \textbf{Complete Isolation} & Each \cmd{vsys} owns an independent VRF, security zones, NAT policies, session table, and tenant admin. \\ \tabhline
+      \textbf{Resource Classes} & Root admin enforces guaranteed/max quotas (sessions, policies, bandwidth) preventing tenant starvation. \\ \tabhline
+      \textbf{Virtual-if Routing} & Cross-vsys traffic traverses logical \cmd{Virtual-if} ports (requires \cmd{cross-vsys extended}). \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
 \hfill
 \begin{minipage}[t]{0.435\textwidth}
-  \sectitle[wireOrange]{NCE-Fabric USG \cmd{vsys} Prep Commands}
+  \sectitle[wireOrange]{USG \cmd{vsys} Creation \& NCE-Fabric SFC Prep CLI}
   {%
-    \hwTabStyle{7.0}{8.9}{1.33}{2.5pt}
-    \begin{tabularx}{\linewidth}{M{1.90cm} L}
+    \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{4.95cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{Step} & \hdrtext{Mandatory USG Pre-Onboarding CLI} \\
-      \textbf{1. Enable vsys} & \cmd{vsys enable} $\vert$ \cmd{firewall forward cross-vsys extended} \\ \tabhline
-      \textbf{2. API Transform} & \cmd{interface Virtual-if api transform} (required for NCE-Fabric automated SFC!) \\ \tabbottomrule
+      \hdrstrut\hdrtext{USG VRPv8 Command} & \hdrtext{Function} \\
+      \cmd{vsys enable} & Activate multi-tenant \cmd{vsys} mode \\ \tabhline
+      \cmd{firewall forward cross-vsys extended} & Permit inter-vsys / public routing \\ \tabhline
+      \cmd{interface Virtual-if api transform} & Mandatory for NCE-Fabric auto-SFC \\ \tabhline
+      \cmd{vsys name tenant-5gc} & Create tenant virtual firewall \\ \tabhline
+      \cmd{assign interface GE1/0/2.10} & Allocate sub-IF / VLAN to \cmd{vsys} \\ \tabhline
+      \cmd{assign resource-class RC1} & Bind session/policy/BW quota profile \\ \tabhline
+      \cmd{switch vsys tenant-5gc} & Enter tenant \cmd{vsys} configuration view \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{4pt}
+  \sectitle[ceeGreen]{Multi-Tenant \cmd{vsys} \cmd{display} Verification}
+  {%
+    \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{4.95cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Verification Command} & \hdrtext{Key Output Checked} \\
+      \cmd{display vsys} & Active \cmd{vsys} list, IDs, assigned interfaces \\ \tabhline
+      \cmd{display resource-class RC1} & Guaranteed vs max session/policy quotas \\ \tabhline
+      \cmd{display firewall session table vsys tenant-5gc} & Per-tenant isolated live sessions \\ \tabhline
+      \cmd{display ip routing-table vpn-instance tenant-5gc} & Tenant VRF \& \cmd{Virtual-if} routes \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{SFC Auto-Onboarding:} \normalfont NCE-Fabric steers East-West/North-South VXLAN flows through Service Leaf $\to$ USG \cmd{vsys} automatically via PBR/EVPN only when \cmd{Virtual-if api transform} is enabled.}
 \end{minipage}

@@ -23,9 +23,9 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{NCE Capability} & \hdrtext{Role in Autonomous Driving Networks} \\
       \textbf{1. Management (NMS)} & Unified database, device inventory, topology visualization, alarm correlation \& batch upgrades. \\ \tabhline
-      \textbf{2. Control (SDN)} & Intent-driven automated service orchestration, ZTP plug-and-play, and centralized path computation via NETCONF/YANG! \\ \tabhline
+      \textbf{2. Control (SDN)} & Intent-driven automated service orchestration, ZTP plug-and-play, and centralized path computation via NETCONF/YANG. \\ \tabhline
       \textbf{3. Analysis (Telemetry)} & Sub-second Telemetry + iFIT + ERSPAN ingestion, simulation/verification, and real-time SLA monitoring. \\ \tabhline
-      \textbf{4. AI Intelligence} & Dynamic KPI baselines, knowledge-graph root-cause inference (30+ yrs Huawei O\&M), and predictive fault/RF optimization! \\ \tabbottomrule
+      \textbf{4. AI Intelligence} & Dynamic KPI baselines, knowledge-graph root-cause inference (30+ yrs Huawei O\&M), and predictive fault/RF optimization. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
@@ -33,16 +33,30 @@
 \begin{minipage}[t]{0.435\textwidth}
   \sectitle[ceeGreen]{Four Huawei Enterprise Network Solutions Summary}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.6pt}
-    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Huawei Solution} & \hdrtext{Controller \& Signature Technologies} \\
-      \textbf{CloudCampus} & \textbf{NCE-Campus}: VXLAN multi-VN, Native AC, Free Mobility, CampusInsight AI O\&M, LAN-WAN convergence! \\ \tabhline
-      \textbf{SD-WAN} & \textbf{NCE-WAN}: Hybrid links, L3--L7 App-ID, SLA steering, A-FEC, ZTP, vCPE \& IWG! \\ \tabhline
-      \textbf{CloudFabric} & \textbf{NCE-Fabric}: Spine-Leaf VXLAN/EVPN, M-LAG, Digital Twin verify, iLossless AI Ethernet, FabricInsight! \\ \tabhline
-      \textbf{Intelligent IP WAN} & \textbf{NCE-IP}: SRv6, FlexE hard slicing, centralized path navigation, iFIT in-band SLA! \\ \tabbottomrule
+      \textbf{CloudCampus} & \textbf{NCE-Campus}: VXLAN multi-VN, Native AC, Free Mobility, CampusInsight AI O\&M, LAN-WAN convergence. \\ \tabhline
+      \textbf{SD-WAN} & \textbf{NCE-WAN}: Hybrid links, L3--L7 App-ID, SLA steering, A-FEC, ZTP, vCPE \& IWG. \\ \tabhline
+      \textbf{CloudFabric} & \textbf{NCE-Fabric}: Spine-Leaf VXLAN/EVPN, M-LAG, Digital Twin verify, iLossless AI Ethernet, FabricInsight. \\ \tabhline
+      \textbf{Intelligent IP WAN} & \textbf{NCE-IP}: SRv6, FlexE hard slicing, centralized path navigation, iFIT in-band SLA. \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{5pt}
+  \sectitle[wireOrange]{Underlay Routing Decision Tree (OSPF vs IS-IS vs eBGP)}
+  {%
+    \hwTabStyle{6.9}{8.6}{1.26}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{1.65cm} M{2.20cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Protocol} & \hdrtext{Strengths / Limits} & \hdrtext{Best Enterprise Domain Fit} \\
+      \textbf{OSPFv2 / v3} & Hierarchical areas; IPv4/v6 separate processes & \textbf{Campus \& Mid-Size DCN} ($<500$ nodes); Area 0 Core + ABR route summarization. \\ \tabhline
+      \textbf{IS-IS (L2)} & TLV-extensible, single process IPv4/v6 MT, I-SPF & \textbf{Enterprise IP WAN / SRv6 / Large DCN}; clean SRv6 Locator \& BGP-LS TE export. \\ \tabhline
+      \textbf{eBGP (7938)} & Policy control, zero IGP flooding, huge scale & \textbf{Hyperscale Clos DCN \& Multi-AS DCI}; unique private ASN per Leaf/Spine tier. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{headerbg}{NCE Sizing \& SBI/NBI: \normalfont Deploy a 3-node HA cluster for $>500$ devices (1+1 DR across DCs for critical WAN/DCN). SBI uses NETCONF/YANG, gRPC Telemetry, BGP-LS/PCEP; NBI exposes RESTful APIs.}
 \end{minipage}
 
 \clearpage
@@ -67,10 +81,10 @@
     \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Campus Layer} & \hdrtext{Recommended Technologies (ENSD Design Rules)} \\
-      \textbf{L2 Switching} & VLAN assignment (IF/MAC/IP/Proto/Policy), \textbf{Voice VLAN} (OUI vs LLDP), \textbf{RSTP/MSTP} (same Region Name + Rev + VLAN-MSTI map!). \\ \tabhline
-      \textbf{L3 Routing} & \textbf{OSPFv2} (Core+Egress in Area 0, Agg as ABR filtering non-backbone areas) + \textbf{PBR} (MQC redirect for multi-egress / anti-DDoS!). \\ \tabhline
-      \textbf{WLAN Access} & Fat AP (home), Fit+AC (enterprise), Leader AP (micro), Agile Dist (hotels/dorms), \textbf{Cloud AP} (SM ZTP), \textbf{Native AC} (Large CloudCampus!). \\ \tabhline
-      \textbf{HA \& Monitoring} & \textbf{MSTP+VRRP+BFD} (per-VLAN LB), \textbf{Eth-Trunk + iStack/CSS}, and \textbf{NQA} (ICMP/TCP/DNS/HTTP SLA probing without dedicated probes!). \\ \tabbottomrule
+      \textbf{L2 Switching} & VLAN assignment (IF/MAC/IP/Proto/Policy), \textbf{Voice VLAN} (OUI vs LLDP), \textbf{RSTP/MSTP} (same Region Name + Rev + VLAN-MSTI map). \\ \tabhline
+      \textbf{L3 Routing} & \textbf{OSPFv2} (Core+Egress in Area 0, Agg as ABR filtering non-backbone areas) + \textbf{PBR} (MQC redirect for multi-egress / anti-DDoS). \\ \tabhline
+      \textbf{WLAN Access} & Fat AP (home), Fit+AC (enterprise), Leader AP (micro), Agile Dist (hotels/dorms), \textbf{Cloud AP} (SM ZTP), \textbf{Native AC} (Large CloudCampus). \\ \tabhline
+      \textbf{HA \& Monitoring} & \textbf{MSTP+VRRP+BFD} (per-VLAN LB), \textbf{Eth-Trunk + iStack/CSS}, and \textbf{NQA} (ICMP/TCP/DNS/HTTP SLA probing without dedicated probes). \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
@@ -78,14 +92,28 @@
 \begin{minipage}[t]{0.435\textwidth}
   \sectitle[withdrawnred]{Campus Access Security Defense Stack (ENSD Mandatory)}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.6pt}
-    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.20cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Security Control} & \hdrtext{Threat Mitigated in Campus Design} \\
-      \textbf{NAC (802.1X/MAC/Prt)} & Authenticates corporate PCs (802.1X), dumb IoT/printers (MAC), and guests (Portal) at network edge! \\ \tabhline
-      \textbf{Port Isolation} & Isolates users in SAME VLAN (L2-only + Proxy ARP for centralized gateway control, or L2+L3 full block!). \\ \tabhline
-      \textbf{Port Security / MACsec} & \textbf{Port-Sec}: caps MACs (Sticky/Static/Dynamic) against unauthorized hubs. \textbf{MACsec (802.1AE)}: hop-by-hop L2 encryption! \\ \tabhline
-      \textbf{Snooping + DAI + IPSG} & \textbf{DHCP Snooping} builds trusted binding table $\to$ \textbf{DAI} blocks ARP MITM spoofing $\to$ \textbf{IPSG} blocks forged source IP packets! \\ \tabbottomrule
+      \textbf{NAC (802.1X/MAC/Prt)} & Authenticates corporate PCs (802.1X), dumb IoT/printers (MAC), and guests (Portal) at network edge. \\ \tabhline
+      \textbf{Port Isolation} & Isolates users in SAME VLAN (L2-only + Proxy ARP for centralized gateway control, or L2+L3 full block). \\ \tabhline
+      \textbf{Port Security / MACsec} & \textbf{Port-Sec}: caps MACs (Sticky/Static/Dynamic) against unauthorized hubs. \textbf{MACsec (802.1AE)}: hop-by-hop L2 encryption. \\ \tabhline
+      \textbf{Snooping + DAI + IPSG} & \textbf{DHCP Snooping} builds trusted binding table $\to$ \textbf{DAI} blocks ARP MITM spoofing $\to$ \textbf{IPSG} blocks forged source IP packets. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{5pt}
+  \sectitle[ceeGreen]{Campus Quantitative Sizing Formulas \& Worked Examples}
+  {%
+    \hwTabStyle{6.8}{8.5}{1.24}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.05cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Sizing Metric} & \hdrtext{Formula \& Concrete Worked Example} \\
+      \textbf{PoE Budget} & $P_{\text{req}} = (\text{APs}\times W_{\text{AP}} + \text{Phones}\times W_{\text{Ph}})\times 1.20$. Ex: $12\times 30$\,W APs + $20\times 15.4$\,W phones $= 668\times 1.20 = \mathbf{801.6\,\text{W}}$ $\to$ dual 1,000\,W N+1 PSUs. \\ \tabhline
+      \textbf{WLAN Density} & $\text{APs} = \lceil \text{Users}\times C_{\text{conc}} / U_{\text{AP}} \rceil$ ($U_{\text{AP}}=30$ office / 60 hall). Ex: 600 office staff, 80\% conc $\to$ $480/30 = \mathbf{16\,\text{APs}}$. \\ \tabhline
+      \textbf{5/6\,GHz Reuse} & Use 20/40\,MHz non-overlapping 5\,GHz channels (4-cell reuse) or 80\,MHz in 6\,GHz; keep cell edge $\ge -65$\,dBm, CCI $< -82$\,dBm. \\ \tabhline
+      \textbf{Oversub Ratio} & Access$\to$Agg $\le 20{:}1$; Agg$\to$Core $\le 4{:}1$. Ex: $48\times 1$\,GE over $2\times 10$\,GE LAG $= 48/20 = \mathbf{2.4{:}1}$ (meets 10G campus spec). \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}

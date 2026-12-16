@@ -1,5 +1,5 @@
 % ==============================================================================
-% macros_ct.tex — Shared hw_tikz Diagrams for Pages 02-11 (HCIA-CT V1.0)
+% macros_ct.tex — Shared hw_tikz Diagrams for Pages 02-15 (HCIA-CT V1.0)
 % ==============================================================================
 
 % ---- P02: CT Logical Block Diagram (Datacom + Optical + Wireless) ------------
@@ -9,21 +9,123 @@
       \hwPane{0.00, 0.00}{13.80, 3.05}{ceeBlue}{Huawei CT Communication Network Logical Architecture (Datacom + Optical + Enterprise Wireless)}
 
       \node[hw box, hw blue, minimum width=3.95cm, minimum height=1.24cm] (c1) at (2.25, 1.72)
-        {\textbf{1. Data Communication}\hwSub{Campus (Wi-Fi 7 / VXLAN)}\hwSub{WAN (SD-WAN / SRv6)}\hwSub{DCN (CloudFabric AI)}};
+        {\textbf{1. Data Communication (40\%)}\hwSub{VRP, IP/OSPF, VLAN/STP, ACL/NAT}\hwSub{Campus (Wi-Fi 7) \& SD-WAN}\hwSub{CloudWAN \& CloudFabric DCN}};
       \node[hw box, hw green, minimum width=4.05cm, minimum height=1.24cm] (c2) at (6.90, 1.72)
-        {\textbf{2. Optical Network}\hwSub{Optical Access (PON / POL)}\hwSub{Optical Transport (OTN/DWDM)}\hwSub{Optical Sensing (F5G-A)}};
+        {\textbf{2. Optical Network (30\%)}\hwSub{Optical Access (PON / POL)}\hwSub{Optical Transport (OTN/DWDM)}\hwSub{F5G-A \& Optical Sensing}};
       \node[hw box, hw orange, minimum width=3.95cm, minimum height=1.24cm] (c3) at (11.55, 1.72)
-        {\textbf{3. Enterprise Wireless}\hwSub{5G / 5.5G Private Network}\hwSub{Microwave \& eLTE}\hwSub{Digital Indoor System (DIS)}};
+        {\textbf{3. Enterprise Wireless (20\%)}\hwSub{5G / 5.5G Private Network}\hwSub{Microwave (RTN) \& eLTE}\hwSub{Digital Indoor System (DIS)}};
 
       \draw[hw biarr, ceeBlue] (c1.east) -- (c2.west);
       \draw[hw biarr, ceeGreen!80!black] (c2.east) -- (c3.west);
 
-      \hwNoteStrip[hw blue]{6.90, 0.34}{13.20cm}{\textbf{Unified Brain:} All 3 CT domains converge under \textbf{iMaster NCE} (Management, Control \& Analysis) to serve Cloud Compute \& Storage!}
+      \hwNoteStrip[hw blue]{6.90, 0.34}{13.20cm}{\textbf{Unified Brain (10\%):} All 3 CT domains converge under \textbf{iMaster NCE} (Management, Control \& Analysis) to serve Cloud Compute \& Storage.}
     \end{tikzpicture}%
   }%
 }
 
-% ---- P03: Datacom 4-Domain Enterprise Portfolio ------------------------------
+% ---- P03: OSI vs TCP/IP Encapsulation & VRP CLI View Hierarchy ---------------
+\newcommand{\tikzCtVrp}{%
+  \cachetikz{ct-vrp-osi}{%
+    \begin{tikzpicture}[hw pic]
+      % Left Pane: TCP/IP PDU Encapsulation
+      \hwPane{0.00, 0.00}{6.65, 3.05}{ceeBlue}{TCP/IP 5-Layer Model \& PDU Encapsulation}
+      \node[hw box, hw blue, minimum width=1.12cm, minimum height=0.95cm] (l5) at (0.80, 1.72) {\textbf{L5 App}\hwSub{HTTP/DNS}\hwSub{Data}};
+      \node[hw box, hw green, minimum width=1.12cm, minimum height=0.95cm] (l4) at (2.06, 1.72) {\textbf{L4 Trans}\hwSub{TCP/UDP}\hwSub{Segment}};
+      \node[hw box, hw orange, minimum width=1.12cm, minimum height=0.95cm] (l3) at (3.32, 1.72) {\textbf{L3 Net}\hwSub{IP/ICMP}\hwSub{Packet}};
+      \node[hw box, hw violet, minimum width=1.12cm, minimum height=0.95cm] (l2) at (4.58, 1.72) {\textbf{L2 Link}\hwSub{Eth/802.1Q}\hwSub{Frame}};
+      \node[hw box, hw muted, minimum width=1.12cm, minimum height=0.95cm] (l1) at (5.84, 1.72) {\textbf{L1 Phy}\hwSub{Fiber/RJ45}\hwSub{Bits}};
+      \draw[hw arr, ceeBlue] (l5.east) -- (l4.west);
+      \draw[hw arr, ceeGreen!80!black] (l4.east) -- (l3.west);
+      \draw[hw arr, wireOrange] (l3.east) -- (l2.west);
+      \draw[hw arr, ceeViolet] (l2.east) -- (l1.west);
+      \hwNoteStrip[hw blue]{3.32, 0.34}{6.15cm}{Sender encapsulates L5$\to$L1 (adds L4--L2 hdrs + FCS); receiver decapsulates L1$\to$L5.}
+
+      % Right Pane: VRP View Transition Flow
+      \hwPane{6.95, 0.00}{13.80, 3.05}{ceeGreen!85!black}{Huawei VRP CLI View Hierarchy}
+      \node[hw state, hw muted, minimum width=1.68cm, minimum height=0.86cm] (uv) at (7.98, 1.72) {User View\hwSub{\cmd{<Huawei>}}\hwSub{display / save}};
+      \node[hw state, hw blue, minimum width=1.74cm, minimum height=0.86cm] (sv) at (10.26, 1.72) {System View\hwSub{\cmd{[Huawei]}}\hwSub{global config}};
+      \node[hw state, hw green, minimum width=1.82cm, minimum height=0.86cm] (iv) at (12.68, 1.72) {If / Proto View\hwSub{\cmd{[Huawei-GE0/0/1]}}\hwSub{ip / vlan / ospf}};
+      \draw[hw arr, ceeBlue] (uv.east) -- node[hw lbl, above=1pt] {\cmd{sys}} (sv.west);
+      \draw[hw arr, ceeGreen!80!black] (sv.east) -- node[hw lbl, above=1pt] {\cmd{int}} (iv.west);
+      \draw[hw dasharr, withdrawnred] (iv.south) -- ++(0,-0.25) -| node[hw lbl, below=0.5pt, pos=0.25, text=withdrawnred] {\cmd{return} / Ctrl+Z} (uv.south);
+      \hwNoteStrip[hw green]{10.38, 0.34}{6.35cm}{\cmd{quit} steps up 1 level; \cmd{save} runs in User View to commit RAM to flash.}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P04: IPv4 Routing Lookup & OSPFv2 Multi-Area Architecture ---------------
+\newcommand{\tikzCtIpOspf}{%
+  \cachetikz{ct-ip-ospf}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeBlue}{OSPFv2 Single/Multi-Area Architecture, DR/BDR Election \& Route Selection}
+
+      \hwZone{ceeBlue}{0.25, 0.72}{4.45, 2.55}{Area 1 (Non-Backbone)}
+      \hwZone{ceeGreen}{4.70, 0.72}{9.10, 2.55}{Area 0 (Backbone Area)}
+      \hwZone{wireOrange}{9.35, 0.72}{13.55, 2.55}{Area 2 / External}
+
+      \node[hw dev, hw blue, minimum width=1.55cm, minimum height=0.68cm] (r1) at (1.35, 1.56) {R1 (IR)\hwSub{10.1.1.0/24}};
+      \node[hw dev, hw green, minimum width=1.70cm, minimum height=0.68cm] (abr1) at (3.65, 1.56) {ABR-1\hwSub{Area 1 + 0}};
+      \node[hw dev, hw dark, minimum width=1.75cm, minimum height=0.68cm] (br) at (6.90, 1.56) {Core (DR)\hwSub{224.0.0.5 / .6}};
+      \node[hw dev, hw orange, minimum width=1.70cm, minimum height=0.68cm] (abr2) at (10.15, 1.56) {ABR/ASBR\hwSub{Area 0 + 2}};
+      \node[hw dev, hw violet, minimum width=1.55cm, minimum height=0.68cm] (r2) at (12.45, 1.56) {Ext / Static\hwSub{Pref 60 / 150}};
+
+      \draw[hw biarr, ceeBlue] (r1.east) -- (abr1.west);
+      \draw[hw biarr, ceeGreen!80!black] (abr1.east) -- (br.west);
+      \draw[hw biarr, ceeGreen!80!black] (br.east) -- (abr2.west);
+      \draw[hw biarr, wireOrange] (abr2.east) -- (r2.west);
+
+      \hwNoteStrip[hw blue]{6.90, 0.30}{13.20cm}{\textbf{Route Lookup:} (1) Longest Prefix Match first $\to$ (2) Lowest Preference (Direct 0, OSPF 10, Static 60) $\to$ (3) Lowest Cost.}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P05: 802.1Q VLAN Tagging & STP/RSTP Loop-Free Topology ------------------
+\newcommand{\tikzCtLtwoStp}{%
+  \cachetikz{ct-l2-stp}{%
+    \begin{tikzpicture}[hw pic]
+      % Left: Access / Trunk / Hybrid VLAN Flow
+      \hwPane{0.00, 0.00}{7.00, 3.05}{ceeBlue}{IEEE 802.1Q VLAN Forwarding (Access vs Trunk vs Hybrid)}
+      \node[hw dev, hw blue, minimum width=1.50cm, minimum height=0.65cm] (sw1) at (1.15, 1.72) {SW1\hwSub{VLAN 10/20}};
+      \node[hw box, hw orange, minimum width=2.40cm, minimum height=0.80cm] (tag) at (3.50, 1.72) {\textbf{802.1Q Tag (4B)}\hwSub{TPID 0x8100 $\vert$ PRI}\hwSub{CFI $\vert$ VID (1--4094)}};
+      \node[hw dev, hw green, minimum width=1.50cm, minimum height=0.65cm] (sw2) at (5.85, 1.72) {SW2\hwSub{Trunk Link}};
+      \draw[hw biarr, wireOrange, line width=0.9pt] (sw1.east) -- (tag.west);
+      \draw[hw biarr, wireOrange, line width=0.9pt] (tag.east) -- (sw2.west);
+      \hwNoteStrip[hw blue]{3.50, 0.34}{6.55cm}{Access: 1 untagged VLAN; Trunk: multi-VLAN tagged (PVID untagged); Hybrid: flexible per-VLAN.}
+
+      % Right: STP / RSTP Root Bridge & Blocked Port
+      \hwPane{7.25, 0.00}{13.80, 3.05}{ceeGreen!85!black}{STP / RSTP Loop Prevention (BID = Pri + MAC)}
+      \node[hw dev, hw dark, minimum width=2.05cm, minimum height=0.56cm] (rb) at (10.52, 2.24) {Root Bridge (Pri 4096)\hwSub{All Ports = DP}};
+      \node[hw dev, hw blue, minimum width=1.70cm, minimum height=0.52cm] (s2) at (8.55, 1.15) {SW-B (Pri 32768)\hwSub{RP (Up) / DP (R)}};
+      \node[hw dev, hw orange, minimum width=1.70cm, minimum height=0.52cm] (s3) at (12.50, 1.15) {SW-C (Pri 32768)\hwSub{RP (Up) / AP (L)}};
+      \draw[hw link, ceeGreen!80!black] (rb.south west) -- node[hw lbl, left=1pt] {DP$\to$RP} (s2.north);
+      \draw[hw link, ceeGreen!80!black] (rb.south east) -- node[hw lbl, right=1pt] {DP$\to$RP} (s3.north);
+      \draw[hw dasharr, withdrawnred] (s2.east) -- node[hw pill, text=withdrawnred] {AP Discarding} (s3.west);
+      \hwNoteStrip[hw green]{10.52, 0.34}{6.15cm}{RSTP (802.1w) P/A handshake converges in $<$1\,s vs legacy STP 30--50\,s.}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P06: Enterprise Edge Services (DHCP DORA, ACL Filter & NAT) -------------
+\newcommand{\tikzCtSecSvc}{%
+  \cachetikz{ct-sec-svc}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeViolet}{Enterprise Edge Security \& Services: DHCP DORA, ACL Traffic Filter \& NAT Translation}
+
+      \node[hw dev, hw blue, minimum width=2.20cm, minimum height=0.72cm] (pc) at (1.45, 1.74) {Campus Host\hwSub{192.168.10.x/24}\hwSub{DHCP Client}};
+      \node[hw box, hw green, minimum width=2.55cm, minimum height=0.86cm] (dhcp) at (4.55, 1.74) {\textbf{1. DHCP Server}\hwSub{D $\to$ O $\to$ R $\to$ A}\hwSub{IP + Mask + GW + DNS}};
+      \node[hw box, hw orange, minimum width=2.65cm, minimum height=0.86cm] (acl) at (7.85, 1.74) {\textbf{2. ACL Filter}\hwSub{2000--2999 Basic}\hwSub{3000--3999 Advanced}};
+      \node[hw box, hw violet, minimum width=2.75cm, minimum height=0.86cm] (nat) at (11.35, 1.74) {\textbf{3. NAT Gateway}\hwSub{Easy IP / NAPT Out}\hwSub{NAT Server In (DMZ)}};
+
+      \draw[hw biarr, ceeBlue] (pc.east) -- (dhcp.west);
+      \draw[hw arr, ceeGreen!80!black] (dhcp.east) -- (acl.west);
+      \draw[hw arr, wireOrange] (acl.east) -- (nat.west);
+
+      \hwNoteStrip[hw violet]{6.90, 0.34}{13.20cm}{\textbf{Packet Flow:} Host leases IP via DHCP (UDP 67/68) $\to$ Edge Router filters via \cmd{traffic-filter} ACL $\to$ NAT translates Private $\leftrightarrow$ Public IP.}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P07: Datacom 4-Domain Enterprise Portfolio ------------------------------
 \newcommand{\tikzCtDatacom}{%
   \cachetikz{ct-datacom}{%
     \begin{tikzpicture}[hw pic]
@@ -42,19 +144,19 @@
       \draw[hw biarr, headerbg] (d2.east) -- (d3.west);
       \draw[hw biarr, headerbg] (d3.east) -- (d4.west);
 
-      \hwNoteStrip[hw blue]{6.90, 0.34}{13.20cm}{\textbf{Datacom Role:} Provides intelligent IP packet switching, routing, and security across campuses, branches, WANs, and DCs!}
+      \hwNoteStrip[hw blue]{6.90, 0.34}{13.20cm}{\textbf{Datacom Role:} Provides intelligent IP packet switching, routing, and security across campuses, branches, WANs, and DCs.}
     \end{tikzpicture}%
   }%
 }
 
-% ---- P04: Optical Access Network (PON / OLT / ODN / ONU / POL) ---------------
+% ---- P08: Optical Access Network (PON / OLT / ODN / ONU / POL) ---------------
 \newcommand{\tikzCtOptAccess}{%
   \cachetikz{ct-opt-access}{%
     \begin{tikzpicture}[hw pic]
-      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeGreen!85!black}{Optical Access Network (PON / POL): OLT $\to$ Passive ODN Splitter (Zero Power!) $\to$ ONU / ONT}
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeGreen!85!black}{Optical Access Network (PON / POL): OLT $\to$ Passive ODN Splitter (Zero Power) $\to$ ONU / ONT}
 
       \node[hw dev, hw blue, minimum width=2.45cm, minimum height=0.68cm] (olt) at (1.58, 1.72) {OLT (OptiXaccess)\hwSub{Central Office / Core}\hwSub{GPON / 10G / 50G PON}};
-      \node[hw box, hw green, minimum width=3.35cm, minimum height=0.88cm] (odn) at (6.05, 1.72) {\textbf{Passive ODN (Splitter)}\hwSub{1:32 / 1:64 Optical Split}\hwSub{\textbf{Zero Power / Zero Cooling!}}\hwSub{Reach up to \textbf{20\,km}}};
+      \node[hw box, hw green, minimum width=3.35cm, minimum height=0.88cm] (odn) at (6.05, 1.72) {\textbf{Passive ODN (Splitter)}\hwSub{1:32 / 1:64 Optical Split}\hwSub{\textbf{Zero Power / Zero Cooling}}\hwSub{Reach up to \textbf{20\,km}}};
       \node[hw dev, hw orange, minimum width=2.65cm, minimum height=0.52cm] (on1) at (11.35, 2.20) {ONU / ONT (FTTH/FTTO)\hwSub{Office / Room / AP}};
       \node[hw dev, hw violet, minimum width=2.65cm, minimum height=0.52cm] (on2) at (11.35, 1.24) {Industrial ONU\hwSub{Power Grid / Camera}};
 
@@ -62,12 +164,12 @@
       \draw[hw biarr, wireOrange] (odn.east) -- (on1.west);
       \draw[hw biarr, ceeViolet] (odn.east) -- (on2.west);
 
-      \hwNoteStrip[hw green]{6.90, 0.30}{13.20cm}{\textbf{PON Multiplexing:} Downstream = \textbf{Broadcast} (AES encrypted); Upstream = \textbf{TDMA} (time-division slots per ONU)!}
+      \hwNoteStrip[hw green]{6.90, 0.30}{13.20cm}{\textbf{PON Multiplexing:} Downstream = \textbf{Broadcast} (AES-128); Upstream = \textbf{TDMA} (DBA time slots per ONU).}
     \end{tikzpicture}%
   }%
 }
 
-% ---- P05: Optical Transport Network (DWDM / OTN / fgOTN) ---------------------
+% ---- P09: Optical Transport Network (DWDM / OTN / fgOTN) ---------------------
 \newcommand{\tikzCtOptTrans}{%
   \cachetikz{ct-opt-trans}{%
     \begin{tikzpicture}[hw pic]
@@ -76,83 +178,81 @@
       \node[hw box, hw blue, minimum width=3.95cm, minimum height=1.24cm] (o1) at (2.25, 1.72)
         {\textbf{1. DWDM (Wavelengths)}\hwSub{80--120 $\lambda$ on 1 Fiber}\hwSub{400G / 800G per $\lambda$}\hwSub{Ultra-Long Haul (1000km+)}};
       \node[hw box, hw green, minimum width=4.05cm, minimum height=1.24cm] (o2) at (6.90, 1.72)
-        {\textbf{2. OTN (ITU G.709)}\hwSub{ODUflex Hard TDM Pipes}\hwSub{Optical + Electrical Cross}\hwSub{ASON Mesh $<$50ms!}};
+        {\textbf{2. OTN (ITU G.709)}\hwSub{ODUflex Hard TDM Pipes}\hwSub{Optical + Electrical Cross}\hwSub{ASON Mesh $<$50ms}};
       \node[hw box, hw orange, minimum width=3.95cm, minimum height=1.24cm] (o3) at (11.55, 1.72)
-        {\textbf{3. fgOTN (Fine-Grain)}\hwSub{10\,Mbps Hard Slices!}\hwSub{Replaces Legacy SDH}\hwSub{Power / Rail Control}};
+        {\textbf{3. fgOTN (Fine-Grain)}\hwSub{10\,Mbps Hard Slices}\hwSub{Replaces Legacy SDH}\hwSub{Power / Rail Control}};
 
       \draw[hw arr, ceeBlue] (o1.east) -- (o2.west);
       \draw[hw arr, ceeGreen!80!black] (o2.east) -- (o3.west);
 
-      \hwNoteStrip[hw green]{6.90, 0.34}{13.20cm}{\textbf{OTN vs IP Routing:} OTN provides deterministic L1 optical hard pipes (ultra-low jitter, 100\% isolation) underneath IP backbones!}
+      \hwNoteStrip[hw green]{6.90, 0.34}{13.20cm}{\textbf{OTN vs IP Routing:} OTN provides deterministic L1 optical hard pipes (ultra-low jitter, 100\% isolation) underneath IP backbones.}
     \end{tikzpicture}%
   }%
 }
 
-% ---- P06: F5G-Advanced (F5G-A) & Optical Sensing -----------------------------
+% ---- P10: F5G-Advanced (F5G-A) & Optical Sensing -----------------------------
 \newcommand{\tikzCtFfiveG}{%
   \cachetikz{ct-f5g-sense}{%
     \begin{tikzpicture}[hw pic]
       \hwPane{0.00, 0.00}{13.80, 3.05}{ceeGreen!85!black}{F5G-Advanced (F5G-A): 10G Everywhere (50G PON / FTTR / FTTO) \& Optical Fiber Sensing}
 
       \node[hw box, hw blue, minimum width=3.95cm, minimum height=1.24cm] (f1) at (2.25, 1.72)
-        {\textbf{FTTR / FTTO (All-Opt)}\hwSub{Fiber to the Room/Office}\hwSub{Replaces Copper Cat6}\hwSub{30-Yr Fiber Lifespan!}};
+        {\textbf{FTTR / FTTO (All-Opt)}\hwSub{Fiber to the Room/Office}\hwSub{Replaces Copper Cat6}\hwSub{30-Yr Fiber Lifespan}};
       \node[hw box, hw violet, minimum width=4.05cm, minimum height=1.24cm] (f2) at (6.90, 1.72)
         {\textbf{Green \& Deterministic}\hwSub{Passive ODN Cuts Power}\hwSub{Microsecond fgOTN}\hwSub{800G/1.6T Backbone}};
       \node[hw box, hw orange, minimum width=3.95cm, minimum height=1.24cm] (f3) at (11.55, 1.72)
-        {\textbf{Optical Sensing (oDSP)}\hwSub{Fiber = Vibration Sensor}\hwSub{Oil Pipeline / Perimeter}\hwSub{AI Intrusion Detect!}};
+        {\textbf{Optical Sensing (oDSP)}\hwSub{Fiber = Vibration Sensor}\hwSub{Oil Pipeline / Perimeter}\hwSub{AI Intrusion Detection}};
 
       \draw[hw biarr, ceeBlue] (f1.east) -- (f2.west);
       \draw[hw biarr, ceeViolet] (f2.east) -- (f3.west);
 
-      \hwNoteStrip[hw green]{6.90, 0.34}{13.20cm}{\textbf{Optical Sensing:} Uses existing optical fiber backscattering to detect pipeline leaks, rail hazards, and perimeter intrusions!}
+      \hwNoteStrip[hw green]{6.90, 0.34}{13.20cm}{\textbf{Optical Sensing:} Uses existing optical fiber Rayleigh/Brillouin backscattering to detect pipeline leaks, rail hazards, and perimeter intrusions.}
     \end{tikzpicture}%
   }%
 }
 
-% ---- P07: Enterprise 5G / 5.5G Private Network Architecture ------------------
+% ---- P11: Enterprise 5G / 5.5G Private Network Architecture ------------------
 \newcommand{\tikzCtFiveGPriv}{%
   \cachetikz{ct-5g-private}{%
     \begin{tikzpicture}[hw pic]
-      \hwPane{0.00, 0.00}{13.80, 3.05}{wireOrange}{Enterprise 5G / 5.5G Private Network: Local UPF Sinking (Data Stays On-Campus!) \& Network Slicing}
+      \hwPane{0.00, 0.00}{13.80, 3.05}{wireOrange}{Enterprise 5G / 5.5G Private Network: Local UPF Sinking (On-Campus Breakout) \& Network Slicing}
 
       \node[hw dev, hw orange, minimum width=2.45cm, minimum height=0.66cm] (ue) at (1.58, 1.72) {Industrial 5G CPE\hwSub{AGV / Drone / PLC}\hwSub{uRLLC / eMBB}};
       \node[hw dev, hw blue, minimum width=2.55cm, minimum height=0.66cm] (gn) at (5.15, 1.72) {Campus gNodeB\hwSub{5G / 5.5G Base}\hwSub{10G DL / 1G UL}};
-      \node[hw dev, hw green, minimum width=2.85cm, minimum height=0.66cm] (up) at (8.95, 1.72) {Local Edge UPF\hwSub{\textbf{Local Breakout!}}\hwSub{Data Never Leaves!}};
+      \node[hw dev, hw green, minimum width=2.85cm, minimum height=0.66cm] (up) at (8.95, 1.72) {Local Edge UPF\hwSub{\textbf{Local Breakout}}\hwSub{Data Stays On-Prem}};
       \node[hw box, hw violet, minimum width=2.35cm, minimum height=0.66cm] (ap) at (12.35, 1.72) {\textbf{Factory MEC}\hwSub{AI Vision / PLC}\hwSub{$<$10ms Latency}};
 
       \draw[hw biarr, wireOrange] (ue.east) -- (gn.west);
       \draw[hw biarr, ceeBlue] (gn.east) -- node[hw lbl, above=1pt, text=ceeBlue] {N3} (up.west);
       \draw[hw biarr, ceeGreen!80!black] (up.east) -- node[hw lbl, above=1pt, text=ceeGreen!80!black] {N6} (ap.west);
 
-      \hwNoteStrip[hw orange]{6.90, 0.34}{13.20cm}{\textbf{3 Deployment Models:} \textbf{Shared} (Slice), \textbf{Hybrid} (Local UPF Sink — most popular!), \textbf{Standalone} (Dedicated 5GC + Spectrum)!}
+      \hwNoteStrip[hw orange]{6.90, 0.34}{13.20cm}{\textbf{3 Deployment Models:} \textbf{Shared} (Slice), \textbf{Hybrid} (Local UPF Sink — most common), \textbf{Standalone} (Dedicated 5GC + Spectrum).}
     \end{tikzpicture}%
   }%
 }
 
-% ---- P08: Enterprise Microwave Backhaul & eLTE Private Wireless --------------
+% ---- P12: Enterprise Microwave Backhaul & eLTE Private Wireless --------------
 \newcommand{\tikzCtMicroElte}{%
   \cachetikz{ct-micro-elte}{%
     \begin{tikzpicture}[hw pic]
-      % Left Pane: Enterprise Microwave (OptiX RTN)
       \hwPane{0.00, 0.00}{6.65, 3.05}{wireOrange}{Enterprise Microwave Backhaul (OptiX RTN)}
 
       \node[hw box, hw orange, minimum width=6.10cm, minimum height=1.24cm] (mw) at (3.32, 1.72)
-        {\textbf{Line-of-Sight Wireless Fiber (E-Band / Traditional)}\hwSub{10--25\,Gbps Long-Distance Links (No Trenching!)}\hwSub{Ideal for Oil/Gas, Remote Mines, Islands \& Bridges}};
+        {\textbf{Line-of-Sight Wireless Fiber (E-Band / Traditional)}\hwSub{10--25\,Gbps Long-Distance Links (No Trenching)}\hwSub{Ideal for Oil/Gas, Remote Mines, Islands \& Bridges}};
 
-      \hwNoteStrip[hw orange]{3.32, 0.34}{6.15cm}{Fastest backhaul rollout where fiber trenching is impossible!}
+      \hwNoteStrip[hw orange]{3.32, 0.34}{6.15cm}{Rapid backhaul rollout where fiber trenching is impractical.}
 
-      % Right Pane: eLTE Private Broadband Trunking
       \hwPane{6.95, 0.00}{13.80, 3.05}{ceeViolet}{eLTE Enterprise Private Wireless Network}
 
       \node[hw box, hw violet, minimum width=6.25cm, minimum height=1.24cm] (el) at (10.38, 1.72)
         {\textbf{Dedicated Spectrum Broadband Trunking (4G/eLTE)}\hwSub{Mission-Critical Voice (PTT) + HD Video + IoT Data}\hwSub{Used in Smart Grids, Metro Rail, Ports \& Public Safety}};
 
-      \hwNoteStrip[hw violet]{10.38, 0.34}{6.35cm}{One private network unifies voice dispatch, video \& telemetry!}
+      \hwNoteStrip[hw violet]{10.38, 0.34}{6.35cm}{Single private network unifies voice dispatch, video \& telemetry.}
     \end{tikzpicture}%
   }%
 }
 
-% ---- P09: Digital Indoor System (DIS / LampSite) -----------------------------
+% ---- P13: Digital Indoor System (DIS / LampSite) -----------------------------
 \newcommand{\tikzCtDis}{%
   \cachetikz{ct-indoor-dis}{%
     \begin{tikzpicture}[hw pic]
@@ -165,12 +265,12 @@
       \draw[hw biarr, ceeBlue, line width=0.95pt] (bbu.east) -- node[hw lbl, above=1pt, text=ceeBlue] {Fiber} (rh.west);
       \draw[hw biarr, ceeGreen!80!black, line width=0.95pt] (rh.east) -- node[hw lbl, above=1pt, text=ceeGreen!80!black] {Cat6A / Hybrid} (pr.west);
 
-      \hwNoteStrip[hw orange]{6.90, 0.34}{13.20cm}{\textbf{Why DIS Beats Legacy DAS:} Legacy coaxial DAS is passive, hard to upgrade to 5G MIMO \& unmonitored; \textbf{DIS} is digital \& visualized!}
+      \hwNoteStrip[hw orange]{6.90, 0.34}{13.20cm}{\textbf{DIS vs Legacy DAS:} Coaxial DAS is passive, hard to upgrade to 5G MIMO \& blind to O\&M; \textbf{DIS} is digital \& fully visualized.}
     \end{tikzpicture}%
   }%
 }
 
-% ---- P10: Unified iMaster NCE Cross-Domain CT Platform -----------------------
+% ---- P14: Unified iMaster NCE Cross-Domain CT Platform -----------------------
 \newcommand{\tikzCtNce}{%
   \cachetikz{ct-nce-unified}{%
     \begin{tikzpicture}[hw pic]
@@ -187,30 +287,28 @@
       \draw[hw biarr, ceeGreen!80!black] (nce.south) -- (d2.north);
       \draw[hw biarr, wireOrange] (nce.south) -- (d3.north);
 
-      \hwNoteStrip[hw violet]{6.90, 0.28}{13.20cm}{\textbf{Cross-Domain Synergy:} Coordinates IP + Optical (IPoWDM) and Campus + Wireless for end-to-end SLA assurance!}
+      \hwNoteStrip[hw violet]{6.90, 0.28}{13.20cm}{\textbf{Cross-Domain Synergy:} Coordinates IP + Optical (IPoWDM) and Campus + Wireless for end-to-end SLA assurance.}
     \end{tikzpicture}%
   }%
 }
 
-% ---- P11: Converged CT Industry Cases (Power Grid & Smart Airport) -----------
+% ---- P15: Converged CT Industry Cases (Power Grid & Smart Airport) -----------
 \newcommand{\tikzCtCases}{%
   \cachetikz{ct-ind-cases}{%
     \begin{tikzpicture}[hw pic]
-      % Left: Electric Power Distribution (Optical + Wireless)
       \hwPane{0.00, 0.00}{6.65, 3.05}{fiberAqua!85!black}{Case 1: Power Distribution (Optical + Wireless + HPLC)}
 
       \node[hw box, hw green, minimum width=6.10cm, minimum height=1.24cm] (pw) at (3.32, 1.72)
-        {\textbf{10\,kV Upstream:} Industrial PON Fiber (full coverage)\hwSub{OR Private/Public Wireless (no fiber) $\to$ Substation}\hwSub{\textbf{400\,V Downstream:} HPLC (Power Line) to Smart Meters!}};
+        {\textbf{10\,kV Upstream:} Industrial PON Fiber (full coverage)\hwSub{OR Private/Public Wireless (no fiber) $\to$ Substation}\hwSub{\textbf{400\,V Downstream:} HPLC (Power Line) to Smart Meters}};
 
-      \hwNoteStrip[hw aqua]{3.32, 0.34}{6.15cm}{Combines PON + Wireless + HPLC for 100\% grid telemetry!}
+      \hwNoteStrip[hw aqua]{3.32, 0.34}{6.15cm}{Combines PON + Wireless + HPLC for 100\% grid telemetry.}
 
-      % Right: Smart Airport (Optical + Datacom + Wireless)
       \hwPane{6.95, 0.00}{13.80, 3.05}{ceeBlue}{Case 2: Smart Airport (POL + Datacom + 5G/Wi-Fi 7)}
 
       \node[hw box, hw blue, minimum width=6.25cm, minimum height=1.24cm] (ap) at (10.38, 1.72)
-        {\textbf{Terminal:} IP + GPON POL (Retail/Gates/Cameras)\hwSub{\textbf{Core:} MPLS/SRv6 + Dual-ISP + VXLAN Multi-VN}\hwSub{\textbf{Airfield:} 5G Private / eLTE for Baggage \& Tugs!}};
+        {\textbf{Terminal:} IP + GPON POL (Retail/Gates/Cameras)\hwSub{\textbf{Core:} MPLS/SRv6 + Dual-ISP + VXLAN Multi-VN}\hwSub{\textbf{Airfield:} 5G Private / eLTE for Baggage \& Tugs}};
 
-      \hwNoteStrip[hw blue]{10.38, 0.34}{6.35cm}{Single converged CT architecture serves airlines, retail \& ATC!}
+      \hwNoteStrip[hw blue]{10.38, 0.34}{6.35cm}{Single converged CT architecture serves airlines, retail \& ATC.}
     \end{tikzpicture}%
   }%
 }

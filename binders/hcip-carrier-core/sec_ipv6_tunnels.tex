@@ -1,0 +1,125 @@
+% ==============================================================================
+% sec_ipv6_tunnels.tex — Pages 9-10 [IPv6, Tunnl]: Carrier IPv6 & Tunnels
+% ==============================================================================
+
+% ==============================================================================
+% PAGE 9 [IPv6]: Carrier IPv6 Routing (OSPFv3, IS-IS MT, BGP4+) & 6PE/6VPE
+% ==============================================================================
+\pageheader[09 Carrier IPv6]{Carrier IPv6 Routing \& Transition: OSPFv3, IS-IS IPv6 MT, BGP4+, 6PE \& 6VPE}{OSPFv3 LSA 0x2001--0x2009, IS-IS IPv6 Multi-Topology, BGP4+ MP\_REACH\_NLRI \& Dual-Stack / 6PE / 6VPE Migration}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[fiberAqua]{Carrier IPv6 Routing Suite \& IPv6-over-IPv4 MPLS (6PE / 6VPE)}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzCcIpvSix}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{OSPFv3 LSA Matrix (0x2001--0x2009) vs OSPFv2 Key Changes}
+  {%
+    \hwTabStyle{7.0}{8.9}{1.30}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{1.65cm} M{2.55cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{LSA Code} & \hdrtext{OSPFv3 LSA Name} & \hdrtext{Flood Scope \& Topology/Prefix Separation} \\
+      \textbf{0x2001 / 2002} & Router / Network LSA & \textbf{Area scope}; carries \textbf{topology ONLY} (zero IPv6 prefixes!). \\ \tabhline
+      \textbf{0x2003 / 2004} & Inter-Area Prefix / Router & \textbf{Area scope}; ABR summary prefixes (like T3) \& ASBR reachability (T4). \\ \tabhline
+      \textbf{0x4005 / 2007} & AS-External / NSSA LSA & \textbf{AS} (0x4005) / \textbf{Area} (0x2007) scope; external IPv6 routes. \\ \tabhline
+      \textbf{0x0008} & \textbf{Link-LSA (New!)} & \textbf{Link-local scope}; advertises Link-Local addr + interface IPv6 prefixes. \\ \tabhline
+      \textbf{0x2009} & \textbf{Intra-Area-Prefix} & \textbf{Area scope}; carries all intra-area IPv6 prefixes (PRC-friendly!). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{headerbg}{OSPFv3 Core Rules: \normalfont Runs on \textbf{Link-Local} (\cmd{FE80::}), multicast \cmd{FF02::5/::6}, IPv6 NH 89, 32-bit Router-ID (MUST configure manually on IPv6-only routers!), per-link \cmd{Instance-ID} \& IPsec auth!}
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeViolet]{IS-IS IPv6 MT, BGP4+ \& Transition (Dual-Stack, 6PE, 6VPE)}
+  {%
+    \hwTabStyle{7.0}{8.9}{1.31}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.10cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Technology} & \hdrtext{Carrier Mechanism \& Exact Differences} \\
+      \textbf{IS-IS IPv6 MT} & Uses \textbf{TLV 237} (MT IPv6 Reachability) + \textbf{TLV 222} (MT IS) to run an \textbf{independent IPv6 SPF} (requires \cmd{cost-style wide}; avoids ST incongruent blackholes!). \\ \tabhline
+      \textbf{BGP4+ (4760)} & Carries IPv6 NLRI in \cmd{MP\_REACH\_NLRI} / \cmd{MP\_UNREACH\_NLRI}. EBGP over shared link sends \textbf{BOTH Global + Link-Local NH} (32B)! \\ \tabhline
+      \textbf{6PE (RFC 4798)} & Connects public IPv6 islands across an \textbf{IPv4 MPLS core} using MP-BGP IPv6 Labeled-Unicast + IPv4-mapped IPv6 NH (\cmd{::FFFF:a.b.c.d}) + 2 labels (Outer LDP + Inner Label 2 or dynamic). \\ \tabhline
+      \textbf{6VPE (RFC 4659)} & Provides isolated \textbf{IPv6 L3VPN} over an IPv4 MPLS core using MP-BGP \textbf{VPNv6} (RD/RT + Inner VPN label + Outer IPv4 LSP). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{5pt}
+  \sectitle[ceeGreen]{NetEngine VRPv8 IPv6 / 6PE / 6VPE CLI \& Verification}
+  {%
+    \hwTabStyle{7.0}{8.9}{1.31}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{1.85cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Protocol} & \hdrtext{VRPv8 Commands (\cmd{commit}) \& \cmd{display}} \\
+      \textbf{OSPFv3 / IS-IS} & \cmd{ospfv3 1} $\to$ \cmd{router-id 1.1.1.1} $\vert$ \cmd{[GE0/1/0] ospfv3 1 area 0}\\
+      & \cmd{[isis-1] cost-style wide} $\to$ \cmd{ipv6 enable topology ipv6} \\ \tabhline
+      \textbf{6PE / 6VPE} & \cmd{[bgp] ipv6-family unicast} $\to$ \cmd{peer 10.0.0.2 label-route-capability} (6PE)\\
+      & \cmd{[bgp] ipv6-family vpnv6} $\to$ \cmd{peer 10.0.0.2 enable} (6VPE) \\ \tabhline
+      \textbf{Verify} & \cmd{display ospfv3 lsdb} $\vert$ \cmd{display isis route ipv6}\\
+      & \cmd{display bgp ipv6 routing-table} $\vert$ \cmd{display bgp vpnv6 all routing-table} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 10 [Tunnl]: Carrier Tunneling Fundamentals — GRE, RSVP-TE, SR-MPLS
+% ==============================================================================
+\pageheader[10 Carrier Tunnels]{Carrier Tunneling Fundamentals: GRE, MPLS RSVP-TE, SR-MPLS \& Tunnel Policies}{GRE Encapsulation, MPLS TE (TEDB/CSPF/RSVP-TE), SR-MPLS BE/TE Basics (SRGB/SID/Policy) \& VRF Tunnel Policy Selection}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[fiberAqua]{Carrier Tunneling Stack: GRE $\to$ MPLS RSVP-TE $\to$ SR-MPLS + Tunnel Policy}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzCcTunnels}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{Carrier Tunnel Technology Comparison Matrix}
+  {%
+    \hwTabStyle{7.0}{8.9}{1.31}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.10cm} M{2.20cm} M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Tunnel Type} & \hdrtext{Control Plane} & \hdrtext{Transit State} & \hdrtext{Carrier Strengths \& Limitations} \\
+      \textbf{GRE} & None (Stateless) & Zero & Simple IP Proto 47 (+24B OH); carries multicast/IPv6; no BW reservation or $<$50\,ms FRR! \\ \tabhline
+      \textbf{LDP LSP} & LDP (UDP/TCP 646) & Per-FEC & Auto full-mesh following IGP SPT; no explicit path or bandwidth engineering. \\ \tabhline
+      \textbf{MPLS RSVP-TE} & OSPF/IS-IS TE + RSVP & \textbf{$O(N^2)$ Soft-State} & \textbf{CSPF} calculates constrained paths (BW, affinity, metric); \textbf{Path/Resv} signaling; TE FRR. \\ \tabhline
+      \textbf{SR-MPLS BE/TE} & IGP / BGP-LS + PCE & \textbf{ZERO Transit!} & Source-routed label stack (\textbf{Node-SID} + \textbf{Adj-SID}); \textbf{SR Policy} \cmd{<Head,Color,End>}; native TI-LFA! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeViolet]{RSVP-TE CSPF, SR-MPLS SIDs \& Tunnel Policy Recursion}
+  {%
+    \hwTabStyle{7.0}{8.9}{1.31}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.15cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Mechanism} & \hdrtext{Carrier Core Logic \& Exam Nuances} \\
+      \textbf{RSVP-TE 4 Steps} & (1) IGP floods link BW/affinity (OSPF Type 10 / IS-IS TLV 22) into \textbf{TEDB}; (2) \textbf{CSPF} computes ERO; (3) Head sends \textbf{Path}, Tail replies \textbf{Resv} with labels; (4) \textbf{Make-Before-Break} (SE style) avoids drops! \\ \tabhline
+      \textbf{SR-MPLS SIDs} & \textbf{Prefix/Node-SID}: Global label = \cmd{SRGB\_Start + Index} (e.g., $16000+1=16001$; uniform SRGB across core!). \textbf{Adj-SID}: Local label per link (not global). \\ \tabhline
+      \textbf{SR-MPLS BE vs TE} & \textbf{SR-MPLS BE}: 1 Node-SID follows IGP shortest path (replaces LDP!). \textbf{SR-MPLS TE}: stacked SIDs steer explicit SLA path! \\ \tabhline
+      \textbf{Tunnel Policy} & \textbf{Select-Seq}: picks tunnel type priority + ECMP (\cmd{tunnel select-seq sr-te cr-lsp ldp load-balance-number 2}). \textbf{Tunnel Binding}: pins specific PE destination to one TE tunnel! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{5pt}
+  \sectitle[wireOrange]{NetEngine VRPv8 Tunneling \& Tunnel-Policy CLI + Verify}
+  {%
+    \hwTabStyle{7.0}{8.9}{1.31}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{1.85cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Tunnel} & \hdrtext{Huawei VRPv8 CLI (\cmd{commit}) \& \cmd{display}} \\
+      \textbf{1. GRE} & \cmd{interface Tunnel0/0/1} $\to$ \cmd{tunnel-protocol gre} $\to$ \cmd{source 10.0.0.1} $\to$ \cmd{destination 10.0.0.2} $\to$ \cmd{keepalive} \\ \tabhline
+      \textbf{2. RSVP-TE} & \cmd{[mpls] mpls te} $\to$ \cmd{mpls rsvp-te} $\to$ \cmd{mpls te cspf}\\
+      & \cmd{[Tunnel0/0/2] tunnel-protocol mpls te} $\to$ \cmd{mpls te signal-protocol rsvp-te} \\ \tabhline
+      \textbf{3. SR + Policy} & \cmd{segment-routing} $\to$ \cmd{[isis-1] segment-routing mpls} $\to$ \cmd{srgb 16000 23999}\\
+      & \cmd{tunnel-policy TP1} $\to$ \cmd{tunnel select-seq sr-te cr-lsp ldp load-balance-number 1}\\
+      & \cmd{display mpls te tunnel-interface} $\vert$ \cmd{display tunnel-info all} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}

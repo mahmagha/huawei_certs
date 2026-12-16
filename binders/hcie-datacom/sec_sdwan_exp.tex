@@ -33,8 +33,8 @@
 \begin{minipage}[t]{0.435\textwidth}
   \sectitle[ceeGreen]{Private Line vs Internet VPN Decision Summary}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.20cm} L}
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.10cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Link Type} & \hdrtext{Cost / SLA / Typical Enterprise Fit} \\
       \textbf{Transmission Line} & Bare Fiber / SDH / MSTP / WDM: highest SLA \& cost (financial core/DCs). \\ \tabhline
@@ -42,6 +42,21 @@
       \textbf{Internet + VPN} & Lowest OPEX, high BW; user-controlled IPsec/SSL encryption; backup or SD-WAN hybrid link! \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{4pt}
+  \sectitle[ceeBlue]{GRE/IPsec, DSVPN \& Firewall IPsec Verification CLI}
+  {%
+    \hwTabStyle{6.8}{8.6}{1.25}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.00cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Tunnel / CLI} & \hdrtext{Huawei AR / USG VRPv8 Config \& Check} \\
+      \textbf{1. GRE+IPsec} & \cmd{int Tunnel0/0/1} $\to$ \cmd{tunnel-protocol gre} $\to$ \cmd{ipsec profile prof1} $\to$ \cmd{tcp adjust-mss 1360} \\ \tabhline
+      \textbf{2. DSVPN} & \cmd{tunnel-protocol gre p2mp} $\to$ \cmd{nhrp entry multicast dynamic} $\to$ \cmd{nhrp redirect} (Hub) / \cmd{nhrp shortcut} (Spoke) \\ \tabhline
+      \textbf{3. Verify SA} & \cmd{display ike sa} (\cmd{RD|ST} Phase 1/2 Up) $\vert$ \cmd{display ipsec sa} (SPI + Enc/Dec pkts rising!) \\ \tabhline
+      \textbf{4. Verify NHRP} & \cmd{display nhrp peer all} (dynamic Spoke-Spoke shortcut) $\vert$ \cmd{display firewall session table} (ESP/UDP 4500!) \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{NAT Traversal + Transport Mode:} \normalfont Behind NAT, IPsec auto-switches to \textbf{UDP 4500} (NAT-T); enable \cmd{tcp adjust-mss 1360} on GRE+IPsec tunnels or large HTTPS/BGP packets silently fragment/drop!}
 \end{minipage}
 
 \clearpage
@@ -76,8 +91,8 @@
 \begin{minipage}[t]{0.435\textwidth}
   \sectitle[ceeGreen]{ZTP Modes \& Controller Failure Resilience}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.20cm} L}
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.10cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Operational Topic} & \hdrtext{Best-Practice Rule} \\
       \textbf{ZTP Selection} & \textbf{DHCP/RQC}: zero-touch DHCP WAN; \textbf{Email}: static IP/PPPoE/LTE; \textbf{USB}: batch warehouse staging! \\ \tabhline
@@ -85,6 +100,21 @@
       \textbf{CPU + NP Hardware} & Huawei AR6000 CPEs offload IPsec, App-ID \& HQoS to NP chips (avoids 80\% L7 throughput drop!). \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{4pt}
+  \sectitle[ceeBlue]{SD-WAN Control Plane \& Tunnel Verification (AR6000)}
+  {%
+    \hwTabStyle{6.8}{8.6}{1.25}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{3.55cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{AR6000 CPE / RR CLI} & \hdrtext{Expected Healthy Lab 7 Signal} \\
+      \cmd{display evpn connection} & Overlay EVPN IPsec tunnels \cmd{UP} per TN (MPLS/Internet) \\ \tabhline
+      \cmd{display bgp evpn all peer} & CPE $\leftrightarrow$ RR BGP EVPN session \cmd{Established} \\ \tabhline
+      \cmd{display netconf session} & Persistent NETCONF call-home to iMaster NCE-WAN \\ \tabhline
+      \cmd{display tunnel-info all} & Active SD-WAN EVPN tunnels with valid TNP peer IPs \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{STUN + Symmetric NAT Trap:} \normalfont Two branches BOTH behind Symmetric NAT cannot form a direct Internet IPsec tunnel—configure a Hub/RR public-IP relay or route that TN via MPLS/Hub!}
 \end{minipage}
 
 \clearpage
@@ -120,8 +150,8 @@
 \begin{minipage}[t]{0.435\textwidth}
   \sectitle[wireOrange]{Traffic Steering Thresholds \& A-FEC Benchmarks}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Metric / Tech} & \hdrtext{Exact Huawei Benchmark} \\
       \textbf{BW Hysteresis} & Offload low-priority apps to backup link at \textbf{$>80\%$} primary BW; switch back only at \textbf{$<50\%$}! \\ \tabhline
@@ -129,4 +159,19 @@
       \textbf{Packet Duplication} & Clones ultra-critical VoIP across 2 independent links (100\% overhead, near-0\% loss!). \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{4pt}
+  \sectitle[ceeBlue]{App-ID, Steering \& A-FEC Verification (\cmd{display} CLI)}
+  {%
+    \hwTabStyle{6.8}{8.6}{1.25}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{3.55cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{AR6000 Verification CLI} & \hdrtext{Healthy Lab 7 Diagnostic} \\
+      \cmd{display smart-policy-route} & Shows active TN link, measured Delay/Jitter/Loss \& SLA state \\ \tabhline
+      \cmd{display sa application-statistic} & Confirms App-ID (SA/FPI) matched Voice/Video/O365 flows \\ \tabhline
+      \cmd{display ip routing-table vpn-instance vn1} & Remote branch subnets via SD-WAN EVPN Next-Hop (not Hub if Mesh!) \\ \tabhline
+      \cmd{display qos queue statistics} & Zero drops in LLQ/EF voice queue during simulated congestion \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{SA vs FPI Identification:} \normalfont \textbf{SA} (Service Awareness) needs 3--5 packets to classify DPI; \textbf{FPI} (First-Packet Identification) caches DNS/IP mappings so even Packet \#1 of SaaS/Office365 steers to Local Breakout!}
 \end{minipage}

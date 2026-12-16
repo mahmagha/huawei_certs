@@ -34,8 +34,8 @@
 \begin{minipage}[t]{0.435\textwidth}
   \sectitle[ceeViolet]{SRv6 Headend Modes \& Penultimate Flavors}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Mode / Flavor} & \hdrtext{Packet Transformation Rule} \\
       \textbf{\cmd{H.Encaps}} & Adds NEW outer IPv6 + SRH around original packet (standard for L3VPN/EVPN!). \\ \tabhline
@@ -43,6 +43,20 @@
       \textbf{PSP / USP / USD} & \textbf{PSP} (Huawei def): penultimate node strips SRH when \cmd{SL: 1$\to$0}. \textbf{USP}: egress strips SRH. \textbf{USD}: egress strips outer IPv6+SRH! \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{4pt}
+  \sectitle[ceeBlue]{SRv6 Local-SID Table \& G-SRv6 Compression CLI (Lab 9)}
+  {%
+    \hwTabStyle{6.8}{8.6}{1.25}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.00cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Task / CLI} & \hdrtext{Huawei NE8000 VRPv8 Syntax \& Verify} \\
+      \textbf{1. Locator} & \cmd{segment-routing ipv6} $\to$ \cmd{locator loc1 ipv6-prefix FC00:1:: 64 static 32} (add \cmd{compress-static 32} for G-SRv6!) \\ \tabhline
+      \textbf{2. Static SIDs} & \cmd{opcode ::1 end psp} $\vert$ \cmd{opcode ::10 end-x interface GE0/1/0 nexthop FE80::2} $\vert$ \cmd{opcode ::44 end-dt4 vpn-instance v1} \\ \tabhline
+      \textbf{3. Verify SID} & \cmd{display segment-routing ipv6 local-sid} (lists \cmd{End / End.X / End.DT4} + Flavor \cmd{PSP/USD}!) \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{SRH Segment List Reverse Order:} \normalfont In an RFC 8754 SRH, \cmd{Segment List[0]} is the \textbf{LAST} hop (\cmd{End.DT4}), while \cmd{Segment List[SL]} is the next hop—each transit router decrements \cmd{SL} by 1!}
 \end{minipage}
 
 \clearpage
@@ -83,16 +97,30 @@
 \begin{minipage}[t]{0.435\textwidth}
   \sectitle[wireOrange]{SRv6 Lab 9 Verification Commands}
   {%
-    \hwTabStyle{7.1}{9.1}{1.35}{2.6pt}
-    \begin{tabularx}{\linewidth}{M{3.85cm} L}
+    \hwTabStyle{6.8}{8.6}{1.25}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{3.65cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{NE8000 Command} & \hdrtext{What It Confirms} \\
       \cmd{display isis route ipv6 FC00:2::} & Locator \cmd{/96} flooded in IS-IS IPv6 MT \\ \tabhline
       \cmd{display segment-routing ipv6 local-sid end-dt4 forwarding} & Auto or static \cmd{End.DT4} VRF binding \\ \tabhline
       \cmd{display bgp vpnv4 all routing-table <p>} & \cmd{Prefix-sid} + \cmd{Color <0:100>} present \\ \tabhline
+      \cmd{display srv6-te policy} & Policy \cmd{Up}, Active Path + S-BFD state \\ \tabhline
       \cmd{display tunnel-info all} & \cmd{srv6tepolicy} status \cmd{UP} \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{4pt}
+  \sectitle[ceeBlue]{SRv6 Color Policy \& S-BFD Liveness CLI (Lab 9)}
+  {%
+    \hwTabStyle{6.8}{8.6}{1.25}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.00cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Step} & \hdrtext{Huawei NE8000 VRPv8 Config} \\
+      \textbf{1. Color Tag} & Egress PE: \cmd{route-policy COL100} $\to$ \cmd{apply extcommunity color 0:100} (apply on VPNv4/EVPN export!) \\ \tabhline
+      \textbf{2. S-BFD} & Egress: \cmd{sbfd} $\to$ \cmd{reflector discriminator 100}; Headend: \cmd{srv6-te policy p1} $\to$ \cmd{bfd enable} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{Forgetting \cmd{prefix-sid} on RR:} \normalfont Even if both PEs configure \cmd{peer <rr> prefix-sid}, forgetting \cmd{peer <pe> prefix-sid} on the Route Reflector strips the SRv6 \cmd{End.DT4} SID during reflection!}
 \end{minipage}
 
 \clearpage
@@ -128,8 +156,8 @@
 \begin{minipage}[t]{0.435\textwidth}
   \sectitle[ceeGreen]{Global Traffic Optimization Constraints \& Targets}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.20cm} L}
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.10cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{PCE Factor} & \hdrtext{Optimization Rule} \\
       \textbf{6 Constraints} & Bandwidth, Priority/Preemption, Hop Count / \textbf{MSD}, Delay Threshold, Affinity (\cmd{include/exclude}), Explicit Path! \\ \tabhline
@@ -137,4 +165,19 @@
       \textbf{Cloud-Map} & Combines DC compute/storage load + WAN delay/BW to steer traffic to the optimal cloud DC! \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{4pt}
+  \sectitle[ceeBlue]{BGP-LS, FlexE \& iFIT NE8000 VRPv8 CLI + Verify}
+  {%
+    \hwTabStyle{6.8}{8.6}{1.25}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.00cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Pillar / CLI} & \hdrtext{Huawei NE8000 VRPv8 Config \& Check} \\
+      \textbf{1. BGP-LS} & \cmd{isis 1} $\to$ \cmd{bgp-ls enable level-2}; \cmd{bgp 100} $\to$ \cmd{link-state-family unicast} $\to$ \cmd{peer <nce> enable} \\ \tabhline
+      \textbf{2. FlexE Slice} & \cmd{flexe-group 1} $\to$ \cmd{flexe-client 10} $\to$ \cmd{bandwidth 20} (4 $\times$ 5G TDM slots = 20G hard pipe!) \\ \tabhline
+      \textbf{3. iFIT Color} & \cmd{ifit} $\to$ \cmd{node-id 1} $\to$ \cmd{dynamic-flow-hop enable} (real-flow $10^{-6}$ hop-by-hop telemetry!) \\ \tabhline
+      \textbf{4. Verify CLI} & \cmd{display bgp link-state unicast routing-table} $\vert$ \cmd{display flexe client} $\vert$ \cmd{display ifit flow-statistics} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{BGP SR Policy vs PCEP:} \normalfont Use \textbf{BGP SR Policy} (via RRs) to scale policy delivery across thousands of PEs; use stateful \textbf{PCEP} (TCP 4189) when headend PEs delegate dynamic bandwidth re-optimization directly to NCE-IP!}
 \end{minipage}

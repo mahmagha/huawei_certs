@@ -22,23 +22,36 @@
     \begin{tabularx}{\linewidth}{M{2.20cm} M{2.25cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Campus Tier} & \hdrtext{Scale} & \hdrtext{Recommended Architecture} \\
-      \textbf{Small / Branch} & $<200$ users & Cloud-Managed AP + L2/L3 PoE Switch + NCE Cloud ZTP! \\ \tabhline
-      \textbf{Midsize} & 200--2,000 users & 2-Tier Core+Access (CSS/iStack) + Native AC + NAC! \\ \tabhline
-      \textbf{Large Multi-Svc} & $>2,000$ users & \textbf{VXLAN Virtualized Fabric} (Border/Edge/Ext) + Free Mobility + Digital Map! \\ \tabbottomrule
+      \textbf{Small / Branch} & $<200$ users & Cloud-Managed AP + L2/L3 PoE Switch + NCE Cloud ZTP. \\ \tabhline
+      \textbf{Midsize} & 200--2,000 users & 2-Tier Core+Access (CSS/iStack) or Simplified Central+RU + Native AC. \\ \tabhline
+      \textbf{Large Multi-Svc} & $>2,000$ users & \textbf{VXLAN/EVPN Virtualized Fabric} (Border/Edge/Ext) + Free Mobility + Digital Map. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
 \hfill
 \begin{minipage}[t]{0.435\textwidth}
-  \sectitle[ceeViolet]{Key CloudCampus Differentiators (Presales Pitch)}
+  \sectitle[ceeViolet]{SVF / Simplified Architecture (Central + RU) vs Campus VXLAN}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+    \hwTabStyle{6.8}{8.5}{1.24}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{1.80cm} M{2.50cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{Differentiator} & \hdrtext{Customer Value} \\
-      \textbf{VIP Fast-Track} & Dedicated air-interface slices + QoS guarantee zero-freeze Teams/Zoom/WeLink for executives! \\ \tabhline
-      \textbf{Optical-Elec PoE} & Hybrid fiber-copper cable delivers 10G data + PoE power over 300\,m+ (eliminates floor ELV closets!). \\ \tabhline
-      \textbf{Campus Digital Map} & 4-layer visual O\&M (Network/User/App/Device) enables 1 engineer to manage 10,000+ users! \\ \tabbottomrule
+      \hdrstrut\hdrtext{Dimension} & \hdrtext{SVF / Simplified (Central+RU)} & \hdrtext{Campus VXLAN / EVPN Fabric} \\
+      \textbf{Control Plane} & Centralized on Core/Central SW; RUs act as remote line cards (zero local CLI) & Distributed BGP EVPN control plane across Border/Edge VTEPs \\ \tabhline
+      \textbf{Cabling / ELV} & Optical-Elec PoE (300\,m+) eliminates floor ELV closets \& cooling & Standard SMF/MMF fiber spine-leaf + multi-building L3 underlay \\ \tabhline
+      \textbf{Tradeoffs} & Shared fate with Central SW; limited east-west L3/VN scale & Scales to $>10\text{k}$ users, 64+ VNs, seamless Free Mobility; higher N1 Adv cost \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{5pt}
+  \sectitle[ceeGreen]{Campus VXLAN / EVPN Design Sizing \& Experience Controls}
+  {%
+    \hwTabStyle{6.8}{8.5}{1.24}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.10cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Design Control} & \hdrtext{H12-822 Engineering Specification} \\
+      \textbf{VXLAN Sizing} & Size Border/Edge switches for concurrent \textbf{VNI count, ARP/ND entries, MAC scale, and VTEP peer limits}; reserve 30\% headroom. \\ \tabhline
+      \textbf{VIP Fast-Track} & Dedicates WLAN air-interface slices + wired PQ/EF QoS for executive voice/video (Teams/Zoom/WeLink). \\ \tabhline
+      \textbf{Digital Map O\&M} & 4-layer view (Network/User/App/Device) correlates Wi-Fi KPIs, switch ports, and VXLAN paths on one pane. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}
@@ -67,7 +80,7 @@
       \hdrstrut\hdrtext{Feature} & \hdrtext{Wi-Fi 6 (11ax)} & \hdrtext{Wi-Fi 6E} & \hdrtext{Wi-Fi 7 (11be)} \\
       \textbf{Max Channel} & 160\,MHz & 160\,MHz (6\,GHz) & \textbf{320\,MHz} \\ \tabhline
       \textbf{Modulation} & 1024-QAM & 1024-QAM & \textbf{4096-QAM (4K)} \\ \tabhline
-      \textbf{Multi-Band} & Single link at a time & Single link & \textbf{MLO} (Simultaneous!) \\ \tabhline
+      \textbf{Multi-Band} & Single link at a time & Single link & \textbf{MLO} (Simultaneous) \\ \tabhline
       \textbf{RU Allocation} & 1 RU per user & 1 RU per user & \textbf{Multi-RU} + Puncturing \\ \tabbottomrule
     \end{tabularx}\par
   }
@@ -76,13 +89,28 @@
 \begin{minipage}[t]{0.435\textwidth}
   \sectitle[wireOrange]{AirEngine AP Scenario Selection Guide}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+    \hwTabStyle{7.0}{8.8}{1.26}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Scenario} & \hdrtext{Recommended Huawei AirEngine Family} \\
-      \textbf{High-Density / Office} & \textbf{AirEngine 8771 / 6776} (Flagship Wi-Fi 7, 10GE PoE++ uplink, Smart Antennas!). \\ \tabhline
-      \textbf{Dorm / Hotel Rooms} & \textbf{AirEngine 5776 / Agile Distributed RUs} (wall-plate in-room coverage, zero wall loss!). \\ \tabhline
-      \textbf{Outdoor / Stadium} & \textbf{AirEngine 6776-57T / 8760R} (IP68 weatherproof, directional high-gain antennas!). \\ \tabbottomrule
+      \textbf{High-Density / Office} & \textbf{AirEngine 8771 / 6776} (Wi-Fi 7, 10GE PoE++ uplink, Smart Antennas, Wi-Fi Shield). \\ \tabhline
+      \textbf{Dorm / Hotel Rooms} & \textbf{AirEngine 5776 / Agile Distributed RUs} (wall-plate in-room coverage, zero wall attenuation). \\ \tabhline
+      \textbf{Outdoor / Stadium} & \textbf{AirEngine 6776-57T / 8760R} (IP68 weatherproof, directional high-gain antennas). \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{5pt}
+  \sectitle[ceeBlue]{PoE Power Standards \& Wi-Fi 7 Uplink / RF Sizing Rules}
+  {%
+    \hwTabStyle{6.8}{8.5}{1.24}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{1.90cm} M{1.95cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{PoE Standard} & \hdrtext{PSE / PD Power} & \hdrtext{Target Endpoint \& Cabling Rule} \\
+      \textbf{802.3af (PoE)} & 15.4\,W / 12.95\,W & IP phones, basic sensors (Cat5e/Cat6, 100\,m). \\ \tabhline
+      \textbf{802.3at (PoE+)} & 30\,W / 25.5\,W & Standard Wi-Fi 6 APs, PTZ cameras (Cat6). \\ \tabhline
+      \textbf{802.3bt Type 3} & \textbf{60\,W / 51\,W} & Mainstream Wi-Fi 7 APs (AirEngine 6776, 2.5G/5GE). \\ \tabhline
+      \textbf{802.3bt Type 4} & \textbf{90\,W / 71.3\,W} & Flagship Wi-Fi 7 (AirEngine 8771, 10GE, Cat6A/Hybrid). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{headerbg}{RF \& QoS Rule: \normalfont Use 40\,MHz in 5\,GHz (high-density) and 160/320\,MHz in 6\,GHz; map DSCP EF/AF41 to WMM AC\_VO/AC\_VI for jitter-free wireless voice/video.}
 \end{minipage}

@@ -5,7 +5,7 @@
 % ==============================================================================
 % PAGE 15 [Ops]: Telco Cloud O&M — FabricInsight, Digital Twin & Fault Trees
 % ==============================================================================
-\pageheader[15 Cloud O\&M]{Telco Cloud O\&M: FabricInsight Telemetry, Digital Twin \& Fault Trees}{Sub-Second gRPC Telemetry, Overlay-Underlay Path Correlation, Digital Twin Pre-Verification \& 4-Layer Fault Trees}
+\pageheader[15 Cloud O\&M]{Telco Cloud O\&M: FabricInsight Telemetry, Digital Twin \& Fault Trees}{Sub-Second gRPC Telemetry, Overlay-Underlay Path Correlation, Digital Twin Pre-Verification \& Diagnostic CLI}
 
 \noindent
 \begin{minipage}[t]{0.55\textwidth}
@@ -18,28 +18,45 @@
 
   \sectitle[withdrawnred]{High-Yield Telco Cloud Bearer Fault Trees}
   {%
-    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \hwTabStyle{6.9}{8.7}{1.28}{2.4pt}
     \begin{tabularx}{\linewidth}{M{2.30cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Fault Symptom} & \hdrtext{Top Root Causes to Check First} \\
-      \textbf{VNF No Connectivity} & Missing LLDP host discovery, VLAN mismatch between OpenStack \& Leaf, or M-LAG consistency error! \\ \tabhline
-      \textbf{FW Drops Return} & Asymmetric path across Active/Active FWs without HRP session sync, or missing ASPF for FTP/SIP! \\ \tabhline
-      \textbf{WAN Egress Fail} & Missing EVPN Type 5 default route on Border Leaf, or DCGW missing VRF-to-SRv6/MPLS import! \\ \tabbottomrule
+      \textbf{VNF No Connectivity} & Missing LLDP host discovery, VLAN mismatch between OpenStack \& Leaf, or M-LAG consistency error. \\ \tabhline
+      \textbf{FW Drops Return} & Asymmetric path across Active/Active FWs without HRP session sync, or missing ASPF for FTP/SIP. \\ \tabhline
+      \textbf{WAN Egress Fail} & Missing EVPN Type 5 default route on Border Leaf, or DCGW missing VRF-to-SRv6/MPLS import. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
 \hfill
 \begin{minipage}[t]{0.435\textwidth}
-  \sectitle[ceeGreen]{Digital Twin Pre-Change Verification}
+  \sectitle[ceeGreen]{Digital Twin Pre-Change Verification \& Telemetry CLI}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{4.85cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{O\&M Telemetry / Diagnostic CLI} & \hdrtext{Function} \\
+      \cmd{telemetry} / \cmd{sensor-group KPI1} & Configure sub-second gRPC KPI stream \\ \tabhline
+      \cmd{display telemetry sensor} & Verify active YANG paths \& sample rate \\ \tabhline
+      \cmd{display vxlan statistics} & Inspect VXLAN encap/decap drop counters \\ \tabhline
+      \cmd{display dfs-group 1 consistency-check} & Detect M-LAG Type-1/2 config drift \\ \tabhline
+      \cmd{display hrp state verbose} & Check HRP sync backlog \& track faults \\ \tabhline
+      \cmd{display logbuffer} / \cmd{display alarm active} & Inspect live fabric/FW fault alarms \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{4pt}
+  \sectitle[ceeViolet]{Digital Twin Zero-Outage Change Workflow}
+  {%
+    \hwTabStyle{6.9}{8.7}{1.27}{2.5pt}
     \begin{tabularx}{\linewidth}{M{2.20cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Stage} & \hdrtext{Zero-Outage Telco Cloud Guarantee} \\
-      \textbf{Pre-Verify} & Simulates forwarding \& FW policies mathematically BEFORE pushing NETCONF XML to live switches! \\ \tabhline
-      \textbf{1-Click Rollback} & Atomic NETCONF rollback restores previous working state instantly if post-check fails! \\ \tabbottomrule
+      \textbf{Pre-Verify} & Simulates forwarding, loops \& FW policies mathematically before pushing NETCONF XML to live nodes. \\ \tabhline
+      \textbf{1-Click Rollback} & Atomic NETCONF rollback restores previous working snapshot immediately if post-check fails. \\ \tabbottomrule
     \end{tabularx}\par
   }
+  \notebox[hybridbg]{withdrawnred}{\trap{4-Layer Demarcation Order:} \normalfont Isolate faults bottom-up: (1) Underlay OSPF/EBGP \& MTU $\to$ (2) VXLAN/EVPN Overlay $\to$ (3) USG \cmd{vsys}/HRP Policy $\to$ (4) Host SR-IOV/OVS-DPDK.}
 \end{minipage}
 
 \clearpage
@@ -53,15 +70,15 @@
 \begin{minipage}[t]{0.49\textwidth}
   \sectitle[withdrawnred]{Traps 1--5: NFV MANO, SDN, M-LAG \& VXLAN}
   {%
-    \hwTabStyle{7.2}{9.2}{1.38}{2.8pt}
-    \begin{tabularx}{\linewidth}{K{0.65cm} L}
+    \hwTabStyle{7.1}{9.0}{1.35}{2.6pt}
+    \begin{tabularx}{\linewidth}{K{0.60cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{\#} & \hdrtext{Critical Carrier Cloud Bearer Distinction} \\
-      \textbf{1} & \textbf{ETSI MANO Roles:} \textbf{VIM} (OpenStack) manages NFVI resources; \textbf{VNFM} manages VNF lifecycle; \textbf{NFVO} orchestrates E2E services! \\ \tabhline
-      \textbf{2} & \textbf{SDN Ports:} \textbf{NETCONF} = SSH 830 (XML); \textbf{OVSDB} = TCP 6640 (JSON); \textbf{OpenFlow} = TCP 6653; \textbf{RESTful} = HTTPS 443! \\ \tabhline
-      \textbf{3} & \textbf{M-LAG Split-Brain:} Peer-Link down + DAD heartbeat OK puts Backup Leaf service ports into \cmd{Error-Down}! \\ \tabhline
-      \textbf{4} & \textbf{M-LAG Anycast VTEP:} \textbf{Shared \cmd{LoopBack0}} = VTEP IP; \textbf{Unique \cmd{LoopBack1}} = OSPF RID, DFS \& EVPN! \\ \tabhline
-      \textbf{5} & \textbf{EVPN Unique RDs:} Always assign unique RDs to LeafA vs LeafB in an M-LAG pair so Spine RRs reflect BOTH paths! \\ \tabbottomrule
+      \textbf{1} & \textbf{ETSI MANO Roles:} \textbf{VIM} (OpenStack) manages NFVI resources; \textbf{VNFM} manages VNF lifecycle; \textbf{NFVO} orchestrates E2E services. \\ \tabhline
+      \textbf{2} & \textbf{SDN Ports:} \textbf{NETCONF} = SSH 830 (XML); \textbf{OVSDB} = TCP 6640 (JSON); \textbf{OpenFlow} = TCP 6653; \textbf{RESTful} = HTTPS 443. \\ \tabhline
+      \textbf{3} & \textbf{M-LAG Split-Brain:} Peer-Link down + DAD heartbeat OK puts Backup Leaf service ports into \cmd{Error-Down}. \\ \tabhline
+      \textbf{4} & \textbf{M-LAG Anycast VTEP:} \textbf{Shared \cmd{LoopBack0}} = VTEP IP; \textbf{Unique \cmd{LoopBack1}} = OSPF RID, DFS \& EVPN. \\ \tabhline
+      \textbf{5} & \textbf{EVPN Unique RDs:} Always assign unique RDs to LeafA vs LeafB in an M-LAG pair so Spine RRs reflect BOTH paths. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
@@ -69,15 +86,15 @@
 \begin{minipage}[t]{0.49\textwidth}
   \sectitle[ceeBlue]{Traps 6--10: Firewall, HRP, vsys, OpenStack \& SR-IOV}
   {%
-    \hwTabStyle{7.2}{9.2}{1.38}{2.8pt}
-    \begin{tabularx}{\linewidth}{K{0.65cm} L}
+    \hwTabStyle{7.1}{9.0}{1.35}{2.6pt}
+    \begin{tabularx}{\linewidth}{K{0.60cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{\#} & \hdrtext{Critical Carrier Cloud Bearer Distinction} \\
-      \textbf{6} & \textbf{USG Default Zones:} \textbf{Local (100)}, \textbf{Trust (85)}, \textbf{DMZ (50)}, \textbf{Untrust (5)}; default inter-zone policy is \textbf{DENY}! \\ \tabhline
-      \textbf{7} & \textbf{ASPF Server-Map:} Dynamically opens data-channel pinholes for multi-channel protocols (FTP, SIP, H.323)! \\ \tabhline
-      \textbf{8} & \textbf{HRP + VGMP:} \textbf{VGMP} unifies all VRRP groups on a firewall so Active/Standby switch over together cleanly! \\ \tabhline
-      \textbf{9} & \textbf{USG \cmd{vsys} Prep:} Requires \cmd{vsys enable}, \cmd{cross-vsys extended}, and \cmd{interface Virtual-if api transform}! \\ \tabhline
-      \textbf{10} & \textbf{SR-IOV vs OVS-DPDK:} \textbf{SR-IOV} delivers line-rate 100G+ for user-plane vUPF; \textbf{OVS-DPDK} supports live VNF migration! \\ \tabbottomrule
+      \textbf{6} & \textbf{USG Default Zones:} \textbf{Local (100)}, \textbf{Trust (85)}, \textbf{DMZ (50)}, \textbf{Untrust (5)}; default inter-zone policy is \textbf{DENY}. \\ \tabhline
+      \textbf{7} & \textbf{ASPF Server-Map:} Dynamically opens data-channel pinholes for multi-channel protocols (FTP, SIP, H.323). \\ \tabhline
+      \textbf{8} & \textbf{HRP + VGMP:} \textbf{VGMP} unifies all VRRP groups on a firewall so Active/Standby switch over together cleanly. \\ \tabhline
+      \textbf{9} & \textbf{USG \cmd{vsys} Prep:} Requires \cmd{vsys enable}, \cmd{cross-vsys extended}, and \cmd{interface Virtual-if api transform}. \\ \tabhline
+      \textbf{10} & \textbf{SR-IOV vs OVS-DPDK:} \textbf{SR-IOV} delivers line-rate 100G+ for user-plane vUPF; \textbf{OVS-DPDK} supports live VNF migration. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}

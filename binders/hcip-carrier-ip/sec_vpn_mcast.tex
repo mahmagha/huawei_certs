@@ -5,7 +5,7 @@
 % ==============================================================================
 % PAGE 6 [AdvVPN]: Ch 3 Advanced VPNs — Inter-AS, HoVPN & CSC
 % ==============================================================================
-\pageheader[06 Adv VPNs]{Ch 3: Advanced VPNs — Inter-AS Option A/B/C, HoVPN \& CSC}{Inter-AS Scaling Trade-Offs (Option A/B/C1/C2), HoVPN (UPE--SPE) Edge Memory Optimization \& Carrier's Carrier (CSC)}
+\pageheader[06 Adv VPNs]{Ch 3: Advanced VPNs — Inter-AS Option A/B/C, HoVPN \& CSC}{Inter-AS Scaling Trade-Offs (Option A/B/C1/C2), HoVPN (UPE--SPE), Carrier's Carrier (CSC) \& VRPv8 BGP-LU CLI}
 
 \noindent
 \begin{minipage}[t]{0.55\textwidth}
@@ -18,28 +18,48 @@
 
   \sectitle[ceeBlue]{Inter-AS Option A vs B vs C Comparison}
   {%
-    \hwTabStyle{7.0}{8.9}{1.32}{2.4pt}
+    \hwTabStyle{6.9}{8.7}{1.28}{2.4pt}
     \begin{tabularx}{\linewidth}{M{1.90cm} M{2.55cm} M{2.55cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Aspect} & \hdrtext{Option A} & \hdrtext{Option B} & \hdrtext{Option C (C1 / C2)} \\
-      \textbf{ASBR State} & Full VRF per VPN & All VPNv4 routes & \textbf{ZERO VPNv4 routes!} \\ \tabhline
+      \textbf{ASBR State} & Full VRF per VPN & All VPNv4 routes & \textbf{ZERO VPNv4 routes} \\ \tabhline
       \textbf{ASBR Link} & Plain IPv4 sub-IFs & EBGP VPNv4 & \textbf{BGP-LU} (PE /32 labels) \\ \tabhline
-      \textbf{Label Stack} & 2 per AS & 2 (swapped) & \textbf{3 (C1)} / \textbf{2 (C2)} \\ \tabbottomrule
+      \textbf{Label Stack} & 2 per AS & 2 (swapped) & \textbf{3 (C1)} / \textbf{2 (C2)} \\ \tabhline
+      \textbf{HoVPN / CSC} & \multicolumn{3}{L}{HoVPN: UPE holds default$\to$SPE (full VPN); CSC: L1 carries only L2 PE Loopbacks.} \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
 \hfill
 \begin{minipage}[t]{0.435\textwidth}
-  \sectitle[ceeViolet]{HoVPN \& CSC Scaling Rules}
+  \sectitle[wireOrange]{NE8000 Inter-AS Option B / C \& HoVPN CLI}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+    \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{4.95cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{Model} & \hdrtext{Key Carrier Rule} \\
-      \textbf{HoVPN} & UPEs hold only a default route to SPE; SPEs hold the full VPNv4 table (scales to 100k+ cell sites!). \\ \tabhline
-      \textbf{CSC (L1/L2)} & Level-1 backbone exchanges ONLY Level-2 PE Loopbacks via BGP-LU/LDP (zero L2 customer routes!). \\ \tabbottomrule
+      \hdrstrut\hdrtext{VRPv8 Inter-AS / VPN Command} & \hdrtext{Function} \\
+      \cmd{undo policy vpn-target} (VPNv4 view) & Opt B ASBR: accept all RT routes \\ \tabhline
+      \cmd{peer 10.0.12.2 label-route-capability} & Opt C / CSC: enable BGP-LU (RFC 3107) \\ \tabhline
+      \cmd{peer 10.0.12.2 route-policy LB export} & Apply \cmd{apply mpls-label} on ASBR \\ \tabhline
+      \cmd{peer 2.2.2.2 ebgp-max-hop 10} & Opt C multi-hop RR/PE VPNv4 peer \\ \tabhline
+      \cmd{peer 2.2.2.2 next-hop-invariable} & Keep original PE NH across Opt C RR \\ \tabhline
+      \cmd{peer 10.1.0.1 upe} (SPE VPNv4 view) & HoVPN: designate downstream UPE \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{4pt}
+  \sectitle[ceeViolet]{Inter-AS \& MPLS LSP \cmd{display} Verification}
+  {%
+    \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{4.75cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Verification Command} & \hdrtext{Key Output Checked} \\
+      \cmd{display bgp vpnv4 all routing-table} & RD, RT, VPN label, PE next-hop \\ \tabhline
+      \cmd{display bgp routing-table label} & BGP-LU In/Out labels for remote PEs \\ \tabhline
+      \cmd{display mpls lsp protocol bgp} & End-to-end Inter-AS/CSC BGP LSPs \\ \tabhline
+      \cmd{display ip routing-table vpn-instance V1} & Active VRF routes \& LSP recursion \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{Option C1 vs C2:} \normalfont In \textbf{Option C1}, BGP-LU stops at the ASBR (3-label stack: LDP + BGP-LU + VPN); in \textbf{Option C2}, ASBR imports BGP-LU into IGP/LDP for a 2-label stack.}
 \end{minipage}
 
 \clearpage
@@ -47,7 +67,7 @@
 % ==============================================================================
 % PAGE 7 [EVPN]: Ch 3 Carrier EVPN (VPWS / ELAN / L3VPN & Multi-Homing)
 % ==============================================================================
-\pageheader[07 Carrier EVPN]{Ch 3: Carrier EVPN — Unified L2/L3 Control Plane \& Multi-Homing}{EVPN Route Types 1--5, EVPN VPWS/ELAN/L3VPN, 10-Byte ESI All-Active Homing, Type 4 DF Election \& Mass-Withdraw}
+\pageheader[07 Carrier EVPN]{Ch 3: Carrier EVPN — Unified L2/L3 Control Plane \& Multi-Homing}{EVPN Route Types 1--5, EVPN VPWS/ELAN/L3VPN, 10-Byte ESI All-Active Homing, DF Election \& VRPv8 CLI}
 
 \noindent
 \begin{minipage}[t]{0.55\textwidth}
@@ -60,30 +80,50 @@
 
   \sectitle[ceeBlue]{EVPN Route Types 1--5 Quick Reference}
   {%
-    \hwTabStyle{7.0}{8.9}{1.32}{2.4pt}
-    \begin{tabularx}{\linewidth}{K{0.95cm} M{2.45cm} L}
+    \hwTabStyle{6.9}{8.7}{1.28}{2.4pt}
+    \begin{tabularx}{\linewidth}{K{0.95cm} M{2.40cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Type} & \hdrtext{Route Name} & \hdrtext{Carrier Control-Plane Role} \\
-      \textbf{Type 1} & \textbf{Ethernet A-D} & Per-ES: Split-Horizon + Mass-Withdraw; Per-EVI: Aliasing \& VPWS! \\ \tabhline
-      \textbf{Type 2} & \textbf{MAC / IP Adv} & Control-plane MAC/IP learning + ARP Suppression! \\ \tabhline
-      \textbf{Type 3} & \textbf{IMET} & Auto-discovers PEs for Ingress Replication BUM lists! \\ \tabhline
-      \textbf{Type 4} & \textbf{Ethernet Segment} & Auto-discovers shared-ESI PEs for \textbf{DF Election}! \\ \tabhline
-      \textbf{Type 5} & \textbf{IP Prefix Route} & Pure IPv4/IPv6 subnet routing for \textbf{EVPN L3VPN}! \\ \tabbottomrule
+      \textbf{Type 1} & \textbf{Ethernet A-D} & Per-ES: Split-Horizon + Mass-Withdraw; Per-EVI: Aliasing \& VPWS. \\ \tabhline
+      \textbf{Type 2} & \textbf{MAC / IP Adv} & Control-plane MAC/IP learning + ARP Suppression. \\ \tabhline
+      \textbf{Type 3} & \textbf{IMET} & Auto-discovers PEs for Ingress Replication BUM lists. \\ \tabhline
+      \textbf{Type 4} & \textbf{Ethernet Segment} & Auto-discovers shared-ESI PEs for \textbf{DF Election}. \\ \tabhline
+      \textbf{Type 5} & \textbf{IP Prefix Route} & Pure IPv4/IPv6 subnet routing for \textbf{EVPN L3VPN}. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
 \hfill
 \begin{minipage}[t]{0.435\textwidth}
-  \sectitle[wireOrange]{Why Carriers Replace VPLS/PWE3 with EVPN}
+  \sectitle[wireOrange]{NE8000 Carrier EVPN \& ESI Multi-Homing CLI}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+    \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{4.95cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{Advantage} & \hdrtext{Operational Impact} \\
-      \textbf{All-Active ECMP} & Legacy VPLS blocks backup links (Active-Standby); EVPN forwards active-active on both links! \\ \tabhline
-      \textbf{Single Family} & Unifies P2P (VPWS), MP2MP (ELAN), and L3VPN under one MP-BGP EVPN family! \\ \tabbottomrule
+      \hdrstrut\hdrtext{VRPv8 EVPN Command} & \hdrtext{Function} \\
+      \cmd{evpn vpn-instance EV1 bd-mode} & Create EVPN E-LAN instance \\ \tabhline
+      \cmd{route-distinguisher 65001:10} & Assign per-PE unique RD \\ \tabhline
+      \cmd{vpn-target 65001:10 both} & Configure import/export RT \\ \tabhline
+      \cmd{esi 0001.0001.0001.0001.0001} & Bind 10-byte ESI on Eth-Trunk \\ \tabhline
+      \cmd{evpn redundancy-mode all-active} & Enable Dual-Active ECMP homing \\ \tabhline
+      \cmd{bgp 65001} / \cmd{l2vpn-family evpn} & Activate MP-BGP EVPN address family \\ \tabhline
+      \cmd{peer 10.0.0.10 advertise irb} & Advertise EVPN Type 2 IRB routes \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{4pt}
+  \sectitle[ceeViolet]{EVPN \cmd{display} Verification Commands}
+  {%
+    \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{4.85cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Verification Command} & \hdrtext{Key Output Checked} \\
+      \cmd{display bgp evpn all routing-table} & EVPN Type 1--5 routes, ESI, labels \\ \tabhline
+      \cmd{display bgp evpn peer} & MP-BGP EVPN peer Established state \\ \tabhline
+      \cmd{display evpn mac routing-table} & Learned local/remote MAC + VTEP/MPLS \\ \tabhline
+      \cmd{display evpn esi df} & Designated Forwarder (DF / Non-DF) role \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{EVPN vs Legacy VPLS:} \normalfont EVPN replaces PWE3/VPLS with one MP-BGP control plane, enabling \textbf{All-Active ECMP} (via Type 1 Aliasing), split-horizon filtering, and $<$50\,ms Mass-Withdraw.}
 \end{minipage}
 
 \clearpage
@@ -91,7 +131,7 @@
 % ==============================================================================
 % PAGE 8 [MCast]: Ch 4 Advanced Multicast — NG-MVPN & BIER / BIERv6
 % ==============================================================================
-\pageheader[08 Adv Multicast]{Ch 4: Advanced Multicast — NG-MVPN, BIER / BIERv6 \& 4K IPTV}{NG-MVPN BGP Type 1--7 \& I-PMSI/S-PMSI Trees vs Stateless BIER BitString Replication, BIFT \& IPv6 Native BIERv6}
+\pageheader[08 Adv Multicast]{Ch 4: Advanced Multicast — NG-MVPN, BIER / BIERv6 \& 4K IPTV}{NG-MVPN BGP Type 1--7 \& I-PMSI/S-PMSI Trees vs Stateless BIER BitString Replication, BIFT \& VRPv8 CLI}
 
 \noindent
 \begin{minipage}[t]{0.55\textwidth}
@@ -104,26 +144,47 @@
 
   \sectitle[ceeBlue]{NG-MVPN vs BIER / BIERv6 Comparison}
   {%
-    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
-    \begin{tabularx}{\linewidth}{M{2.10cm} M{3.30cm} L}
+    \hwTabStyle{6.9}{8.7}{1.28}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.10cm} M{3.25cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Dimension} & \hdrtext{NG-MVPN (mLDP / P2MP TE)} & \hdrtext{BIER / BIERv6 (RFC 8279)} \\
-      \textbf{Core P State} & Per-tree $(S,G)$ state on every P router & \textbf{ZERO} per-flow state on transit BFRs! \\ \tabhline
-      \textbf{Signaling} & BGP MVPN Type 1--7 + PIM/mLDP & IGP floods \textbf{BFR-id} only! \\ \tabhline
-      \textbf{Failover} & Slow tree rebuild & \textbf{$<$50\,ms} via IGP / TI-LFA! \\ \tabbottomrule
+      \textbf{Core P State} & Per-tree $(S,G)$ state on every P router & \textbf{ZERO} per-flow state on transit BFRs \\ \tabhline
+      \textbf{Signaling} & BGP MVPN Type 1--7 + PIM/mLDP & IGP floods \textbf{BFR-id} only \\ \tabhline
+      \textbf{Failover} & Slow tree rebuild & \textbf{$<$50\,ms} via IGP / TI-LFA \\ \tabhline
+      \textbf{I-PMSI / S-PMSI} & I-PMSI = all VPN PEs; S-PMSI = active IPTV PEs & Stateless BitString replicates only to set bits \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
 \hfill
 \begin{minipage}[t]{0.435\textwidth}
-  \sectitle[ceeViolet]{I-PMSI vs S-PMSI in NG-MVPN}
+  \sectitle[wireOrange]{NE8000 NG-MVPN \& BIERv6 VRPv8 CLI}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.20cm} L}
+    \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{4.95cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{Tunnel Type} & \hdrtext{Carrier Multicast Usage} \\
-      \textbf{I-PMSI (Inclusive)} & Default multicast tree connecting ALL PEs in a VPN (carries low-rate/control traffic). \\ \tabhline
-      \textbf{S-PMSI (Selective)} & Dedicated high-bandwidth tree triggered ONLY for PEs with active 4K IPTV receivers (saves core BW)! \\ \tabbottomrule
+      \hdrstrut\hdrtext{VRPv8 Multicast Command} & \hdrtext{Function} \\
+      \cmd{multicast mvpn 1.1.1.1} & Set global MVPN Sender/PE ID \\ \tabhline
+      \cmd{ipv4-family mvpn} (BGP view) & Enable BGP MVPN Type 1--7 peering \\ \tabhline
+      \cmd{i-pmsi p2mp-te} / \cmd{mldp} & Bind Inclusive PMSI tunnel type \\ \tabhline
+      \cmd{s-pmsi switch-threshold 1000} & Trigger S-PMSI for high-rate IPTV \\ \tabhline
+      \cmd{bier} / \cmd{sub-domain 0 ipv6-underlay} & Create BIERv6 sub-domain 0 \\ \tabhline
+      \cmd{bfr-id 11} / \cmd{bfr-prefix 2001:db8::11} & Assign unique BFR-id \& IPv6 prefix \\ \tabhline
+      \cmd{encapsulation bitstringlength 256} & Set 256-bit BIERv6 BitString \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{4pt}
+  \sectitle[ceeViolet]{NG-MVPN \& BIER \cmd{display} Verification}
+  {%
+    \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{4.85cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Verification Command} & \hdrtext{Key Output Checked} \\
+      \cmd{display bgp mvpn all routing-table} & Type 1 I-PMSI, Type 3 S-PMSI, Type 6/7 Join \\ \tabhline
+      \cmd{display multicast mvpn} & Active VPN PMSI tunnels \& switchovers \\ \tabhline
+      \cmd{display bier sub-domain} & BFR-id, BFR-prefix, BSL, IGP flood \\ \tabhline
+      \cmd{display bier bift} & Bit Index Forwarding Table (F-BM masks) \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{NG-MVPN S-PMSI vs BIERv6:} \normalfont S-PMSI saves core bandwidth by pruning uninterested PEs; \textbf{BIERv6} goes further by embedding the receiver BitString directly in the IPv6 Destination Options header.}
 \end{minipage}

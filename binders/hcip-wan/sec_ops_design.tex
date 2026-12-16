@@ -64,7 +64,7 @@
 % ==============================================================================
 % PAGE 20 [FinDes]: Financial CloudWAN Design Practice & H12-861 Exam Traps
 % ==============================================================================
-\pageheader[20 Financial Design]{CloudWAN Design Practice: Financial Two-City 3-Center WAN \& Exam Traps}{Financial Dual-Plane Two-City Three-Center Architecture, Tunnel/Slicing/Security Design Matrix \& Top 8 H12-861 Exam Traps}
+\pageheader[20 Financial Design]{CloudWAN Design Practice: Financial Two-City 3-Center WAN \& Exam Traps}{Financial Dual-Plane Two-City Three-Center Architecture, Tunnel/Slicing/Security Design Matrix \& Top 10 H12-861 Exam Traps}
 
 \noindent
 \begin{minipage}[t]{0.55\textwidth}
@@ -81,30 +81,32 @@
     \begin{tabularx}{\linewidth}{M{2.25cm} M{2.90cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Design Layer} & \hdrtext{Recommended Tech} & \hdrtext{Financial Engineering Rationale} \\
-      \textbf{Physical Core} & Dual-Plane + Full-Mesh & Intra-city DCs via 10G/100G WDM/fiber; Remote DR \& branches via dual-carrier MSTP/OTN! \\ \tabhline
+      \textbf{Physical Core} & Dual-Plane + Full-Mesh & Intra-city DCs via 10G/100G WDM/fiber; Remote DR \& branches via dual-carrier MSTP/OTN. \\ \tabhline
       \textbf{Underlay IGP} & IS-IS L2 Wide + IPv6 MT & Fast convergence (I-SPF/Flash-Flood), clean SRv6 Locator flooding, zero OSPF area rules. \\ \tabhline
-      \textbf{Bearer Tunnel} & \textbf{SRv6 TE Policy} + BE DR & Color-based SLA steering (Low-Delay Plane A vs High-BW Plane B) + SRv6 BE auto fallback! \\ \tabhline
+      \textbf{Bearer Tunnel} & \textbf{SRv6 TE Policy} + BE DR & Color-based SLA steering (Low-Delay Plane A vs High-BW Plane B) + SRv6 BE auto fallback. \\ \tabhline
       \textbf{Service VPN} & Unified EVPN / L3VPN & Separate VRFs for Production (Core Banking), Office OA, Video, and DMZ / External Partners. \\ \tabhline
-      \textbf{SLA \& O\&M} & FlexE + DiffServ + iFIT & FlexE hard slice for core banking/settlement; iFIT + 3-node NCE-IP for real-time SLA monitoring! \\ \tabbottomrule
+      \textbf{SLA \& O\&M} & FlexE + DiffServ + iFIT & FlexE hard slice for core banking/settlement; iFIT + 3-node NCE-IP for real-time SLA monitoring. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
 \hfill
 \begin{minipage}[t]{0.435\textwidth}
-  \sectitle[withdrawnred]{Top 8 H12-861 V1.0 Exam Traps (Rapid Review)}
+  \sectitle[withdrawnred]{Top 10 H12-861 V1.0 Exam Traps (Rapid Review)}
   {%
-    \hwTabStyle{7.2}{9.2}{1.35}{2.6pt}
-    \begin{tabularx}{\linewidth}{K{0.65cm} L}
+    \hwTabStyle{6.7}{8.3}{1.20}{2.4pt}
+    \begin{tabularx}{\linewidth}{K{0.55cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{\#} & \hdrtext{Critical Exam Rule / Distinction} \\
-      \textbf{1} & \textbf{Absolute Bandwidth Guarantee:} Achieved ONLY by \textbf{FlexE-based network slicing} (NOT SRv6 Policy, iFIT, or Telemetry!). \\ \tabhline
-      \textbf{2} & \textbf{SR-MPLS BE Outer Label:} With identical SRGB on all nodes, the outer Node SID label stays \textbf{unchanged} hop-by-hop until PHP! \\ \tabhline
-      \textbf{3} & \textbf{SR Policy 3-Tuple:} Uniquely identified by \textbf{\cmd{<Headend, Color, Endpoint>}}; highest Candidate Path \textbf{Preference} wins! \\ \tabhline
-      \textbf{4} & \textbf{SRv6 BE vs Policy Header:} SRv6 BE carries \textbf{1 SID (\cmd{End.DT4/DT6})} in IPv6 DA with \textbf{NO SRH}; SRv6 Policy adds \textbf{SRH (NH=43, Type=4)}! \\ \tabhline
-      \textbf{5} & \textbf{SRv6 SRH Order:} \cmd{Segment List[0]} is the \textbf{LAST} hop (\cmd{End.DT4}); \cmd{SL} decrements down to 0 (PSP pops SRH on penultimate hop!). \\ \tabhline
-      \textbf{6} & \textbf{EVPN Tunnel Policy:} Must include the \cmd{evpn} keyword (\cmd{tnl-policy p1 evpn}) AND \cmd{advertise l2vpn evpn} under VRF BGP! \\ \tabhline
-      \textbf{7} & \textbf{RR Mandatory Config:} Disable RT filtering on VPNv4/EVPN RRs (\cmd{undo policy vpn-target}) and enable \cmd{prefix-sid} for SRv6! \\ \tabhline
-      \textbf{8} & \textbf{NE8000 Lab Gotchas:} Use \cmd{system-view immediately}, run \cmd{undo dcn}, and configure \cmd{ip binding vpn-instance} BEFORE IP address! \\ \tabbottomrule
+      \textbf{1} & \textbf{RSVP-TE CSPF \& FRR:} CSPF computes constrained paths from TEDB/affinity/BW before RSVP Path/Resv. TE FRR provides $<50$\,ms local repair; hot-standby CR-LSP is end-to-end. \\ \tabhline
+      \textbf{2} & \textbf{SR-MPLS SRGB / Node vs Adj SID:} Node SID = SRGB + index (identical SRGB keeps outer label unchanged hop-by-hop until PHP); Adj SID is local to the originating node. \\ \tabhline
+      \textbf{3} & \textbf{SR Policy Color \& BSID:} Keyed by \cmd{<Headend, Color, Endpoint>}; highest Candidate Path Preference wins. BSID abstracts policy steering and shields upstream nodes. \\ \tabhline
+      \textbf{4} & \textbf{SRv6 End / End.X / End.DT4:} \cmd{End} = node SID (PSP); \cmd{End.X} = L3 adj SID; \cmd{End.DT4/DT6} = VPN decap + VRF lookup. SRv6 BE uses 1 SID in DA with \textbf{no SRH}. \\ \tabhline
+      \textbf{5} & \textbf{SRH SL Countdown:} SRv6 Policy uses NH=43, Routing Type=4. \cmd{Segment List[0]} is the \textbf{last} hop (\cmd{End.DT4}); \cmd{SL} decrements to 0 and PSP pops SRH on penultimate hop. \\ \tabhline
+      \textbf{6} & \textbf{FlexE 5G Slots vs HQoS:} FlexE hard slicing allocates physical 5\,Gbps TDM slots for absolute BW isolation; HQoS/DiffServ is soft statistical sharing only. \\ \tabhline
+      \textbf{7} & \textbf{BGP-LS vs PCEP:} BGP-LS exports IGP topology and TE/delay metrics northbound to NCE-IP; PCEP delegates and instantiates SR-TE / SRv6 Policies southbound. \\ \tabhline
+      \textbf{8} & \textbf{iFIT RFC 9341 L-bit / D-bit:} Alternate-Marking uses \textbf{L-bit} (color toggle per period) for $10^{-6}$ loss count and \textbf{D-bit} for delay sampling (one-way delay needs NTP/PTP). \\ \tabhline
+      \textbf{9} & \textbf{EVPN Policy \& RR Rules:} EVPN over SR needs \cmd{tnl-policy p1 evpn} + \cmd{advertise l2vpn evpn} under VRF BGP; RRs need \cmd{undo policy vpn-target} + \cmd{peer <PE> prefix-sid}. \\ \tabhline
+      \textbf{10} & \textbf{NE8000 Lab Gotchas:} Use \cmd{system-view immediately}, run \cmd{undo dcn} on mgmt \cmd{GE0/0/0}, bind \cmd{ip binding vpn-instance} before IP, and set IS-IS \cmd{cost-style wide}. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}

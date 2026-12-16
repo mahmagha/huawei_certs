@@ -1,11 +1,11 @@
 % ==============================================================================
-% sec_ct_optical.tex — Pages 4-6 [OptAc, OptTr, F5G]: Optical Communication
+% sec_ct_optical.tex — Pages 8-10 [OptAc, OptTr, F5G]: Optical Communication
 % ==============================================================================
 
 % ==============================================================================
-% PAGE 4 [OptAc]: Optical Access Network (PON / POL)
+% PAGE 8 [OptAc]: Optical Access Network (PON / POL)
 % ==============================================================================
-\pageheader[04 Optical Access]{Optical Access Network: GPON / 10G PON / 50G PON \& Campus POL}{Passive Optical Network (OLT / ODN / ONU), Downstream Broadcast vs Upstream TDMA, POL Advantages \& Applications}
+\pageheader[08 Optical Access]{Optical Access Network: GPON / 10G PON / 50G PON \& Campus POL}{Passive Optical Network (OLT / ODN / ONU), Wavelengths, Optical Power Budget Formula, TDMA/DBA \& POL Advantages}
 
 \noindent
 \begin{minipage}[t]{0.55\textwidth}
@@ -16,38 +16,55 @@
     \vspace{-4pt}
   \end{center}
 
-  \sectitle[ceeBlue]{PON Standards Evolution (GPON $\to$ 10G PON $\to$ 50G PON)}
+  \sectitle[ceeBlue]{PON Standards Evolution (GPON $\to$ XGS-PON $\to$ 50G PON)}
   {%
-    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
-    \begin{tabularx}{\linewidth}{M{2.25cm} M{2.55cm} L}
+    \hwTabStyle{6.9}{8.7}{1.28}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.05cm} M{2.35cm} M{2.25cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{PON Standard} & \hdrtext{Down / Up Rate} & \hdrtext{Primary Application} \\
-      \textbf{GPON} & 2.5\,Gbps / 1.25\,Gbps & Standard FTTH broadband, legacy hotel/campus POL \\ \tabhline
-      \textbf{XGS-PON (10G)} & \textbf{10\,Gbps / 10\,Gbps} & Symmetric Wi-Fi 6/7 campus POL, 5G small-cell, B2B! \\ \tabhline
-      \textbf{50G PON} & \textbf{50\,Gbps / 25--50\,Gbps} & Next-gen F5G-A 10G-everywhere campus \& industrial! \\ \tabbottomrule
+      \hdrstrut\hdrtext{Standard} & \hdrtext{DL / UL Rate} & \hdrtext{DL / UL $\lambda$ (nm)} & \hdrtext{Primary Scenario} \\
+      \textbf{GPON} (G.984) & 2.488 / 1.244\,Gbps & 1490 / 1310 & FTTH broadband, legacy campus POL \\ \tabhline
+      \textbf{XGS-PON} & \textbf{10 / 10\,Gbps} & 1577 / 1270 & Symmetric Wi-Fi 6/7 POL, B2B, 5G small-cell \\ \tabhline
+      \textbf{50G PON} & \textbf{50 / 25--50\,Gbps} & 1342 / 1286 & F5G-A 10G-everywhere campus \& industrial \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
 \hfill
 \begin{minipage}[t]{0.435\textwidth}
-  \sectitle[ceeViolet]{Why Enterprise Campuses Adopt POL (FTTO)}
+  \sectitle[ceeViolet]{Optical Power Budget \& Splitter Loss Engineering}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+    \hwTabStyle{6.9}{8.7}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.45cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{POL Advantage} & \hdrtext{Compared to Traditional Copper LAN} \\
-      \textbf{Passive ODN} & Optical splitters need \textbf{zero power \& zero cooling} — eliminates floor ELV closets! \\ \tabhline
-      \textbf{20\,km Reach} & Beats the 100\,m Cat6 Ethernet limit by 200$\times$; immune to EMI (ideal for hospitals/factories)! \\ \tabbottomrule
+      \hdrstrut\hdrtext{Parameter} & \hdrtext{Formula / Typical Engineering Value} \\
+      \textbf{Total ODN Loss} & $L_{\text{ODN}} = \alpha L + L_{\text{split}} + N_c L_c + N_s L_s + M$ \\ \tabhline
+      \textbf{Fiber Attenuation} & $\alpha \approx 0.35$\,dB/km (1310\,nm), $0.22$\,dB/km (1490/1550\,nm) \\ \tabhline
+      \textbf{Splitter Loss} & $L_{\text{split}} \approx 10\log_{10}(N)$: 1:16 $\approx 13.8$\,dB, 1:32 $\approx 17.2$\,dB, 1:64 $\approx 20.5$\,dB (incl. excess) \\ \tabhline
+      \textbf{Class B+ / C+} & Max budget: \textbf{Class B+ = 28\,dB}; \textbf{Class C+ = 32\,dB} (20\,km reach) \\ \tabhline
+      \textbf{Connector / Splice} & $L_c \approx 0.5$\,dB/connector; $L_s \approx 0.1$\,dB/fusion splice; Margin $M = 2\text{--}3$\,dB \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{4pt}
+  \sectitle[wireOrange]{Why Campuses Adopt POL (FTTO) Over Copper LAN}
+  {%
+    \hwTabStyle{6.9}{8.7}{1.27}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.20cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{POL Advantage} & \hdrtext{Comparison vs Traditional 3-Tier Copper LAN} \\
+      \textbf{Passive ODN} & Optical splitters require \textbf{zero power \& zero cooling}, eliminating floor ELV rooms. \\ \tabhline
+      \textbf{20\,km Reach} & Exceeds 100\,m Cat6 Ethernet limit by 200$\times$; immune to EMI (hospitals/factories). \\ \tabhline
+      \textbf{DBA \& T-CONT} & Upstream TDMA assigns dynamic bandwidth slots via T-CONT Types 1--5 to prevent collisions. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{PON Multiplexing \& Protection:} \normalfont Downstream = \textbf{Broadcast} (AES-128 encrypted); Upstream = \textbf{TDMA} (ranging + DBA). Type B protects OLT port/backbone fiber; Type C protects end-to-end.}
 \end{minipage}
 
 \clearpage
 
 % ==============================================================================
-% PAGE 5 [OptTr]: Optical Transport Network (DWDM / OTN / fgOTN)
+% PAGE 9 [OptTr]: Optical Transport Network (DWDM / OTN / fgOTN)
 % ==============================================================================
-\pageheader[05 Optical Trans]{Optical Transport Network: DWDM, OTN, fgOTN \& ASON Protection}{Dense Wavelength Division Multiplexing (DWDM), OTN Hard TDM Pipes (ITU G.709), Fine-Grain fgOTN \& ASON $<$50\,ms}
+\pageheader[09 Optical Trans]{Optical Transport Network: DWDM, OTN, fgOTN \& ASON Protection}{DWDM C/C+L Band Wavelength Spacing (G.694.1), OTN ODU Hierarchy (G.709), fgOTN 10\,Mbps Hard Pipes \& ASON $<$50\,ms}
 
 \noindent
 \begin{minipage}[t]{0.55\textwidth}
@@ -60,36 +77,52 @@
 
   \sectitle[ceeBlue]{OTN / fgOTN vs Legacy SDH / MSTP Comparison}
   {%
-    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
-    \begin{tabularx}{\linewidth}{M{2.10cm} M{3.30cm} L}
+    \hwTabStyle{6.9}{8.7}{1.28}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.10cm} M{3.20cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Dimension} & \hdrtext{Legacy SDH / MSTP} & \hdrtext{OTN + fgOTN (OptiXtrans OSN)} \\
-      \textbf{Capacity} & Max 10\,Gbps (STM-64) & \textbf{400G / 800G per $\lambda$} (Tbps per fiber!) \\ \tabhline
-      \textbf{Min Hard Pipe} & 2\,Mbps (E1/VC-12) & \textbf{10\,Mbps (fgOTN)} — replaces SDH cleanly! \\ \tabhline
-      \textbf{Protection} & Ring MSP ($<$50\,ms) & \textbf{ASON Mesh} (survives multiple fiber cuts!) \\ \tabbottomrule
+      \textbf{Capacity} & Max 10\,Gbps (STM-64) & \textbf{400G / 800G per $\lambda$} (up to 96\,Tbps/fiber) \\ \tabhline
+      \textbf{Min Hard Pipe} & 2\,Mbps (E1 / VC-12) & \textbf{10\,Mbps (fgOTN)} — clean SDH replacement \\ \tabhline
+      \textbf{Framing / FEC} & Fixed STM-N, no FEC & ITU-T G.709 ODUk + strong SD-FEC (longer span) \\ \tabhline
+      \textbf{Protection} & Ring MSP ($<$50\,ms) & \textbf{ASON Mesh} (survives multi-fiber cuts) \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
 \hfill
 \begin{minipage}[t]{0.435\textwidth}
-  \sectitle[wireOrange]{Key Optical Transport Use Cases}
+  \sectitle[ceeViolet]{DWDM Spectral Grid \& OTN ODU Hierarchy}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \hwTabStyle{6.9}{8.7}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.35cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Spec / Layer} & \hdrtext{Engineering Specification (ITU-T)} \\
+      \textbf{DWDM Band} & Standard C-band (1530--1565\,nm, 80--96$\lambda$); Super C+L expands to 120--160$\lambda$ (48--96\,Tbps/fiber). \\ \tabhline
+      \textbf{Channel Grid} & G.694.1: \textbf{50\,GHz} ($\Delta\lambda \approx 0.4$\,nm) or \textbf{100\,GHz} ($\approx 0.8$\,nm); Flex-Grid (12.5\,GHz slices) for 400G/800G. \\ \tabhline
+      \textbf{OTN Layers} & OCh (optical $\lambda$) $\to$ OTUk (FEC/framing) $\to$ ODUk (1.25G ODU0, 2.5G ODU1, 10G ODU2, 100G ODU4, ODUflex). \\ \tabhline
+      \textbf{EDFA \& OSNR} & EDFA amplifies C-band directly without O-E-O; ASE noise lowers OSNR over multi-span hops. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{4pt}
+  \sectitle[wireOrange]{Key Optical Transport Verticals}
+  {%
+    \hwTabStyle{6.9}{8.7}{1.27}{2.5pt}
     \begin{tabularx}{\linewidth}{M{2.25cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Use Case} & \hdrtext{Why Optical Transport Is Mandatory} \\
-      \textbf{DC Interconnect} & Financial active-active DCs use DWDM/OTN for ultra-low-latency, Tbps encrypted fiber links! \\ \tabhline
-      \textbf{Power / Rail Grid} & Uses \textbf{fgOTN} 10\,Mbps hard pipes for relay protection \& train signaling (zero packet jitter)! \\ \tabbottomrule
+      \textbf{DC Interconnect} & Financial active-active DCs require Tbps bandwidth, $<$5\,ms RTT \& L1 optical encryption. \\ \tabhline
+      \textbf{Power / Rail Grid} & \textbf{fgOTN} delivers 10\,Mbps TDM hard pipes for relay protection \& signaling (zero packet jitter). \\ \tabbottomrule
     \end{tabularx}\par
   }
+  \notebox[hybridbg]{withdrawnred}{\trap{OTN vs IP \& ASON:} \normalfont OTN provides \textbf{L1 hard TDM isolation} (100\% physical bandwidth guarantee), whereas IP/MPLS shares packet queues. ASON combines $<$50\,ms protection with dynamic mesh rerouting.}
 \end{minipage}
 
 \clearpage
 
 % ==============================================================================
-% PAGE 6 [F5G]: F5G-Advanced (F5G-A) & Optical Fiber Sensing
+% PAGE 10 [F5G]: F5G-Advanced (F5G-A) & Optical Fiber Sensing
 % ==============================================================================
-\pageheader[06 F5G-A \& Sense]{F5G-Advanced (F5G-A): All-Optical Evolution \& Optical Sensing}{ETSI F5G-A 6 Dimensions, FTTR/FTTO All-Optical Access, Green Fiber Savings \& Optical Fiber Sensing (oDSP)}
+\pageheader[10 F5G-A \& Sense]{F5G-Advanced (F5G-A): All-Optical Evolution \& Optical Sensing}{ETSI F5G-A 6 Dimensions, FTTR/FTTO All-Optical Access, Backscattering Physics (Rayleigh/Brillouin/Raman) \& Green Savings}
 
 \noindent
 \begin{minipage}[t]{0.55\textwidth}
@@ -102,26 +135,41 @@
 
   \sectitle[ceeBlue]{Optical Sensing (OptiXsense) Industry Applications}
   {%
-    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
-    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+    \hwTabStyle{6.9}{8.7}{1.28}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{Industry Scenario} & \hdrtext{How Optical Fiber Sensing Works} \\
-      \textbf{Oil \& Gas Pipelines} & Detects third-party excavation vibrations along 100\,km+ pipelines with meter-level accuracy! \\ \tabhline
-      \textbf{Perimeter Security} & Buried/fence optical fiber replaces cameras in fog/darkness with AI false-alarm filtering! \\ \tabhline
-      \textbf{Smart Railways} & Monitors rail track anomalies \& landslides continuously along fiber routes! \\ \tabbottomrule
+      \hdrstrut\hdrtext{Industry Scenario} & \hdrtext{How Optical Fiber Sensing (DAS / oDSP) Works} \\
+      \textbf{Oil \& Gas Pipelines} & Distributed Acoustic Sensing detects excavation vibrations along 50--100\,km pipelines at $\pm 2.5$\,m accuracy. \\ \tabhline
+      \textbf{Perimeter Security} & Buried/fence sensing fiber operates in fog/darkness with zero field power and AI false-alarm filtering. \\ \tabhline
+      \textbf{Smart Railways} & Monitors track rockfalls, ballast anomalies \& intrusion continuously along trackside optical cables. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
 \hfill
 \begin{minipage}[t]{0.435\textwidth}
-  \sectitle[ceeViolet]{F5G-A Green \& Sustainability Value}
+  \sectitle[ceeViolet]{ETSI F5G-A 6 Dimensions \& Sensing Physics}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \hwTabStyle{6.9}{8.7}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.45cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Dimension / Effect} & \hdrtext{Technical Definition} \\
+      \textbf{3 Original F5G} & \textbf{eFBB} (enhanced Fixed Broadband), \textbf{FFC} (Full-Fiber Connection), \textbf{GRE} (Guaranteed Reliable Experience). \\ \tabhline
+      \textbf{3 New F5G-A} & \textbf{GAO} (Green Agile Optical), \textbf{RRL} (Real-time Resilient Link, $\mu$s jitter), \textbf{OSV} (Optical Sensing \& Visualization). \\ \tabhline
+      \textbf{Rayleigh ($\Phi$-OTDR)} & Elastic backscattering phase shift detects acoustic vibration \& strain (perimeter/pipeline). \\ \tabhline
+      \textbf{Brillouin / Raman} & Inelastic backscattering measures distributed strain/temperature (power cables, tunnels). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{4pt}
+  \sectitle[ceeGreen]{F5G-A Green \& Sustainability Metrics}
+  {%
+    \hwTabStyle{6.9}{8.7}{1.27}{2.5pt}
     \begin{tabularx}{\linewidth}{M{2.25cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Green Factor} & \hdrtext{Operational Benefit} \\
-      \textbf{Fiber vs Copper} & Fiber consumes far less power per Gbps, weighs 80\% less, and lasts \textbf{30+ years} without recabling! \\ \tabhline
-      \textbf{Passive ODN} & Eliminates active aggregation switches on every floor, cutting campus power bills by 30\%+! \\ \tabbottomrule
+      \textbf{Fiber vs Copper} & Silica fiber consumes $\sim$30\%+ less campus power, weighs 80\% less, and lasts \textbf{30+ years} without recabling. \\ \tabhline
+      \textbf{FTTR / FTTO} & Extends optical fiber directly to rooms/APs (2.5G/10G), eliminating Wi-Fi wall attenuation bottlenecks. \\ \tabbottomrule
     \end{tabularx}\par
   }
+  \notebox[hybridbg]{withdrawnred}{\trap{Optical Sensing Range:} \normalfont Backscattered light distance is computed by time-of-flight: $d = \frac{c \cdot \Delta t}{2n}$ ($n \approx 1.47$ in silica fiber $\Rightarrow$ $\sim$10\,ns round-trip per meter).}
 \end{minipage}

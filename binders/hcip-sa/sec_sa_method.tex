@@ -21,10 +21,10 @@
     \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
     \begin{tabularx}{\linewidth}{M{2.20cm} M{2.55cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{Stakeholder} & \hdrtext{Primary Care-About} & \hdrtext{Winning Solution Architect Pitch} \\
-      \textbf{CIO / CFO} & ROI, TCO, business agility & 50\% lower WAN OPEX (SD-WAN), 5-yr investment protection, AI readiness! \\ \tabhline
-      \textbf{CISO / SecOps} & Zero-trust, compliance & Xinghe SASE, Wi-Fi Shield, EPG Microseg, automated threat quarantine! \\ \tabhline
-      \textbf{NetOps / IT} & Uptime, fast O\&M & ZTP rollout, Digital Twin pre-verify, 1-3-5 AI fault locating! \\ \tabbottomrule
+      \hdrstrut\hdrtext{Stakeholder} & \hdrtext{Primary Care-About} & \hdrtext{Solution Architect Technical Alignment} \\
+      \textbf{CIO / CFO} & ROI, TCO, business agility & 40--50\% lower WAN OPEX (SD-WAN), 5-yr hardware lifecycle, AI-ready fabric. \\ \tabhline
+      \textbf{CISO / SecOps} & Zero-trust, compliance & Xinghe SASE, Wi-Fi Shield, EPG Microseg, automated HiSec quarantine. \\ \tabhline
+      \textbf{NetOps / IT} & Uptime, fast O\&M & ZTP rollout, Digital Twin pre-verification, 1-3-5 AI fault locating. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
@@ -32,12 +32,26 @@
 \begin{minipage}[t]{0.435\textwidth}
   \sectitle[ceeGreen]{Mandatory Site Survey Checklist}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+    \hwTabStyle{7.0}{8.8}{1.26}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Survey Area} & \hdrtext{Data to Capture Before Designing} \\
-      \textbf{Scale \& Growth} & Current + 5-yr projected users, APs, servers, branches, and peak bandwidth! \\ \tabhline
-      \textbf{Physical \& Legacy} & Fiber type (SMF/MMF), rack power/cooling, existing multi-vendor gear \& migration window! \\ \tabbottomrule
+      \textbf{Scale \& Growth} & Current + 5-yr projected users, APs, servers, branches, and peak bandwidth. \\ \tabhline
+      \textbf{Physical \& Legacy} & Fiber type (SMF/MMF), rack power/cooling, multi-vendor gear \& cutover windows. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{5pt}
+  \sectitle[wireBrown]{Requirement-to-Design Discovery Scorecard (4 Inputs $\to$ Choices)}
+  {%
+    \hwTabStyle{6.8}{8.5}{1.24}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{1.95cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Discovery Input} & \hdrtext{Resulting Architecture Decision} \\
+      \textbf{Traffic Profile} & $>70\%$ cloud/SaaS egress $\to$ SD-WAN Local Breakout + SASE; heavy east-west VM/AI $\to$ Leaf-Spine VXLAN + 1:1 Clos. \\ \tabhline
+      \textbf{SLA \& Compliance} & 99.999\% / regulatory split $\to$ dual-plane WAN + FlexE hard slices + Active-Active DC ($<2$\,ms RTT, RPO=0). \\ \tabhline
+      \textbf{Cable Distance} & Floor runs $>100$\,m or no ELV space $\to$ Optical-Electrical PoE (300\,m+) with Simplified Central+RU switching. \\ \tabhline
+      \textbf{Brownfield Interop} & Existing OSPF/BGP/MPLS core $\to$ IWG gateway (SD-WAN) or SR-MPLS coexistence before SRv6 cutover. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}
@@ -73,12 +87,24 @@
 \begin{minipage}[t]{0.435\textwidth}
   \sectitle[ceeGreen]{Zero-Downtime Migration Principles}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+    \hwTabStyle{7.0}{8.8}{1.26}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Principle} & \hdrtext{Risk-Control Practice} \\
-      \textbf{Parallel Build} & Stage and burn-in new core/fabric alongside legacy network before shifting user traffic! \\ \tabhline
-      \textbf{Phased Cutover} & Migrate non-critical pilot groups first during maintenance windows with a verified rollback trigger! \\ \tabbottomrule
+      \textbf{Parallel Build} & Stage and burn-in new core/fabric alongside legacy network before shifting user traffic. \\ \tabhline
+      \textbf{Phased Cutover} & Migrate non-critical pilot groups first during maintenance windows with a verified rollback trigger. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{5pt}
+  \sectitle[ceeBlue]{Crisp HLD vs LLD Deliverable Sign-Off Checklist}
+  {%
+    \hwTabStyle{6.8}{8.5}{1.24}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{1.85cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Document} & \hdrtext{Mandatory Chapters Required for Sign-Off} \\
+      \textbf{HLD Checklist} & (1) Target physical/logical topology \& 4-layer SPOF audit; (2) Protocol selection (SVF vs VXLAN, OSPF/IS-IS, SRv6/SD-WAN); (3) Security zones \& QoS class model; (4) Hardware sizing \& BoQ summary. \\ \tabhline
+      \textbf{LLD Checklist} & (1) Full IPv4/IPv6, VLAN, VNI, RD/RT \& ASN tables; (2) Port-to-port cabling \& optic matrix (SR/LR/ER); (3) OOB/AAA/NTP/Syslog standards; (4) Exact CLI/NCE templates, UAT scripts \& time-boxed rollback plan. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}
@@ -106,21 +132,34 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{N1 License Tier} & \hdrtext{Included Capabilities \& Value} \\
       \textbf{Foundation} & Basic device management, ZTP deployment, standard routing/switching \& topology visualization. \\ \tabhline
-      \textbf{Advanced} & Full SDN overlay (VXLAN/EVPN/SRv6), AI O\&M (CampusInsight / FabricInsight), Free Mobility \& Digital Map! \\ \tabhline
-      \textbf{SnS (Support)} & Annual Software Subscription \& Support — required for ongoing version upgrades, security patches \& AI model updates! \\ \tabbottomrule
+      \textbf{Advanced} & Full SDN overlay (VXLAN/EVPN/SRv6), AI O\&M (CampusInsight / FabricInsight), Free Mobility \& Digital Map. \\ \tabhline
+      \textbf{Add-On + SnS} & \textbf{Add-On}: VIP Fast-Track, Wi-Fi Shield, IoT. \textbf{SnS}: annual Software Subscription \& Support for upgrades, patches \& AI models. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
 \hfill
 \begin{minipage}[t]{0.435\textwidth}
-  \sectitle[wireOrange]{5-Year TCO (Total Cost of Ownership) Drivers}
+  \sectitle[wireOrange]{Worked BoQ, PoE, Optics \& N1 License Math (500-User Campus)}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.20cm} L}
+    \hwTabStyle{6.8}{8.5}{1.24}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.00cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{TCO Component} & \hdrtext{How Huawei Lowers 5-Year Cost} \\
-      \textbf{CAPEX} & Converged FMC/Full-Ethernet eliminates separate FC SAN, InfiniBand \& legacy AC appliances! \\ \tabhline
-      \textbf{OPEX (60\%+)} & SD-WAN cuts leased-line bills; AI O\&M + ZTP slashes onsite IT labor \& power/rack footprint! \\ \tabbottomrule
+      \hdrstrut\hdrtext{BoQ Line Item} & \hdrtext{Worked Sizing Calculation (+25\% Headroom)} \\
+      \textbf{PoE++ \& Access} & 20 Wi-Fi 7 APs (60\,W) + 40 phones (15.4\,W) $= 1{,}816\times 1.25 = \mathbf{2{,}270\,\text{W}}$ $\to$ 4$\times$ 48p Multi-GE PoE++ switches (dual 1,000\,W PSUs each). \\ \tabhline
+      \textbf{Core, FW \& Optics} & 2$\times$ Core S12700E + 2$\times$ USG6635F + $4\times 2\times 2 = \mathbf{16}$ 10G/25G-SR optics (OM4 $<100$\,m) + 4 spare optics (25\%). \\ \tabhline
+      \textbf{N1 License Math} & 6 switches + 20 APs: quote \textbf{N1 Foundation} (basic ZTP/NMS) OR \textbf{N1 Advanced} (if VXLAN + CampusInsight + Free Mobility) + \textbf{Add-On} (Wi-Fi Shield) + \textbf{3-yr or 5-yr SnS}. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{4pt}
+  \sectitle[ceeGreen]{5-Year TCO (Total Cost of Ownership) Breakdown}
+  {%
+    \hwTabStyle{6.8}{8.5}{1.24}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.05cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{TCO Driver} & \hdrtext{5-Year Cost Structure \& Savings Levers} \\
+      \textbf{CAPEX ($\sim 35\%$)} & Hardware, optics, PSUs, N1 Foundation/Advanced licenses; Full-Ethernet \& Native AC eliminate standalone FC/AC boxes. \\ \tabhline
+      \textbf{OPEX ($\sim 65\%$)} & WAN circuits, rack power/cooling, IT labor, annual SnS; SD-WAN hybrid links + ZTP + AI O\&M drive primary ROI. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}

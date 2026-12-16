@@ -24,7 +24,7 @@
       \hdrstrut\hdrtext{Dimension} & \hdrtext{e-Government Extranet} & \hdrtext{Electric Power Grid} \\
       \textbf{Core Pain Point} & Siloed agency networks; slow cross-agency cloud access & Strict isolation + $<5$\,ms delay for relay protection \\ \tabhline
       \textbf{Key Tech} & \textbf{SDN + SRv6} (One-Hop Cloud) + Multi-Tenant VNs & \textbf{Dual Physical Nets} (Dispatch vs Integrated) + \textbf{FlexE Slicing} \\ \tabhline
-      \textbf{Primary Gain} & Cloudification cut from \textbf{weeks $\to$ hours}; data sharing! & \textbf{100\% guaranteed BW} + smooth 100G/200G evolution! \\ \tabbottomrule
+      \textbf{Primary Gain} & Cloudification cut from \textbf{weeks $\to$ hours}; data sharing. & \textbf{100\% guaranteed BW} + smooth 100G/200G evolution. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
@@ -32,13 +32,27 @@
 \begin{minipage}[t]{0.435\textwidth}
   \sectitle[wireOrange]{Government \& Power Security \& Compliance Rules}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.6pt}
-    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+    \hwTabStyle{7.0}{8.8}{1.26}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Compliance Rule} & \hdrtext{Architectural Enforcement} \\
-      \textbf{Gov Internal/Ext} & Strict physical/logical isolation between classified Government Intranet and public-facing Extranet! \\ \tabhline
-      \textbf{Power Dispatch} & Power dispatching control plane MUST remain isolated from OA/video (physical net or FlexE TDM slots)! \\ \tabhline
-      \textbf{Unified O\&M} & \textbf{iMaster NCE-IP + iFIT} gives real-time hop-by-hop SLA visibility across provincial/municipal nodes! \\ \tabbottomrule
+      \textbf{Gov Internal/Ext} & Strict physical/logical isolation between classified Government Intranet and public-facing Extranet. \\ \tabhline
+      \textbf{Power Dispatch} & Power dispatching control plane MUST remain isolated from OA/video (physical net or FlexE TDM slots). \\ \tabhline
+      \textbf{Unified O\&M} & \textbf{iMaster NCE-IP + iFIT} gives real-time hop-by-hop SLA visibility across provincial/municipal nodes. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{5pt}
+  \sectitle[ceeBlue]{Power / Gov QoS, FlexE Slicing \& Verification Gate}
+  {%
+    \hwTabStyle{6.8}{8.5}{1.24}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{1.85cm} M{1.65cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Service Class} & \hdrtext{Slice / DSCP} & \hdrtext{Engineering SLA \& Queue Action} \\
+      \textbf{Relay / Control} & FlexE 5G / CS6 & Delay $<5$\,ms, jitter $<1$\,ms, 0\% loss; dedicated hard TDM slot. \\ \tabhline
+      \textbf{Dispatch Voice} & Soft / EF (46) & Strict Priority Queue (PQ/LLQ); $<30$\,ms jitter, $<1\%$ loss. \\ \tabhline
+      \textbf{Gov Cloud / OA} & SRv6 / AF21 & Weighted Fair Queueing (WFQ) + WRED + Color SLA steering. \\ \tabhline
+      \textbf{Audit CLI Gate} & NCE / NE8000 & \cmd{display flexe client}, \cmd{display segment-routing ipv6 te policy}, \cmd{display ifit flow}. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}
@@ -48,7 +62,7 @@
 % ==============================================================================
 % PAGE 16 [Exam]: Cross-Domain Selection Matrix & Top H12-851 Exam Traps
 % ==============================================================================
-\pageheader[16 H12-851 Traps]{Cross-Domain Solution Selection Matrix \& Top H12-851 Exam Traps}{Huawei 4-Domain Solution Selection Blueprint \& Top 8 High-Frequency HCIP-Datacom-ENSD Exam Traps}
+\pageheader[16 H12-851 Traps]{Cross-Domain Solution Selection Matrix \& Top H12-851 Exam Traps}{Huawei 4-Domain Solution Selection Blueprint \& Top 10 High-Frequency HCIP-Datacom-ENSD Exam Traps}
 
 \noindent
 \begin{minipage}[t]{0.55\textwidth}
@@ -74,20 +88,22 @@
 \end{minipage}%
 \hfill
 \begin{minipage}[t]{0.435\textwidth}
-  \sectitle[withdrawnred]{Top 8 H12-851 V1.0 Exam Traps (Rapid Review)}
+  \sectitle[withdrawnred]{Top 10 H12-851 V1.0 Exam Traps (Rapid Review)}
   {%
-    \hwTabStyle{7.2}{9.2}{1.35}{2.6pt}
-    \begin{tabularx}{\linewidth}{K{0.65cm} L}
+    \hwTabStyle{6.7}{8.3}{1.20}{2.4pt}
+    \begin{tabularx}{\linewidth}{K{0.55cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{\#} & \hdrtext{Critical Exam Rule / Distinction} \\
-      \textbf{1} & \textbf{Controller Mapping:} DC = \textbf{NCE-Fabric} (NOT NCE-DCN!); Campus = NCE-Campus; SD-WAN = NCE-WAN; IP WAN = NCE-IP; Optical = NCE-T! \\ \tabhline
-      \textbf{2} & \textbf{Railway HQ Node:} Acts as the service \textbf{aggregation node ONLY} — does NOT transit traffic between railway bureaus! \\ \tabhline
-      \textbf{3} & \textbf{K-12 vs Higher-Ed:} K-12 schools connect via \textbf{Education MAN} (NOT directly to CERNET backbone!). \\ \tabhline
-      \textbf{4} & \textbf{RoCEv1 vs RoCEv2:} RoCEv1 = L2 only; \textbf{RoCEv2} = L3 routable over UDP/IP (used in Full-Ethernet DCs!). \\ \tabhline
-      \textbf{5} & \textbf{IPSG Scope:} IPSG filters \textbf{IP packets ONLY} (does NOT check ARP — pair with \textbf{DAI} + DHCP Snooping!). \\ \tabhline
-      \textbf{6} & \textbf{Port Isolation + Proxy ARP:} Centralized L3 forwarding with L2 port isolation requires \textbf{intra-VLAN Proxy ARP} on the core gateway! \\ \tabhline
-      \textbf{7} & \textbf{Voice VLAN Modes:} Untagged IP phones = \textbf{OUI MAC mode}; Tagged IP phones (LLDP) = \textbf{VLAN ID mode}! \\ \tabhline
-      \textbf{8} & \textbf{HLD vs LLD:} HLD = high-level architecture/tech choices; LLD = exact IP/VLAN/port/CLI implementation details! \\ \tabbottomrule
+      \textbf{1} & \textbf{Controller Mapping:} DC = \textbf{NCE-Fabric} (not NCE-DCN); Campus = NCE-Campus; SD-WAN = NCE-WAN; IP WAN = NCE-IP; Optical = NCE-T. \\ \tabhline
+      \textbf{2} & \textbf{Railway HQ Node:} Acts as the service \textbf{aggregation node only} — does NOT transit traffic between railway bureaus. \\ \tabhline
+      \textbf{3} & \textbf{K-12 vs Higher-Ed:} K-12 schools connect via \textbf{Education MAN} (not directly to the CERNET backbone). \\ \tabhline
+      \textbf{4} & \textbf{RoCEv1 vs RoCEv2:} RoCEv1 is L2-only; \textbf{RoCEv2} is L3-routable over UDP/IP and used in Full-Ethernet AI/storage DCs. \\ \tabhline
+      \textbf{5} & \textbf{IPSG Scope:} IPSG filters \textbf{IP packets only} (does not check ARP — pair with \textbf{DAI} + DHCP Snooping). \\ \tabhline
+      \textbf{6} & \textbf{Port Isolation + Proxy ARP:} Centralized L3 forwarding with L2 port isolation requires \textbf{intra-VLAN Proxy ARP} on the core gateway. \\ \tabhline
+      \textbf{7} & \textbf{Voice VLAN Modes:} Untagged IP phones use \textbf{OUI MAC mode}; tagged IP phones (LLDP) use \textbf{VLAN ID mode}. \\ \tabhline
+      \textbf{8} & \textbf{HLD vs LLD:} HLD defines architecture/redundancy/tech choices; LLD defines exact IP/VLAN/VNI/port/CLI specs. \\ \tabhline
+      \textbf{9} & \textbf{Availability Math:} \textbf{99.99\%} = 52.6\,min/yr downtime; \textbf{99.999\%} = 5.26\,min/yr (requires Active-Active DC with $<2$\,ms RTT, RPO=0). \\ \tabhline
+      \textbf{10} & \textbf{Sizing Buffers:} Add \textbf{+20\% headroom} to PoE budgets, size NGFWs by \textbf{FW+IPS+AV} throughput, and clamp SD-WAN TCP MSS to 1360\,B. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}

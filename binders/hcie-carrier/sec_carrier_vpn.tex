@@ -31,14 +31,43 @@
 \begin{minipage}[t]{0.435\textwidth}
   \sectitle[withdrawnred]{Carrier BGP Security: RPKI ROA \& BGP FlowSpec}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Security Tech} & \hdrtext{Carrier Protection Function} \\
       \textbf{RPKI (RFC 6811)} & Validates BGP Origin AS against cryptographic \textbf{ROA} records (\cmd{Valid} / \cmd{Not-Found} / \cmd{Invalid} $\to$ drop!) to stop prefix hijacks! \\ \tabhline
       \textbf{BGP FlowSpec} & Uses MP-BGP (RFC 5575) to push L3/L4 DDoS filter rules (drop / rate-limit / redirect to scrubbing center) across all ASBRs in seconds! \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{4pt}
+  \sectitle[ceeBlue]{ORR, Add-Path, BGP PIC, RPKI \& FlowSpec VRPv8 CLI}
+  {%
+    \hwTabStyle{6.8}{8.6}{1.25}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.05cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Feature} & \hdrtext{Huawei NE8000 VRPv8 Config (\cmd{bgp 100})} \\
+      \textbf{1. BGP ORR} & \cmd{optimal-route-reflection group g1} $\to$ \cmd{primary-ip 10.0.1.1} $\to$ \cmd{peer 10.0.1.1 reflect-client} \\ \tabhline
+      \textbf{2. Add-Path} & \cmd{peer 10.0.1.1 capability-advertise add-path send} $\to$ \cmd{peer 10.0.1.1 advertise add-path path-number 2} \\ \tabhline
+      \textbf{3. BGP PIC} & \cmd{ipv4-family unicast} $\to$ \cmd{auto-frr} (Edge/VPN FRR); Core PIC enabled by default via hierarchical FIB! \\ \tabhline
+      \textbf{4. RPKI ROA} & \cmd{rpki} $\to$ \cmd{session 10.9.9.9} $\to$ \cmd{bgp 100} $\to$ \cmd{prefix origin-validation enable} $\to$ \cmd{bestroute origin-as-validation} \\ \tabhline
+      \textbf{5. FlowSpec} & \cmd{ipv4-family flow} $\to$ \cmd{peer 10.0.0.9 enable} $\to$ \cmd{flow-route f1} $\to$ \cmd{if-match destination 198.51.100.1/32} $\to$ \cmd{apply deny} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{4pt}
+  \sectitle[ceeGreen]{Carrier BGP Verification (\cmd{display} Outputs)}
+  {%
+    \hwTabStyle{6.8}{8.6}{1.25}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{3.55cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{VRPv8 Command} & \hdrtext{Expected Healthy Output} \\
+      \cmd{display bgp routing-table add-path} & Shows distinct \cmd{Path ID} per backup PE for PIC Edge \\ \tabhline
+      \cmd{display bgp rpki session / table} & Session=\cmd{Established}; prefixes tagged \cmd{V} (Valid) \\ \tabhline
+      \cmd{display bgp flow routing-table} & Active FlowSpec NLRI rules with hit counters \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{Add-Path vs Unique RD:} \normalfont For VPNv4 PIC Edge, unique per-PE RDs already pass backup paths through RRs; \textbf{Add-Path} is mandatory for \textbf{IPv4/IPv6 Unicast} or shared-RD VPNs!}
 \end{minipage}
 
 \clearpage
@@ -74,14 +103,42 @@
 \begin{minipage}[t]{0.435\textwidth}
   \sectitle[ceeGreen]{Carrier's Carrier (CSC) Control Plane Rules}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{CSC Layer} & \hdrtext{Exact Routing \& Label Exchange} \\
       \textbf{L2-CE $\leftrightarrow$ L1-PE} & Exchanges L2-ISP internal PE Loopbacks via \textbf{BGP-LU} (or IGP + LDP) — NEVER customer end routes! \\ \tabhline
       \textbf{L2-PE $\leftrightarrow$ L2-PE} & Runs direct multi-hop MP-BGP VPNv4 transparently across L1 backbone! \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{4pt}
+  \sectitle[ceeBlue]{Option B / Option C / HoVPN / CSC VRPv8 CLI Chains}
+  {%
+    \hwTabStyle{6.8}{8.6}{1.25}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.05cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Mode} & \hdrtext{Critical Huawei NE8000 VRPv8 Commands} \\
+      \textbf{Opt B (ASBR)} & \cmd{ipv4-family vpnv4} $\to$ \cmd{undo policy vpn-target} $\to$ \cmd{peer <asbr> enable} (auto-allocates label swap) \\ \tabhline
+      \textbf{Opt C (ASBR)} & \cmd{peer <asbr> label-route-capability} + \cmd{route-policy ADD\_LBL} (\cmd{apply mpls-label}); \cmd{peer <rr> next-hop-invariable} \\ \tabhline
+      \textbf{HoVPN (SPE)} & \cmd{ipv4-family vpnv4} $\to$ \cmd{peer <upe> upe} $\to$ \cmd{peer <upe> default-originate vpn-instance v1} \\ \tabhline
+      \textbf{CSC (L1-PE)} & \cmd{ipv4-family vpn-instance L2\_ISP} $\to$ \cmd{peer <l2ce> label-route-capability} + \cmd{apply mpls-label} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{4pt}
+  \sectitle[wireOrange]{Inter-AS \& CSC Verification (\cmd{display} Checks)}
+  {%
+    \hwTabStyle{6.8}{8.6}{1.25}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{3.55cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{VRPv8 Command} & \hdrtext{Expected Healthy Output} \\
+      \cmd{display bgp vpnv4 all routing-table label} & Shows \cmd{In/Out Label} on Opt B ASBR \& remote PE \\ \tabhline
+      \cmd{display bgp routing-table label} & BGP-LU label present for remote AS PE \cmd{/32} (Opt C/CSC) \\ \tabhline
+      \cmd{display mpls lsp protocol bgp} & Transit BGP-LU LSPs installed with valid Out-Label \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{Option C RR Trap:} \normalfont On RRs reflecting inter-AS VPNv4 routes in Option C, you MUST set \cmd{peer <rr> next-hop-invariable} so the remote PE Loopback stays intact as Next-Hop for BGP-LU recursion!}
 \end{minipage}
 
 \clearpage
@@ -116,12 +173,40 @@
 \begin{minipage}[t]{0.435\textwidth}
   \sectitle[wireOrange]{Seamless MPLS vs SRv6 End-to-End Evolution}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.20cm} L}
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Architecture} & \hdrtext{How It Scales to 100,000+ Carrier Nodes} \\
       \textbf{Seamless MPLS} & Isolates Access, Agg \& Core into separate small IGP areas; ABRs stitch end-to-end LSPs using \textbf{BGP-LU} (\cmd{next-hop-local})! \\ \tabhline
       \textbf{SRv6 Replacement} & Eliminates BGP-LU stitching completely — summarizes \cmd{Locator} prefixes natively across domains via IPv6 LPM! \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{4pt}
+  \sectitle[ceeBlue]{Carrier EVPN Multi-Homing (ESI) \& L3VPN VRPv8 CLI}
+  {%
+    \hwTabStyle{6.8}{8.6}{1.25}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.05cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{EVPN Block} & \hdrtext{Huawei NE8000 VRPv8 Configuration} \\
+      \textbf{1. EVPN Inst} & \cmd{evpn vpn-instance evpn1} $\to$ \cmd{route-distinguisher 100:1} $\to$ \cmd{vpn-target 100:1 both} \\ \tabhline
+      \textbf{2. All-Active ESI} & \cmd{interface Eth-Trunk10} $\to$ \cmd{esi 0000.0000.0001.0000.0001} $\to$ \cmd{evpn redundancy all-active} \\ \tabhline
+      \textbf{3. EVPN Peer} & \cmd{bgp 100} $\to$ \cmd{l2vpn-family evpn} $\to$ \cmd{peer 10.0.0.9 enable} $\to$ \cmd{peer 10.0.0.9 advertise irb} \\ \tabhline
+      \textbf{4. Type 5 L3VPN} & \cmd{ipv4-family vpn-instance v1} $\to$ \cmd{advertise l2vpn evpn} $\to$ \cmd{segment-routing ipv6 best-effort} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{4pt}
+  \sectitle[ceeGreen]{EVPN Verification (\cmd{display} Expected Outputs)}
+  {%
+    \hwTabStyle{6.8}{8.6}{1.25}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{3.55cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{VRPv8 Command} & \hdrtext{Healthy Lab State} \\
+      \cmd{display bgp evpn all routing-table ad-route} & Type 1 EVI + ES routes present (Aliasing + Mass-Withdraw) \\ \tabhline
+      \cmd{display evpn vpn-instance name evpn1 df} & Exactly 1 \cmd{Primary} DF + 1 \cmd{Backup} per ESI/VLAN \\ \tabhline
+      \cmd{display bgp evpn all routing-table prefix-route} & Type 5 IP prefixes with remote PE SID/Label resolved \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{ESI Zero vs Non-Zero:} \normalfont \cmd{ESI = 0} denotes single-homed CE; dual-homed PEs MUST share an identical non-zero 10-byte ESI, or BUM Split-Horizon fails and causes an instant L2 loop!}
 \end{minipage}

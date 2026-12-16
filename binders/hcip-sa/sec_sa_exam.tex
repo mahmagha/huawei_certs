@@ -22,9 +22,9 @@
     \begin{tabularx}{\linewidth}{M{2.30cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Domain Boundary} & \hdrtext{Clean Handoff Design} \\
-      \textbf{Campus $\leftrightarrow$ WAN} & Terminate Campus VXLAN at Border + USG6000F perimeter; hand off clean L3 VRFs to SD-WAN / IP WAN! \\ \tabhline
-      \textbf{WAN $\leftrightarrow$ Dual DC} & Terminate SRv6 / SD-WAN on dual Border Leafs; inject \textbf{EVPN /32} + \textbf{GSLB} to prevent cross-DC tromboning! \\ \tabhline
-      \textbf{Unified Security} & Share user/EPG identity across NAC, SASE, USG \cmd{vsys} \& HiSec Insight for end-to-end Zero-Trust! \\ \tabbottomrule
+      \textbf{Campus $\leftrightarrow$ WAN} & Terminate Campus VXLAN at Border + USG6000F perimeter; hand off clean L3 VRFs to SD-WAN / IP WAN. \\ \tabhline
+      \textbf{WAN $\leftrightarrow$ Dual DC} & Terminate SRv6 / SD-WAN on dual Border Leafs; inject \textbf{EVPN /32} + \textbf{GSLB} to prevent cross-DC tromboning. \\ \tabhline
+      \textbf{Unified Security} & Share user/EPG identity across NAC, SASE, USG \cmd{vsys} \& HiSec Insight for end-to-end Zero-Trust. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
@@ -32,13 +32,27 @@
 \begin{minipage}[t]{0.435\textwidth}
   \sectitle[ceeGreen]{Executive Proposal Summary Structure}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{K{0.65cm} L}
+    \hwTabStyle{7.0}{8.8}{1.26}{2.5pt}
+    \begin{tabularx}{\linewidth}{K{0.60cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{\#} & \hdrtext{Winning Solution Proposal Sections} \\
-      \textbf{1} & Executive Summary (Business Pain $\to$ Quantified Value) \\ \tabhline
-      \textbf{2} & Target HLD Architecture (Campus + WAN + DCN + Sec) \\ \tabhline
+      \hdrstrut\hdrtext{\#} & \hdrtext{Standard Solution Proposal Chapters} \\
+      \textbf{1} & Executive Summary (Business SLAs $\to$ Quantified TCO/ROI) \\ \tabhline
+      \textbf{2} & Target HLD Architecture (Campus + WAN + DCN + Security + QoS) \\ \tabhline
       \textbf{3} & Hardware BoQ, N1 Licensing, 5-Yr TCO \& Phased Cutover Plan \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{5pt}
+  \sectitle[wireOrange]{Worked Multi-Domain Sizing Case (2,000 HQ + 50 Branches + 2 DCs)}
+  {%
+    \hwTabStyle{6.8}{8.5}{1.24}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{1.90cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Domain} & \hdrtext{Exact Solution \& Sizing Blueprint} \\
+      \textbf{HQ Campus} & 2$\times$ S12700E Core (VXLAN Border/Native AC) + 60$\times$ AirEngine 6776 Wi-Fi 7 (60\,W PoE++) + 3 VNs (Staff/IoT/Guest). \\ \tabhline
+      \textbf{50 Branches} & Dual AR6121/6280 SD-WAN (MPLS + Broadband + A-FEC) + Local SaaS Breakout + Xinghe SASE cloud security. \\ \tabhline
+      \textbf{Dual DC (30\,km)} & 2$\times$ CE16800 Spine + CE6866 M-LAG Leafs (3:1 cloud / 1:1 AI) + 100G-ER4 (40\,km) DCI + USG6655F \cmd{vsys}. \\ \tabhline
+      \textbf{Controller} & 3-Node HA \textbf{iMaster NCE} cluster + N1 Advanced + 5-yr SnS + CampusInsight/FabricInsight telemetry. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}
@@ -54,15 +68,28 @@
 \begin{minipage}[t]{0.49\textwidth}
   \sectitle[withdrawnred]{Traps 1--5: Campus, Wi-Fi 7, WAN \& DCN}
   {%
-    \hwTabStyle{7.2}{9.2}{1.38}{2.8pt}
-    \begin{tabularx}{\linewidth}{K{0.65cm} L}
+    \hwTabStyle{7.0}{8.8}{1.28}{2.6pt}
+    \begin{tabularx}{\linewidth}{K{0.60cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{\#} & \hdrtext{Critical Solution Architect Distinction} \\
-      \textbf{1} & \textbf{Wi-Fi 7 Uplinks:} Wi-Fi 7 (320\,MHz, 4K-QAM, MLO) requires \textbf{Multi-GE (2.5G/5G/10GE) PoE++} access ports! \\ \tabhline
-      \textbf{2} & \textbf{Optical-Electrical PoE:} Hybrid cable powers remote APs/RUs over \textbf{300\,m+} (eliminates floor ELV closets!). \\ \tabhline
-      \textbf{3} & \textbf{AR6000 CPU+NP:} Hardware NP offload prevents the 80\% L7 throughput drop seen on pure x86 SD-WAN CPEs! \\ \tabhline
-      \textbf{4} & \textbf{DCN Oversubscription:} General Cloud = \textbf{3:1}; AI Training / HPC / NVMe-oF = \textbf{1:1 non-blocking + iLossless}! \\ \tabhline
-      \textbf{5} & \textbf{Controller Mapping:} Campus = NCE-Campus; SD-WAN = NCE-WAN; IP WAN = NCE-IP; DCN = \textbf{NCE-Fabric}! \\ \tabbottomrule
+      \textbf{1} & \textbf{Wi-Fi 7 Uplinks:} Wi-Fi 7 (320\,MHz, 4K-QAM, MLO) requires \textbf{Multi-GE (2.5G/5G/10GE) PoE++} access ports. \\ \tabhline
+      \textbf{2} & \textbf{Optical-Electrical PoE:} Hybrid cable powers remote APs/RUs over \textbf{300\,m+} (eliminates floor ELV closets). \\ \tabhline
+      \textbf{3} & \textbf{AR6000 CPU+NP:} Hardware NP offload prevents the 80\% L7 throughput drop seen on pure x86 SD-WAN CPEs. \\ \tabhline
+      \textbf{4} & \textbf{DCN Oversubscription:} General Cloud = \textbf{3:1}; AI Training / HPC / NVMe-oF = \textbf{1:1 non-blocking + iLossless}. \\ \tabhline
+      \textbf{5} & \textbf{Controller Mapping:} Campus = NCE-Campus; SD-WAN = NCE-WAN; IP WAN = NCE-IP; DCN = \textbf{NCE-Fabric}. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{6pt}
+  \sectitle[ceeGreen]{Quick Reference: IEEE PoE Power Budgets}
+  {%
+    \hwTabStyle{6.9}{8.6}{1.26}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} M{2.35cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Standard} & \hdrtext{PSE / PD Max} & \hdrtext{Primary Campus Endpoint} \\
+      \textbf{802.3af (PoE)} & 15.4\,W / 12.95\,W & IP phones, basic IoT sensors \\ \tabhline
+      \textbf{802.3at (PoE+)} & 30\,W / 25.5\,W & Wi-Fi 6 APs, PTZ cameras \\ \tabhline
+      \textbf{802.3bt (PoE++)} & \textbf{60\,W / 90\,W} & Wi-Fi 7 APs (Type 3/4), Agile RUs \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
@@ -70,15 +97,28 @@
 \begin{minipage}[t]{0.49\textwidth}
   \sectitle[ceeBlue]{Traps 6--10: Security, BoQ, Licensing \& Delivery}
   {%
-    \hwTabStyle{7.2}{9.2}{1.38}{2.8pt}
-    \begin{tabularx}{\linewidth}{K{0.65cm} L}
+    \hwTabStyle{7.0}{8.8}{1.28}{2.6pt}
+    \begin{tabularx}{\linewidth}{K{0.60cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{\#} & \hdrtext{Critical Solution Architect Distinction} \\
-      \textbf{6} & \textbf{NGFW Sizing:} Always size USG6000F by \textbf{FW + IPS + AV} threat throughput, NOT raw L3 throughput! \\ \tabhline
-      \textbf{7} & \textbf{ECA Detection:} Encrypted Communications Analytics detects malware in TLS 1.3 \textbf{without full decryption}! \\ \tabhline
-      \textbf{8} & \textbf{BoQ Growth Buffer:} Always reserve \textbf{20\%--30\%} spare ports, PoE budget, and optics for 3--5 year expansion! \\ \tabhline
-      \textbf{9} & \textbf{N1 + SnS Licensing:} \textbf{Advanced} unlocks VXLAN/SRv6/AI O\&M; \textbf{SnS} is required for ongoing upgrades \& patches! \\ \tabhline
-      \textbf{10} & \textbf{Cutover Safety:} Every production migration plan MUST include a tested, time-boxed \textbf{Rollback Procedure}! \\ \tabbottomrule
+      \textbf{6} & \textbf{NGFW Sizing:} Always size USG6000F by \textbf{FW + IPS + AV} threat throughput, not raw L3 throughput. \\ \tabhline
+      \textbf{7} & \textbf{ECA Detection:} Encrypted Communications Analytics detects malware in TLS 1.3 \textbf{without full decryption}. \\ \tabhline
+      \textbf{8} & \textbf{BoQ Growth Buffer:} Always reserve \textbf{20\%--30\%} spare ports, PoE budget, and optics for 3--5 year expansion. \\ \tabhline
+      \textbf{9} & \textbf{N1 + SnS Licensing:} \textbf{Advanced} unlocks VXLAN/SRv6/AI O\&M; \textbf{SnS} is required for ongoing upgrades \& patches. \\ \tabhline
+      \textbf{10} & \textbf{Cutover Safety:} Every production migration plan must include a tested, time-boxed \textbf{Rollback Procedure}. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{6pt}
+  \sectitle[wireOrange]{Quick Reference: Optical Transceivers by Reach}
+  {%
+    \hwTabStyle{6.9}{8.6}{1.26}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.10cm} M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Optic / Reach} & \hdrtext{Fiber Type} & \hdrtext{Form Factor / Use Case} \\
+      \textbf{SR (100\,m)} & OM3/OM4 MMF & SFP+/SFP28/QSFP28 intra-hall \\ \tabhline
+      \textbf{LR (10\,km)} & OS2 SMF & Campus core / metro aggregation \\ \tabhline
+      \textbf{ER/ZR (40/80\,km)} & OS2 SMF & Intra-city DCI (ER) / long-haul (ZR) \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}

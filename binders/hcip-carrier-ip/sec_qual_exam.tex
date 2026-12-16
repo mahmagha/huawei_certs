@@ -5,7 +5,7 @@
 % ==============================================================================
 % PAGE 13 [Qual1]: Ch 8 Active Service Quality Measurement (TWAMP / Y.1731)
 % ==============================================================================
-\pageheader[13 Active OAM]{Ch 8: Active Service Quality Measurement (TWAMP, Y.1731 \& RFC 2544)}{L3 TWAMP Two-Way Probing, L2 IEEE 802.1ag / ITU-T Y.1731 Ethernet OAM, Huawei NQA \& RFC 2544 / Y.1564 Turn-Up}
+\pageheader[13 Active OAM]{Ch 8: Active Service Quality Measurement (TWAMP, Y.1731 \& RFC 2544)}{L3 TWAMP Two-Way Probing, L2 IEEE 802.1ag / ITU-T Y.1731 Ethernet OAM, Huawei NQA, RFC 2544 \& VRPv8 CLI}
 
 \noindent
 \begin{minipage}[t]{0.55\textwidth}
@@ -16,30 +16,49 @@
     \vspace{-4pt}
   \end{center}
 
-  \sectitle[ceeBlue]{Active OAM Protocol Selection by Layer \& Task}
+  \sectitle[ceeBlue]{Active OAM Protocol Selection by Layer \& Maintenance Points}
   {%
-    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
-    \begin{tabularx}{\linewidth}{M{2.25cm} M{2.10cm} L}
+    \hwTabStyle{6.9}{8.7}{1.28}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.20cm} M{2.05cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{OAM Tool} & \hdrtext{Layer} & \hdrtext{Measured SLA Metrics} \\
-      \textbf{TWAMP (5357)} & L3 IP & Two-way delay, jitter \& packet loss (feeds BGP-LS / PCE!) \\ \tabhline
-      \textbf{802.1ag / Y.1731} & L2 Ethernet & Continuity (CCM), Loopback (LBM), Linktrace (LTM), LM/DM! \\ \tabhline
-      \textbf{RFC 2544 / Y.1564} & Pre-Service & Out-of-service throughput, burst \& multi-CoS SLA turn-up! \\ \tabbottomrule
+      \hdrstrut\hdrtext{OAM Tool} & \hdrtext{Layer} & \hdrtext{Measured SLA Metrics / Points} \\
+      \textbf{TWAMP (5357)} & L3 IP & Two-way delay, jitter \& packet loss (feeds BGP-LS / PCE). \\ \tabhline
+      \textbf{802.1ag / Y.1731} & L2 Ethernet & CCM, LBM, LTM, ETH-LM \& ETH-DM between \textbf{MEP}s (via \textbf{MIP}s). \\ \tabhline
+      \textbf{RFC 2544 / Y.1564} & Pre-Service & Out-of-service throughput, burst \& multi-CoS SLA turn-up. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
 \hfill
 \begin{minipage}[t]{0.435\textwidth}
-  \sectitle[ceeGreen]{Y.1731 / 802.1ag Maintenance Points (MEP vs MIP)}
+  \sectitle[wireOrange]{NE8000 TWAMP-Light \& Y.1731 / CFM VRPv8 CLI}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.20cm} L}
+    \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{4.95cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{OAM Entity} & \hdrtext{Role in Carrier Ethernet} \\
-      \textbf{MEP (Endpoint)} & Sits at domain edge; initiates/terminates CCM, LBM, LTM, ETH-LM \& ETH-DM frames! \\ \tabhline
-      \textbf{MIP (Intermediate)} & Sits on transit switches; responds to LBM/LTM for hop-by-hop fault isolation! \\ \tabbottomrule
+      \hdrstrut\hdrtext{VRPv8 Active OAM Command} & \hdrtext{Function} \\
+      \cmd{nqa twamp-light} / \cmd{client} & Enter TWAMP-Light sender view \\ \tabhline
+      \cmd{test-session 1 local-ip 10.1.1.1 ...} & Bind local/remote IP \& UDP port \\ \tabhline
+      \cmd{test-start} / \cmd{continual period 100} & Probe every 100\,ms continuously \\ \tabhline
+      \cmd{cfm enable} / \cmd{cfm md MD1 level 5} & Enable 802.1ag MD (level 0--7) \\ \tabhline
+      \cmd{ma MA1} / \cmd{mep mep-id 1 interface ...} & Bind MEP on service edge port \\ \tabhline
+      \cmd{delay-measure two-way continual} & Start Y.1731 ETH-DM delay test \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{4pt}
+  \sectitle[ceeGreen]{TWAMP \& Y.1731 \cmd{display} Verification}
+  {%
+    \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{4.95cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Verification Command} & \hdrtext{Key Output Checked} \\
+      \cmd{display twamp-light test-session} & Active TWAMP sender/responder state \\ \tabhline
+      \cmd{display twamp-light statistic} & Two-way delay ($\mu$s), jitter, loss \\ \tabhline
+      \cmd{display y1731 statistic-type two-way-delay} & ETH-DM min/avg/max frame delay \\ \tabhline
+      \cmd{display cfm mep} & MEP ID, CCM 3.3\,ms status, RDI/LOC \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{MEP vs MIP \& Y.1564:} \normalfont \textbf{MEPs} initiate/terminate CCM, LM \& DM at domain edges; \textbf{MIPs} reply to LBM/LTM in transit. \textbf{Y.1564} tests multiple CoS classes simultaneously, unlike serial RFC 2544.}
 \end{minipage}
 
 \clearpage
@@ -47,7 +66,7 @@
 % ==============================================================================
 % PAGE 14 [Qual2]: Ch 8 In-Band Flow Telemetry — iFIT (RFC 9341)
 % ==============================================================================
-\pageheader[14 iFIT Quality]{Ch 8: In-Band Flow Telemetry — iFIT (RFC 9341) \& gRPC Push}{Alternate-Marking Real-Flow Coloring ($10^{-6}$), E2E vs Hop-by-Hop Demarcation, Static vs Dynamic Flows \& gRPC Stream}
+\pageheader[14 iFIT Quality]{Ch 8: In-Band Flow Telemetry — iFIT (RFC 9341) \& gRPC Push}{Alternate-Marking Real-Flow Coloring ($10^{-6}$), E2E vs Hop-by-Hop Demarcation, L-Bit/D-Bit \& NE8000 VRPv8 CLI}
 
 \noindent
 \begin{minipage}[t]{0.55\textwidth}
@@ -58,30 +77,50 @@
     \vspace{-4pt}
   \end{center}
 
-  \sectitle[ceeBlue]{iFIT vs Active OAM (TWAMP / NQA) Comparison}
+  \sectitle[ceeBlue]{iFIT (RFC 9341) vs Active OAM (TWAMP / NQA) Comparison}
   {%
-    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
-    \begin{tabularx}{\linewidth}{M{2.10cm} M{3.30cm} L}
+    \hwTabStyle{6.9}{8.7}{1.28}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.10cm} M{3.25cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Criterion} & \hdrtext{Active OAM (TWAMP/NQA)} & \hdrtext{iFIT (In-Band — RFC 9341)} \\
-      \textbf{Traffic Measured} & Synthetic probe packets & \textbf{100\% real customer packets!} \\ \tabhline
-      \textbf{Loss Precision} & $10^{-3}$--$10^{-4}$ & \textbf{$10^{-6}$ per-flow precision!} \\ \tabhline
-      \textbf{Fault Pinpoint} & E2E only & \textbf{Hop-by-hop} in seconds via gRPC! \\ \tabbottomrule
+      \textbf{Traffic Measured} & Synthetic probe packets & \textbf{100\% real customer packets} \\ \tabhline
+      \textbf{Loss Precision} & $10^{-3}$--$10^{-4}$ & \textbf{$10^{-6}$ per-flow precision} \\ \tabhline
+      \textbf{Fault Pinpoint} & E2E only & \textbf{Hop-by-hop} in seconds via gRPC \\ \tabhline
+      \textbf{Coloring Bits} & N/A & \textbf{L-Bit} (0/1 period count); \textbf{D-Bit} (timestamp) \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
 \hfill
 \begin{minipage}[t]{0.435\textwidth}
-  \sectitle[ceeGreen]{iFIT Coloring Bits (L-Bit \& D-Bit)}
+  \sectitle[wireOrange]{NE8000 iFIT (RFC 9341) VRPv8 Configuration CLI}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.20cm} L}
+    \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{4.95cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{Coloring Bit} & \hdrtext{Measurement Mechanism} \\
-      \textbf{L-Bit (Loss)} & Alternates 0/1 every fixed period (e.g., 10\,s); comparing Ingress vs Egress counts yields exact loss! \\ \tabhline
-      \textbf{D-Bit (Delay)} & Marks single sample packets per interval to record exact hardware ingress/egress timestamps! \\ \tabbottomrule
+      \hdrstrut\hdrtext{VRPv8 iFIT Command} & \hdrtext{Function} \\
+      \cmd{ifit} / \cmd{node-id 101} & Enable iFIT \& assign unique Node ID \\ \tabhline
+      \cmd{static-instances} / \cmd{instance 100} & Create static iFIT flow instance \\ \tabhline
+      \cmd{flow-type bidirectional} & Color forward + reverse traffic \\ \tabhline
+      \cmd{interval 10} & Set 10\,s L-Bit alternate-marking period \\ \tabhline
+      \cmd{measure-mode trace} (or \cmd{e2e}) & Hop-by-hop (trace) vs E2E measurement \\ \tabhline
+      \cmd{flow-learning native-ip} / \cmd{srv6} & Auto-learn dynamic VPN/SRv6 flows \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{4pt}
+  \sectitle[ceeGreen]{iFIT \& Telemetry \cmd{display} Verification}
+  {%
+    \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{4.75cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Verification Command} & \hdrtext{Key Output Checked} \\
+      \cmd{display ifit instance 100} & Flow ID, L-Bit/D-Bit period, role (In/Mid/Eg) \\ \tabhline
+      \cmd{display ifit flow-statistics} & Per-period packet counts, exact loss, delay \\ \tabhline
+      \cmd{display ifit dynamic-flow-hop} & Dynamically learned transit node IDs \\ \tabhline
+      \cmd{display telemetry destination} & Active gRPC push channel to NCE-IP \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{Why iFIT Needs Clock Sync:} \normalfont E2E/hop-by-hop \textbf{one-way delay (D-Bit)} requires all measured routers to share IEEE 1588v2/NTP time sync; \textbf{L-Bit loss} only requires matching period boundaries.}
 \end{minipage}
 
 \clearpage
@@ -89,7 +128,7 @@
 % ==============================================================================
 % PAGE 15 [5GBas]: Ch 9 5G Related Knowledge — SBA, SA/NSA & 3 Slices
 % ==============================================================================
-\pageheader[15 5G Basics]{Ch 9: 5G Core Architecture (SBA), SA / NSA \& 3 Service Slices}{5G Service-Based Architecture (AMF/SMF/UPF), SA vs NSA Evolution, eMBB / uRLLC / mMTC KPIs \& MEC Edge Computing}
+\pageheader[15 5G Basics]{Ch 9: 5G Core Architecture (SBA), SA / NSA \& 3 Service Slices}{5G Service-Based Architecture (AMF/SMF/UPF), SA vs NSA Evolution, eMBB / uRLLC / mMTC KPIs \& Bearer Verification}
 
 \noindent
 \begin{minipage}[t]{0.55\textwidth}
@@ -102,28 +141,44 @@
 
   \sectitle[ceeBlue]{Three 5G Application Scenarios (ITU IMT-2020 Benchmarks)}
   {%
-    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
-    \begin{tabularx}{\linewidth}{M{2.10cm} M{2.55cm} L}
+    \hwTabStyle{6.9}{8.7}{1.28}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{1.95cm} M{2.60cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{5G Slice} & \hdrtext{Target KPI} & \hdrtext{Typical Use Cases \& Bearer Needs} \\
-      \textbf{eMBB} & 10--20\,Gbps peak & 4K/8K VR, Cloud Gaming (ultra-broadband 100G/400G core). \\ \tabhline
-      \textbf{uRLLC} & \textbf{$<$1\,ms air / 99.999\%} & Autonomous driving, Smart Grid, Tele-surgery (\textbf{FlexE Hard Slice!}). \\ \tabhline
-      \textbf{mMTC} & \textbf{1M devices / km$^2$} & Smart meters, industrial IoT sensors (massive signaling scale). \\ \tabbottomrule
+      \textbf{eMBB} & 10--20\,Gbps peak & 4K/8K VR, Cloud Gaming (100G/400G SRv6 core). \\ \tabhline
+      \textbf{uRLLC} & \textbf{$<$1\,ms air / 99.999\%} & Autonomous driving, Smart Grid (\textbf{FlexE Hard Slice}). \\ \tabhline
+      \textbf{mMTC} & \textbf{1M devices / km$^2$} & Smart meters, industrial IoT (massive signaling). \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
 \hfill
 \begin{minipage}[t]{0.435\textwidth}
-  \sectitle[ceeGreen]{Key 5GC Network Functions (SBA)}
+  \sectitle[ceeViolet]{5GC SBA Functions, Reference Points \& SA vs NSA}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.15cm} L}
+    \hwTabStyle{6.9}{8.7}{1.27}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{5GC NF} & \hdrtext{Core Responsibility} \\
-      \textbf{AMF / SMF} & \textbf{AMF}: Access \& Mobility Mgmt (N2); \textbf{SMF}: Session Mgmt \& UPF control (N4 PFCP)! \\ \tabhline
-      \textbf{UPF (User Plane)} & High-speed packet forwarding (N3/N6); deployed at \textbf{Edge MEC} for ultra-low latency! \\ \tabbottomrule
+      \hdrstrut\hdrtext{5GC Element} & \hdrtext{Protocol \& Bearer Responsibility} \\
+      \textbf{AMF / SMF} & \textbf{AMF}: mobility/auth (N2 NGAP/SCTP); \textbf{SMF}: session/IP \& UPF control (N4 PFCP, UDP 8805). \\ \tabhline
+      \textbf{UPF (Edge MEC)} & Forwarding plane: \textbf{N3} (gNodeB--UPF GTP-U UDP 2152), \textbf{N6} (UPF--DN), \textbf{N9} (UPF--UPF). \\ \tabhline
+      \textbf{SBI (HTTP/2)} & Control NFs (AMF/SMF/AUSF/UDM/NRF) communicate via RESTful HTTP/2 + JSON over TLS. \\ \tabhline
+      \textbf{SA vs NSA} & \textbf{NSA} (Option 3x) anchors control on 4G EPC; \textbf{SA} (Option 2) uses native 5GC unlocking slicing \& uRLLC. \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{4pt}
+  \sectitle[ceeGreen]{5G Transport Slice Bearer \cmd{display} Checks (CSG/MASG)}
+  {%
+    \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{4.85cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Verification Command} & \hdrtext{Key Output Checked} \\
+      \cmd{display ip vpn-instance verbose 5G-N3} & RD, RT, bound SRv6/FlexE tunnel policy \\ \tabhline
+      \cmd{display ip routing-table vpn-instance 5G-N3} & gNodeB $\leftrightarrow$ Edge UPF reachability \\ \tabhline
+      \cmd{display bgp vpnv4 all peer} & CSG/ASG $\leftrightarrow$ MASG/DCGW sessions \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{CUPS in 5GC:} \normalfont Separating \textbf{SMF} (central DC) from \textbf{UPF} (Edge MEC) over \textbf{N4 (PFCP)} cuts round-trip latency below 10\,ms while keeping core signaling centralized.}
 \end{minipage}
 
 \clearpage
@@ -137,15 +192,15 @@
 \begin{minipage}[t]{0.49\textwidth}
   \sectitle[withdrawnred]{Traps 1--5: WAN Access, Tunnels, VPN \& Multicast}
   {%
-    \hwTabStyle{7.2}{9.2}{1.38}{2.8pt}
-    \begin{tabularx}{\linewidth}{K{0.65cm} L}
+    \hwTabStyle{7.1}{9.0}{1.35}{2.6pt}
+    \begin{tabularx}{\linewidth}{K{0.60cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{\#} & \hdrtext{Critical Carrier IP Bearer Distinction} \\
-      \textbf{1} & \textbf{PPPoE vs IPoE:} PPPoE adds 8\,B overhead (MTU \textbf{1492}); \textbf{IPoE} uses DHCP Option 82 (MTU 1500) \& native IPTV multicast! \\ \tabhline
-      \textbf{2} & \textbf{CGNAT vs DS-Lite:} CGNAT uses RFC 6598 \cmd{100.64.0.0/10}; \textbf{DS-Lite} tunnels IPv4-in-IPv6 (B4 $\to$ AFTR) for pure IPv6 access! \\ \tabhline
-      \textbf{3} & \textbf{vBRAS CUPS Interfaces:} Mgmt = \textbf{NETCONF}; Control = \textbf{CUSP}; Service auth punt = \textbf{VXLAN}! \\ \tabhline
-      \textbf{4} & \textbf{G-SRv6 Compression:} Packs \textbf{4 $\times$ 32-bit C-SIDs} per 128-bit slot (cuts SRH overhead up to 75\%)! \\ \tabhline
-      \textbf{5} & \textbf{BIER / BIERv6:} Eliminates per-flow $(S,G)$ state on transit BFRs using a \textbf{BitString} + BIFT bitwise AND! \\ \tabbottomrule
+      \textbf{1} & \textbf{PPPoE vs IPoE:} PPPoE adds 8\,B overhead (MTU \textbf{1492}); \textbf{IPoE} uses DHCP Option 82 (MTU 1500) \& native IPTV multicast. \\ \tabhline
+      \textbf{2} & \textbf{CGNAT vs DS-Lite:} CGNAT uses RFC 6598 \cmd{100.64.0.0/10}; \textbf{DS-Lite} tunnels IPv4-in-IPv6 (B4 $\to$ AFTR) for pure IPv6 access. \\ \tabhline
+      \textbf{3} & \textbf{vBRAS CUPS Interfaces:} Mgmt = \textbf{NETCONF}; Control = \textbf{CUSP}; Service auth punt = \textbf{VXLAN}. \\ \tabhline
+      \textbf{4} & \textbf{G-SRv6 Compression:} Packs \textbf{4 $\times$ 32-bit C-SIDs} per 128-bit slot (cuts SRH overhead up to 75\%). \\ \tabhline
+      \textbf{5} & \textbf{BIER / BIERv6:} Eliminates per-flow $(S,G)$ state on transit BFRs using a \textbf{BitString} + BIFT bitwise AND. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
@@ -153,15 +208,15 @@
 \begin{minipage}[t]{0.49\textwidth}
   \sectitle[ceeBlue]{Traps 6--10: Seamless MPLS, 5G, FlexE, Clock \& iFIT}
   {%
-    \hwTabStyle{7.2}{9.2}{1.38}{2.8pt}
-    \begin{tabularx}{\linewidth}{K{0.65cm} L}
+    \hwTabStyle{7.1}{9.0}{1.35}{2.6pt}
+    \begin{tabularx}{\linewidth}{K{0.60cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{\#} & \hdrtext{Critical Carrier IP Bearer Distinction} \\
-      \textbf{6} & \textbf{Seamless MPLS:} Isolates Access/Agg/Core IGPs and stitches LSPs end-to-end via \textbf{BGP-LU} (zero VPN state on ABRs)! \\ \tabhline
-      \textbf{7} & \textbf{5G SA vs NSA:} \textbf{NSA} anchors control on 4G EPC; \textbf{SA} uses native 5GC (SBA) unlocking Network Slicing \& uRLLC! \\ \tabhline
-      \textbf{8} & \textbf{FlexE Slot Size:} L1.5 TDM shim carves 100GE into \textbf{20 $\times$ 5\,Gbit/s} hard-isolated calendar slots (zero burst cross-talk)! \\ \tabhline
-      \textbf{9} & \textbf{SyncE vs 1588v2:} \textbf{SyncE} syncs \textbf{Frequency ONLY}; \textbf{1588v2 PTP} syncs \textbf{Phase + Time} ($\le \pm 1.5\,\mu$s for 5G TDD)! \\ \tabhline
-      \textbf{10} & \textbf{iFIT vs TWAMP:} \textbf{iFIT} colors \textbf{100\% real customer packets} ($10^{-6}$ loss, hop-by-hop) vs synthetic TWAMP probes! \\ \tabbottomrule
+      \textbf{6} & \textbf{Seamless MPLS:} Isolates Access/Agg/Core IGPs and stitches LSPs end-to-end via \textbf{BGP-LU} (zero VPN state on ABRs). \\ \tabhline
+      \textbf{7} & \textbf{5G SA vs NSA:} \textbf{NSA} anchors control on 4G EPC; \textbf{SA} uses native 5GC (SBA) unlocking Network Slicing \& uRLLC. \\ \tabhline
+      \textbf{8} & \textbf{FlexE Slot Size:} L1.5 TDM shim carves 100GE into \textbf{20 $\times$ 5\,Gbit/s} hard-isolated calendar slots (zero burst cross-talk). \\ \tabhline
+      \textbf{9} & \textbf{SyncE vs 1588v2:} \textbf{SyncE} syncs \textbf{Frequency ONLY}; \textbf{1588v2 PTP} syncs \textbf{Phase + Time} ($\le \pm 1.5\,\mu$s for 5G TDD). \\ \tabhline
+      \textbf{10} & \textbf{iFIT vs TWAMP:} \textbf{iFIT} (RFC 9341) colors \textbf{100\% real customer packets} ($10^{-6}$ loss, hop-by-hop) vs synthetic TWAMP probes. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}

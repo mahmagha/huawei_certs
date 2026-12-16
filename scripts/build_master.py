@@ -45,13 +45,14 @@ DEDUP_CURRICULUM = [
     ("5. Data Center",  "hcip-dcn",           "3-5,7,14-15",   "Server Virt, Cloud/AI IT, SLB/GSLB, M-LAG Lab CLI \\& Rack Leasing"),
     ("5. Data Center",  "hcie-dcn",           "2-19",          "Clos, M-LAG, VXLAN/EVPN, Microseg, SFC, iLossless AI, MDC \\& Lab"),
 
-    # 6. Carrier IP, 5G & Telco Cloud (HCIE-Carrier + unique HCIP Carrier pages)
+    # 6. Carrier IP, 5G & Telco Cloud (Carrier Core + HCIE-Carrier + unique HCIP Carrier pages)
+    ("6. Carrier/5G",   "hcip-carrier-core",  "11-12,15",      "Carrier HA (BFD, E-Trunk, NSF/GR/NSR) \\& NE8000 VRPv8 Ops"),
     ("6. Carrier/5G",   "hcie-carrier",       "2-19",          "5G Transport, vBRAS CUPS, Inter-AS/CSC, G-SRv6, FlexE, 1588v2, BIERv6 \\& ADN"),
     ("6. Carrier/5G",   "hcip-carrier-ip",    "3,13,15",       "CGNAT/DS-Lite, Active OAM (TWAMP / Y.1731) \\& 5G Core SBA"),
     ("6. Carrier/5G",   "hcip-carrier-cloud", "2-3,5,9-11,14", "ETSI NFV MANO, SDN Protos, USG Firewall/NAT/HRP/vsys \\& SR-IOV/DPDK"),
 
     # 7. Optical & Enterprise Wireless (CT)
-    ("7. Optical/CT",   "hcia-ct",            "4-9,11",        "PON/POL, DWDM/OTN/fgOTN, F5G-A Sensing, 5G Private, Microwave \\& DIS"),
+    ("7. Optical/CT",   "hcia-ct",            "8-13,15",       "PON/POL, DWDM/OTN/fgOTN, F5G-A Sensing, 5G Private, Microwave \\& DIS"),
 
     # 8. Automation, Security & Solution Architecture
     ("8. Auto/Arch",    "hcip-netauto",       "2-19",          "Python, Git, NETCONF/YANG, RESTCONF, gRPC, OPS, NCE API, AOC \\& CI/CD"),
@@ -205,7 +206,7 @@ def main() -> None:
     )
     duplex_blank = "\\clearpage\\thispagestyle{empty}\\mbox{}\\clearpage\n" if "duplex" in args.mode else "\\clearpage\n"
     unit_label = "Slides" if orient == "slides" else "Unique Pages"
-    table_stretch = "1.14" if orient == "slides" else "1.24"
+    table_stretch = "1.08" if orient == "slides" else "1.22"
 
     tex = rf"""\documentclass[{doc_opts}]{{article}}
 {geom_pkg}
@@ -218,13 +219,13 @@ def main() -> None:
   colorlinks=true,
   linkcolor=blue!60!black,
   pdftitle={{Huawei Complete Deduplicated Datacom \& CT Reference Compendium}},
-  pdfsubject={{Zero-Redundancy Master Compendium Across All 16 Huawei Tracks}}
+  pdfsubject={{Zero-Redundancy Master Compendium Across All 17 Huawei Tracks}}
 }}
 \begin{{document}}
 \thispagestyle{{empty}}
 \begin{{center}}
   {{\LARGE\bfseries Huawei Complete Datacom \& CT Master Compendium (Deduplicated)}}\\[4pt]
-  {{\normalsize Mode: \texttt{{{args.mode}}} \textbullet\ 8 Unified Domains (Curated from 16 Tracks) \textbullet\ {total_pages} {unit_label}}}
+  {{\normalsize Mode: \texttt{{{args.mode}}} \textbullet\ 8 Unified Domains (Curated from 17 Tracks) \textbullet\ {total_pages} {unit_label}}}
 \end{{center}}
 \vspace{{6pt}}
 \renewcommand{{\arraystretch}}{{{table_stretch}}}

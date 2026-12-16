@@ -108,7 +108,7 @@
 % ==============================================================================
 % PAGE 20 [DCPlan]: Data Center Network Planning, Sizing & Top H12-893 Traps
 % ==============================================================================
-\pageheader[20 DCN Design/Exam]{Data Center Network Planning, Sizing \& Top H12-893 Exam Traps}{Day-0 Spine-Leaf Oversubscription \& Sizing Blueprint, Mandatory Design Standards \& Top 8 High-Frequency H12-893 Exam Traps}
+\pageheader[20 DCN Design/Exam]{Data Center Network Planning, Sizing \& Top H12-893 Exam Traps}{Day-0 Spine-Leaf Oversubscription \& Sizing Blueprint, Mandatory Design Standards \& Top 10 High-Frequency H12-893 Exam Traps}
 
 \noindent
 \begin{minipage}[t]{0.55\textwidth}
@@ -125,29 +125,31 @@
     \begin{tabularx}{\linewidth}{M{2.35cm} M{2.45cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Planning Dimension} & \hdrtext{Recommended Spec} & \hdrtext{Engineering Rationale} \\
-      \textbf{Oversubscription} & \textbf{3:1} (General) / \textbf{1:1} (AI) & General cloud apps tolerate 3:1; AI/HPC/Storage require 1:1 non-blocking Clos! \\ \tabhline
-      \textbf{Spine Expansion} & 2, 4, or 8 Spines & Max Spines $\le$ Leaf uplink ports; Spine failure cuts fabric BW by only $1/N$! \\ \tabhline
-      \textbf{OOB Mgmt (BMC)} & Dedicated L3 Mgmt SW & Isolates \cmd{MEth0/0/0} + server BMC/iBMC from in-band VXLAN traffic! \\ \tabhline
-      \textbf{Underlay MTU} & \textbf{9216 Bytes (Jumbo)} & Carries +50\,B VXLAN + RoCEv2 frames with zero fragmentation! \\ \tabbottomrule
+      \textbf{Oversubscription} & \textbf{3:1} (General) / \textbf{1:1} (AI) & General cloud apps tolerate 3:1; AI/HPC/Storage require 1:1 non-blocking Clos. \\ \tabhline
+      \textbf{Spine Expansion} & 2, 4, or 8 Spines & Max Spines $\le$ Leaf uplink ports; Spine failure cuts fabric BW by only $1/N$. \\ \tabhline
+      \textbf{OOB Mgmt (BMC)} & Dedicated L3 Mgmt SW & Isolates \cmd{MEth0/0/0} + server BMC/iBMC from in-band VXLAN traffic. \\ \tabhline
+      \textbf{Underlay MTU} & \textbf{9216 Bytes (Jumbo)} & Carries +50\,B VXLAN + RoCEv2 frames with zero fragmentation. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
 \hfill
 \begin{minipage}[t]{0.435\textwidth}
-  \sectitle[withdrawnred]{Top 8 H12-893 V1.0 Exam Traps (Rapid Review)}
+  \sectitle[withdrawnred]{Top 10 H12-893 V1.0 Exam Traps (Rapid Review)}
   {%
-    \hwTabStyle{7.2}{9.2}{1.35}{2.6pt}
-    \begin{tabularx}{\linewidth}{K{0.65cm} L}
+    \hwTabStyle{6.7}{8.3}{1.20}{2.4pt}
+    \begin{tabularx}{\linewidth}{K{0.55cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{\#} & \hdrtext{Critical Exam Rule / Distinction} \\
-      \textbf{1} & \textbf{NETCONF Encoding:} iMaster NCE-Fabric delivers NETCONF messages encoded in \textbf{XML} (using YANG models), NOT JSON! \\ \tabhline
-      \textbf{2} & \textbf{Compute vs Storage Virt:} Compute \textbf{divides} 1 server into many VMs; Storage \textbf{aggregates} many disks into 1 pool! \\ \tabhline
-      \textbf{3} & \textbf{M-LAG vs iStack:} M-LAG has \textbf{independent control planes} (hitless upgrade); Peer-Link failure + DAD OK puts Backup into \cmd{Error-Down}! \\ \tabhline
-      \textbf{4} & \textbf{M-LAG + VXLAN Loopbacks:} \textbf{Shared \cmd{LoopBack0}} = Anycast VTEP; \textbf{Unique \cmd{LoopBack1}} = OSPF RID, DFS \& EVPN! \\ \tabhline
-      \textbf{5} & \textbf{M-LAG + OSPF Hold:} Set \cmd{ospf peer hold-max-cost timer 300000} (240\,s M-LAG Up + 60\,s sync) on Spine-Leaf P2P links! \\ \tabhline
-      \textbf{6} & \textbf{CloudEngine EVPN CLI:} Requires global \cmd{evpn-overlay enable} and \cmd{vlan reserved for main-interface} before L3 main-IFs! \\ \tabhline
-      \textbf{7} & \textbf{Border Leaf Inter-VPN Leak:} Static VRF$\leftrightarrow$Public leak without next-hop IP requires an internal \cmd{service type tunnel} loopback trunk! \\ \tabhline
-      \textbf{8} & \textbf{Intelligent Lossless:} \textbf{PFC} prevents loss; \textbf{AI ECN} throttles sender before PFC triggers; \textbf{iNoF} accelerates all-flash NVMe-oF storage! \\ \tabbottomrule
+      \textbf{1} & \textbf{M-LAG DAD \& Monitor-Link:} Independent control planes enable hitless ISSU; Peer-Link down + DAD OK puts Backup into \cmd{Error-Down}. Bind \cmd{monitor-link} (60\,s) to prevent uplink blackholes. \\ \tabhline
+      \textbf{2} & \textbf{Anycast VTEP Loopbacks:} On M-LAG Leafs, \textbf{shared \cmd{LoopBack0}} = Anycast VTEP IP; \textbf{unique \cmd{LoopBack1}} = OSPF RID, DFS source, and BGP EVPN peer IP. \\ \tabhline
+      \textbf{3} & \textbf{EVPN Type 2/3/5 \& Sym IRB:} Type 2 = MAC/IP host, Type 3 = IMET BUM, Type 5 = IP prefix. Symmetric IRB needs L3VNI, \cmd{advertise irb}, and \cmd{arp collect host enable}. \\ \tabhline
+      \textbf{4} & \textbf{Microseg EPG vs ACL:} EPG enforces intra-BD east-west policy decoupled from IP/VLAN changes (IP/MAC/VM match); legacy ACLs remain coupled to static subnets. \\ \tabhline
+      \textbf{5} & \textbf{PFC / AI ECN Deadlock:} PFC pauses queues against drops; AI ECN marks before PFC triggers to avoid HoL blocking. Enable PFC deadlock detection for auto-recovery. \\ \tabhline
+      \textbf{6} & \textbf{CloudFabric Easy vs Manual:} Easy/ZTP automates underlay OSPF/BGP and VXLAN via NETCONF XML/YANG; Manual requires CLI + \cmd{evpn-overlay enable} + \cmd{vlan reserved for main-interface}. \\ \tabhline
+      \textbf{7} & \textbf{MDC Anti-Tromboning:} Border Leafs inject EVPN Type 2/5 host routes with local egress/GSLB to avoid cross-DC hairpinning; VRF$\leftrightarrow$Public leak needs a \cmd{service type tunnel} trunk. \\ \tabhline
+      \textbf{8} & \textbf{FabricInsight Telemetry:} Sub-second gRPC push ($<1$\,s) catches ms incast microbursts missed by 5-min SNMP polling, powering 1-3-5 O\&M and 75+ AI fault signatures. \\ \tabhline
+      \textbf{9} & \textbf{M-LAG + OSPF Hold:} Set \cmd{ospf peer hold-max-cost timer 300000} (240\,s M-LAG Up + 60\,s sync) on Spine-Leaf P2P links to avoid reboot blackholes. \\ \tabhline
+      \textbf{10} & \textbf{NETCONF XML \& Virt:} NCE-Fabric sends NETCONF in \textbf{XML} (YANG), not JSON. Compute divides 1 server into VMs; storage aggregates disks into 1 pool. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}

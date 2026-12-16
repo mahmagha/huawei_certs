@@ -5,7 +5,7 @@
 % ==============================================================================
 % PAGE 9 [FMC]: Ch 5 Converged Service Bearer (FMC) & Seamless MPLS
 % ==============================================================================
-\pageheader[09 FMC Bearer]{Ch 5: Converged Service Bearer (FMC) \& Seamless MPLS}{Fixed-Mobile Convergence (MBB + FBB + B2B on 1 Network), Seamless MPLS BGP-LU Domain Stitching \& SRv6 Evolution}
+\pageheader[09 FMC Bearer]{Ch 5: Converged Service Bearer (FMC) \& Seamless MPLS}{Fixed-Mobile Convergence (MBB + FBB + B2B on 1 Network), Seamless MPLS BGP-LU Domain Stitching \& NE8000 CLI}
 
 \noindent
 \begin{minipage}[t]{0.55\textwidth}
@@ -18,28 +18,47 @@
 
   \sectitle[ceeBlue]{Three Converged Carrier Services on One IPv6+ / MPLS Network}
   {%
-    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
-    \begin{tabularx}{\linewidth}{M{2.25cm} M{2.35cm} L}
+    \hwTabStyle{6.9}{8.7}{1.28}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.20cm} M{2.30cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Service Type} & \hdrtext{Access Edge} & \hdrtext{Bearer Technology \& SLA} \\
-      \textbf{MBB (5G Mobile)} & ATN / CSG & L3-to-Edge, FlexE Slicing, 1588v2 ($\le 1.5\,\mu$s), SRv6! \\ \tabhline
-      \textbf{FBB (FTTH/IPTV)} & OLT $\to$ BNG/vBRAS & IPoE/PPPoE, CGNAT/IPv6, BIERv6/NG-MVPN 4K IPTV! \\ \tabhline
-      \textbf{B2B Private Line} & Enterprise CPE & EVPN VPWS/L3VPN, FlexE Hard Slice, iFIT SLA! \\ \tabbottomrule
+      \textbf{MBB (5G Mobile)} & ATN / CSG & L3-to-Edge, FlexE Slicing, 1588v2 ($\le 1.5\,\mu$s), SRv6. \\ \tabhline
+      \textbf{FBB (FTTH/IPTV)} & OLT $\to$ BNG/vBRAS & IPoE/PPPoE, CGNAT/IPv6, BIERv6/NG-MVPN 4K IPTV. \\ \tabhline
+      \textbf{B2B Private Line} & Enterprise CPE & EVPN VPWS/L3VPN, FlexE Hard Slice, iFIT SLA. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
 \hfill
 \begin{minipage}[t]{0.435\textwidth}
-  \sectitle[ceeGreen]{Seamless MPLS Core Design Rules}
+  \sectitle[ceeGreen]{Seamless MPLS Core Rules \& ABR BGP-LU CLI}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+    \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{4.95cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{Design Rule} & \hdrtext{How It Scales to 100,000+ Carrier Routers} \\
-      \textbf{IGP Isolation} & Access, Aggregation, and Core run independent IGP processes so edge flaps never trigger core SPF! \\ \tabhline
-      \textbf{BGP-LU Stitching} & ABRs (ASG/MASG) redistribute PE Loopbacks via \textbf{BGP-LU} with \cmd{next-hop-local} (zero VPN state on ABRs!). \\ \tabbottomrule
+      \hdrstrut\hdrtext{VRPv8 Seamless MPLS Command} & \hdrtext{Function on ABR (ASG / MASG)} \\
+      \cmd{bgp 65001} / \cmd{ipv4-family unicast} & Enter BGP IPv4 unicast view \\ \tabhline
+      \cmd{peer 10.1.1.2 label-route-capability} & Negotiate BGP-LU (SAFI 4) with CSG/RR \\ \tabhline
+      \cmd{peer 10.1.1.2 next-hop-local} & Rewrite NH to stitch IGP domains \\ \tabhline
+      \cmd{route-policy LU-POL permit node 10} & Match CSG/PE /32 Loopbacks \\ \tabhline
+      \cmd{apply mpls-label} & Allocate BGP-LU label on ABR \\ \tabhline
+      \cmd{peer 10.1.1.2 route-policy LU-POL export} & Advertise labeled PE /32 routes \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{4pt}
+  \sectitle[ceeViolet]{Seamless MPLS \cmd{display} Verification}
+  {%
+    \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{4.70cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Verification Command} & \hdrtext{Key Output Checked} \\
+      \cmd{display bgp routing-table label} & CSG/PE /32 BGP-LU In/Out labels \\ \tabhline
+      \cmd{display mpls lsp protocol bgp} & Stitched end-to-end E2E BGP LSP \\ \tabhline
+      \cmd{display tunnel-info all} & Active recursive tunnel IDs (BGP+LDP) \\ \tabhline
+      \cmd{display bgp vpnv4 all peer} & E2E CSG$\leftrightarrow$MASG service sessions \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{Why Seamless MPLS Scales:} \normalfont Access, Agg, and Core run \textbf{separate IGP processes} (no edge SPF leakage into Core); ABRs carry ONLY labeled PE /32 routes via \textbf{BGP-LU} with zero VPNv4 state.}
 \end{minipage}
 
 \clearpage
@@ -47,7 +66,7 @@
 % ==============================================================================
 % PAGE 10 [SDN]: Ch 6 Carrier SDN Technologies & iMaster NCE-IP
 % ==============================================================================
-\pageheader[10 SDN \& NCE-IP]{Ch 6: Carrier SDN Technologies — iMaster NCE-IP, BGP-LS \& PCEP}{SDN Control/Forwarding Separation, BGP-LS Topology/Delay Collection, PCEP vs BGP SR Policy, NETCONF/YANG \& gRPC}
+\pageheader[10 SDN \& NCE-IP]{Ch 6: Carrier SDN Technologies — iMaster NCE-IP, BGP-LS \& PCEP}{SDN Control/Forwarding Separation, BGP-LS Topology/Delay Collection, PCEP vs BGP SR Policy, NETCONF/gRPC \& CLI}
 
 \noindent
 \begin{minipage}[t]{0.55\textwidth}
@@ -58,29 +77,48 @@
     \vspace{-4pt}
   \end{center}
 
-  \sectitle[ceeBlue]{NCE-IP Southbound Protocol Roles (Ch 6 Exam Matrix!)}
+  \sectitle[ceeBlue]{NCE-IP Southbound Protocol Roles (Ch 6 Exam Matrix)}
   {%
-    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
-    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+    \hwTabStyle{6.9}{8.7}{1.28}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{SDN Protocol} & \hdrtext{Exact Function in Carrier IP Bearer} \\
-      \textbf{BGP-LS (RFC 7752)} & Exports IGP topology, SR/SRv6 SIDs, FlexE slices \& TWAMP link delay from RRs to NCE-IP! \\ \tabhline
-      \textbf{PCEP / BGP SR Pol} & Delivers centralized PCE-computed SR-MPLS / SRv6 Policies to headend PEs! \\ \tabhline
-      \textbf{NETCONF / YANG} & Stateful SSH 830 XML service provisioning with \cmd{<lock>}, \cmd{<validate>} \& atomic \cmd{<commit>}! \\ \tabhline
-      \textbf{gRPC Telemetry} & Sub-second push of interface KPIs, queue depth \& iFIT SLA counters to NCE-IP Analyzer! \\ \tabbottomrule
+      \textbf{BGP-LS (RFC 7752)} & Exports IGP topology, SR/SRv6 SIDs, FlexE slices \& TWAMP link delay from RRs to NCE-IP. \\ \tabhline
+      \textbf{PCEP (TCP 4189)} & Stateful delegation to headend PEs with strict bandwidth/path constraints. \\ \tabhline
+      \textbf{BGP SR Policy} & Scales SR Policy delivery via existing BGP RRs (no direct PCEP to 1,000+ PEs). \\ \tabhline
+      \textbf{NETCONF / gRPC} & SSH 830 XML atomic \cmd{<commit>} config; gRPC sub-second telemetry push to Analyzer. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
 \hfill
 \begin{minipage}[t]{0.435\textwidth}
-  \sectitle[ceeGreen]{PCEP vs BGP SR Policy Selection}
+  \sectitle[wireOrange]{NE8000 BGP-LS, PCEP, NETCONF \& Telemetry CLI}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.20cm} L}
+    \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{4.95cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{Protocol} & \hdrtext{Best Carrier Scenario} \\
-      \textbf{PCEP (TCP 4189)} & Direct controller-to-headend stateful delegation with strict bandwidth reservation. \\ \tabhline
-      \textbf{BGP SR Policy} & Large-scale carriers reusing existing BGP RRs (zero direct PCEP sessions to 1,000+ PEs!). \\ \tabbottomrule
+      \hdrstrut\hdrtext{VRPv8 SDN Southbound Command} & \hdrtext{Function} \\
+      \cmd{isis 1} / \cmd{bgp-ls enable level-2} & Export IS-IS topology/SIDs to BGP-LS \\ \tabhline
+      \cmd{bgp 65001} / \cmd{link-state-family unicast} & Peer BGP-LS toward NCE-IP \\ \tabhline
+      \cmd{pce-client} / \cmd{connect-server 10.200.0.10} & Connect headend PE to NCE PCE \\ \tabhline
+      \cmd{snetconf server enable} & Enable NETCONF over SSH (port 830) \\ \tabhline
+      \cmd{telemetry} / \cmd{sensor-group SG1} & Define YANG telemetry sampling path \\ \tabhline
+      \cmd{destination-group NCE} / \cmd{ipv4-address ...} & Stream gRPC KPIs to NCE-IP \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{4pt}
+  \sectitle[ceeGreen]{SDN Control-Plane \cmd{display} Verification}
+  {%
+    \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{4.85cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Verification Command} & \hdrtext{Key Output Checked} \\
+      \cmd{display bgp link-state routing-table} & Node, Link \& Prefix NLRIs exported \\ \tabhline
+      \cmd{display pce-client session} & PCEP session state (\cmd{Up}) \& delegated LSPs \\ \tabhline
+      \cmd{display telemetry sensor} & Active gRPC sample intervals \& paths \\ \tabhline
+      \cmd{display netconf user} & Active NCE-IP SSH 830 NETCONF sessions \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{PCEP vs BGP SR Policy:} \normalfont Use \textbf{PCEP} for stateful bandwidth reservation on direct headends; use \textbf{BGP SR Policy} when distributing policies at scale through BGP Route Reflectors.}
 \end{minipage}

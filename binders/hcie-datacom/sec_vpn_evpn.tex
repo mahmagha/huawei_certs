@@ -33,8 +33,8 @@
 \begin{minipage}[t]{0.435\textwidth}
   \sectitle[wireOrange]{MPLS L3VPN Loop Prevention \& Fast Failover}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Mechanism} & \hdrtext{Exact Purpose in Multi-Homed Sites} \\
       \textbf{SoO (Site of Origin)} & BGP extended community blocking a PE from advertising a site's own route back to that same dual-homed CE! \\ \tabhline
@@ -42,6 +42,21 @@
       \textbf{allow-as-loop} & Required on Hub-CE (or Hub-PE) when EBGP is used between Hub-PE and Hub-CE so routes pass AS\_Path check! \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{4pt}
+  \sectitle[ceeBlue]{Sham-Link, VPN FRR \& MPLS L3VPN Verify CLI (Lab 2)}
+  {%
+    \hwTabStyle{6.8}{8.6}{1.25}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.00cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Step / CLI} & \hdrtext{Huawei NE8000 / AR VRPv8 Syntax} \\
+      \textbf{1. Sham-Link} & \cmd{int LoopBack10} (\cmd{ip binding vpn-instance v1}, /32 in BGP ONLY!) $\to$ \cmd{ospf 10 vpn-instance v1} $\to$ \cmd{area 0} $\to$ \cmd{sham-link 10.9.1.1 10.9.2.2 cost 1} \\ \tabhline
+      \textbf{2. VPN FRR} & \cmd{bgp 100} $\to$ \cmd{ipv4-family vpn-instance v1} $\to$ \cmd{auto-frr} (requires unique RD on primary \& backup PE!) \\ \tabhline
+      \textbf{3. Verify VPNv4} & \cmd{display bgp vpnv4 all routing-table} (\cmd{*>} + RT/Label) $\vert$ \cmd{display ip routing-table vpn-instance v1 verbose} \\ \tabhline
+      \textbf{4. Verify Sham} & \cmd{display ospf 10 sham-link} (\cmd{State: Full}) $\vert$ \cmd{display mpls lsp} (outer LDP/SR tunnel \cmd{Up}) \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{Sham-Link LoopBack Trap:} \normalfont Advertise Sham-Link \cmd{/32} endpoints ONLY via MP-BGP VPNv4 (\cmd{network})—NEVER advertise them into the VPN OSPF process, or the Sham-Link flaps endlessly!}
 \end{minipage}
 
 \clearpage
@@ -77,8 +92,8 @@
 \begin{minipage}[t]{0.435\textwidth}
   \sectitle[ceeGreen]{Option C1 vs Option C2 \& Critical Huawei CLI}
   {%
-    \hwTabStyle{7.1}{9.1}{1.35}{2.6pt}
-    \begin{tabularx}{\linewidth}{M{2.15cm} L}
+    \hwTabStyle{6.9}{8.7}{1.27}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.10cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Key Concept} & \hdrtext{Exact Rule \& VRP Command} \\
       \textbf{Option C1 (3 Labels)} & ASBRs do NOT import BGP-LU into IGP $\Rightarrow$ outer LDP label + middle BGP-LU label + inner VPNv4 label! \\ \tabhline
@@ -87,6 +102,20 @@
       \textbf{RR Next-Hop} & On Option C RRs: \cmd{peer <RR2> next-hop-invariable} (keeps originating PE IP as Next-Hop!). \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{4pt}
+  \sectitle[ceeBlue]{Inter-AS Label Plane Verification (\cmd{display} Checks)}
+  {%
+    \hwTabStyle{6.8}{8.6}{1.25}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{3.55cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{VRPv8 Command} & \hdrtext{Expected Healthy Output} \\
+      \cmd{display bgp vpnv4 all routing-table label} & Opt B ASBR shows non-NULL \cmd{In/Out Label} swap \\ \tabhline
+      \cmd{display bgp routing-table label} & Opt C ASBR/PE shows BGP-LU label for remote PE \cmd{/32} \\ \tabhline
+      \cmd{display mpls lsp protocol bgp} & Transit BGP LSP installed on ASBRs \& ingress PE \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{Missing \cmd{mpls} on ASBR Link:} \normalfont Option B \& C require \cmd{mpls} enabled on the inter-ASBR interface (NO \cmd{mpls ldp} needed!); forgetting \cmd{route-policy ... apply mpls-label} on Option C ASBR drops all BGP-LU labels!}
 \end{minipage}
 
 \clearpage
@@ -123,8 +152,8 @@
 \begin{minipage}[t]{0.435\textwidth}
   \sectitle[wireOrange]{All-Active vs Single-Active Multi-Homing \& EVPN VPWS}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{EVPN Concept} & \hdrtext{Operational Behavior} \\
       \textbf{All-Active vs Single} & \textbf{All-Active}: BOTH PEs forward unicast (LACP LAG on CE); only DF forwards BUM! \textbf{Single-Active}: only DF forwards both unicast \& BUM! \\ \tabhline
@@ -132,4 +161,19 @@
       \textbf{EVPN VPWS (8214)} & P2P L2VPN using ONLY \textbf{Type 1 (Per-EVI)} routes — zero MAC learning, native All-Active redundancy! \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{4pt}
+  \sectitle[ceeBlue]{EVPN ESI Multi-Homing CLI \& Verification (Lab 3)}
+  {%
+    \hwTabStyle{6.8}{8.6}{1.25}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.00cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Block / CLI} & \hdrtext{Huawei NE8000 / CE VRPv8 Syntax} \\
+      \textbf{1. EVPN Inst} & \cmd{evpn vpn-instance evpn1} $\to$ \cmd{route-distinguisher 100:1} $\to$ \cmd{vpn-target 100:1 both} \\ \tabhline
+      \textbf{2. Bind ESI} & \cmd{int Eth-Trunk1} $\to$ \cmd{esi 0000.0000.0001.0000.0001} $\to$ \cmd{evpn redundancy all-active} \\ \tabhline
+      \textbf{3. Verify Routes} & \cmd{display bgp evpn all routing-table ad-route} (Type 1) $\vert$ \cmd{display bgp evpn all routing-table es-route} (Type 4) \\ \tabhline
+      \textbf{4. Verify DF} & \cmd{display evpn vpn-instance name evpn1 df} (exactly 1 \cmd{Primary} DF per ESI!) \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{EVPN ESI Split-Horizon:} \normalfont When CE1 sends BUM to PE1, PE1 tags the packet with its Type 1 Per-ES \textbf{ESI Label} so PE2 drops it before returning to CE1—mismatched ESI causes an instant L2 storm!}
 \end{minipage}

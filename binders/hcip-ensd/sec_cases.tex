@@ -23,22 +23,36 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Deliverable} & \hdrtext{HLD (Architecture Blueprint)} & \hdrtext{LLD (Implementation Spec)} \\
       \textbf{Audience} & CIO, Architects, Project Sponsors & Deployment \& Cutover Engineers \\ \tabhline
-      \textbf{Network Scope} & Domain topology, redundancy model, controller \& protocol choices & Exact \textbf{IP/VLAN/VNI tables}, port cabling matrix, ASNs, RDs/RTs, CLI templates! \\ \tabhline
-      \textbf{Security / QoS} & Zone boundaries, NAC/FW strategy, SLA tiers & Exact ACLs, DSCP/EXP queues, WRED thresholds, firewall rules! \\ \tabbottomrule
+      \textbf{Network Scope} & Domain topology, redundancy model, controller \& protocol choices & Exact \textbf{IP/VLAN/VNI tables}, port cabling matrix, ASNs, RDs/RTs, CLI templates. \\ \tabhline
+      \textbf{Security / QoS} & Zone boundaries, NAC/FW strategy, SLA tiers & Exact ACLs, DSCP/EXP queues, WRED thresholds, firewall rules. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
 \hfill
 \begin{minipage}[t]{0.435\textwidth}
-  \sectitle[ceeGreen]{Device Sizing \& BoQ Checklist (Avoid Under-Sizing!)}
+  \sectitle[ceeGreen]{Device Sizing \& BoQ Checklist (Avoid Under-Sizing)}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+    \hwTabStyle{7.0}{8.8}{1.26}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.10cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Sizing Factor} & \hdrtext{Mandatory Calculation Check} \\
-      \textbf{Port \& Growth} & Count access/uplink ports + reserve \textbf{20\%--30\% spare capacity} for 3--5 year expansion! \\ \tabhline
-      \textbf{Performance} & Size FWs/CPEs for \textbf{IPsec + IPS + AV} throughput; check switch forwarding rate (Mpps) \& MAC/FIB/VXLAN table limits! \\ \tabhline
-      \textbf{Power \& Optics} & Verify PoE+/PoE++ budget for Wi-Fi 6/7 APs, dual PSUs, and matching SMF/MMF SFP+ transceivers! \\ \tabbottomrule
+      \textbf{Port \& Growth} & Count access/uplink ports + reserve \textbf{20\%--30\% spare capacity} for 3--5 year expansion. \\ \tabhline
+      \textbf{Performance} & Size FWs/CPEs for \textbf{IPsec + IPS + AV} throughput; check Mpps forwarding rate \& MAC/FIB/VXLAN table limits. \\ \tabhline
+      \textbf{Power \& Optics} & Verify PoE+/PoE++ budget for Wi-Fi 6/7 APs, dual PSUs, and matching SMF/MMF transceivers. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{5pt}
+  \sectitle[withdrawnred]{Pre-Cutover \& Post-Cutover Verification Gates (VRP CLI)}
+  {%
+    \hwTabStyle{6.8}{8.5}{1.24}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{1.90cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Cutover Gate} & \hdrtext{Mandatory Check \& Verification Command} \\
+      \textbf{1. Pre-Baseline} & Snapshot routes, ARP, MACs, optical power, CPU/mem: \cmd{display ip routing-table statistics}, \cmd{display transceiver diagnosis}. \\ \tabhline
+      \textbf{2. Control Plane} & Verify full adjacencies and HA state: \cmd{display ospf peer brief}, \cmd{display isis peer}, \cmd{display bgp peer}, \cmd{display vrrp brief}. \\ \tabhline
+      \textbf{3. Data \& LAG} & Confirm zero CRC drops and balanced LAGs: \cmd{display eth-trunk}, \cmd{display interface brief}, end-to-end \cmd{ping -c 100 -s 1472}. \\ \tabhline
+      \textbf{4. Rollback Gate} & Trigger pre-staged rollback if core SLA fails, routing loops occur, or packet loss $>1\%$ past T+30\,min cutover checkpoint. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}
@@ -65,9 +79,9 @@
     \begin{tabularx}{\linewidth}{M{2.30cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Financial Requirement} & \hdrtext{Recommended Huawei Architecture} \\
-      \textbf{Zero-Downtime Core} & \textbf{Two-City Three-Center}: City A Active-Active DC1/DC2 (WDM $<2$\,ms, RPO=0) + City B Remote DR DC3 (async replication + GSLB)! \\ \tabhline
-      \textbf{Strict Regulatory Isolation} & Separate \textbf{Production} (core banking) from \textbf{OA/Office} via dual physical networks or FlexE hard slices; inter-zone traffic MUST cross \textbf{USG NGFW}! \\ \tabhline
-      \textbf{Branch Connectivity} & L1/L2 branches use \textbf{MSTP / MPLS (Primary)} + \textbf{Internet IPsec / SD-WAN (Backup)} with dual-homed BR-PEs! \\ \tabbottomrule
+      \textbf{Zero-Downtime Core} & \textbf{Two-City Three-Center}: City A Active-Active DC1/DC2 (WDM $<2$\,ms, RPO=0) + City B Remote DR DC3 (async replication + GSLB). \\ \tabhline
+      \textbf{Strict Regulatory Isolation} & Separate \textbf{Production} (core banking) from \textbf{OA/Office} via dual physical networks or FlexE hard slices; inter-zone traffic MUST cross \textbf{USG NGFW}. \\ \tabhline
+      \textbf{Branch Connectivity} & L1/L2 branches use \textbf{MSTP / MPLS (Primary)} + \textbf{Internet IPsec / SD-WAN (Backup)} with dual-homed BR-PEs. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
@@ -75,13 +89,27 @@
 \begin{minipage}[t]{0.435\textwidth}
   \sectitle[wireOrange]{Financial DCN Zone Security Checklist}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.6pt}
-    \begin{tabularx}{\linewidth}{M{2.20cm} L}
+    \hwTabStyle{7.0}{8.8}{1.26}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.10cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Zone} & \hdrtext{Mandatory Isolation Rule} \\
-      \textbf{Internet / Extranet} & Dedicated DMZ + Anti-DDoS + dual NGFW + SLB/WAF (never direct to Prod DB!). \\ \tabhline
-      \textbf{Prod vs Test} & Separate VXLAN VPCs / physical fabrics so staging bugs never impact live banking! \\ \tabhline
-      \textbf{O\&M Audit} & Dedicated OOB management zone + bastion host + Syslog/iFIT compliance archive! \\ \tabbottomrule
+      \textbf{Internet / Extranet} & Dedicated DMZ + Anti-DDoS + dual NGFW + SLB/WAF (never direct to Prod DB). \\ \tabhline
+      \textbf{Prod vs Test} & Separate VXLAN VPCs / physical fabrics so staging faults never impact live banking. \\ \tabhline
+      \textbf{O\&M Audit} & Dedicated OOB management zone + bastion host + Syslog/iFIT compliance archive. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{5pt}
+  \sectitle[ceeBlue]{Active-Active vs Active-Standby Dual-DC Decision Matrix}
+  {%
+    \hwTabStyle{6.8}{8.5}{1.24}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{1.75cm} M{2.50cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Criterion} & \hdrtext{Active-Active (DC1/DC2)} & \hdrtext{Active-Standby (Remote DC3)} \\
+      \textbf{Distance / RTT} & Intra-city $<70$\,km, RTT $<2$\,ms & Cross-region $>100$--$1,000$\,km \\ \tabhline
+      \textbf{Replication} & Sync storage + RoCEv2; \textbf{RPO = 0} & Async replication; RPO = seconds--mins \\ \tabhline
+      \textbf{Anti-Trombone} & GSLB + EVPN Type 2/5 host routes & Primary DC egress; DNS/BGP failover \\ \tabhline
+      \textbf{Split-Brain} & Mandatory 3rd-site quorum witness & Manual or orchestrated DR switchover \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}
@@ -108,10 +136,10 @@
     \begin{tabularx}{\linewidth}{M{2.30cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Campus Zone / Need} & \hdrtext{Huawei CloudCampus Design Choice} \\
-      \textbf{Multi-Service Isolation} & Single physical VXLAN fabric split into \textbf{3 VNs}: Teaching/Research, Student Dormitory, and Campus IoT/Cameras! \\ \tabhline
-      \textbf{Dormitory Wi-Fi} & \textbf{Agile Distributed AP} (1 Central AP + wall-plate RUs per room): eliminates wall attenuation \& lowers port cost! \\ \tabhline
-      \textbf{Multi-Egress PBR} & Dual uplinks to \textbf{CERNET} (academic/IPv6) + Commercial \textbf{ISPs} (student Internet) steered by PBR / source subnet! \\ \tabhline
-      \textbf{K-12 Schools} & Managed centrally via \textbf{Education MAN} + Cloud APs (zero onsite IT staff per school!). \\ \tabbottomrule
+      \textbf{Multi-Service Isolation} & Single physical VXLAN fabric split into \textbf{3 VNs}: Teaching/Research, Student Dormitory, and Campus IoT/Cameras. \\ \tabhline
+      \textbf{Dormitory Wi-Fi} & \textbf{Agile Distributed AP} (1 Central AP + wall-plate RUs per room): eliminates wall attenuation \& lowers port cost. \\ \tabhline
+      \textbf{Multi-Egress PBR} & Dual uplinks to \textbf{CERNET} (academic/IPv6) + Commercial \textbf{ISPs} (student Internet) steered by PBR / source subnet. \\ \tabhline
+      \textbf{K-12 Schools} & Managed centrally via \textbf{Education MAN} + Cloud APs (zero onsite IT staff per school). \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
@@ -119,12 +147,26 @@
 \begin{minipage}[t]{0.435\textwidth}
   \sectitle[ceeViolet]{University Access Auth \& AI O\&M Strategy}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.6pt}
-    \begin{tabularx}{\linewidth}{M{2.20cm} L}
+    \hwTabStyle{7.0}{8.8}{1.26}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.10cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{Campus Need} & \hdrtext{Solution} \\
-      \textbf{10,000+ Users Auth} & \textbf{802.1X} (staff/labs) + \textbf{Portal} (students/guests) + \textbf{MAC Auth} (IP cameras/smartboards) with \textbf{Free Mobility}! \\ \tabhline
-      \textbf{Peak Class Rush} & \textbf{CampusInsight} monitors 7-dim Wi-Fi experience \& runs Predictive RF Calibration for lecture halls! \\ \tabbottomrule
+      \hdrstrut\hdrtext{Campus Need} & \hdrtext{Engineering Solution} \\
+      \textbf{10,000+ Users Auth} & \textbf{802.1X} (staff/labs) + \textbf{Portal} (students/guests) + \textbf{MAC Auth} (IP cameras/smartboards) with \textbf{Free Mobility}. \\ \tabhline
+      \textbf{Peak Class Rush} & \textbf{CampusInsight} monitors 7-dim Wi-Fi experience \& runs Predictive RF Calibration for lecture halls. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{5pt}
+  \sectitle[ceeGreen]{Worked University Sizing Example (10,000 Students)}
+  {%
+    \hwTabStyle{6.8}{8.5}{1.24}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.05cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Design Item} & \hdrtext{Quantitative Sizing Calculation} \\
+      \textbf{Concurrent Load} & $10{,}000 \times 40\%$ concurrency $= \mathbf{4{,}000}$ active endpoints; assign 16$\times$ \cmd{/24} dorm/teaching VLANs per zone. \\ \tabhline
+      \textbf{Auditorium APs} & 400-seat hall @ 60 users/AP $\to$ $\lceil 400/60 \rceil = \mathbf{7\,\text{APs}}$ (20\,MHz 5\,GHz non-overlapping channels, directional antennas). \\ \tabhline
+      \textbf{Dormitory RUs} & 500 dorm rooms $\to$ 500 wall-plate RUs served by $\lceil 500/48 \rceil = \mathbf{11}$ Central APs (cuts switch port count by $>75\%$). \\ \tabhline
+      \textbf{Egress BW} & $4{,}000 \times 4\,\text{Mbps} \times 0.5\text{ burst} / 0.70 = \mathbf{11.4\,\text{Gbps}}$ $\to$ 10\,G CERNET + $2\times 10$\,G ISP with PBR \& CGNAT pool. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}

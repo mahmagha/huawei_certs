@@ -33,8 +33,8 @@
 \begin{minipage}[t]{0.435\textwidth}
   \sectitle[ceeGreen]{Manual Underlay vs Easy Mode ZTP Selection}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.6pt}
-    \begin{tabularx}{\linewidth}{M{2.10cm} M{2.60cm} L}
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.00cm} M{2.55cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Aspect} & \hdrtext{Manual Underlay} & \hdrtext{Easy Mode ZTP} \\
       \textbf{Use Case} & Brownfield / custom DCs & \textbf{Greenfield CloudFabric!} \\ \tabhline
@@ -42,6 +42,21 @@
       \textbf{Error Risk} & High (human CLI typos) & \textbf{Near zero} (minutes!) \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{4pt}
+  \sectitle[ceeBlue]{NCE-Fabric Onboarding \& NETCONF Pre-Config CLI}
+  {%
+    \hwTabStyle{6.8}{8.6}{1.25}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.00cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Pre-Step} & \hdrtext{Huawei CloudEngine VRPv8 Syntax} \\
+      \textbf{1. NETCONF} & \cmd{snetconf server enable} $\to$ \cmd{netconf} $\to$ \cmd{protocol inbound ssh port 830} (XML/YANG 1.1!) \\ \tabhline
+      \textbf{2. Call-Home} & \cmd{netconf} $\to$ \cmd{callhome nce1} $\to$ \cmd{ip address 192.168.10.10 port 10020} (southbound ZTP register) \\ \tabhline
+      \textbf{3. LLDP + SNMP} & \cmd{lldp enable} (mandatory for auto-topology!) $\to$ \cmd{snmp-agent sys-info version v3} \\ \tabhline
+      \textbf{4. Verify CLI} & \cmd{display netconf session} (\cmd{Active}) $\vert$ \cmd{display lldp neighbor brief} (all Spine-Leaf ports seen!) \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{NETCONF Lock Contention:} \normalfont Never hold an uncommitted manual CLI session open on a CloudEngine switch while NCE-Fabric deploys—candidate DB locks cause NCE NETCONF \cmd{<edit-config>} RPC failures!}
 \end{minipage}
 
 \clearpage
@@ -77,14 +92,29 @@
 \begin{minipage}[t]{0.435\textwidth}
   \sectitle[ceeViolet]{Key Lab 2 Security \& Isolation Verification}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.20cm} L}
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Test Case} & \hdrtext{Expected Result in CloudFabric} \\
       \textbf{Intra-VPC L2/L3} & Direct optimal VXLAN Distributed GW forwarding (zero FW hairpin). \\ \tabhline
       \textbf{Inter-VPC Traffic} & Blocked by default; permitted ONLY via USG \cmd{vsys} cross-vsys policy! \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{4pt}
+  \sectitle[ceeBlue]{USG \cmd{vsys} Policy, NAT \& Border Egress Verification CLI}
+  {%
+    \hwTabStyle{6.8}{8.6}{1.25}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.05cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Check / CLI} & \hdrtext{Huawei USG6000E \& CloudEngine Commands} \\
+      \textbf{1. vsys Policy} & \cmd{switch vsys vsys-A} $\to$ \cmd{display security-policy rule all} (confirm hit counts increment!) \\ \tabhline
+      \textbf{2. Session Chk} & \cmd{display firewall session table vsys vsys-A verbose} (verify 5-tuple, zone, NAT translation!) \\ \tabhline
+      \textbf{3. NAT Policy} & \cmd{nat-policy} $\to$ \cmd{rule name to\_inet} $\to$ \cmd{action source-nat easy-ip} (or address-group pool) \\ \tabhline
+      \textbf{4. Leaf VRF} & \cmd{display ip routing-table vpn-instance TenantA} (verify \cmd{0/0} points to USG \cmd{vsys-A} sub-IF!) \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{Cross-vsys Default Deny:} \normalfont Even after NCE-Fabric creates \cmd{vsys-A} and \cmd{vsys-B}, inter-VPC traffic via root Virtual-if fails unless \cmd{firewall forward cross-vsys extended} and security policies exist on BOTH \cmd{vsys} instances!}
 \end{minipage}
 
 \clearpage
@@ -119,8 +149,8 @@
 \begin{minipage}[t]{0.435\textwidth}
   \sectitle[wireOrange]{Hardware Overlay vs Software Overlay (OVS)}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.5pt}
-    \begin{tabularx}{\linewidth}{M{2.05cm} M{2.65cm} L}
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.00cm} M{2.55cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Criterion} & \hdrtext{Hardware Overlay (CE)} & \hdrtext{Software Overlay (OVS)} \\
       \textbf{VTEP Location} & Physical CloudEngine Leaf & Host Hypervisor vSwitch \\ \tabhline
@@ -128,4 +158,19 @@
       \textbf{Bare-Metal Mix} & \textbf{Native (same fabric!)} & Needs L2 GW bridge \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{4pt}
+  \sectitle[ceeBlue]{OpenStack ML2, K8s CNI \& Leaf Troubleshooting CLI}
+  {%
+    \hwTabStyle{6.8}{8.6}{1.25}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.10cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Platform} & \hdrtext{Fast Fault-Isolation Commands} \\
+      \textbf{1. Leaf LLDP/BD} & \cmd{display lldp neighbor brief} (host vNIC mapping) $\vert$ \cmd{display bridge-domain 100} (auto-created sub-IF!) \\ \tabhline
+      \textbf{2. OpenStack} & \cmd{openstack port list} $\vert$ \cmd{neutron agent-list} $\vert$ \cmd{ovs-vsctl show} (verify VLAN tag matches Leaf sub-IF!) \\ \tabhline
+      \textbf{3. K8s CNI} & \cmd{kubectl get pods -A -o wide} $\vert$ \cmd{kubectl describe pod <p>} $\vert$ \cmd{ip route} / \cmd{calicoctl} or CNI plugin logs \\ \tabhline
+      \textbf{4. Host MAC} & \cmd{display mac-address dynamic bridge-domain 100} + \cmd{display arp all} (confirm VM/Pod MAC learned!) \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{Missing Host LLDP:} \normalfont FusionCompute auto-provisioning relies on \textbf{LLDP} between CNA hypervisor vSwitch and Server Leaf M-LAG—if LLDP is disabled on the DVS portgroup, NCE-Fabric cannot auto-bind the BD!}
 \end{minipage}

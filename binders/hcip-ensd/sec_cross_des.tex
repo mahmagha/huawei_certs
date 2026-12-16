@@ -22,24 +22,37 @@
     \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Security Zone} & \hdrtext{Mandatory Controls in Enterprise Design} \\
-      \textbf{Campus Access} & \textbf{NAC} (802.1X/MAC/Portal) + \textbf{Free Mobility} SG matrix + \textbf{DHCP Snooping / DAI / IPSG} + \textbf{Port Isolation} + \textbf{MACsec}! \\ \tabhline
-      \textbf{Egress Perimeter} & Dual \textbf{USG6000 NGFWs} (Trust/DMZ/Untrust zones, ASPF, IPS, AV, Anti-DDoS) + \textbf{SSL VPN} for mobile staff! \\ \tabhline
-      \textbf{WAN Backbone} & \textbf{IPsec ESP} (AES-256) on Internet overlays + \textbf{VRF / FlexE} isolation + \textbf{BGP MD5 / GTSM} on EBGP edges! \\ \tabhline
-      \textbf{Data Center} & \textbf{VPC VRF} isolation + \textbf{EPG Microsegmentation} (East-West) + \textbf{USG \cmd{vsys} + SFC} (North-South \& Inter-VPC)! \\ \tabbottomrule
+      \textbf{Campus Access} & \textbf{NAC} (802.1X/MAC/Portal) + \textbf{Free Mobility} SG matrix + \textbf{DHCP Snooping / DAI / IPSG} + \textbf{Port Isolation} + \textbf{MACsec}. \\ \tabhline
+      \textbf{Egress Perimeter} & Dual \textbf{USG6000 NGFWs} (Trust/DMZ/Untrust zones, ASPF, IPS, AV, Anti-DDoS) + \textbf{SSL VPN} for mobile staff. \\ \tabhline
+      \textbf{WAN Backbone} & \textbf{IPsec ESP} (AES-256) on Internet overlays + \textbf{VRF / FlexE} isolation + \textbf{BGP MD5 / GTSM} on EBGP edges. \\ \tabhline
+      \textbf{Data Center} & \textbf{VPC VRF} isolation + \textbf{EPG Microsegmentation} (East-West) + \textbf{USG \cmd{vsys} + SFC} (North-South \& Inter-VPC). \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
 \hfill
 \begin{minipage}[t]{0.435\textwidth}
-  \sectitle[ceeViolet]{Core Security Design Principles (ENSD)}
+  \sectitle[ceeViolet]{Active-Standby vs Active-Active Firewall Design Decision}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+    \hwTabStyle{6.9}{8.6}{1.26}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{1.80cm} M{2.55cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{Principle} & \hdrtext{Architectural Application} \\
-      \textbf{Zone Partitioning} & Separate Production, Office, DMZ, Test, and O\&M zones; enforce \textbf{default-deny} inter-zone policies! \\ \tabhline
-      \textbf{Defense-in-Depth} & Never rely on a single perimeter firewall — layer L2 edge guards, L3 VRF isolation, and L4--L7 NGFW/IPS! \\ \tabhline
-      \textbf{OOB Mgmt Isolation} & Dedicated out-of-band management network (\cmd{MEth0/0/0}) + AAA HWTACACS/RADIUS + SNMPv3 \cmd{authPriv} + SSHv2! \\ \tabbottomrule
+      \hdrstrut\hdrtext{Criterion} & \hdrtext{Active-Standby (HRP)} & \hdrtext{Active-Active (HRP + VGMP)} \\
+      \textbf{Capacity} & 50\% idle standby; simple & Up to 2$\times$ throughput (size for $N-1$ load) \\ \tabhline
+      \textbf{Asym Routing} & Avoided cleanly & Requires HRP fast session sync + dual VGMP \\ \tabhline
+      \textbf{Best Fit} & Single-egress / strict state & Dual-ISP egress, multi-zone DCN ECMP \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{5pt}
+  \sectitle[withdrawnred]{Core Security Design Rules \& Verification CLI}
+  {%
+    \hwTabStyle{6.8}{8.5}{1.24}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.15cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Rule / Gate} & \hdrtext{Enforcement \& Verification Command} \\
+      \textbf{Zone Partitioning} & Separate Prod, Office, DMZ, Test, and O\&M; enforce \textbf{default-deny} inter-zone policies. \\ \tabhline
+      \textbf{OOB Mgmt Hardening} & Dedicated \cmd{MEth0/0/0} network + HWTACACS/RADIUS + SNMPv3 \cmd{authPriv} + SSHv2. \\ \tabhline
+      \textbf{Pre/Post Audit CLI} & \cmd{display hrp state}, \cmd{display security-policy rule all}, \cmd{display dhcp snooping user-bind all}, \cmd{display access-user}. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}
@@ -66,24 +79,38 @@
     \begin{tabularx}{\linewidth}{M{2.10cm} M{2.55cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Domain} & \hdrtext{Primary HA Tech} & \hdrtext{Failover Speed \& Role} \\
-      \textbf{Campus} & iStack / CSS + Eth-Trunk + VRRP/BFD & $<1$\,s gateway \& link failover; eliminates STP loops! \\ \tabhline
-      \textbf{DCN} & \textbf{M-LAG} + Spine-Leaf ECMP + Anycast VTEP & Hitless ISSU upgrade; zero-loss server dual-homing! \\ \tabhline
-      \textbf{IP WAN} & Dual-Plane + \textbf{TI-LFA FRR} + VPN FRR + BFD & \textbf{$<50$\,ms} carrier-grade link/node/PE protection! \\ \tabhline
-      \textbf{SD-WAN} & Dual-CPE + Interlink + Multi-Link + Dual Hub & Sub-second app-aware failover across MPLS/Inet/5G! \\ \tabbottomrule
+      \textbf{Campus} & iStack / CSS + Eth-Trunk + VRRP/BFD & $<1$\,s gateway \& link failover; eliminates STP loops. \\ \tabhline
+      \textbf{DCN} & \textbf{M-LAG} + Spine-Leaf ECMP + Anycast VTEP & Hitless ISSU upgrade; zero-loss server dual-homing. \\ \tabhline
+      \textbf{IP WAN} & Dual-Plane + \textbf{TI-LFA FRR} + VPN FRR + BFD & \textbf{$<50$\,ms} carrier-grade link/node/PE protection. \\ \tabhline
+      \textbf{SD-WAN} & Dual-CPE + Interlink + Multi-Link + Dual Hub & Sub-second app-aware failover across MPLS/Inet/5G. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
 \hfill
 \begin{minipage}[t]{0.435\textwidth}
-  \sectitle[wireOrange]{Golden HA Engineering Rules (Avoid Hidden SPOFs)}
+  \sectitle[wireOrange]{Availability Math, Downtime Budgets \& RTO / RPO Tiers}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+    \hwTabStyle{6.9}{8.6}{1.25}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{1.65cm} M{1.95cm} M{1.85cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Tier} & \hdrtext{Max Downtime/Yr} & \hdrtext{RTO / RPO} & \hdrtext{Required Architecture} \\
+      \textbf{99.9\% (3-9s)} & 8.76\,h / yr & RTO $<4$\,h; RPO 1\,h & Dual links, single core/branch, daily async backup. \\ \tabhline
+      \textbf{99.99\% (4-9s)} & \textbf{52.6\,min / yr} & RTO $<15$\,m; RPO $<5$\,m & Dual core (CSS/M-LAG), BFD/VRRP, dual-carrier WAN. \\ \tabhline
+      \textbf{99.999\% (5-9s)} & \textbf{5.26\,min / yr} & \textbf{RTO $\approx 0$; RPO $=0$} & Dual-plane WAN + TI-LFA + Active-Active Metro DC. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{headerbg}{Availability Formulas: \normalfont $A = \text{MTBF}/(\text{MTBF}+\text{MTTR})$; Series $A_{\text{ser}} = A_1\times A_2$; Parallel $A_{\text{par}} = 1-(1-A_1)(1-A_2)$ (two 99.5\% links in parallel yield $99.9975\%$).}
+
+  \vspace{4pt}
+  \sectitle[ceeGreen]{Golden HA Engineering Rules (Eliminating Hidden SPOFs)}
+  {%
+    \hwTabStyle{6.8}{8.5}{1.24}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.10cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{HA Rule} & \hdrtext{Preventing Common Failure Traps} \\
-      \textbf{No Single Link/Power} & Dual uplinks across diverse optical ducts/carriers + dual AC/DC PSUs on independent UPS circuits! \\ \tabhline
-      \textbf{Hold-Down Timers} & Use VRRP \cmd{preempt-mode timer delay}, OSPF \cmd{stub-router on-startup}, and Monitor-Link \cmd{recover-time 60} to prevent recovery blackholes! \\ \tabhline
-      \textbf{Control Separation} & Decouple SDN controller (NCE) from live forwarding plane so controller outage never drops traffic! \\ \tabbottomrule
+      \textbf{Diverse Path / PSU} & Dual uplinks across physically separate optical ducts/carriers + dual PSUs on independent UPS feeds. \\ \tabhline
+      \textbf{Hold-Down Timers} & Configure VRRP \cmd{preempt-mode timer delay}, OSPF \cmd{stub-router on-startup}, and Monitor-Link \cmd{recover-time 60} to prevent recovery blackholes. \\ \tabhline
+      \textbf{Control Decoupling} & Separate NCE control plane from live forwarding plane so controller outage never drops active flows. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}
@@ -110,23 +137,36 @@
     \begin{tabularx}{\linewidth}{M{2.20cm} M{2.50cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Transition Mode} & \hdrtext{Mechanism} & \hdrtext{Best Enterprise Scenario} \\
-      \textbf{Dual-Stack (Def)} & Run IPv4 \& IPv6 side-by-side & \textbf{Recommended} for Campus, DCN \& WAN backbones (IS-IS MT / OSPFv3 / BGP4+)! \\ \tabhline
+      \textbf{Dual-Stack (Def)} & Run IPv4 \& IPv6 side-by-side & \textbf{Recommended} for Campus, DCN \& WAN backbones (IS-IS MT / OSPFv3 / BGP4+). \\ \tabhline
       \textbf{Tunneling (6in4/GRE)} & Encapsulate IPv6 inside IPv4 & Connect isolated IPv6 islands across legacy IPv4-only WANs. \\ \tabhline
-      \textbf{NAT64 + DNS64} & Translate IPv6 $\leftrightarrow$ IPv4 at egress & Allow IPv6-only clients/IoT to reach legacy IPv4-only Internet servers! \\ \tabbottomrule
+      \textbf{NAT64 + DNS64} & Translate IPv6 $\leftrightarrow$ IPv4 at egress & Allow IPv6-only clients/IoT to reach legacy IPv4-only Internet servers. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
 \hfill
 \begin{minipage}[t]{0.435\textwidth}
-  \sectitle[ceeGreen]{IPv6 Addressing \& Summarization Planning Rules}
+  \sectitle[ceeViolet]{IPv6 Transition Decision Tree (Dual-Stack vs 6PE/6VPE vs SRv6)}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+    \hwTabStyle{6.9}{8.6}{1.25}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{1.75cm} M{2.25cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{Address Block} & \hdrtext{Enterprise Hierarchical Allocation} \\
-      \textbf{End-User Subnets} & Always allocate \textbf{\cmd{/64}} per VLAN/subnet (required for SLAAC/NDP!). \\ \tabhline
-      \textbf{Loopbacks \& P2P} & LoopBack0 = \textbf{\cmd{/128}}; P2P router links = \cmd{/64} or \cmd{/127} (RFC 6164, blocks neighbor-cache DoS!). \\ \tabhline
-      \textbf{SRv6 Locators} & Reserve contiguous \cmd{/64} or \cmd{/96} Locator blocks per router for clean IGP summarization! \\ \tabbottomrule
+      \hdrstrut\hdrtext{Strategy} & \hdrtext{Core Requirement} & \hdrtext{When to Select} \\
+      \textbf{Dual-Stack} & IPv4 + IPv6 IGP on all hops & Campus LAN/WLAN and new enterprise WANs with full IPv6 device support. \\ \tabhline
+      \textbf{6PE / 6VPE} & IPv4 MPLS core unchanged & Carrier/enterprise MPLS WANs carrying IPv6/IPv6-VPN without upgrading P routers. \\ \tabhline
+      \textbf{SRv6 Native} & IPv6 underlay + SRH on PEs & Next-gen IPv6+ WANs needing slicing, App-aware steering, and IPv4aaS/VPNv4 over SRv6. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{5pt}
+  \sectitle[ceeGreen]{IPv6 Nibble-Boundary Addressing \& Summarization Plan}
+  {%
+    \hwTabStyle{6.8}{8.5}{1.24}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.05cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Prefix / Scope} & \hdrtext{Hierarchical Allocation Blueprint} \\
+      \textbf{Enterprise Tree} & \cmd{/32} Global $\to$ \cmd{/40} Region $\to$ \cmd{/48} Site $\to$ \cmd{/56} Zone $\to$ \cmd{/64} VLAN (aligns on 4-bit hex nibbles). \\ \tabhline
+      \textbf{Users \& P2P} & End-user VLANs = \textbf{\cmd{/64}} (mandatory for SLAAC/NDP); LoopBack0 = \textbf{\cmd{/128}}; P2P links = \cmd{/127} (RFC 6164, blocks NDP cache DoS). \\ \tabhline
+      \textbf{SRv6 Locators} & Assign contiguous \cmd{/64} or \cmd{/96} Locator per router from a dedicated \cmd{/48} pool for clean IS-IS summarization. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}

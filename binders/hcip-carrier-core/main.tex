@@ -1,0 +1,48 @@
+% ==============================================================================
+% main.tex — Huawei HCIP-Datacom-Carrier Core Technology V1.0 (H35-821) Binder
+% 16 Pages (8 Duplex A4 Landscape Sheets) | Shared common/ Monorepo Engine
+% ==============================================================================
+
+\makeatletter
+\@ifundefined{ifdrafttabs}{\newif\ifdrafttabs\drafttabsfalse}{}
+\@ifundefined{ifextcache}{\newif\ifextcache\extcachetrue}{}
+\@ifundefined{ifduplexprint}{\newif\ifduplexprint\duplexprintfalse}{}
+\@ifundefined{ifportraitmode}{\newif\ifportraitmode\portraitmodefalse}{}
+\makeatother
+
+\ifduplexprint
+  \PassOptionsToClass{twoside}{article}
+\fi
+
+\ifportraitmode
+  \documentclass[10pt,a4paper]{article}
+\else
+  \documentclass[10pt,a4paper,landscape]{article}
+\fi
+
+\input{track_config}
+\usepackage{hw_binder}
+\usepackage{hw_tikz}
+
+\input{macros_cc_p1}
+\input{macros_cc_p2}
+
+\begin{document}
+
+\input{sec_index}        % Pg 01 [Idx] Clickable 16-sheet directory, 8-day syllabus & Make
+\clearpage
+\input{sec_adv_igp}      % Pg 02-04 [OSPF+, ISIS+, Policy] Adv OSPF, Adv IS-IS & Routing Policy
+\clearpage
+\input{sec_adv_bgp}      % Pg 05-06 [BGP1, BGP2] BGP Best-Path, RR/Confed, Security, ORF & GR/NSR
+\clearpage
+\input{sec_carrier_vpn}  % Pg 07-08 [MPLS, L3VPN] MPLS/LDP Core & BGP/MPLS IP VPN
+\clearpage
+\input{sec_ipv6_tunnels} % Pg 09-10 [IPv6, Tunnl] Carrier IPv6 Routing/6PE/6VPE & Tunnels
+\clearpage
+\input{sec_reliability}  % Pg 11-12 [BFD, FRR-GR] BFD, IP/LDP/VPN FRR, TI-LFA, E-Trunk & GR/NSR
+\clearpage
+\input{sec_mcast_qos}    % Pg 13-14 [MCast, QoS] IGMP/PIM-SM/MSDP & DiffServ/MQC/HQoS
+\clearpage
+\input{sec_scen_exam}    % Pg 15-16 [NetOM, Traps] Carrier Scenarios, NE8000 VRPv8 O&M & Exam Traps
+
+\end{document}

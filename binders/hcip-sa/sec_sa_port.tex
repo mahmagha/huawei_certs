@@ -22,22 +22,36 @@
     \begin{tabularx}{\linewidth}{M{2.30cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Security Challenge} & \hdrtext{Huawei Security Solution Component} \\
-      \textbf{Branch Cloud Access} & \textbf{Xinghe SASE}: combines SD-WAN AR6000 + cloud security PoP + HiSec Endpoint EDR for unified branch protection! \\ \tabhline
-      \textbf{Encrypted Malware} & \textbf{ECA (Encrypted Comms Analytics)}: detects malware inside TLS 1.3 traffic without full SSL decryption overhead! \\ \tabhline
-      \textbf{Ransomware / Lateral} & \textbf{HiSec Insight} + Campus Free Mobility / DCN EPG Microsegmentation quarantines infected hosts in seconds! \\ \tabbottomrule
+      \textbf{Branch Cloud Access} & \textbf{Xinghe SASE}: combines SD-WAN AR6000 + cloud security PoP + HiSec Endpoint EDR for unified branch protection. \\ \tabhline
+      \textbf{Encrypted Malware} & \textbf{ECA (Encrypted Comms Analytics)}: detects malware inside TLS 1.3 traffic without full SSL decryption overhead. \\ \tabhline
+      \textbf{Ransomware / Lateral} & \textbf{HiSec Insight} + Campus Free Mobility / DCN EPG Microsegmentation quarantines infected hosts in seconds. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
 \hfill
 \begin{minipage}[t]{0.435\textwidth}
-  \sectitle[ceeGreen]{NGFW Sizing Checklist (Presales Critical!)}
+  \sectitle[ceeGreen]{NGFW Sizing Checklist \& Worked Calculation}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+    \hwTabStyle{6.9}{8.6}{1.25}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.10cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{Sizing Parameter} & \hdrtext{Mandatory Architect Check} \\
-      \textbf{Threat Throughput} & Size USG6000F by \textbf{FW + IPS + AV} throughput (NOT plain L3 firewall throughput!). \\ \tabhline
-      \textbf{Sessions \& VPN} & Verify concurrent sessions, new connections/sec (CPS), and max IPsec/SSL VPN tunnels! \\ \tabbottomrule
+      \hdrstrut\hdrtext{Sizing Parameter} & \hdrtext{Mandatory Architect Rule \& Example} \\
+      \textbf{Threat Throughput} & Size USG6000F by \textbf{FW + IPS + AV} throughput (never raw L3 firewall throughput). \\ \tabhline
+      \textbf{Sessions \& VPN} & Verify concurrent sessions ($\sim 300$/user), new CPS, and active IPsec/SSL VPN tunnel limits. \\ \tabhline
+      \textbf{Worked HQ FW} & 1,500 users, 2\,Gbps Internet + 500\,M IPsec + 30\% growth $= \mathbf{3.25\,\text{Gbps}}$ $\to$ dual \textbf{USG6635F/6655F} ($\ge 4$\,Gbps FW+IPS+AV, $\ge 500\text{k}$ sessions) in HRP HA. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{5pt}
+  \sectitle[withdrawnred]{Security Form-Factor Decision Matrix (SASE vs On-Prem vs vsys)}
+  {%
+    \hwTabStyle{6.8}{8.5}{1.24}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{1.85cm} M{2.10cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Model} & \hdrtext{Target Scope} & \hdrtext{Key Selection Trigger} \\
+      \textbf{Xinghe SASE} & Distributed branches & Local SaaS breakout with cloud SWG/IPS/EDR; zero branch FW hardware. \\ \tabhline
+      \textbf{USG6000F HA} & HQ / Campus egress & High-speed Trust/DMZ/Untrust inspection, IPS, Anti-DDoS, SSL VPN. \\ \tabhline
+      \textbf{USG \cmd{vsys} + SFC} & Multi-tenant DCN & Per-VPC virtual firewalls chained via Service Function Chaining. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}
@@ -75,12 +89,25 @@
 \begin{minipage}[t]{0.435\textwidth}
   \sectitle[wireOrange]{Common Hardware Sizing Traps}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+    \hwTabStyle{7.0}{8.8}{1.26}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.10cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{Sizing Trap} & \hdrtext{How to Avoid It} \\
-      \textbf{Wi-Fi 7 on 1GE} & Always pair Wi-Fi 7 APs with \textbf{2.5G/5G/10GE PoE++} switches so uplink never chokes air rate! \\ \tabhline
-      \textbf{Campus SW in DC} & Never deploy Campus S-Series switches as AI/DCN Spine-Leaf — use \textbf{CloudEngine CE} (deep buffers + M-LAG + iLossless)! \\ \tabbottomrule
+      \hdrstrut\hdrtext{Sizing Trap} & \hdrtext{Architectural Avoidance Rule} \\
+      \textbf{Wi-Fi 7 on 1GE} & Always pair Wi-Fi 7 APs with \textbf{2.5G/5G/10GE PoE++} switches so uplink never bottlenecks air rate. \\ \tabhline
+      \textbf{Campus SW in DC} & Never deploy Campus S-Series switches as AI/DCN Spine-Leaf — use \textbf{CloudEngine CE} (deep buffers + M-LAG + iLossless). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{5pt}
+  \sectitle[ceeBlue]{Datasheet Spec Verification Matrix (Before BoQ Freeze)}
+  {%
+    \hwTabStyle{6.8}{8.5}{1.24}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{1.90cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Device Class} & \hdrtext{Mandatory Datasheet Parameters to Verify} \\
+      \textbf{Campus Switch} & PoE/PoE+/PoE++ PSU budget, Multi-GE port density, VXLAN VTEP/VN scale, iStack/CSS fabric BW, AC AP license capacity. \\ \tabhline
+      \textbf{DCN Switch} & Switching capacity (Tbps), forwarding rate (Mpps), packet buffer depth (MB) for RoCEv2 incast, M-LAG/EVPN route scale. \\ \tabhline
+      \textbf{WAN Router} & IMIX IPsec + DPI throughput (AR6000), IPv4/IPv6 FIB capacity (NE8000), FlexE 5G slice count, 1588v2/SyncE clock support. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}
@@ -107,9 +134,9 @@
     \begin{tabularx}{\linewidth}{M{2.25cm} M{2.45cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Deploy Mode} & \hdrtext{Target Customer} & \hdrtext{Key Advantage} \\
-      \textbf{On-Premises} & Finance / Gov / Large Ent & Full data sovereignty, air-gapped security, 3-node HA cluster! \\ \tabhline
-      \textbf{Huawei Cloud} & SMEs / Retail / Hotels & Zero controller hardware CAPEX; instant multi-branch ZTP! \\ \tabhline
-      \textbf{MSP Multi-Tenant} & Carriers / Managed IT & 1 platform manages hundreds of isolated enterprise tenants! \\ \tabbottomrule
+      \textbf{On-Premises} & Finance / Gov / Large Ent & Full data sovereignty, air-gapped security, 3-node HA cluster. \\ \tabhline
+      \textbf{Huawei Cloud} & SMEs / Retail / Hotels & Zero controller hardware CAPEX; rapid multi-branch ZTP. \\ \tabhline
+      \textbf{MSP Multi-Tenant} & Carriers / Managed IT & One platform manages hundreds of isolated enterprise tenants. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
@@ -117,12 +144,25 @@
 \begin{minipage}[t]{0.435\textwidth}
   \sectitle[ceeGreen]{NetMaster AI Copilot Capabilities}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+    \hwTabStyle{7.0}{8.8}{1.26}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{AI Capability} & \hdrtext{Operational Impact} \\
-      \textbf{Conversational O\&M} & Engineers ask natural-language queries ("Why is VIP Room 302 Wi-Fi slow?") and get instant root-cause + fix! \\ \tabhline
-      \textbf{Closed-Loop Heal} & Integrates Digital Map + Telemetry + 30+ yrs Huawei O\&M knowledge to resolve 80\%+ routine faults automatically! \\ \tabbottomrule
+      \textbf{Conversational O\&M} & Engineers query natural language ("Why is Room 302 Wi-Fi slow?") and receive root-cause correlation plus remediation steps. \\ \tabhline
+      \textbf{Closed-Loop Heal} & Combines Digital Map + gRPC Telemetry + 30+ yrs Huawei O\&M knowledge to automate 80\%+ routine fault locating. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{5pt}
+  \sectitle[ceeViolet]{iMaster NCE Cluster Sizing \& Ecosystem Interfaces}
+  {%
+    \hwTabStyle{6.8}{8.5}{1.24}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.05cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Architecture Area} & \hdrtext{Engineering Deployment Specification} \\
+      \textbf{Cluster Sizing} & \textbf{Single Node}: PoC / small ($<500$ NEs); \textbf{3-Node HA}: standard production (500--10,000+ NEs); \textbf{1+1 Geo-DR}: finance/carrier WAN. \\ \tabhline
+      \textbf{Southbound (SBI)} & NETCONF/YANG (config), gRPC Telemetry ($<1$\,s KPIs), BGP-LS/PCEP (WAN TE), RADIUS/Portal (NAC), SNMPv3/Syslog. \\ \tabhline
+      \textbf{Northbound (NBI)} & Open RESTful APIs integrating with enterprise ITSM (ServiceNow), CMDB, SIEM (HiSec Insight), and cloud CMP (OpenStack/K8s). \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}

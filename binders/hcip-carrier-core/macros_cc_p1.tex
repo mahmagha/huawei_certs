@@ -1,0 +1,217 @@
+% ==============================================================================
+% macros_cc_p1.tex — Shared hw_tikz Diagrams for Pages 02-08 (IGP, BGP & VPN)
+% ==============================================================================
+
+% ---- P02: OSPF Fast Convergence — IP FRR (LFA) + Intelligent Timer Backoff ---
+\newcommand{\tikzCcOspfFast}{%
+  \cachetikz{cc-ospf-fast}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{6.75, 3.05}{ceeGreen!85!black}{OSPF IP FRR: LFA Link \& Node-and-Link Protection}
+
+      \node[hw dev, hw blue, minimum width=1.18cm, minimum height=0.58cm] (s) at (0.90, 1.74) {PE1 (S)\hwSub{Root LSR}};
+      \node[hw dev, hw red, minimum width=1.24cm, minimum height=0.58cm] (e) at (3.38, 2.26) {P1 (E)\hwSub{Primary}};
+      \node[hw dev, hw green, minimum width=1.24cm, minimum height=0.58cm] (n) at (3.38, 1.16) {P2 (N)\hwSub{LFA Hop}};
+      \node[hw dev, hw violet, minimum width=1.18cm, minimum height=0.58cm] (d) at (5.85, 1.74) {PE2 (D)\hwSub{Target}};
+
+      \draw[hw dasharr, withdrawnred, line width=0.80pt] (s.east) -- node[hw lbl, above=1pt, sloped, text=withdrawnred] {Fail ($\times$)} (e.west);
+      \draw[hw link, shellline] (e.east) -- node[hw lbl, above=1pt, sloped, text=headerbg] {Cost 10} (d.west);
+      \draw[hw arr, ceeGreen!80!black, line width=0.95pt] (s.east) -- node[hw lbl, below=1pt, sloped, text=ceeGreen!80!black] {FRR $<$50ms} (n.west);
+      \draw[hw arr, ceeGreen!80!black, line width=0.95pt] (n.east) -- node[hw lbl, below=1pt, sloped, text=ceeGreen!80!black] {Cost 10} (d.west);
+
+      \hwNoteStrip[hw green]{3.38, 0.36}{6.25cm}{\textbf{Link:} $D(N,D) < D(N,S)+D(S,D)$ $\vert$ \textbf{Node:} $D(N,D) < D(N,E)+D(E,D)$}
+
+      \hwPane{7.05, 0.00}{13.80, 3.05}{ceeBlue}{Intelligent Timer Exponential Backoff (LSA / SPF)}
+
+      \node[hw box, hw green, minimum width=1.32cm, minimum height=0.64cm] (t1) at (7.96, 1.98) {\textbf{1st Event}\hwSub{start 500ms}};
+      \node[hw box, hw blue, minimum width=1.32cm, minimum height=0.64cm] (t2) at (9.60, 1.98) {\textbf{2nd Event}\hwSub{hold 1000ms}};
+      \node[hw box, hw orange, minimum width=1.32cm, minimum height=0.64cm] (t3) at (11.24, 1.98) {\textbf{3rd Event}\hwSub{2$\times$hold 2s}};
+      \node[hw box, hw red, minimum width=1.32cm, minimum height=0.64cm] (t4) at (12.88, 1.98) {\textbf{n-th Cap}\hwSub{max 5s/10s}};
+
+      \draw[hw arr] (t1.east) -- (t2.west);
+      \draw[hw arr] (t2.east) -- (t3.west);
+      \draw[hw arr] (t3.east) -- (t4.west);
+      \draw[hw dasharr, ceeGreen!80!black, line width=0.75pt] (t4.south) -- (12.88, 1.18) -- (7.96, 1.18) -- (t1.south);
+      \node[hw lbl, text=ceeGreen!80!black] at (10.42, 0.96) {3 consecutive runs at \cmd{max} $\to$ Reset back to \cmd{start}};
+
+      \hwNoteStrip[hw blue]{10.42, 0.36}{6.25cm}{\textbf{PRC + I-SPF:} Leaves/nodes updated incrementally; \cmd{stub-router} avoids reboot blackhole!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P03: Advanced IS-IS — L1/L2 Route Leaking, MT & Overload Bit ------------
+\newcommand{\tikzCcIsisAdv}{%
+  \cachetikz{cc-isis-adv}{%
+    \begin{tikzpicture}[hw pic]
+      \hwZone{ceeBlue}{0.00, 0.00}{5.55, 3.05}{Area 49.0001 (Level-1 Access)}
+      \hwZone{ceeViolet}{5.80, 0.00}{13.80, 3.05}{Backbone (Level-2 Core — Wide Metric / MT)}
+
+      \node[hw dev, hw blue, minimum width=1.50cm, minimum height=0.64cm] (l1) at (1.08, 1.72) {R1 (L1)\hwSub{ATT=1 $\to$ 0/0}};
+      \node[hw dev, hw green, minimum width=1.68cm, minimum height=0.64cm] (l12a) at (4.22, 2.24) {R2 (L1/L2)\hwSub{Cost 10 Leak}};
+      \node[hw dev, hw orange, minimum width=1.68cm, minimum height=0.64cm] (l12b) at (4.22, 1.16) {R3 (L1/L2)\hwSub{Cost 50 Leak}};
+      \node[hw dev, hw violet, minimum width=1.70cm, minimum height=0.64cm] (p1) at (8.38, 2.24) {P1 (L2 Core)\hwSub{Flash-Flood}};
+      \node[hw dev, hw red, minimum width=1.70cm, minimum height=0.64cm] (p2) at (8.38, 1.16) {P2 (OL=1)\hwSub{Wait-for-BGP}};
+      \node[hw dev, hw aqua, minimum width=1.70cm, minimum height=0.64cm] (pe) at (12.22, 1.72) {PE2 (L2)\hwSub{10.9.0.0/16}};
+
+      \draw[hw biarr, ceeBlue] (l1.east) -- (l12a.west);
+      \draw[hw biarr, ceeBlue] (l1.east) -- (l12b.west);
+      \draw[hw arr, ceeGreen!80!black, line width=0.90pt] (p1.west) -- node[hw pill, text=ceeGreen!80!black] {L2$\to$L1 (U/D=1)} (l12a.east);
+      \draw[hw dasharr, withdrawnred] (p2.west) -- node[hw pill, text=withdrawnred] {Bypassed!} (l12b.east);
+      \draw[hw biarr, ceeViolet] (p1.east) -- node[hw lbl, above=1pt, sloped, text=ceeViolet] {TLV 222/235} (pe.west);
+      \draw[hw dasharr, shellline] (p2.east) -- (pe.west);
+
+      \hwNoteStrip[hw blue]{2.78, 0.36}{5.05cm}{\textbf{Up/Down Bit = 1:} Blocks L2$\to$L1$\to$L2 loop!}
+      \hwNoteStrip[hw violet]{9.80, 0.36}{7.45cm}{\textbf{OL Bit (\cmd{set-overload}):} Transit traffic routes around P2 during BGP sync; local direct routes stay reachable!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P04: Carrier Routing Policy Pipeline & Dual-Point Route-Tag Protection --
+\newcommand{\tikzCcRoutePolicy}{%
+  \cachetikz{cc-route-policy}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{7.55, 3.05}{ceeViolet}{Carrier \cmd{route-policy} Execution Pipeline (Node-by-Node)}
+
+      \node[hw box, hw blue, minimum width=1.65cm, minimum height=0.92cm] (f1) at (1.08, 1.76) {\textbf{Match Tools}\hwSub{\cmd{ip-prefix}}\hwSub{\cmd{as-path-filter}}\hwSub{\cmd{community-filter}}};
+      \node[hw box, hw green, minimum width=2.05cm, minimum height=0.92cm] (n10) at (3.62, 1.76) {\textbf{Node 10 (permit)}\hwSub{All \cmd{if-match} = AND}\hwSub{Match $\to$ \cmd{apply} actions}};
+      \node[hw box, hw red, minimum width=1.75cm, minimum height=0.92cm] (imp) at (6.32, 1.76) {\textbf{Implicit Deny}\hwSub{Unmatched falls}\hwSub{through to DENY!}};
+
+      \draw[hw arr, ceeBlue] (f1.east) -- (n10.west);
+      \draw[hw dasharr, withdrawnred] (n10.east) -- node[hw lbl, above=1pt, text=withdrawnred] {No match} (imp.west);
+
+      \hwNoteStrip[hw violet]{3.78, 0.36}{7.05cm}{\textbf{Short-Circuit Rule:} First matching node executes \cmd{apply} and exits (unless \cmd{goto next-node})!}
+
+      \hwPane{7.85, 0.00}{13.80, 3.05}{withdrawnred}{Dual-Point Redistribution \cmd{route-tag} Loop Fix}
+
+      \node[hw dev, hw blue, minimum width=1.35cm, minimum height=0.58cm] (o) at (8.78, 1.76) {OSPF\hwSub{Area 0}};
+      \node[hw dev, hw orange, minimum width=1.42cm, minimum height=0.54cm] (a1) at (10.82, 2.28) {ASBR-1\hwSub{Set Tag 100}};
+      \node[hw dev, hw green, minimum width=1.42cm, minimum height=0.54cm] (a2) at (10.82, 1.20) {ASBR-2\hwSub{Deny Tag 100}};
+      \node[hw dev, hw violet, minimum width=1.35cm, minimum height=0.58cm] (i) at (12.88, 1.76) {IS-IS\hwSub{Level-2}};
+
+      \draw[hw arr, wireOrange] (o.east) -- (a1.west);
+      \draw[hw arr, wireOrange] (a1.east) -- (i.west);
+      \draw[hw dasharr, withdrawnred] (i.west) -- node[hw lbl, below=1pt, sloped, text=withdrawnred] {Block 100} (a2.east);
+      \draw[hw link, ceeGreen!80!black] (o.east) -- (a2.west);
+
+      \hwNoteStrip[hw red]{10.82, 0.36}{5.45cm}{Tag 100 (OSPF$\to$IS-IS) \& Tag 200 (IS-IS$\to$OSPF) stops route feedback!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P05: BGP Best-Path Funnel & RR / Confederation Scaling ------------------
+\newcommand{\tikzCcBgpPathRr}{%
+  \cachetikz{cc-bgp-path-rr}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{6.95, 3.05}{ceeViolet}{Huawei BGP Best-Path Top Decision Cascade}
+
+      \node[hw step, hw blue, minimum width=1.32cm, minimum height=0.66cm] (b1) at (0.88, 1.98) {\textbf{1. PrefVal}\hwSub{Highest (0)}};
+      \node[hw step, hw green, minimum width=1.36cm, minimum height=0.66cm] (b2) at (2.52, 1.98) {\textbf{2. LocPref}\hwSub{Highest (100)}};
+      \node[hw step, hw orange, minimum width=1.32cm, minimum height=0.66cm] (b3) at (4.16, 1.98) {\textbf{3--4. Orig/AS}\hwSub{Local / Short}};
+      \node[hw step, hw violet, minimum width=1.36cm, minimum height=0.66cm] (b4) at (5.84, 1.98) {\textbf{5--8. MED/IGP}\hwSub{Low / EBGP}};
+
+      \draw[hw arr] (b1.east) -- (b2.west);
+      \draw[hw arr] (b2.east) -- (b3.west);
+      \draw[hw arr] (b3.east) -- (b4.west);
+
+      \node[hw box, hw muted, text width=6.25cm, minimum height=0.46cm] at (3.48, 1.12) {\textbf{Tie-Breaks 9--13:} ECMP $\to$ Shortest \cmd{Cluster\_List} $\to$ Lowest \cmd{Originator\_ID}/RID $\to$ Lowest Peer IP};
+      \hwNoteStrip[hw violet]{3.48, 0.36}{6.45cm}{\textbf{Pre-Check:} Next\_Hop MUST be reachable in IP RIB; ignore routes with local AS in AS\_Path!}
+
+      \hwPane{7.25, 0.00}{13.80, 3.05}{ceeBlue}{IBGP Full-Mesh Scaling: Route Reflector (RR) vs Confederation}
+
+      \node[hw dev, hw blue, minimum width=1.55cm, minimum height=0.56cm] (rr1) at (9.05, 2.26) {RR-1 (C1)\hwSub{Cluster 1.1.1.1}};
+      \node[hw dev, hw blue, minimum width=1.55cm, minimum height=0.56cm] (rr2) at (11.95, 2.26) {RR-2 (C1)\hwSub{Same Cluster}};
+      \node[hw dev, hw green, minimum width=1.45cm, minimum height=0.54cm] (c1) at (8.50, 1.18) {PE1 (Client)\hwSub{Originator}};
+      \node[hw dev, hw orange, minimum width=1.55cm, minimum height=0.54cm] (c2) at (10.50, 1.18) {PE2 (Client)\hwSub{Dual-Homed}};
+      \node[hw dev, hw muted, minimum width=1.45cm, minimum height=0.54cm] (nc) at (12.55, 1.18) {PE3 (Non-Cli)\hwSub{No NC$\to$NC!}};
+
+      \draw[hw biarr, ceeBlue] (rr1.east) -- node[hw lbl, above=1pt, text=ceeBlue] {IBGP} (rr2.west);
+      \draw[hw arr, ceeGreen!80!black] (c1.north) -- (rr1.south west);
+      \draw[hw arr, wireOrange] (rr1.south) -- (c2.north west);
+      \draw[hw arr, wireOrange] (rr2.south) -- (c2.north east);
+      \draw[hw dasharr, shellline] (rr2.south east) -- (nc.north);
+
+      \hwNoteStrip[hw blue]{10.52, 0.36}{6.05cm}{\textbf{RR Loop Guard:} \cmd{Originator\_ID} (intra-cluster) + \cmd{Cluster\_List} (inter-cluster)!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P06: BGP ORF, Add-Path, GTSM Security & GR/NSR --------------------------
+\newcommand{\tikzCcBgpSecOrf}{%
+  \cachetikz{cc-bgp-sec-orf}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{6.85, 3.05}{ceeGreen!85!black}{BGP Outbound Route Filtering (ORF) \& Add-Path}
+
+      \node[hw dev, hw blue, minimum width=1.80cm, minimum height=0.72cm] (r1) at (1.28, 1.80) {RR / Edge (R1)\hwSub{ORF Receive}\hwSub{Add-Path Send}};
+      \node[hw dev, hw green, minimum width=1.80cm, minimum height=0.72cm] (r2) at (5.55, 1.80) {PE (R2)\hwSub{ORF Send}\hwSub{Add-Path Recv}};
+
+      \draw[hw arr, ceeViolet, line width=0.80pt] (r2.north west) to[bend right=14] node[hw lbl, above=1pt, text=ceeViolet] {1. Route-Refresh (Prefix-List Push)} (r1.north east);
+      \draw[hw arr, ceeGreen!80!black, line width=0.85pt] (r1.south east) to[bend right=14] node[hw lbl, below=1pt, text=ceeGreen!80!black] {2. Filtered Updates + Multi Path-IDs} (r2.south west);
+
+      \hwNoteStrip[hw green]{3.42, 0.36}{6.35cm}{\textbf{Scale Win:} ORF cuts wasted bandwidth/CPU; Add-Path sends backup NHs through RRs for FRR!}
+
+      \hwPane{7.15, 0.00}{13.80, 3.05}{withdrawnred}{BGP GTSM TTL Window (RFC 5082) \& GR / NSR}
+
+      \node[hw box, hw orange, minimum width=2.62cm, minimum height=1.22cm] (g1) at (8.68, 1.74)
+        {\textbf{GTSM Security}\hwSub{Check TTL $\in [255-H+1, 255]$}\hwSub{1-Hop EBGP: TTL = \textbf{255}}\hwSub{Drops spoofed CPU DoS!}};
+      \node[hw box, hw blue, minimum width=2.68cm, minimum height=1.22cm] (g2) at (12.22, 1.74)
+        {\textbf{BGP GR vs NSR}\hwSub{\textbf{GR:} Helper keeps FIB + EoR}\hwSub{\textbf{NSR:} Active$\to$Standby MPU}\hwSub{NSR needs ZERO peer support!}};
+
+      \draw[hw biarr, headerbg] (g1.east) -- (g2.west);
+      \hwNoteStrip[hw red]{10.48, 0.36}{6.15cm}{\textbf{CLI Rule:} \cmd{valid-ttl-hops} and \cmd{ebgp-max-hop} are mutually exclusive!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P07: MPLS 32-Bit Shim Header & LDP DU/Ordered/Liberal + PHP -------------
+\newcommand{\tikzCcMplsLdp}{%
+  \cachetikz{cc-mpls-ldp}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeGreen!85!black}{MPLS 32-Bit Shim Header \& LDP Downstream Unsolicited (DU) + PHP (Label 3) Pipeline}
+
+      % 32-bit MPLS Shim Header bar on top
+      \node[hw seg, hw blue, minimum width=3.20cm] (h1) at (1.85, 2.44) {Label (20 bits)};
+      \node[hw seg, hw orange, minimum width=1.40cm] (h2) at (4.15, 2.44) {EXP/TC (3b)};
+      \node[hw seg, hw violet, minimum width=1.15cm] (h3) at (5.43, 2.44) {S/BoS (1b)};
+      \node[hw seg, hw green, minimum width=1.55cm] (h4) at (6.78, 2.44) {TTL (8 bits)};
+      \node[hw box, hw muted, minimum width=5.60cm, minimum height=0.46cm] (h5) at (10.75, 2.44)
+        {\textbf{Reserved:} \cmd{0}=IPv4 Exp-Null $\vert$ \cmd{2}=IPv6 Exp-Null $\vert$ \cmd{3}=Imp-Null (PHP)};
+
+      % LSP Forwarding & LDP Signaling chain
+      \node[hw dev, hw blue, minimum width=2.15cm, minimum height=0.58cm] (ing) at (1.48, 1.44) {Ingress PE1\hwSub{Push L1024 (FTN)}};
+      \node[hw dev, hw orange, minimum width=2.15cm, minimum height=0.58cm] (tr) at (5.08, 1.44) {Transit P1\hwSub{Swap 1024$\to$2048}};
+      \node[hw dev, hw violet, minimum width=2.30cm, minimum height=0.58cm] (pen) at (8.74, 1.44) {Penultimate P2\hwSub{POP (Sees Label 3!)}};
+      \node[hw dev, hw green, minimum width=2.15cm, minimum height=0.58cm] (eg) at (12.35, 1.44) {Egress PE2\hwSub{IP Lookup Only}};
+
+      \draw[hw arr, ceeBlue, line width=0.85pt] (ing.east) -- node[hw lbl, above=1pt, text=ceeBlue] {L1024} (tr.west);
+      \draw[hw arr, wireOrange, line width=0.85pt] (tr.east) -- node[hw lbl, above=1pt, text=wireOrange] {L2048} (pen.west);
+      \draw[hw arr, ceeGreen!80!black, line width=0.85pt] (pen.east) -- node[hw lbl, above=1pt, text=ceeGreen!80!black] {Unlabeled IP} (eg.west);
+
+      \draw[hw dasharr, ceeViolet] (eg.south) -- (12.35, 0.78) -- node[hw lbl, above=0.5pt, text=ceeViolet] {LDP Mapping (DU + Ordered + Liberal): Label 3 $\leftarrow$ L2048 $\leftarrow$ L1024} (1.48, 0.78) -- (ing.south);
+
+      \hwNoteStrip[hw green]{6.90, 0.28}{13.20cm}{\textbf{PHP Benefit:} Penultimate LSR pops outer label when receiving \textbf{Implicit Null (3)} so Egress PE2 avoids double lookup!}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P08: BGP/MPLS IP VPN — RD/RT Control Plane & 2-Label Data Plane ---------
+\newcommand{\tikzCcMplsVpn}{%
+  \cachetikz{cc-mpls-vpn}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeGreen!85!black}{BGP/MPLS IP VPN: MP-BGP VPNv4 Control Plane (RD/RT) \& 2-Label MPLS Forwarding Plane}
+
+      \node[hw dev, hw muted, minimum width=1.45cm, minimum height=0.62cm] (ce1) at (0.98, 1.40) {CE1 (VPN-A)\hwSub{10.1.1.0/24}};
+      \node[hw dev, hw blue, minimum width=1.88cm, minimum height=0.66cm] (pe1) at (3.62, 1.40) {Ingress PE1\hwSub{Push VPN + LDP}\hwSub{Imp RT 65100:1}};
+      \node[hw dev, hw orange, minimum width=1.65cm, minimum height=0.64cm] (p) at (6.90, 1.40) {Core P LSR\hwSub{Swap Outer ONLY}\hwSub{Zero VPN Routes!}};
+      \node[hw dev, hw violet, minimum width=1.88cm, minimum height=0.66cm] (pe2) at (10.18, 1.40) {Egress PE2\hwSub{Alloc Inner L5000}\hwSub{Exp RT 65100:1}};
+      \node[hw dev, hw muted, minimum width=1.45cm, minimum height=0.62cm] (ce2) at (12.82, 1.40) {CE2 (VPN-A)\hwSub{10.2.2.0/24}};
+
+      \draw[hw arr, shellline] (ce1.east) -- node[hw lbl, above=1pt] {IP} (pe1.west);
+      \draw[hw arr, ceeBlue, line width=0.90pt] (pe1.east) -- node[hw lbl, above=1pt, text=ceeBlue] {L1024/L5000} (p.west);
+      \draw[hw arr, ceeViolet, line width=0.90pt] (p.east) -- node[hw lbl, above=1pt, text=ceeViolet] {PHP/L5000} (pe2.west);
+      \draw[hw arr, shellline] (pe2.east) -- node[hw lbl, above=1pt] {IP} (ce2.west);
+
+      \draw[hw dasharr, ceeGreen!80!black, line width=0.80pt] (pe2.north) -- (10.18, 2.22) -- node[hw lbl, above=1pt, text=ceeGreen!80!black] {MP-BGP VPNv4 Update: [RD 65100:2 + 10.2.2.0/24, RT 65100:1, Inner L5000, NH=PE2]} (3.62, 2.22) -- (pe1.north);
+
+      \hwNoteStrip[hw green]{6.90, 0.36}{13.20cm}{\textbf{RD vs RT:} \textbf{RD} (64-bit) makes overlapping IPv4 prefixes unique (96-bit VPNv4); \textbf{RT} (Ext-Comm) controls VRF import/export \& Hub-Spoke!}
+    \end{tikzpicture}%
+  }%
+}

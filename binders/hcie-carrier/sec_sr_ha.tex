@@ -32,14 +32,42 @@
 \begin{minipage}[t]{0.435\textwidth}
   \sectitle[ceeViolet]{SR-MPLS Carrier Scaling Essentials}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Mechanism} & \hdrtext{Carrier Deployment Rule} \\
       \textbf{Uniform SRGB} & Configure identical SRGB (e.g., 16000--23999) across all metro/backbone routers for predictable Node-SID labels! \\ \tabhline
       \textbf{BSID Stitching} & Bind an inter-domain SR Policy to a local BSID on ABRs/ASBRs so headend stacks stay within hardware MSD! \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{4pt}
+  \sectitle[ceeBlue]{SR-MPLS Policy, BSID \& Flex-Algo VRPv8 Config Chain}
+  {%
+    \hwTabStyle{6.8}{8.6}{1.25}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.05cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Config Step} & \hdrtext{Huawei NE8000 VRPv8 Syntax} \\
+      \textbf{1. IS-IS SRGB} & \cmd{isis 1} $\to$ \cmd{segment-routing mpls} $\to$ \cmd{segment-routing global-block 16000 23999} \\ \tabhline
+      \textbf{2. Prefix-SID} & \cmd{interface LoopBack0} $\to$ \cmd{isis prefix-sid index 10} (label = $16000+10=16010$) \\ \tabhline
+      \textbf{3. Flex-Algo} & \cmd{flex-algo 128} $\to$ \cmd{metric-type delay} $\to$ \cmd{isis 1} $\to$ \cmd{flex-algo 128 advertise-definition} \\ \tabhline
+      \textbf{4. SR-TE Policy} & \cmd{segment-routing} $\to$ \cmd{sr-te-policy p1 endpoint 10.0.0.4 color 100} $\to$ \cmd{binding-sid 20001} $\to$ \cmd{candidate-path preference 200} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{4pt}
+  \sectitle[ceeGreen]{SR-MPLS \& Flex-Algo Verification (\cmd{display} Outputs)}
+  {%
+    \hwTabStyle{6.8}{8.6}{1.25}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{3.55cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{VRPv8 Command} & \hdrtext{Expected Healthy Output} \\
+      \cmd{display segment-routing prefix mpls forwarding} & Prefix-SID labels active in LFIB; check \cmd{Algo 128} entry \\ \tabhline
+      \cmd{display sr-te policy} & State = \cmd{Up}, Active Candidate Path + Segment-List labels \\ \tabhline
+      \cmd{display isis flex-algo 128} & Winning FAD matches across all participating routers \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{Flex-Algo FAD Consistency:} \normalfont Every node in Algo 128 MUST run the exact same winning FAD (highest priority, then highest System-ID)—a single node without \cmd{flex-algo 128} creates a blackhole!}
 \end{minipage}
 
 \clearpage
@@ -74,14 +102,42 @@
 \begin{minipage}[t]{0.435\textwidth}
   \sectitle[wireOrange]{SRv6 Deployment Checklist on Carrier Backbones}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Item} & \hdrtext{Key Carrier Rule} \\
       \textbf{Locator Plan} & Assign contiguous \cmd{/64} or \cmd{/96} Locator per router; summarize per metro area at ABRs (no BGP-LU needed!). \\ \tabhline
       \textbf{PSP / USD} & Enable \textbf{PSP} (strip SRH at penultimate hop) or \textbf{USD} (strip outer IPv6+SRH at egress) for optimal MTU! \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{4pt}
+  \sectitle[ceeBlue]{SRv6 \& G-SRv6 (COC) NE8000 VRPv8 Config Chain}
+  {%
+    \hwTabStyle{6.8}{8.6}{1.25}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.05cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{SRv6 Block} & \hdrtext{Huawei NE8000 VRPv8 Syntax} \\
+      \textbf{1. Locator/COC} & \cmd{segment-routing ipv6} $\to$ \cmd{encapsulation source-address 2001:db8::1} $\to$ \cmd{locator loc1 ipv6-prefix 2001:db8:1:: 64 static 32 args 16} (add \cmd{compress-static 32} for G-SRv6!) \\ \tabhline
+      \textbf{2. IS-IS Advert} & \cmd{isis 1} $\to$ \cmd{segment-routing ipv6 locator loc1 auto-sid-disable} (advertises End / End.X + Locator) \\ \tabhline
+      \textbf{3. VPN End.DT4} & \cmd{bgp 100} $\to$ \cmd{ipv4-family vpn-instance v1} $\to$ \cmd{segment-routing ipv6 locator loc1} $\to$ \cmd{segment-routing ipv6 best-effort} \\ \tabhline
+      \textbf{4. SRv6 Policy} & \cmd{srv6-te-policy p1 endpoint 2001:db8::4 color 100} $\to$ \cmd{candidate-path preference 100} $\to$ \cmd{segment-list sl1} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{4pt}
+  \sectitle[ceeGreen]{SRv6 / G-SRv6 Verification (\cmd{display} Outputs)}
+  {%
+    \hwTabStyle{6.8}{8.6}{1.25}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{3.55cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{VRPv8 Command} & \hdrtext{Expected Healthy Output} \\
+      \cmd{display segment-routing ipv6 local-sid end-dt4 forwarding} & Shows \cmd{End.DT4} SID bound to VRF \cmd{v1} with \cmd{USD} flavor \\ \tabhline
+      \cmd{display srv6-te policy} & State = \cmd{Up}, \cmd{Encap-Mode: H.Encaps.Red}, C-SID flag set \\ \tabhline
+      \cmd{display bgp vpnv4 all routing-table 10.1.1.0} & Prefix SID attribute carries egress \cmd{End.DT4} IPv6 SID \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{SRv6 BE vs Policy SRH:} \normalfont \textbf{SRv6 BE} writes the single \cmd{End.DT4} SID directly in outer IPv6 DA (\textbf{NO SRH header!}); \textbf{SRv6 TE Policy} pushes an SRH (NH 43, Type 4) unless \cmd{H.Encaps.Red} reduces a 1-SID list!}
 \end{minipage}
 
 \clearpage
@@ -116,12 +172,40 @@
 \begin{minipage}[t]{0.435\textwidth}
   \sectitle[ceeViolet]{S-BFD vs Classic BFD for SR Policy Monitoring}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Aspect} & \hdrtext{Why Carriers Use S-BFD (RFC 7880)} \\
       \textbf{Zero Handshake} & Classic BFD requires 3-way session negotiation on BOTH ends (overloads egress PE!). \\ \tabhline
       \textbf{Stateless Reflector} & Egress PE simply reflects S-BFD packets matching its static Discriminator $\to$ scales to 10,000+ SR Policies! \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{4pt}
+  \sectitle[ceeBlue]{TI-LFA, S-BFD, VPN FRR \& NSR NE8000 VRPv8 CLI}
+  {%
+    \hwTabStyle{6.8}{8.6}{1.25}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.05cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{HA Pillar} & \hdrtext{Huawei NE8000 VRPv8 Config} \\
+      \textbf{1. TI-LFA (IPv6)} & \cmd{isis 1} $\to$ \cmd{ipv6 frr} $\to$ \cmd{loop-free-alternate level-2} $\to$ \cmd{ti-lfa enable} (add \cmd{tiebreaker} for node-protect!) \\ \tabhline
+      \textbf{2. S-BFD Refl.} & \cmd{sbfd} $\to$ \cmd{reflector discriminator 100} (egress); headend: \cmd{bfd enable} inside \cmd{srv6-te-policy} \\ \tabhline
+      \textbf{3. VPN FRR} & \cmd{bgp 100} $\to$ \cmd{ipv4-family vpn-instance v1} $\to$ \cmd{auto-frr} (sub-50\,ms egress PE failover) \\ \tabhline
+      \textbf{4. NSR / GR} & \cmd{isis 1} $\to$ \cmd{non-stop-routing}; \cmd{bgp 100} $\to$ \cmd{non-stop-routing} (or \cmd{graceful-restart} at EBGP edge) \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{4pt}
+  \sectitle[ceeGreen]{HA Protection Verification (\cmd{display} Expected Outputs)}
+  {%
+    \hwTabStyle{6.8}{8.6}{1.25}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{3.55cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{VRPv8 Command} & \hdrtext{Expected Healthy Output} \\
+      \cmd{display isis route ipv6 verbose} & Shows \cmd{Backup Nexthop} + \cmd{TI-LFA} repair SID list \\ \tabhline
+      \cmd{display bfd session all} & Type=\cmd{SBFD}, State=\cmd{Up}, DetectTime \cmd{30\,ms} (10\,ms$\times$3) \\ \tabhline
+      \cmd{display bgp routing-table vpnv4 verbose} & Both primary \& \cmd{FRR Backup} NH/Label pre-installed \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{TI-LFA vs Microloop Avoidance:} \normalfont TI-LFA protects for $<50$\,ms immediately; pair with \cmd{avoid-microloop segment-routing} so transit routers don't form transient loops during IGP FIB convergence!}
 \end{minipage}

@@ -5,7 +5,7 @@
 % ==============================================================================
 % PAGE 2 [WANAcc]: Carrier WAN Access — BNG / BRAS, PPPoE / IPoE & QinQ
 % ==============================================================================
-\pageheader[02 WAN Access]{Ch 1: Carrier WAN Access — BNG / BRAS, PPPoE / IPoE \& QinQ}{FTTH Access Chain (ONT $\to$ OLT $\to$ BNG), PPPoE vs IPoE (Option 82), Double-Tag QinQ Identification \& RADIUS / CoA}
+\pageheader[02 WAN Access]{Ch 1: Carrier WAN Access — BNG / BRAS, PPPoE / IPoE \& QinQ}{FTTH Access Chain (ONT $\to$ OLT $\to$ BNG), PPPoE vs IPoE (Option 82), Double-Tag QinQ Identification \& ME60/NE8000 CLI}
 
 \noindent
 \begin{minipage}[t]{0.55\textwidth}
@@ -18,28 +18,49 @@
 
   \sectitle[ceeGreen]{PPPoE vs IPoE Subscriber Access Comparison}
   {%
-    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \hwTabStyle{7.0}{8.8}{1.28}{2.4pt}
     \begin{tabularx}{\linewidth}{M{2.10cm} M{3.30cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Dimension} & \hdrtext{PPPoE (RFC 2516)} & \hdrtext{IPoE (DHCP / Option 82)} \\
-      \textbf{Header / MTU} & +8B PPPoE/PPP (MTU \textbf{1492\,B}) & Native Ethernet/IP (MTU \textbf{1500\,B}) \\ \tabhline
+      \textbf{Header / MTU} & +8\,B PPPoE/PPP (MTU \textbf{1492\,B}) & Native Ethernet/IP (MTU \textbf{1500\,B}) \\ \tabhline
       \textbf{Session Auth} & PADI/PADO/PADR/PADS + PAP/CHAP & \textbf{DHCP Option 82} (Line ID) / Web Portal \\ \tabhline
-      \textbf{IPTV / Multicast} & Inefficient (unicast per session) & \textbf{Native IGMP / Multicast} (4K IPTV!) \\ \tabbottomrule
+      \textbf{IPTV / Multicast} & Inefficient (unicast per session) & \textbf{Native IGMP / Multicast} (4K IPTV) \\ \tabhline
+      \textbf{RADIUS / CoA} & UDP 1812 Auth, 1813 Acct & UDP \textbf{3799 CoA}: dynamic QoS/disconnect \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
 \hfill
 \begin{minipage}[t]{0.435\textwidth}
-  \sectitle[ceeViolet]{BNG Core Functions \& RADIUS CoA}
+  \sectitle[wireOrange]{ME60 / NE8000 BNG PPPoE \& IPoE BAS CLI}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+    \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{4.95cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{BNG Function} & \hdrtext{Carrier Operation} \\
-      \textbf{BAS Interface} & Terminates subscriber QinQ VLANs, assigns IPv4/IPv6 PD prefixes, and enforces per-user HQoS! \\ \tabhline
-      \textbf{RADIUS / CoA} & UDP 1812 (Auth), 1813 (Acct), \textbf{3799 (CoA)}: dynamically boosts user bandwidth or disconnects sessions! \\ \tabbottomrule
+      \hdrstrut\hdrtext{VRPv8 BNG Command} & \hdrtext{Function} \\
+      \cmd{interface Virtual-Template 1} & Create PPPoE logical template \\ \tabhline
+      \cmd{ppp authentication-mode chap} & Enforce CHAP subscriber auth \\ \tabhline
+      \cmd{interface GE0/1/0.100} & Create QinQ BAS sub-interface \\ \tabhline
+      \cmd{user-vlan 100 qinq 200} & Match inner C-VLAN 100 / S-VLAN 200 \\ \tabhline
+      \cmd{pppoe-server bind Virtual-Template 1} & Bind PPPoE VT to BAS port \\ \tabhline
+      \cmd{bas} / \cmd{access-type layer2-subscriber} & Enable IPoE/PPPoE L2 access \\ \tabhline
+      \cmd{default-domain authentication isp1} & Bind AAA/RADIUS ISP domain \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{4pt}
+  \sectitle[ceeBlue]{BNG Subscriber \cmd{display} Verification}
+  {%
+    \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{4.65cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Verification Command} & \hdrtext{Key Output Checked} \\
+      \cmd{display access-user} & Online users, MAC, IP, QinQ, domain \\ \tabhline
+      \cmd{display access-user summary} & Total PPPoE/IPoE/IPv6 user counts \\ \tabhline
+      \cmd{display aaa online-fail-record} & Exact reason for login/auth drops \\ \tabhline
+      \cmd{display radius-server configuration} & RADIUS Auth/Acct/CoA server state \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{QinQ Line ID:} \normalfont Outer \textbf{S-VLAN} identifies the OLT/area; inner \textbf{C-VLAN} identifies the subscriber port/service (HSI vs IPTV vs VoIP) for deterministic BNG accounting.}
 \end{minipage}
 
 \clearpage
@@ -47,7 +68,7 @@
 % ==============================================================================
 % PAGE 3 [CGNAT]: CGNAT (NAT444 / DS-Lite) & vBRAS CUPS
 % ==============================================================================
-\pageheader[03 CGNAT \& CUPS]{Ch 1: CGNAT (NAT444 / DS-Lite) \& vBRAS CUPS Architecture}{Solving Carrier IPv4 Exhaustion, RFC 6598 Shared Space, Port-Block Logging, DS-Lite (B4/AFTR) \& vBRAS CUPS Interfaces}
+\pageheader[03 CGNAT \& CUPS]{Ch 1: CGNAT (NAT444 / DS-Lite) \& vBRAS CUPS Architecture}{Solving Carrier IPv4 Exhaustion, RFC 6598 Shared Space, Port-Block Logging, DS-Lite (B4/AFTR) \& vBRAS CUPS CLI}
 
 \noindent
 \begin{minipage}[t]{0.55\textwidth}
@@ -58,27 +79,48 @@
     \vspace{-4pt}
   \end{center}
 
-  \sectitle[ceeGreen]{Carrier IPv4 Exhaustion Solutions Comparison}
+  \sectitle[ceeGreen]{Carrier IPv4 Exhaustion Solutions \& CUPS Interfaces}
   {%
-    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
-    \begin{tabularx}{\linewidth}{M{2.10cm} M{3.30cm} L}
+    \hwTabStyle{6.9}{8.7}{1.28}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.20cm} M{3.25cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{Solution} & \hdrtext{Mechanism} & \hdrtext{Carrier Benefit} \\
-      \textbf{CGNAT (NAT444)} & Home NAT + Carrier NAT (\cmd{100.64.0.0/10}) & Extends IPv4 lifespan; requires legal port-block Syslog! \\ \tabhline
-      \textbf{DS-Lite} & IPv4-in-IPv6 tunnel (CPE B4 $\to$ BNG AFTR) & Eliminates IPv4 from metro/access; pure IPv6 access! \\ \tabbottomrule
+      \hdrstrut\hdrtext{Tech / Interface} & \hdrtext{Mechanism} & \hdrtext{Carrier Benefit / Role} \\
+      \textbf{CGNAT (NAT444)} & Home NAT + Carrier NAT (\cmd{100.64.0.0/10}) & Extends IPv4 lifespan; requires legal port-block Syslog. \\ \tabhline
+      \textbf{DS-Lite} & IPv4-in-IPv6 tunnel (CPE B4 $\to$ AFTR) & Pure IPv6 access/metro; eliminates dual-stack IPv4 pool. \\ \tabhline
+      \textbf{CUPS CP$\leftrightarrow$UP} & \textbf{NETCONF} + \textbf{CUSP} + \textbf{VXLAN} & Static cfg (NETCONF), session sync (CUSP), auth punt (VXLAN). \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
 \hfill
 \begin{minipage}[t]{0.435\textwidth}
-  \sectitle[ceeViolet]{vBRAS CUPS Standardized Control Interfaces}
+  \sectitle[wireOrange]{NE8000 / ME60 CGNAT \& DS-Lite VRPv8 CLI}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+    \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{4.95cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{Interface} & \hdrtext{Protocol \& Purpose} \\
-      \textbf{Mgmt / Control} & \textbf{NETCONF} (static config) + \textbf{CUSP} (dynamic subscriber session tables \& routes)! \\ \tabhline
-      \textbf{Service Punt} & \textbf{VXLAN} tunnel carries PPPoE/DHCP auth packets from distributed UP $\to$ central CP! \\ \tabbottomrule
+      \hdrstrut\hdrtext{VRPv8 CGNAT / CUPS Command} & \hdrtext{Function} \\
+      \cmd{nat instance CGN1 id 1} & Create CGNAT service instance \\ \tabhline
+      \cmd{nat address-group gp1 group-id 1} & Define public IPv4 pool range \\ \tabhline
+      \cmd{port-range 1024} & Allocate deterministic port blocks \\ \tabhline
+      \cmd{nat outbound any address-group gp1} & Bind CGNAT translation policy \\ \tabhline
+      \cmd{nat log session enable} & Export legal port-block Syslog/NetStream \\ \tabhline
+      \cmd{ds-lite instance DL1 id 2} & Configure AFTR DS-Lite tunnel \\ \tabhline
+      \cmd{cusp agent A1} / \cmd{controller ip 10.1.0.1} & Establish UP$\to$CP CUSP channel \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{4pt}
+  \sectitle[ceeBlue]{CGNAT \& vBRAS CUPS \cmd{display} Verification}
+  {%
+    \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{4.65cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Verification Command} & \hdrtext{Key Output Checked} \\
+      \cmd{display nat instance CGN1} & Pool utilization, port blocks, CPU board \\ \tabhline
+      \cmd{display nat session all} & Active Private$\leftrightarrow$Public IP:Port entries \\ \tabhline
+      \cmd{display ds-lite instance DL1} & AFTR IPv6 endpoint \& active B4 tunnels \\ \tabhline
+      \cmd{display cusp agent A1} & CP--UP CUSP TCP state (\cmd{Registered}) \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{RFC 6598 \& Logging:} \normalfont Always assign \cmd{100.64.0.0/10} between CPE and CGNAT to avoid RFC 1918 overlap. Pre-allocated \textbf{port-range} blocks cut legal Syslog volume by $>$95\%.}
 \end{minipage}

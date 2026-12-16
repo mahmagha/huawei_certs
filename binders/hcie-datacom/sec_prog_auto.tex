@@ -32,8 +32,8 @@
 \begin{minipage}[t]{0.435\textwidth}
   \sectitle[ceeGreen]{High-Yield Lab 10 Python \& YANG Rules}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Rule} & \hdrtext{Exact Implementation Detail} \\
       \textbf{NETCONF RPCs} & \cmd{<get>} = config + state; \cmd{<get-config>} = config ONLY; \cmd{<edit-config>} + \cmd{<commit>} = atomic apply! \\ \tabhline
@@ -41,6 +41,21 @@
       \textbf{NCE REST Auth} & \cmd{POST /controller/v2/tokens} $\to$ pass \cmd{X-ACCESS-TOKEN} header in subsequent \cmd{requests} calls! \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{4pt}
+  \sectitle[ceeBlue]{Device NETCONF / RESTCONF Enable \& \cmd{ncclient} CLI (Lab 10)}
+  {%
+    \hwTabStyle{6.8}{8.6}{1.25}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.00cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Block / CLI} & \hdrtext{Huawei CloudEngine / NE8000 VRPv8 Setup} \\
+      \textbf{1. NETCONF} & \cmd{snetconf server enable} $\to$ \cmd{netconf} $\to$ \cmd{protocol inbound ssh port 830} $\vert$ \cmd{ssh user py service-type snetconf} \\ \tabhline
+      \textbf{2. RESTCONF} & \cmd{api} $\to$ \cmd{api https enable} $\vert$ \cmd{http secure-server enable} (port 443; set \cmd{verify=False} in lab self-signed TLS!) \\ \tabhline
+      \textbf{3. Python Call} & \cmd{manager.connect(host=..., port=830, device\_params=\{'name':'huaweiyang'\})} $\to$ \cmd{m.edit\_config(target='candidate', ...)} $\to$ \cmd{m.commit()} \\ \tabhline
+      \textbf{4. Verify CLI} & \cmd{display netconf session} $\vert$ \cmd{display ssh server status} $\vert$ \cmd{display configuration commit list} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{ncclient Huawei Handler:} \normalfont Always pass \cmd{device\_params=\{'name':'huaweiyang'\}} (VRPv8) and call \cmd{m.commit()} after editing \cmd{candidate}—otherwise NETCONF changes vanish when the session closes!}
 \end{minipage}
 
 \clearpage
@@ -75,12 +90,27 @@
 \begin{minipage}[t]{0.435\textwidth}
   \sectitle[wireOrange]{NetDevOps CI/CD \& Gitflow Quick Recap}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.15cm} L}
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.10cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Practice} & \hdrtext{Automation Standard} \\
       \textbf{Gitflow} & Permanent: \cmd{master}, \cmd{develop}. Temp: \cmd{feature/*} ($\to$ \cmd{develop}), \cmd{release/*} \& \cmd{hotfix/*} ($\to$ BOTH \cmd{master} \& \cmd{develop})! \\ \tabhline
       \textbf{IaC Pipeline} & Git YAML/Jinja2 $\to$ CI Lint/\cmd{pyang}/\cmd{pytest} $\to$ AOC Dry-Run $\to$ CD Deploy $\to$ Telemetry Post-Verify! \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{4pt}
+  \sectitle[ceeBlue]{Telemetry Dial-Out \& OPS Python VRPv8 CLI + Verify}
+  {%
+    \hwTabStyle{6.8}{8.6}{1.25}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.00cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Block / CLI} & \hdrtext{Huawei CloudEngine / NE8000 VRPv8 Syntax} \\
+      \textbf{1. Telemetry} & \cmd{telemetry} $\to$ \cmd{sensor-group s1} $\to$ \cmd{sensor-path huawei-ifm:ifm/interfaces/interface} $\to$ \cmd{destination-group d1} $\to$ \cmd{ipv4-address 10.9.0.10 port 50051 protocol grpc no-tls} \\ \tabhline
+      \textbf{2. Subscribe} & \cmd{subscription sub1} $\to$ \cmd{sensor-group s1 sample-interval 5000} $\to$ \cmd{destination-group d1} $\to$ \cmd{encoding gpb} \\ \tabhline
+      \textbf{3. OPS Script} & \cmd{ops} $\to$ \cmd{script-assistant python fix\_link.py} (uses \cmd{ops\_condition()} + \cmd{ops\_execute()} hooks!) \\ \tabhline
+      \textbf{4. Verify CLI} & \cmd{display telemetry subscription} (\cmd{Active}) $\vert$ \cmd{display ops assistant verbose} (script \cmd{Ready/Triggered}) \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{Telemetry Dial-Out vs Dial-In:} \normalfont \textbf{Dial-Out} (Huawei default) means the \textbf{router initiates} gRPC TCP push to collector; \textbf{Dial-In} means the collector connects to the router's gRPC server (TCP 57400)!}
 \end{minipage}

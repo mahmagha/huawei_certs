@@ -1,11 +1,11 @@
 % ==============================================================================
-% sec_ct_exam.tex — Pages 10-12 [NCECT, Cases, Traps]: NCE, Cases & Traps
+% sec_ct_exam.tex — Pages 14-16 [NCECT, Cases, Traps]: NCE, Cases & Traps
 % ==============================================================================
 
 % ==============================================================================
-% PAGE 10 [NCECT]: Unified iMaster NCE Cross-Domain CT Platform
+% PAGE 14 [NCECT]: Unified iMaster NCE Cross-Domain CT Platform
 % ==============================================================================
-\pageheader[10 Unified NCE]{iMaster NCE: Unified Cross-Domain CT Management, Control \& Analysis}{4-in-1 Autonomous Driving Platform Across Datacom (Campus/WAN/DCN), Optical (NCE-T/FAN) \& Enterprise Wireless}
+\pageheader[14 Unified NCE]{iMaster NCE: Unified Cross-Domain CT Management, Control \& Analysis}{4-in-1 Autonomous Driving Platform (Mgmt/Ctrl/Analysis/AI), Southbound Protocols, 1-3-5 O\&M \& IP+Optical Synergy}
 
 \noindent
 \begin{minipage}[t]{0.55\textwidth}
@@ -18,36 +18,43 @@
 
   \sectitle[ceeBlue]{iMaster NCE Domain Modules Quick Mapping}
   {%
-    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
-    \begin{tabularx}{\linewidth}{M{2.45cm} L}
+    \hwTabStyle{6.9}{8.7}{1.28}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.65cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{NCE Module} & \hdrtext{Managed CT Domain} \\
-      \textbf{NCE-Campus / WAN / IP} & Enterprise Campus, SD-WAN Branches \& IP Bearer WANs \\ \tabhline
-      \textbf{NCE-Fabric} & CloudFabric Data Center Networks (Spine-Leaf VXLAN/AI) \\ \tabhline
-      \textbf{NCE-T \& NCE-FAN} & \textbf{NCE-T}: Optical Transport (OTN/DWDM); \textbf{NCE-FAN}: Fixed Access (PON/POL)! \\ \tabbottomrule
+      \hdrstrut\hdrtext{NCE Module} & \hdrtext{Managed CT Domain \& Target Devices} \\
+      \textbf{NCE-Campus / WAN / IP} & CloudCampus switches/APs, SD-WAN AR6000, CloudWAN NE8000 \\ \tabhline
+      \textbf{NCE-Fabric} & CloudFabric DCN (CloudEngine Spine-Leaf VXLAN/EVPN \& AI) \\ \tabhline
+      \textbf{NCE-T (Transport)} & Optical Transport: OptiXtrans OSN (OTN / DWDM / fgOTN / ASON) \\ \tabhline
+      \textbf{NCE-FAN (Access)} & Fixed Optical Access: OptiXaccess OLT / ODN / ONU (PON / POL) \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
 \hfill
 \begin{minipage}[t]{0.435\textwidth}
-  \sectitle[ceeGreen]{Four Core Capabilities of iMaster NCE}
+  \sectitle[ceeGreen]{Four Core Capabilities \& Protocol Stack of iMaster NCE}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.20cm} L}
+    \hwTabStyle{6.9}{8.7}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.35cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{Capability} & \hdrtext{Operational Outcome} \\
-      \textbf{1. Automation} & ZTP onboarding \& intent-driven provisioning across IP + Optical! \\ \tabhline
-      \textbf{2. Intelligence} & Sub-second telemetry + AI fault prediction (1-3-5 O\&M)! \\ \tabbottomrule
+      \hdrstrut\hdrtext{Layer / Feature} & \hdrtext{Technical Mechanism} \\
+      \textbf{4-in-1 Platform} & Integrates \textbf{Management} (NMS), \textbf{Control} (SDN), \textbf{Analysis} (Telemetry) \& \textbf{AI} in one cloud-native engine. \\ \tabhline
+      \textbf{Southbound APIs} & \textbf{NETCONF/YANG} (config), \textbf{gRPC Telemetry} (sub-second push), \textbf{BGP-LS} (topology), \textbf{PCEP} (SRv6/TE paths), SNMP. \\ \tabhline
+      \textbf{Northbound APIs} & \textbf{RESTCONF / RESTful JSON} integrates with enterprise OSS/BSS, ITSM \& cloud orchestrators. \\ \tabhline
+      \textbf{1-3-5 O\&M SLA} & \textbf{1 min} fault detection $\to$ \textbf{3 min} root-cause localization $\to$ \textbf{5 min} automated service recovery. \\ \tabhline
+      \textbf{IP + Optical} & Cross-domain IPoWDM map correlates router ports with optical wavelengths to prevent shared-risk fiber cuts. \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{4pt}
+  \notebox[hybridbg]{withdrawnred}{\trap{ADN Levels \& NCE Modules:} \normalfont Autonomous Driving Networks scale from L0 (Manual) to L5 (Full Autonomy); iMaster NCE targets \textbf{L3$\to$L4} closed-loop ops. Never confuse \textbf{NCE-T} (OTN/DWDM) with \textbf{NCE-FAN} (PON/POL).}
 \end{minipage}
 
 \clearpage
 
 % ==============================================================================
-% PAGE 11 [Cases]: Converged CT Industry Cases (Power Grid & Smart Airport)
+% PAGE 15 [Cases]: Converged CT Industry Cases (Power Grid, Airport, Port/Mine)
 % ==============================================================================
-\pageheader[11 CT Cases]{Converged CT Industry Cases: Electric Power Grid \& Smart Airport}{Real-World Combinations of Optical (PON/OTN), Datacom (IP/MPLS/VXLAN) \& Wireless (5G/eLTE/HPLC) Solutions}
+\pageheader[15 CT Cases]{Converged CT Industry Cases: Electric Power Grid, Smart Airport \& Port}{Real-World Combinations of Optical (PON/OTN/fgOTN), Datacom (IP/SRv6/VXLAN) \& Wireless (5G/eLTE/HPLC) with SLAs}
 
 \noindent
 \begin{minipage}[t]{0.55\textwidth}
@@ -60,65 +67,83 @@
 
   \sectitle[ceeBlue]{CT Combination Matrix Across Four Key Verticals}
   {%
-    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
-    \begin{tabularx}{\linewidth}{M{2.15cm} M{2.65cm} L}
+    \hwTabStyle{6.9}{8.7}{1.28}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.10cm} M{2.65cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{Industry} & \hdrtext{CT Domains Combined} & \hdrtext{Core Business Outcome} \\
-      \textbf{Electric Power} & PON + Wireless + HPLC & 100\% distribution transformer \& smart meter visibility! \\ \tabhline
-      \textbf{Smart Airport} & POL + Datacom + 5G & Unified terminal Wi-Fi/retail + airfield 5G vehicle dispatch! \\ \tabhline
-      \textbf{Smart Port/Mine} & 5G Private + OTN + DCN & Remote unmanned crane/truck control ($<$20\,ms)! \\ \tabbottomrule
+      \hdrstrut\hdrtext{Industry} & \hdrtext{CT Domains Combined} & \hdrtext{Core SLA \& Business Outcome} \\
+      \textbf{Electric Power} & fgOTN + PON + eLTE/5G + HPLC & Relay protection ($<$15\,ms hard pipe) + 100\% meter telemetry. \\ \tabhline
+      \textbf{Smart Airport} & POL + VXLAN/Wi-Fi 7 + 5G/eLTE & Unified terminal retail/gates + airfield vehicle dispatch. \\ \tabhline
+      \textbf{Smart Port/Mine} & 5G Private + OTN + DCN & Remote crane/truck control ($<$20\,ms RTT, $\ge$30\,Mbps UL/cam). \\ \tabhline
+      \textbf{Smart Hospital} & FTTO POL + Wi-Fi 7 + IoT & EMI-immune fiber to wards + zero-roaming bedside IoT. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
 \hfill
 \begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeViolet]{Hop-by-Hop Architecture Breakdown (Exam Scenarios)}
+  {%
+    \hwTabStyle{6.9}{8.7}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Scenario Segment} & \hdrtext{Selected CT Technology \& Justification} \\
+      \textbf{Power Backbone} & \textbf{OTN / fgOTN} (10\,Mbps TDM hard slices) replaces legacy SDH for substation differential protection. \\ \tabhline
+      \textbf{10\,kV / 400\,V Grid} & Industrial \textbf{PON} or \textbf{5G/eLTE} connects 10\,kV distribution stations; \textbf{HPLC} rides 400\,V power lines to meters. \\ \tabhline
+      \textbf{Airport Terminal} & \textbf{GPON/XGS-PON POL} serves cameras/FIDS/retail over 20\,km passive ODN; \textbf{VXLAN} isolates airline/ATC VNs. \\ \tabhline
+      \textbf{Port Quay Crane} & \textbf{5G Private (UL-heavy TDD 1:3 + Local UPF)} carries 6--8 HD video feeds + deterministic PLC commands. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{4pt}
   \sectitle[ceeGreen]{CT Solution Selection Golden Rule}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
+    \hwTabStyle{6.9}{8.7}{1.27}{2.5pt}
     \begin{tabularx}{\linewidth}{M{2.25cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Rule} & \hdrtext{How to Combine CT Domains} \\
-      \textbf{Right Tool per Hop} & Use \textbf{Optical} for long-haul/passive access, \textbf{Datacom} for IP routing/DCN, and \textbf{Wireless} for mobile/remote endpoints! \\ \tabbottomrule
+      \textbf{Right Tool per Hop} & Use \textbf{Optical} for long-haul/hard pipes/passive access, \textbf{Datacom} for IP routing/VXLAN/DCN, and \textbf{Wireless} for mobile or untrenchable endpoints. \\ \tabbottomrule
     \end{tabularx}\par
   }
+  \notebox[hybridbg]{withdrawnred}{\trap{HPLC vs PON in Smart Grids:} \normalfont \textbf{HPLC} (High-speed Power Line Communication) is used on the \textbf{400\,V low-voltage} last mile to smart meters; \textbf{PON/Wireless} handles the \textbf{10\,kV medium-voltage} backhaul.}
 \end{minipage}
 
 \clearpage
 
 % ==============================================================================
-% PAGE 12 [Traps]: Top 10 High-Frequency HCIA-CT V1.0 Exam Traps
+% PAGE 16 [Traps]: Top 12 High-Frequency HCIA-CT V1.0 Exam Traps
 % ==============================================================================
-\pageheader[12 Exam Traps]{Top 10 High-Frequency HCIA-CT V1.0 Exam Traps}{Rapid-Fire Distinctions Across CT Pillars, 5.5G / F5G-A, PON/POL, OTN/fgOTN, Optical Sensing, 5G Private, Microwave \& DIS}
+\pageheader[16 Exam Traps]{Top 12 High-Frequency HCIA-CT V1.0 (H14-511) Exam Traps}{Rapid-Fire Distinctions Across Datacom Fundamentals (VRP/OSPF/VLAN/STP/ACL/NAT) \& Optical / Wireless / NCE Pillars}
 
 \noindent
 \begin{minipage}[t]{0.49\textwidth}
-  \sectitle[withdrawnred]{Traps 1--5: CT Pillars, Datacom \& Optical}
+  \sectitle[withdrawnred]{Traps 1--6: Datacom Fundamentals (40\% Exam Weight)}
   {%
-    \hwTabStyle{7.2}{9.2}{1.38}{2.8pt}
-    \begin{tabularx}{\linewidth}{K{0.65cm} L}
+    \hwTabStyle{7.0}{8.9}{1.34}{2.6pt}
+    \begin{tabularx}{\linewidth}{K{0.60cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{\#} & \hdrtext{Critical HCIA-CT Distinction} \\
-      \textbf{1} & \textbf{3 CT Domains:} Communication Technology (CT) consists of \textbf{Data Communication}, \textbf{Optical Communication}, and \textbf{Enterprise Wireless}! \\ \tabhline
-      \textbf{2} & \textbf{5.5G Targets:} \textbf{10\,Gbps} downlink, \textbf{1\,Gbps} uplink, 100 billion connections, and native AI! \\ \tabhline
-      \textbf{3} & \textbf{PON Multiplexing:} Downstream uses \textbf{Broadcast}; Upstream uses \textbf{TDMA}; ODN splitters require \textbf{zero power}! \\ \tabhline
-      \textbf{4} & \textbf{fgOTN Hard Pipes:} Provides \textbf{10\,Mbps} fine-grain optical TDM slices to replace legacy SDH/MSTP in power \& rail! \\ \tabhline
-      \textbf{5} & \textbf{Optical Sensing:} Uses fiber backscattering (oDSP) to detect pipeline excavations \& perimeter intrusions without cameras! \\ \tabbottomrule
+      \hdrstrut\hdrtext{\#} & \hdrtext{Critical Datacom Distinction} \\
+      \textbf{1} & \textbf{VRP Save \& Views:} \cmd{save} only works in \textbf{User View} (\cmd{<Huawei>}); \cmd{quit} steps up 1 level, while \cmd{return} / Ctrl+Z jumps directly to User View. \\ \tabhline
+      \textbf{2} & \textbf{Route Lookup Order:} Router always picks \textbf{Longest Prefix Match} first, then lowest Huawei \textbf{Preference} (Direct 0, OSPF 10, Static 60, RIP 100), then lowest Cost. \\ \tabhline
+      \textbf{3} & \textbf{OSPF DR/BDR \& Wildcard:} \cmd{network} takes a \textbf{wildcard mask} (not subnet mask). DR/BDR election is \textbf{non-preemptive}; Hello/Dead/Area/MTU must match. \\ \tabhline
+      \textbf{4} & \textbf{Huawei Default Switch Port:} Default link-type is \textbf{Hybrid} (not Access). Trunk strips the 802.1Q tag only when VID equals PVID; Access always sends untagged. \\ \tabhline
+      \textbf{5} & \textbf{STP vs RSTP:} Lowest BID (Priority 32768 default, steps of 4096 + MAC) is Root Bridge. RSTP (802.1w) P/A handshake converges in $<$1\,s vs STP 30--50\,s. \\ \tabhline
+      \textbf{6} & \textbf{ACL, NAT \& DHCP:} Basic ACL = \cmd{2000--2999} (Src IP); Adv ACL = \cmd{3000--3999} (5-tuple). Easy IP translates outbound via WAN IP; NAT Server publishes inbound DMZ. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
 \hfill
 \begin{minipage}[t]{0.49\textwidth}
-  \sectitle[ceeBlue]{Traps 6--10: Wireless, NCE \& Industry Cases}
+  \sectitle[ceeBlue]{Traps 7--12: Optical, Wireless, NCE \& CT Cases}
   {%
-    \hwTabStyle{7.2}{9.2}{1.38}{2.8pt}
-    \begin{tabularx}{\linewidth}{K{0.65cm} L}
+    \hwTabStyle{7.0}{8.9}{1.34}{2.6pt}
+    \begin{tabularx}{\linewidth}{K{0.60cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{\#} & \hdrtext{Critical HCIA-CT Distinction} \\
-      \textbf{6} & \textbf{5G Local UPF Sink:} Keeps enterprise production data strictly on-campus with $<10$\,ms MEC latency! \\ \tabhline
-      \textbf{7} & \textbf{Microwave Backhaul:} Delivers 10--25\,Gbps line-of-sight wireless fiber where trenching is impossible (islands/deserts/oil)! \\ \tabhline
-      \textbf{8} & \textbf{DIS vs Legacy DAS:} LampSite \textbf{DIS} (BBU$\to$RHUB$\to$pRRU) uses Fiber/Cat6A, supports 5G MIMO \& is fully visualized! \\ \tabhline
-      \textbf{9} & \textbf{NCE-T vs NCE-FAN:} \textbf{NCE-T} manages Optical Transport (OTN/DWDM); \textbf{NCE-FAN} manages Fixed Optical Access (PON/POL)! \\ \tabhline
-      \textbf{10} & \textbf{Power Distribution CT:} Uses \textbf{PON / Wireless} for 10\,kV upstream backhaul and \textbf{HPLC} for 400\,V smart meter downstream! \\ \tabbottomrule
+      \hdrstrut\hdrtext{\#} & \hdrtext{Critical Optical / Wireless / NCE Distinction} \\
+      \textbf{7} & \textbf{PON Multiplexing \& Budget:} Downstream = \textbf{Broadcast} (AES-128); Upstream = \textbf{TDMA} (DBA). ODN splitters need zero power; Class B+ = 28\,dB, Class C+ = 32\,dB. \\ \tabhline
+      \textbf{8} & \textbf{fgOTN vs IP/SDH:} \textbf{fgOTN} provides \textbf{10\,Mbps} L1 optical TDM hard pipes replacing legacy SDH/MSTP in power \& rail grids; ASON mesh restores in $<$50\,ms. \\ \tabhline
+      \textbf{9} & \textbf{Optical Sensing (oDSP):} Uses Rayleigh/Brillouin fiber backscattering ($d = c\Delta t / 2n$) to detect pipeline excavation and perimeter intrusions without field power. \\ \tabhline
+      \textbf{10} & \textbf{5G Local UPF \& TDD:} Local UPF sinking keeps enterprise traffic on-premise via \textbf{N6} ($<$10\,ms); industrial cameras require UL-heavy TDD ratios (e.g., \textbf{1:3}). \\ \tabhline
+      \textbf{11} & \textbf{Microwave \& DIS:} Microwave requires $\ge$60\% 1st Fresnel clearance (Super Dual-Band beats E-band rain fade). LampSite \textbf{DIS} (BBU$\to$RHUB$\to$pRRU) replaces coaxial DAS for 5G 4T4R MIMO. \\ \tabhline
+      \textbf{12} & \textbf{NCE-T vs NCE-FAN \& Grid:} \textbf{NCE-T} manages OTN/DWDM; \textbf{NCE-FAN} manages PON/POL. Power grid uses PON/Wireless at 10\,kV and \textbf{HPLC} on 400\,V lines. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}

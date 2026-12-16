@@ -32,18 +32,31 @@
 \begin{minipage}[t]{0.435\textwidth}
   \sectitle[ceeGreen]{SR-MPLS BE Core Configuration (NE8000 — Lab 8)}
   {%
-    \hwTabStyle{7.0}{8.9}{1.33}{2.5pt}
-    \begin{tabularx}{\linewidth}{M{1.90cm} L}
+    \hwTabStyle{6.8}{8.6}{1.25}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{1.85cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Block} & \hdrtext{Exact Huawei NE8000 VRPv8 Commands} \\
       \textbf{1. Global SR} & \cmd{mpls lsr-id 1.0.0.1} $\vert$ \cmd{mpls} $\vert$ \cmd{segment-routing} \\ \tabhline
       \textbf{2. IS-IS SRGB} & \cmd{isis 1} $\to$ \cmd{cost-style wide} $\vert$ \cmd{segment-routing mpls}\newline
         \cmd{segment-routing global-block 16000 17000} \\ \tabhline
       \textbf{3. Node SID} & \cmd{[LoopBack0] isis prefix-sid index 1} (Label = \cmd{16001}) \\ \tabhline
-      \textbf{4. Verify} & \cmd{display segment-routing prefix mpls forwarding}\newline
-        \cmd{ping lsp segment-routing ip 1.0.0.4 32 version draft2} \\ \tabbottomrule
+      \textbf{4. Bind VPN} & \cmd{tunnel-policy sr\_be} $\to$ \cmd{tunnel select-seq sr-lsp load-balance-number 2} (binds VPNv4/EVPN!) \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{4pt}
+  \sectitle[ceeBlue]{SR-MPLS BE Verification (\cmd{display} Expected Outputs)}
+  {%
+    \hwTabStyle{6.8}{8.6}{1.25}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{3.55cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{NE8000 Command} & \hdrtext{Expected Healthy Output} \\
+      \cmd{display segment-routing prefix mpls forwarding} & Shows \cmd{In/Out Label = 1600x}, PHP \cmd{3} at penultimate hop \\ \tabhline
+      \cmd{display segment-routing adjacency mpls forwarding} & Local Adj-SID label per IS-IS neighbor interface \\ \tabhline
+      \cmd{ping lsp segment-routing ip 1.0.0.4 32 version draft2} & 5/5 replies (confirms data-plane SR-MPLS LSP!) \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{Heterogeneous SRGB Math:} \normalfont If R1 has SRGB 16000--23999 and R2 has SRGB 20000--27999, R1 pushes \textbf{R2's} label ($\text{SRGB}_{\text{next}} + \text{Index}$)! Always standardize identical SRGBs across the AS to avoid lab confusion!}
 \end{minipage}
 
 \clearpage
@@ -77,21 +90,34 @@
 \end{minipage}%
 \hfill
 \begin{minipage}[t]{0.435\textwidth}
-  \sectitle[ceeGreen]{SR-MPLS Policy \& EVPN Tunnel Recursion CLI (Lab 8)}
+  \sectitle[ceeGreen]{SR-MPLS Policy, Color \& EVPN Recursion CLI (Lab 8)}
   {%
-    \hwTabStyle{7.0}{8.9}{1.32}{2.5pt}
-    \begin{tabularx}{\linewidth}{M{1.90cm} L}
+    \hwTabStyle{6.8}{8.6}{1.25}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{1.85cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Stage} & \hdrtext{Exact Huawei NE8000 Commands} \\
       \textbf{1. SID-List} & \cmd{segment-routing} $\to$ \cmd{segment-list L1}\newline
         \cmd{index 10 sid label 16006} $\vert$ \cmd{index 20 sid label 145537} \\ \tabhline
       \textbf{2. SR Policy} & \cmd{sr-te policy p1 endpoint 1.0.0.4 color 100}\newline
         \cmd{candidate-path preference 100} $\to$ \cmd{segment-list L1} \\ \tabhline
-      \textbf{3. Bind VRF} & \cmd{tunnel-policy p1} $\to$ \cmd{tunnel select-seq sr-te ...}\newline
-        EVPN L3VPN: \cmd{[vpn-af-ipv4] tnl-policy p1 evpn}! \\ \tabhline
-      \textbf{4. Verify} & \cmd{display sr-te policy} $\vert$ \cmd{ping lsp sr-te policy policy-name p1} \\ \tabbottomrule
+      \textbf{3. Color Tag} & Egress PE: \cmd{route-policy COL100} $\to$ \cmd{apply extcommunity color 0:100}; Ingress: \cmd{tunnel select-seq sr-te-policy} \\ \tabhline
+      \textbf{4. Bind VRF} & \cmd{tunnel-policy p1} $\to$ \cmd{tunnel select-seq sr-te-policy load-balance-number 1}; EVPN: \cmd{tnl-policy p1 evpn}! \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{4pt}
+  \sectitle[wireOrange]{SR-MPLS Policy Verification (\cmd{display} Expected Outputs)}
+  {%
+    \hwTabStyle{6.8}{8.6}{1.25}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{3.55cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{NE8000 Command} & \hdrtext{Healthy Lab 8 Output} \\
+      \cmd{display sr-te policy} & \cmd{Tunnel State: Up}, Active Candidate Path + BSID \\ \tabhline
+      \cmd{display tunnel-info all} & \cmd{sr-te-policy} entry \cmd{UP}, matches Color + Endpoint \\ \tabhline
+      \cmd{ping lsp sr-te policy policy-name p1} & 5/5 echo replies across exact explicit hops \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{Color Without Endpoint Match:} \normalfont BGP Color steering ONLY recurses to an SR Policy when BOTH the route's \textbf{Color} AND its \textbf{BGP Next-Hop} match the Policy's \cmd{<Color, Endpoint>} 2-tuple!}
 \end{minipage}
 
 \clearpage
@@ -126,14 +152,27 @@
 \begin{minipage}[t]{0.435\textwidth}
   \sectitle[ceeGreen]{TI-LFA Space Definitions \& Microloop Avoidance}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+    \hwTabStyle{6.9}{8.7}{1.27}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.10cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{TI-LFA Term} & \hdrtext{Exact Mathematical Definition} \\
       \textbf{P-Space} & Set of routers reachable from PLR (\cmd{S}) without traversing the failed link/node. \\ \tabhline
       \textbf{Q-Space} & Set of routers that can reach Destination (\cmd{D}) without traversing the failed link/node (computed via Reverse SPF from \cmd{D}!). \\ \tabhline
-      \textbf{SR Anti-Microloop} & Uses a temporary explicit SR SID-list during IGP reconvergence so asynchronous FIB updates between routers NEVER create transient routing loops! \\ \tabhline
-      \textbf{VRP Enable CLI} & \cmd{[isis-1] frr} $\to$ \cmd{loop-free-alternate level-2} $\vert$ \cmd{ti-lfa level-2} \\ \tabbottomrule
+      \textbf{SR Anti-Microloop} & Uses a temporary explicit SR SID-list during IGP reconvergence so asynchronous FIB updates between routers NEVER create transient routing loops! \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{4pt}
+  \sectitle[ceeBlue]{TI-LFA + Anti-Microloop NE8000 CLI \& Verification}
+  {%
+    \hwTabStyle{6.8}{8.6}{1.25}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.00cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Step / CLI} & \hdrtext{Huawei NE8000 VRPv8 Config \& Check} \\
+      \textbf{1. Enable TI-LFA} & \cmd{isis 1} $\to$ \cmd{frr} $\to$ \cmd{loop-free-alternate level-2} $\to$ \cmd{ti-lfa level-2} (add \cmd{tiebreaker node-protecting preference 10}!) \\ \tabhline
+      \textbf{2. Anti-Loop} & \cmd{isis 1} $\to$ \cmd{avoid-microloop segment-routing} $\to$ \cmd{avoid-microloop segment-routing rib-update-delay 5000} \\ \tabhline
+      \textbf{3. Verify FRR} & \cmd{display isis route verbose} (confirms \cmd{Backup Nexthop} + \cmd{TI-LFA} repair SID stack!) \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{TI-LFA Link vs Node Protection:} \normalfont By default TI-LFA prefers link-protecting repair paths; add \cmd{tiebreaker node-protecting} so PLR bypasses the entire next-hop router when a node-disjoint path exists!}
 \end{minipage}

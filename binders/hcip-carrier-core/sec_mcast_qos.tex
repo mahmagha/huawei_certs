@@ -1,0 +1,126 @@
+% ==============================================================================
+% sec_mcast_qos.tex — Pages 13-14 [MCast, QoS]: Carrier Multicast & QoS
+% ==============================================================================
+
+% ==============================================================================
+% PAGE 13 [MCast]: Carrier Multicast — IGMPv2/v3, PIM-SM, BSR, Anycast-RP/MSDP
+% ==============================================================================
+\pageheader[13 Multicast]{Carrier Multicast: IGMPv2/v3, PIM-SM, RPT$\to$SPT, BSR, Anycast-RP \& MSDP}{IGMPv2 vs IGMPv3 (SSM), PIM-SM DR/RPF/Register/SPT Switch, Static/BSR RP Discovery \& Anycast-RP with MSDP}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[withdrawnred]{Carrier PIM-SM Workflow: Register $\to$ RPT $\to$ SPT \& Anycast-RP / MSDP}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzCcMulticast}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{IGMPv2 vs IGMPv3 (SSM) \& PIM-SM Core Mechanics}
+  {%
+    \hwTabStyle{7.0}{8.9}{1.31}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Protocol / Step} & \hdrtext{Exact Carrier Behavior, Addresses \& Defaults} \\
+      \textbf{IGMPv2 vs v3} & \textbf{v2}: General Query (\cmd{224.0.0.1}, 60\,s), Group-Specific Query, Report Suppression, Leave (\cmd{224.0.0.2}); Querier = \textbf{lowest IP}. \textbf{v3}: adds \textbf{SSM} (\cmd{232.0.0.0/8}) INCLUDE/EXCLUDE source lists; reports to \cmd{224.0.0.22} (no suppression!). \\ \tabhline
+      \textbf{PIM-SM Basics} & IP Proto \textbf{103}, multicast \cmd{224.0.0.13}, Hello \textbf{30\,s} / Hold \textbf{105\,s}. \textbf{DR Election}: highest Priority (def 1) $\to$ \textbf{highest IP} (sends Register on FHR, \cmd{(*,G)} Join on LHR!). \\ \tabhline
+      \textbf{RPF Check} & Loop guard! Router checks unicast RIB back to Source $S$ (or RP): \textbf{1.} Longest mask $\to$ \textbf{2.} Lowest Pref $\to$ \textbf{3.} Lowest Cost $\to$ \textbf{4.} \textbf{Highest NH IP}. Fails if arriving on wrong IF! \\ \tabhline
+      \textbf{RPT$\to$SPT Switch} & FHR unicast-encapsulates source packets (\textbf{Register}) to RP $\to$ RP sends \textbf{Register-Stop} once \cmd{(S,G)} tree joins. On Huawei, LHR switches RPT$\to$SPT \textbf{immediately} (\cmd{spt-switch-threshold 0} default)! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeViolet]{RP Discovery (Static / BSR) \& Anycast-RP with MSDP}
+  {%
+    \hwTabStyle{7.0}{8.9}{1.31}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.10cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{RP Architecture} & \hdrtext{Election Rules, Redundancy \& Exam Traps} \\
+      \textbf{Static RP} & Manual \cmd{static-rp <ip>} on ALL PIM routers; simple, zero flooding, no automatic failover without Anycast-RP! \\ \tabhline
+      \textbf{BSR / C-RP} & \textbf{C-BSR} elects 1 BSR (highest priority $\to$ highest IP). \textbf{C-RPs} unicast advertisements to BSR; BSR floods \textbf{Bootstrap} RP-Set to all routers. Winning RP: longest group mask $\to$ \textbf{lowest C-RP priority} $\to$ highest hash $\to$ highest IP! \\ \tabhline
+      \textbf{Anycast-RP+MSDP} & Multiple RPs share the \textbf{same /32 Loopback IP} advertised in IGP (receivers/sources pick nearest RP!). RPs peer via \textbf{MSDP (TCP 639)} using unique peer IPs to sync active sources via \textbf{SA (Source-Active)} messages! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{5pt}
+  \sectitle[ceeGreen]{NetEngine VRPv8 Multicast / PIM-SM / MSDP CLI \& Verify}
+  {%
+    \hwTabStyle{7.0}{8.9}{1.31}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{1.85cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Stage} & \hdrtext{Huawei VRPv8 CLI (\cmd{commit}) \& \cmd{display}} \\
+      \textbf{1. Enable PIM} & \cmd{multicast routing-enable} $\vert$ \cmd{[GE0/1/0] pim sm}\\
+      & \cmd{[GE0/1/1] igmp enable} $\to$ \cmd{igmp version 3} \\ \tabhline
+      \textbf{2. BSR / MSDP} & \cmd{[pim] c-bsr LoopBack0} $\to$ \cmd{c-rp LoopBack0 priority 10}\\
+      & \cmd{msdp} $\to$ \cmd{peer 10.0.0.2 connect-interface LoopBack1}\\
+      & \cmd{originating-rp LoopBack1} (avoid RPF failure on Anycast IP!) \\ \tabhline
+      \textbf{3. Verify} & \cmd{display pim routing-table} (inspect \cmd{(*,G)} vs \cmd{(S,G)} \& flags)\\
+      & \cmd{display pim rp-info} $\vert$ \cmd{display igmp group} $\vert$ \cmd{display multicast rpf-info <S>} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 14 [QoS]: Carrier QoS — DiffServ, MQC, CAR/GTS, Queuing, WRED & HQoS
+% ==============================================================================
+\pageheader[14 Carrier QoS]{Carrier DiffServ QoS: Marking, MQC, CAR/GTS, Queuing, WRED \& 3-Level HQoS}{DSCP/EXP/802.1p PHB Mapping, MQC 3-Step Engine, srTCM/trTCM CAR vs GTS, PQ/WFQ/CBQ, WRED \& NE8000 HQoS}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[withdrawnred]{Carrier DiffServ MQC Pipeline \& NE8000 3-Level HQoS Hierarchy}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzCcQos}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{DiffServ PHB Mapping (DSCP / EXP / 802.1p) \& Policing vs Shaping}
+  {%
+    \hwTabStyle{7.0}{8.9}{1.31}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{QoS Mechanism} & \hdrtext{Fields / Standards} & \hdrtext{Carrier SLA Behavior \& Rules} \\
+      \textbf{DiffServ Marking} & DSCP (6b), EXP (3b), 802.1p (3b) & \textbf{EF (46 / EXP 5)}: Voice/5G uRLLC; \textbf{CS6/7}: Routing/Control; \textbf{AF41--AF13}: Video/B2B; \textbf{BE (0)}: Internet. \\ \tabhline
+      \textbf{CAR (Policing)} & \textbf{srTCM} (2697) / \textbf{trTCM} (2698) & Drops or remarks excess burst immediately (\textbf{Green/Yellow/Red} via CIR/CBS/PIR/PBS). Zero added jitter; applied inbound/outbound. \\ \tabhline
+      \textbf{GTS (Shaping)} & Outbound Buffer Queue & Buffers burst packets exceeding CIR to smooth egress rate (avoids TCP drops, adds slight delay!). \\ \tabhline
+      \textbf{PQ / WFQ / CBQ} & Congestion Mgmt & \textbf{PQ/LLQ}: strict priority for EF (cap BW to stop starvation!). \textbf{WFQ/DRR}: fair weighted sharing. \textbf{CBQ}: EF (LLQ) + AF (WFQ) + BE! \\ \tabhline
+      \textbf{WRED} & Congestion Avoidance & Randomly drops low-priority packets BEFORE queue fills (by DSCP/Drop-Precedence), preventing \textbf{TCP Global Synchronization}! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeViolet]{Carrier 3-Level HQoS on NetEngine NE8000 (FQ $\to$ SQ $\to$ GQ)}
+  {%
+    \hwTabStyle{7.0}{8.9}{1.31}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.10cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{HQoS Level} & \hdrtext{Scheduling Scope \& Multi-Service Carrier Need} \\
+      \textbf{Why HQoS?} & Standard DiffServ queues only distinguish \textbf{service classes} per port — one heavy VPN/OLT subscriber can starve another! HQoS schedules by \textbf{service + user + port}! \\ \tabhline
+      \textbf{L1: Flow Queue (FQ)} & 8 per-service queues (\cmd{BE, AF1--AF4, EF, CS6, CS7}) per user: guarantees VoIP/IPTV beats web download inside one user's pipe. \\ \tabhline
+      \textbf{L2: Sub Queue (SQ)} & Aggregates a single \textbf{subscriber / B2B VPN}'s 8 FQs and enforces per-user CIR/PIR SLA (\cmd{user-queue cir ... pir ...})! \\ \tabhline
+      \textbf{L3: Group / Port} & \textbf{GQ} aggregates users per OLT/VLAN; \textbf{Port Queue} shapes total physical egress GE/10GE/100GE bandwidth! \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{5pt}
+  \sectitle[ceeGreen]{NetEngine VRPv8 MQC \& HQoS Configuration + Verification}
+  {%
+    \hwTabStyle{7.0}{8.9}{1.31}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{1.85cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Stage} & \hdrtext{Huawei VRPv8 CLI (\cmd{commit}) \& \cmd{display}} \\
+      \textbf{1. MQC 3-Step} & \cmd{traffic classifier C\_EF} $\to$ \cmd{if-match dscp ef}\\
+      & \cmd{traffic behavior B\_EF} $\to$ \cmd{car cir 10000 pir 12000 green pass red discard} $\to$ \cmd{remark mpls-exp 5}\\
+      & \cmd{traffic policy P\_IN} $\to$ \cmd{classifier C\_EF behavior B\_EF}\\
+      & \cmd{[GE0/1/0] traffic-policy P\_IN inbound} \\ \tabhline
+      \textbf{2. HQoS Profile} & \cmd{qos-profile VIP\_VPN} $\to$ \cmd{user-queue cir 50000 pir 100000}\\
+      & \cmd{[GE0/1/0.10] qos-profile VIP\_VPN outbound} \\ \tabhline
+      \textbf{3. Verify} & \cmd{display traffic policy statistics interface GE0/1/0 inbound}\\
+      & \cmd{display qos queue statistics interface GE0/1/0 outbound} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}

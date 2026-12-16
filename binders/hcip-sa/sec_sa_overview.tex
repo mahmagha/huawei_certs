@@ -22,24 +22,38 @@
     \begin{tabularx}{\linewidth}{M{2.35cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Network Type} & \hdrtext{Scope, Characteristics \& Solution Focus} \\
-      \textbf{Campus Network} & Internal enterprise LAN/WLAN where 90\% of daily work happens; prioritizes wireless experience, NAC security \& easy O\&M. \\ \tabhline
-      \textbf{Data Center (DCN)} & Interconnects servers, storage \& AI clusters inside DC and to external networks; prioritizes non-blocking BW, VXLAN \& zero loss! \\ \tabhline
+      \textbf{Campus Network} & Internal enterprise LAN/WLAN where 90\% of daily work happens; prioritizes wireless experience, NAC security \& simplified O\&M. \\ \tabhline
+      \textbf{Data Center (DCN)} & Interconnects servers, storage \& AI clusters inside DC and to external networks; prioritizes non-blocking BW, VXLAN \& zero loss. \\ \tabhline
       \textbf{WAN Backbone} & Carrier or large-enterprise long-distance backbone (city/country/global); prioritizes deterministic SLA, FlexE slicing \& $<50$\,ms HA. \\ \tabhline
-      \textbf{WAN Interconn} & Private enterprise network linking HQ, DCs, branches \& mobile offices over leased/Internet links (SD-WAN target!). \\ \tabbottomrule
+      \textbf{WAN Interconn} & Private enterprise network linking HQ, DCs, branches \& mobile offices over leased/Internet links (primary SD-WAN target). \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
 \hfill
 \begin{minipage}[t]{0.435\textwidth}
-  \sectitle[ceeViolet]{Solution Architect Core Value Proposition}
+  \sectitle[ceeViolet]{Solution Architect Core Engineering Responsibilities}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+    \hwTabStyle{7.0}{8.8}{1.26}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{SA Pillar} & \hdrtext{What Distinguishes an Architect from an Installer} \\
-      \textbf{Business Alignment} & Maps CIO goals (TCO reduction, AI readiness, zero downtime) directly to network capabilities! \\ \tabhline
-      \textbf{E2E Architecture} & Designs cohesive Campus + WAN + DCN + Security blueprints without domain silos or hidden SPOFs! \\ \tabhline
-      \textbf{Commercial Fit} & Balances performance, future 5-year scalability, licensing, and budget into a winning BoQ! \\ \tabbottomrule
+      \hdrstrut\hdrtext{SA Pillar} & \hdrtext{Scope \& Deliverable Ownership} \\
+      \textbf{Business Alignment} & Maps SLA targets (availability, RPO/RTO, TCO, AI readiness) into measurable network KPIs. \\ \tabhline
+      \textbf{E2E Architecture} & Designs unified Campus + WAN + DCN + Security HLDs free of domain silos or hidden SPOFs. \\ \tabhline
+      \textbf{Commercial Fit} & Converts technical sizing (ports, PoE, optics, throughput, N1 licenses) into a defensible BoQ \& 5-yr TCO. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{5pt}
+  \sectitle[ceeBlue]{Requirement-to-Design Translation Matrix (Business SLA $\to$ Tech)}
+  {%
+    \hwTabStyle{6.8}{8.5}{1.24}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.15cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Business Requirement} & \hdrtext{Exact Hardware, Topology \& Redundancy Choice} \\
+      \textbf{99.999\% Core SLA} & Dual-plane NE8000 WAN (TI-LFA $<50$\,ms) + CE M-LAG Clos + Active-Active metro DC ($<2$\,ms RTT, RPO=0). \\ \tabhline
+      \textbf{10G Mobile Office} & AirEngine Wi-Fi 7 APs + Multi-GE (2.5G/5G/10GE) PoE++ switches + Native AC + Free Mobility. \\ \tabhline
+      \textbf{Multi-Tenant Isolation} & Campus VXLAN/EVPN Multi-VN (Staff/IoT/Guest) + NAC (802.1X/MAC/Portal) + USG6000F zones. \\ \tabhline
+      \textbf{WAN OPEX Cut 40\%+} & Dual AR6000 SD-WAN (MPLS + Internet/5G) + App-ID SLA steering + local SaaS breakout + A-FEC. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}
@@ -66,23 +80,38 @@
     \begin{tabularx}{\linewidth}{M{2.20cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Industry} & \hdrtext{Non-Negotiable Architecture Requirement} \\
-      \textbf{Education} & High-density auditorium Wi-Fi 6/7, dorm Agile Distributed RUs, CERNET+ISP dual egress, Teaching vs Student VN isolation! \\ \tabhline
-      \textbf{Finance} & Two-City 3-Center DCN (RPO=0 intra-city), strict Prod vs OA isolation, NGFW cross-zone inspection, dual-plane WAN! \\ \tabhline
-      \textbf{Healthcare} & Zero-packet-loss Wi-Fi roaming for mobile nursing carts, IoT RFID/infusion pump convergence, PACS high-BW imaging! \\ \tabhline
-      \textbf{Manufacturing} & Industrial switches (wide temp/IP40), low-latency AGV wireless roaming, IT/OT security isolation! \\ \tabbottomrule
+      \textbf{Education} & High-density auditorium Wi-Fi 6/7, dorm Agile Distributed RUs, CERNET+ISP dual egress, Teaching vs Student VN isolation. \\ \tabhline
+      \textbf{Finance} & Two-City 3-Center DCN (RPO=0 intra-city), strict Prod vs OA isolation, NGFW cross-zone inspection, dual-plane WAN. \\ \tabhline
+      \textbf{Healthcare} & Zero-packet-loss Wi-Fi roaming for mobile nursing carts, IoT RFID/infusion pump convergence, PACS high-BW imaging. \\ \tabhline
+      \textbf{Manufacturing} & Industrial switches (wide temp/IP40), low-latency AGV wireless roaming, IT/OT security isolation. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
 \hfill
 \begin{minipage}[t]{0.435\textwidth}
-  \sectitle[wireOrange]{Government \& Retail / Multi-Branch Highlights}
+  \sectitle[wireOrange]{Government \& Retail / Multi-Branch Architecture Fit}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+    \hwTabStyle{7.0}{8.8}{1.26}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.10cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{Vertical} & \hdrtext{Winning Huawei Pitch} \\
-      \textbf{e-Government} & SRv6 One-Hop Multi-Cloud cuts agency cloud onboarding from weeks to hours; strict Intranet vs Extranet isolation! \\ \tabhline
-      \textbf{Retail / Chain} & Cloud-managed APs + SD-WAN ZTP deploy 1,000+ stores with zero onsite IT staff and centralized cloud O\&M! \\ \tabbottomrule
+      \hdrstrut\hdrtext{Vertical} & \hdrtext{Target Huawei Solution Design} \\
+      \textbf{e-Government} & SRv6 One-Hop Multi-Cloud shortens agency cloud onboarding from weeks to hours with strict Intranet/Extranet isolation. \\ \tabhline
+      \textbf{Retail / Chain} & Cloud-managed AirEngine APs + AR651/6121 SD-WAN ZTP deploy 1,000+ stores with zero onsite IT staff. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{5pt}
+  \sectitle[ceeGreen]{Vertical SLA-to-Hardware Selection Matrix (H12-822)}
+  {%
+    \hwTabStyle{6.8}{8.5}{1.24}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{1.65cm} M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Vertical} & \hdrtext{Key Constraint} & \hdrtext{Recommended Hardware Stack} \\
+      \textbf{Finance} & 99.999\%, $<2$\,ms DCI & CE16800/6866 + NE8000 (FlexE/SRv6) + USG6600F HA \\ \tabhline
+      \textbf{Education} & Dorm density, 10k users & S12700E Core + Agile Central AP/RUs + AirEngine 6776 \\ \tabhline
+      \textbf{Healthcare} & Zero-drop ward roam & AirEngine Wi-Fi 7 (Dual-Fed/Soft-Handover) + IoT cards \\ \tabhline
+      \textbf{Mfg / OT} & $-40\text{--}75^\circ$C, IP40, AGV & Industrial S5735I-H / AR502H + Wi-Fi 6/7 deterministic roam \\ \tabhline
+      \textbf{Retail} & Low CAPEX, 5G backup & AR651/6121 + S5735-L PoE + Cloud AP (NCE Cloud) \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}

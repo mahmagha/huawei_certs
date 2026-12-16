@@ -1,5 +1,5 @@
 % ==============================================================================
-% sec_ct_datacom.tex — Pages 2-3 [CTOv, DCNet]: CT Overview & Datacom Pillar
+% sec_ct_datacom.tex — Pages 2-7 [CTOv, VRP, IPRte, L2STP, SecSv, DCNet]
 % ==============================================================================
 
 % ==============================================================================
@@ -18,13 +18,13 @@
 
   \sectitle[ceeGreen]{CT Technology Trends in the Intelligent Era}
   {%
-    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
-    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+    \hwTabStyle{7.0}{8.9}{1.30}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.35cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{Trend} & \hdrtext{Industry-Wide Impact} \\
-      \textbf{Striding to 5.5G} & 10$\times$ network capability: \textbf{10\,Gbps} downlink, \textbf{1\,Gbps} uplink, 100 billion connections, and native AI! \\ \tabhline
-      \textbf{All-Optical F5G-A} & 50G PON + 800G/1.6T DWDM + fgOTN (10\,Mbps hard slices) + Optical Sensing! \\ \tabhline
-      \textbf{AI-Native Networks} & Custom industry AI models + iMaster NCE autonomous driving (L4) across all CT domains! \\ \tabbottomrule
+      \hdrstrut\hdrtext{Trend} & \hdrtext{Technical Targets \& Industry Impact} \\
+      \textbf{5.5G (5G-Advanced)} & 10$\times$ capability uplift: \textbf{10\,Gbps} DL, \textbf{1\,Gbps} UL, 100B IoT connections, deterministic uRLLC \& passive IoT. \\ \tabhline
+      \textbf{F5G-A (All-Optical)} & \textbf{50G PON} access + \textbf{800G/1.6T} per-$\lambda$ DWDM + \textbf{fgOTN} (10\,Mbps hard slices) + Optical Fiber Sensing. \\ \tabhline
+      \textbf{AI-Native Net (ADN)} & Autonomous Driving Networks (L3$\to$L4) via iMaster NCE telemetry, digital maps \& closed-loop intent ops. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
@@ -32,23 +32,293 @@
 \begin{minipage}[t]{0.435\textwidth}
   \sectitle[ceeViolet]{How the 3 CT Domains Complement Each Other}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+    \hwTabStyle{7.0}{8.9}{1.30}{2.6pt}
+    \begin{tabularx}{\linewidth}{M{2.20cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{Domain} & \hdrtext{Primary Strength} \\
-      \textbf{Datacom (IP)} & Flexible packet routing, multi-service VPNs, security \& AI DCNs. \\ \tabhline
-      \textbf{Optical (L0/L1)} & Massive fiber capacity, ultra-low latency, passive ODN \& hard TDM isolation. \\ \tabhline
-      \textbf{Ent Wireless} & Ubiquitous mobility, rapid deployment without cabling \& industrial IoT reach! \\ \tabbottomrule
+      \hdrstrut\hdrtext{Domain} & \hdrtext{Primary Engineering Strength \& Typical Layer} \\
+      \textbf{Datacom (L2--L4)} & Flexible IP packet switching/routing, multi-tenant VPNs, QoS, security \& lossless AI DCN fabrics. \\ \tabhline
+      \textbf{Optical (L0/L1)} & Massive fiber capacity (Tbps), 20\,km passive ODN, microsecond latency \& hard TDM isolation. \\ \tabhline
+      \textbf{Ent Wireless (L1--L3)} & Ubiquitous mobility, rapid trenchless rollout, wide-area industrial AGV/IoT \& voice/video trunking. \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{4pt}
+  \sectitle[ceeBlue]{H14-511 Exam Syllabus Weighting \& Product Map}
+  {%
+    \hwTabStyle{7.0}{8.9}{1.28}{2.6pt}
+    \begin{tabularx}{\linewidth}{M{2.20cm} K{1.00cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Exam Module} & \hdrtext{Weight} & \hdrtext{Flagship Huawei Hardware} \\
+      \textbf{Datacom Pillar} & $\sim$40\% & CloudEngine S/CE, AirEngine, AR/NE8000 \\ \tabhline
+      \textbf{Optical Pillar} & $\sim$30\% & OptiXaccess EA5800, OptiXtrans OSN \\ \tabhline
+      \textbf{Ent Wireless} & $\sim$20\% & 5G gNodeB/UPF, OptiX RTN, LampSite, eLTE \\ \tabhline
+      \textbf{NCE \& Cases} & $\sim$10\% & iMaster NCE-Campus / WAN / Fabric / T / FAN \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{CT vs IT Boundary:} \normalfont CT delivers connectivity (Datacom, Optical, Wireless); IT delivers compute (Kunpeng/Ascend) and storage (OceanStor).}
 \end{minipage}
 
 \clearpage
 
 % ==============================================================================
-% PAGE 3 [DCNet]: Data Communication Network Pillar Overview
+% PAGE 3 [VRP]: TCP/IP, OSI Model & Huawei VRP CLI Basics
 % ==============================================================================
-\pageheader[03 Datacom Net]{Data Communication Network Pillar: Campus, WAN, SD-WAN \& DCN}{Four Enterprise Datacom Scenarios, Huawei Xinghe Intelligent Network Solutions \& Key Technologies}
+\pageheader[03 OSI \& VRP CLI]{TCP/IP, OSI Reference Model \& Huawei VRP CLI Fundamentals}{OSI 7-Layer vs TCP/IP 5-Layer Mapping, PDU Encapsulation, VRP Views, File System \& Essential Verification Commands}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeBlue]{TCP/IP Encapsulation \& VRP CLI View Transitions}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzCtVrp}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeGreen]{OSI 7-Layer vs TCP/IP 5-Layer Protocol \& PDU Matrix}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.15cm} M{1.70cm} M{1.35cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{OSI Layer} & \hdrtext{TCP/IP} & \hdrtext{PDU} & \hdrtext{Key Protocols \& Devices} \\
+      \textbf{L7--L5 App/Pres/Ses} & Application & Data & HTTP (80), HTTPS (443), DNS (53), SSH (22), Telnet (23) \\ \tabhline
+      \textbf{L4 Transport} & Transport & Segment & TCP (reliable, 3-way handshake), UDP (fast, connectionless) \\ \tabhline
+      \textbf{L3 Network} & Network & Packet & IPv4/IPv6, ICMP (ping/tracert), OSPF, BGP; Router \\ \tabhline
+      \textbf{L2 Data Link} & Data Link & Frame & Ethernet II, IEEE 802.1Q, ARP, STP/RSTP; L2 Switch \\ \tabhline
+      \textbf{L1 Physical} & Physical & Bits & Single/Multi-mode Fiber, Cat6A, RJ45, Optical Transceiver \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[wireOrange]{Huawei VRP CLI Configuration \& Management Commands}
+  {%
+    \hwTabStyle{6.9}{8.7}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{4.35cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{VRP CLI Command} & \hdrtext{View \& Function} \\
+      \cmd{system-view} / \cmd{sysname R1} & Enter System View (\cmd{[R1]}); set hostname \\ \tabhline
+      \cmd{interface GE0/0/1} & Enter Interface View (\cmd{[R1-GE0/0/1]}) \\ \tabhline
+      \cmd{ip address 10.1.1.1 24} & Assign IPv4 address + CIDR mask on L3 port \\ \tabhline
+      \cmd{undo shutdown} & Administratively enable interface \\ \tabhline
+      \cmd{quit} / \cmd{return} (Ctrl+Z) & Exit 1 view level / jump straight to User View \\ \tabhline
+      \cmd{save} & Commit running RAM config to \cmd{vrpcfg.zip} \\ \tabhline
+      \cmd{reset saved-configuration} & Wipe startup config (apply after \cmd{reboot}) \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{4pt}
+  \sectitle[ceeBlue]{Essential VRP \cmd{display} Verification Commands}
+  {%
+    \hwTabStyle{6.9}{8.7}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{4.60cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Verification Command} & \hdrtext{Key Fields Checked} \\
+      \cmd{display current-configuration} & Active running configuration in RAM \\ \tabhline
+      \cmd{display saved-configuration} & Saved startup file in flash storage \\ \tabhline
+      \cmd{display version} & VRP release, model, uptime, memory \\ \tabhline
+      \cmd{display ip interface brief} & Physical/Protocol Up/Down \& IP summary \\ \tabhline
+      \cmd{display interface GE0/0/1} & Line rate, duplex, MTU, CRC/drop counters \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{VRP Save \& Shortcuts:} \normalfont \cmd{save} only executes in \textbf{User View} (\cmd{<Huawei>}). Use \cmd{?} for help, \cmd{Tab} to autocomplete, and \cmd{undo} to negate any command.}
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 4 [IPRte]: IPv4 Addressing, Subnetting/VLSM, Static & OSPFv2 Basics
+% ==============================================================================
+\pageheader[04 IP \& OSPFv2]{IPv4 Addressing, Subnetting/VLSM, Static Routing \& OSPFv2 Basics}{CIDR/VLSM Formulas, RFC 1918 Ranges, Huawei Route Preferences, Static Routes \& OSPFv2 Area 0 Configuration}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeBlue]{OSPFv2 Architecture, DR/BDR Election \& Route Lookup Order}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzCtIpOspf}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeGreen]{IPv4 Subnetting / VLSM Quick Reference \& Huawei Preferences}
+  {%
+    \hwTabStyle{6.9}{8.7}{1.28}{2.4pt}
+    \begin{tabularx}{\linewidth}{K{1.10cm} M{2.15cm} K{1.25cm} M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Prefix} & \hdrtext{Subnet Mask} & \hdrtext{Usable Hosts} & \hdrtext{Route Source} & \hdrtext{Huawei Pref} \\
+      \textbf{/24} & 255.255.255.0 & 254 & Direct & \textbf{0} (Highest) \\ \tabhline
+      \textbf{/25} & 255.255.255.128 & 126 & OSPF Internal & \textbf{10} \\ \tabhline
+      \textbf{/26} & 255.255.255.192 & 62 & IS-IS & \textbf{15} \\ \tabhline
+      \textbf{/27} & 255.255.255.224 & 30 & Static Route & \textbf{60} \\ \tabhline
+      \textbf{/28} & 255.255.255.240 & 14 & RIP & \textbf{100} \\ \tabhline
+      \textbf{/30} & 255.255.255.252 & 2 (P2P) & OSPF ASE (Ext) & \textbf{150} \\ \tabhline
+      \textbf{/32} & 255.255.255.255 & 1 (Host/Lo) & IBGP / EBGP & \textbf{255} \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[wireOrange]{Static Routing \& OSPFv2 VRP Configuration}
+  {%
+    \hwTabStyle{6.9}{8.7}{1.27}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{4.85cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{VRP CLI Command} & \hdrtext{Purpose} \\
+      \cmd{ip route-static 0.0.0.0 0 10.0.0.1} & Default static route (pref 60) \\ \tabhline
+      \cmd{ip route-static 10.2.0.0 16 10.0.0.2 pref 80} & Floating backup static route \\ \tabhline
+      \cmd{ospf 1 router-id 1.1.1.1} & Start OSPF process 1 with manual RID \\ \tabhline
+      \cmd{area 0} & Enter backbone Area 0 view \\ \tabhline
+      \cmd{network 10.1.1.0 0.0.0.255} & Advertise subnet (wildcard mask!) \\ \tabhline
+      \cmd{ospf dr-priority 100} & Prefer router as DR on broadcast LAN \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{4pt}
+  \sectitle[ceeBlue]{Routing \& OSPF \cmd{display} Verification}
+  {%
+    \hwTabStyle{6.9}{8.7}{1.27}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{4.55cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Verification Command} & \hdrtext{Expected Output / Check} \\
+      \cmd{display ip routing-table} & Active RIB: Proto, Pre, Cost, NextHop \\ \tabhline
+      \cmd{display ospf peer brief} & State = \textbf{Full}, Router ID, Interface \\ \tabhline
+      \cmd{display ospf lsdb} & Link-State Database (Type 1/2/3/5 LSAs) \\ \tabhline
+      \cmd{display ospf interface} & Cost ($100\,\text{Mbps}/\text{BW}$), Hello 10s / Dead 40s \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{Subnet \& OSPF Traps:} \normalfont Usable hosts = $2^{32-p}-2$. RFC 1918: \cmd{10.0.0.0/8}, \cmd{172.16.0.0/12}, \cmd{192.168.0.0/16}. OSPF DR/BDR is \textbf{non-preemptive}; Hello/Dead/Area/MTU must match for \textbf{Full} state.}
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 5 [L2STP]: Ethernet Switching, VLAN (802.1Q) & STP/RSTP
+% ==============================================================================
+\pageheader[05 VLAN \& STP]{Ethernet Switching, IEEE 802.1Q VLANs \& STP/RSTP Loop Prevention}{MAC Learning/Aging, Access/Trunk/Hybrid Tag Rules, STP Root Election, RSTP Fast Convergence \& Switch CLI}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeBlue]{802.1Q VLAN Tagging \& STP/RSTP Loop-Free Tree}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzCtLtwoStp}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeGreen]{Huawei Switch Port Link-Type Tagging Rules (Access vs Trunk vs Hybrid)}
+  {%
+    \hwTabStyle{6.9}{8.7}{1.28}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{1.65cm} M{3.75cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Port Type} & \hdrtext{Ingress (Untagged / Tagged)} & \hdrtext{Egress Forwarding Behavior} \\
+      \textbf{Access} & Untagged $\to$ tag with PVID; Tagged $\to$ allow only if VID=PVID & Strips 802.1Q tag; always sends \textbf{untagged} (PCs/printers). \\ \tabhline
+      \textbf{Trunk} & Untagged $\to$ tag with PVID; Tagged $\to$ allow if in permit list & Strips tag if VID=PVID; keeps tag for all other permitted VLANs. \\ \tabhline
+      \textbf{Hybrid} & Untagged $\to$ tag with PVID; Tagged $\to$ allow if in tag/untag list & Flexible: strips tag for \cmd{untagged} list, keeps tag for \cmd{tagged} list (default on Huawei!). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[wireOrange]{VLAN, Trunk \& RSTP VRP Configuration}
+  {%
+    \hwTabStyle{6.9}{8.7}{1.27}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{4.90cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{VRP CLI Command} & \hdrtext{Function} \\
+      \cmd{vlan batch 10 20 30} & Create multiple VLANs in one command \\ \tabhline
+      \cmd{port link-type access} & Set port mode to Access (or \cmd{trunk}/\cmd{hybrid}) \\ \tabhline
+      \cmd{port default vlan 10} & Assign Access port PVID = VLAN 10 \\ \tabhline
+      \cmd{port trunk allow-pass vlan 10 20} & Permit VLANs 10, 20 across Trunk \\ \tabhline
+      \cmd{stp mode rstp} / \cmd{stp root primary} & Enable 802.1w RSTP; set BID priority = 0 \\ \tabhline
+      \cmd{stp edged-port enable} & Skip delay on host-facing port (PortFast) \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{4pt}
+  \sectitle[ceeBlue]{L2 Switching \& STP \cmd{display} Verification}
+  {%
+    \hwTabStyle{6.9}{8.7}{1.27}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{4.40cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Verification Command} & \hdrtext{Key Output Verified} \\
+      \cmd{display mac-address} & Learned MACs, VLAN ID, Port (aging 300\,s) \\ \tabhline
+      \cmd{display port vlan} & Port Link-Type, PVID, tagged/untagged VLANs \\ \tabhline
+      \cmd{display stp brief} & Port Role (ROOT/DESI/ALTE), State (FWD/DISC) \\ \tabhline
+      \cmd{display stp} & Root BID, local BID, path cost (IEEE 802.1t) \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{STP vs RSTP:} \normalfont Lowest BID (Priority 0--61440 in steps of 4096, default 32768 + MAC) wins Root Bridge. RSTP merges Disabled/Blocking/Listening into \textbf{Discarding} for $<$1\,s convergence.}
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 6 [SecSv]: Enterprise Security & Services — ACL, NAT & DHCP
+% ==============================================================================
+\pageheader[06 ACL, NAT, DHCP]{Enterprise Security \& Services: ACL, NAT (Easy IP / Server) \& DHCP}{Basic vs Advanced ACL Rules, Wildcard Masks, Outbound Easy IP vs Inbound NAT Server, DHCP DORA \& VRP CLI}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeViolet]{Campus Edge Packet Flow: DHCP DORA $\to$ ACL Filtering $\to$ NAT}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzCtSecSvc}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{ACL Number Ranges, NAT Modes \& DHCP DORA Summary}
+  {%
+    \hwTabStyle{6.9}{8.7}{1.28}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} M{2.65cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Service / Type} & \hdrtext{Range / Mechanism} & \hdrtext{Key Behavior \& Matching Rule} \\
+      \textbf{Basic ACL} & \cmd{2000--2999} & Matches \textbf{Source IP} only; apply close to destination. \\ \tabhline
+      \textbf{Advanced ACL} & \cmd{3000--3999} & Matches 5-tuple (Src/Dst IP, Proto, Ports); apply near source. \\ \tabhline
+      \textbf{Easy IP (NAPT)} & Many-to-1 (WAN IP) & Translates private IPs to egress interface public IP + ports. \\ \tabhline
+      \textbf{NAT Server} & Static 1-to-1 / Port & Publishes internal DMZ server (e.g., TCP 80/443) to Internet. \\ \tabhline
+      \textbf{DHCP DORA} & UDP 68 $\leftrightarrow$ 67 & Discover (Bcast) $\to$ Offer $\to$ Request (Bcast) $\to$ ACK; T1 50\%, T2 87.5\%. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[wireOrange]{ACL, NAT \& DHCP VRP Configuration Snippets}
+  {%
+    \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{5.00cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{VRP CLI Command} & \hdrtext{Function} \\
+      \cmd{acl 2000} / \cmd{rule 5 permit source 10.1.1.0 0.0.0.255} & Permit subnet (step 5 default) \\ \tabhline
+      \cmd{traffic-filter inbound acl 3000} & Bind ACL on interface ingress \\ \tabhline
+      \cmd{nat outbound 2000} & Enable Easy IP on WAN port \\ \tabhline
+      \cmd{nat server protocol tcp global 202.1.1.10 80 inside 192.168.1.10 80} & Publish internal HTTP server \\ \tabhline
+      \cmd{dhcp enable} / \cmd{ip pool LAN10} & Enable global DHCP \& address pool \\ \tabhline
+      \cmd{network 10.1.1.0 mask 24} / \cmd{gateway-list 10.1.1.1} & Pool range \& default gateway \\ \tabhline
+      \cmd{dhcp select global} & Bind global pool under L3 interface \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{4pt}
+  \sectitle[ceeGreen]{ACL, NAT \& DHCP \cmd{display} Verification}
+  {%
+    \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{4.45cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Verification Command} & \hdrtext{What to Verify} \\
+      \cmd{display acl all} & Rules, step order, hit match counts \\ \tabhline
+      \cmd{display nat outbound} / \cmd{nat server} & Active outbound rules \& static maps \\ \tabhline
+      \cmd{display nat session all} & Live Src/Dst IP:Port translation table \\ \tabhline
+      \cmd{display ip pool name LAN10 used} & Active DHCP leases, MACs \& timers \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{ACL Implicit Rule:} \normalfont Wildcard \cmd{0}=must match, \cmd{1}=ignore. Huawei \cmd{traffic-filter} default action is \textbf{permit} (unlike Cisco's implicit deny) — add an explicit \cmd{rule deny} when blocking!}
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 7 [DCNet]: Enterprise Datacom Solutions (Campus, SD-WAN, CloudWAN, DCN)
+% ==============================================================================
+\pageheader[07 Datacom Sol]{Enterprise Datacom Solutions: CloudCampus, SD-WAN, CloudWAN \& DCN}{Four Huawei Xinghe Intelligent Network Scenarios, Wi-Fi 7 (802.11be), SRv6/FlexE, iLossless AI Fabric \& Verification}
 
 \noindent
 \begin{minipage}[t]{0.55\textwidth}
@@ -61,27 +331,43 @@
 
   \sectitle[ceeGreen]{Four Datacom Scenarios \& Huawei Flagship Solutions}
   {%
-    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
-    \begin{tabularx}{\linewidth}{M{2.25cm} M{2.45cm} L}
+    \hwTabStyle{7.0}{8.8}{1.29}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.10cm} M{2.25cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Scenario} & \hdrtext{Huawei Solution} & \hdrtext{Core Technology Highlights} \\
-      \textbf{Campus} & CloudCampus & AirEngine Wi-Fi 7 (10G), VXLAN Multi-VN, Free Mobility \\ \tabhline
-      \textbf{Branch WAN} & SD-WAN & AR6000 (CPU+NP), Hybrid Links, App-ID \& A-FEC \\ \tabhline
-      \textbf{Bearer WAN} & CloudWAN & NetEngine 8000, SRv6, FlexE Hard Slicing \& iFIT \\ \tabhline
-      \textbf{Data Center} & CloudFabric & CloudEngine Spine-Leaf, M-LAG, VXLAN \& iLossless AI \\ \tabbottomrule
+      \textbf{Campus} & CloudCampus & AirEngine Wi-Fi 7 (MLO, 320\,MHz, 4K-QAM), VXLAN Multi-VN, Free Mobility \\ \tabhline
+      \textbf{Branch WAN} & SD-WAN & NetEngine AR6000, Hybrid MPLS/Inet/5G, App-ID, A-FEC \& ZTP \\ \tabhline
+      \textbf{Bearer WAN} & CloudWAN & NetEngine 8000, SRv6 source routing, FlexE hard slicing \& iFIT \\ \tabhline
+      \textbf{Data Center} & CloudFabric & CloudEngine Spine-Leaf, M-LAG, EVPN-VXLAN \& iLossless RoCEv2 \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
 \hfill
 \begin{minipage}[t]{0.435\textwidth}
-  \sectitle[wireOrange]{Key Datacom Value Drivers}
+  \sectitle[wireOrange]{Key Next-Gen Datacom Technical Specifications}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+    \hwTabStyle{7.0}{8.8}{1.29}{2.6pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{Driver} & \hdrtext{Enterprise Outcome} \\
-      \textbf{Experience-Centric} & Wi-Fi 7 + VIP Fast-Track + A-FEC guarantee zero-freeze video \& cloud apps! \\ \tabhline
-      \textbf{Zero-Loss AI} & iLossless Ethernet replaces InfiniBand \& Fibre Channel for AI training \& storage! \\ \tabbottomrule
+      \hdrstrut\hdrtext{Technology} & \hdrtext{Key Metric / Operational Mechanism} \\
+      \textbf{Wi-Fi 7 (802.11be)} & 320\,MHz channels, 4096-QAM, Multi-Link Operation (MLO) aggregating 2.4/5/6\,GHz; up to 18.67\,Gbps AirEngine AP. \\ \tabhline
+      \textbf{SD-WAN A-FEC} & Adaptive Forward Error Correction reconstructs lost voice/video packets over lossy Internet links (up to 30\% loss). \\ \tabhline
+      \textbf{FlexE \& SRv6} & FlexE carves L1/L1.5 5\,Gbps TDM hard slices; SRv6 encodes path SIDs in IPv6 SRH without MPLS LDP/RSVP state. \\ \tabhline
+      \textbf{iLossless AI Eth} & PFC + ECN + AI dynamic watermarks achieve 0\% packet loss for RoCEv2 AI training \& NVMe-oF storage. \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{4pt}
+  \sectitle[ceeBlue]{CloudCampus / DCN Quick CLI Checks}
+  {%
+    \hwTabStyle{6.9}{8.7}{1.27}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{4.45cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Command} & \hdrtext{Verified State} \\
+      \cmd{display ap all} & AirEngine AP state (\cmd{nor} = normal online) \\ \tabhline
+      \cmd{display vxlan tunnel} & VXLAN NVE VTEP tunnel status (Up) \\ \tabhline
+      \cmd{display bgp evpn peer} & Spine-Leaf EVPN control-plane sessions \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{WLAN \& DCN Distinction:} \normalfont \textbf{Free Mobility} decouples security policies from IP addresses using Security Groups; \textbf{iLossless} eliminates Ethernet drops for AI/HPC clusters.}
 \end{minipage}

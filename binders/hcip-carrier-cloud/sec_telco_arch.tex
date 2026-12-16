@@ -5,7 +5,7 @@
 % ==============================================================================
 % PAGE 2 [Telco]: Ch 1 Telecom Cloud & ETSI NFV MANO Architecture
 % ==============================================================================
-\pageheader[02 Telco Cloud]{Ch 1: Telecom Cloud Bearer Overview \& ETSI NFV MANO Architecture}{Legacy Hardware Appliance Silos vs NFV Cloudification, ETSI MANO Layers (NFVO / VNFM / VIM) \& Cloud Bearer Role}
+\pageheader[02 Telco Cloud]{Ch 1: Telecom Cloud Bearer Overview \& ETSI NFV MANO Architecture}{Legacy Hardware Appliance Silos vs NFV Cloudification, ETSI MANO Layers (NFVO / VNFM / VIM) \& Onboarding Checks}
 
 \noindent
 \begin{minipage}[t]{0.55\textwidth}
@@ -18,30 +18,45 @@
 
   \sectitle[ceeGreen]{Four Core Components of ETSI NFV Architecture}
   {%
-    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \hwTabStyle{6.9}{8.7}{1.28}{2.4pt}
     \begin{tabularx}{\linewidth}{M{2.25cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{NFV Component} & \hdrtext{Exact Role in Telecom Cloud} \\
-      \textbf{NFVI} & NFV Infrastructure: physical x86/ARM compute, \textbf{CloudFabric DCN}, storage + virtualization layer (KVM/K8s)! \\ \tabhline
-      \textbf{VNF / CNF} & Virtualized / Cloud-Native Network Functions (e.g., 5GC AMF/SMF/UPF, vIMS, vBRAS-CP) running as VMs/Pods! \\ \tabhline
-      \textbf{VIM (OpenStack)} & Virtualized Infrastructure Manager: allocates compute, storage \& virtual network resources (via NCE-Fabric ML2)! \\ \tabhline
-      \textbf{VNFM \& NFVO} & \textbf{VNFM} manages VNF lifecycle (instantiate/scale/heal); \textbf{NFVO} orchestrates end-to-end network services! \\ \tabbottomrule
+      \textbf{NFVI} & NFV Infrastructure: COTS x86/ARM compute, \textbf{CloudFabric DCN}, storage + KVM/K8s virtualization. \\ \tabhline
+      \textbf{VNF / CNF} & Virtualized / Cloud-Native NFs (5GC AMF/SMF/UPF, vIMS, vBRAS-CP) running as VMs or Pods. \\ \tabhline
+      \textbf{VIM (OpenStack)} & Virtualized Infrastructure Manager: allocates compute, storage \& Neutron virtual networks (via NCE ML2). \\ \tabhline
+      \textbf{VNFM \& NFVO} & \textbf{VNFM} manages VNF lifecycle (instantiate/scale/heal); \textbf{NFVO} orchestrates E2E Network Services (NS). \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
 \hfill
 \begin{minipage}[t]{0.435\textwidth}
-  \sectitle[ceeViolet]{Why Carriers Migrate to Telecom Cloud (NFV)}
+  \sectitle[ceeViolet]{ETSI MANO Descriptors \& Reference Points}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+    \hwTabStyle{6.9}{8.7}{1.27}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.35cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{Telco Driver} & \hdrtext{Cloudification Benefit} \\
-      \textbf{Resource Pooling} & Replaces proprietary single-purpose telecom boxes with pooled COTS servers (cuts CAPEX)! \\ \tabhline
-      \textbf{Elastic Scaling} & Auto-scales v5GC / vIMS capacity in minutes during peak events (holidays, concerts)! \\ \tabhline
-      \textbf{Rapid Rollout} & Software-driven VNF onboarding cuts new 5G service launch from months to days! \\ \tabbottomrule
+      \hdrstrut\hdrtext{MANO Artifact / Link} & \hdrtext{Function During VNF Onboarding} \\
+      \textbf{NSD / VNFD} & TOSCA YAML templates defining E2E Network Service topology, VDUs (CPU/RAM/NUMA) \& VLDs (networks). \\ \tabhline
+      \textbf{Or-Vnfm / Vi-Vnfm} & \textbf{Or-Vnfm}: NFVO$\leftrightarrow$VNFM lifecycle API; \textbf{Vi-Vnfm}: VNFM$\leftrightarrow$VIM resource quota requests. \\ \tabhline
+      \textbf{Nf-Vi / Vn-Nf} & \textbf{Nf-Vi}: VIM controls NFVI hypervisor/SDN; \textbf{Vn-Nf}: execution runtime given to VNF/CNF. \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{4pt}
+  \sectitle[wireOrange]{VIM / VNFM Onboarding Verification Commands}
+  {%
+    \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{4.65cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{OpenStack / VIM Check} & \hdrtext{Verified Onboarding Gate} \\
+      \cmd{openstack server list --all} & VNF VM status (\cmd{ACTIVE}) \& host \\ \tabhline
+      \cmd{openstack network list} & Neutron VLAN/VXLAN VLD pools \\ \tabhline
+      \cmd{openstack port list --server VNF1} & vNIC MAC, IP \& SR-IOV/OVS binding \\ \tabhline
+      \cmd{openstack flavor show vupf-xl} & Hugepages, CPU pinning \& NUMA specs \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{MANO Role Split:} \normalfont \textbf{NFVO} handles cross-VNF orchestration (NSD); \textbf{VNFM} handles single-VNF lifecycle (VNFD); \textbf{VIM} (OpenStack/FusionSphere) manages physical/virtual NFVI pools.}
 \end{minipage}
 
 \clearpage
@@ -49,7 +64,7 @@
 % ==============================================================================
 % PAGE 3 [NFVI]: Ch 1 Telecom Cloud DC Planes & DCGW Architecture
 % ==============================================================================
-\pageheader[03 NFVI Fabric]{Ch 1: Telecom Cloud DC Planes (Mgmt / Service / Storage) \& DCGW}{Three-Plane Network Isolation, Spine-Leaf Fabric Roles, DCGW External Peering \& Carrier-Grade 99.999\% Reliability}
+\pageheader[03 NFVI Fabric]{Ch 1: Telecom Cloud DC Planes (Mgmt / Service / Storage) \& DCGW}{Three-Plane Network Isolation, Lossless Storage (RoCEv2), DCGW WAN Peering \& CloudEngine/NE8000 CLI}
 
 \noindent
 \begin{minipage}[t]{0.55\textwidth}
@@ -62,26 +77,44 @@
 
   \sectitle[ceeGreen]{Telecom Cloud DC Three Network Planes}
   {%
-    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \hwTabStyle{6.9}{8.7}{1.28}{2.4pt}
     \begin{tabularx}{\linewidth}{M{2.25cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{DC Plane} & \hdrtext{Traffic Carried \& Isolation Standard} \\
-      \textbf{1. Service Plane} & Carries live VNF signaling (N2/N4) and user-plane (N3/N6) over 25G/100G VXLAN Spine-Leaf! \\ \tabhline
-      \textbf{2. Storage Plane} & Carries distributed storage I/O \& replication over dedicated lossless Ethernet (RoCEv2 / iLossless)! \\ \tabhline
-      \textbf{3. Mgmt Plane} & Dedicated OOB BMC switch isolating iBMC, OpenStack API \& NCE-Fabric NETCONF from service traffic! \\ \tabbottomrule
+      \textbf{1. Service Plane} & Live VNF signaling (N2/N4) and user-plane (N3/N6) over 25G/100G VXLAN Spine-Leaf fabric. \\ \tabhline
+      \textbf{2. Storage Plane} & Distributed storage I/O \& replication over dedicated lossless Ethernet (RoCEv2 / iLossless PFC+ECN). \\ \tabhline
+      \textbf{3. Mgmt Plane} & Dedicated OOB BMC switch isolating iBMC, OpenStack API \& NCE-Fabric NETCONF from service bursts. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
 \hfill
 \begin{minipage}[t]{0.435\textwidth}
-  \sectitle[wireOrange]{DCGW (Data Center Gateway) Role in Telco Cloud}
+  \sectitle[wireOrange]{Storage Lossless (iLossless) \& DCGW VRF CLI}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.20cm} L}
+    \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{4.90cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{DCGW Function} & \hdrtext{Carrier Border Responsibility} \\
-      \textbf{VXLAN $\leftrightarrow$ WAN} & Terminates intra-DC VXLAN / EVPN and bridges to Carrier IP Backbone (MPLS L3VPN / SRv6)! \\ \tabhline
-      \textbf{Dual-Homed HA} & Deployed in active-active pairs (NetEngine 8000 / CE16800) with BFD + EBGP to WAN PEs! \\ \tabbottomrule
+      \hdrstrut\hdrtext{CloudEngine / NE8000 CLI} & \hdrtext{Function} \\
+      \cmd{dcb pfc} / \cmd{priority 3} & Enable lossless PFC on RoCEv2 queue 3 \\ \tabhline
+      \cmd{qos queue 3 wred template ECN1} & Trigger ECN congestion marking early \\ \tabhline
+      \cmd{ip vpn-instance 5GC-SIG} & Isolate 5GC signaling VRF on DCGW \\ \tabhline
+      \cmd{route-distinguisher 65100:10} & Assign VRF RD for WAN L3VPN/SRv6 \\ \tabhline
+      \cmd{vpn-target 65100:10 both} & Match WAN PE RT import/export policy \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{4pt}
+  \sectitle[ceeBlue]{NFVI Planes \& DCGW \cmd{display} Verification}
+  {%
+    \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{4.75cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Verification Command} & \hdrtext{Key Output Checked} \\
+      \cmd{display dcb pfc interface 25GE1/0/1} & PFC pause frame Tx/Rx \& deadlock check \\ \tabhline
+      \cmd{display qos queue statistics} & Zero tail-drop on Storage RoCEv2 queue \\ \tabhline
+      \cmd{display ip vpn-instance verbose} & DCGW VRF RD/RT, bound Border links \\ \tabhline
+      \cmd{display interface brief} & Physical/Protocol Up across 3 DC planes \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{DCGW Dual-Homing:} \normalfont Dual active-active DCGWs (NetEngine 8000 / CE16800) bridge intra-DC VXLAN/EVPN to WAN MPLS/SRv6 with BFD ($<$50\,ms) and zero single point of failure.}
 \end{minipage}

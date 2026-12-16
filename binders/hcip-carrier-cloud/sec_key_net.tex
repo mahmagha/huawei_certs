@@ -5,7 +5,7 @@
 % ==============================================================================
 % PAGE 6 [Clos]: Ch 4 Spine-Leaf Clos & M-LAG Dual-Homing
 % ==============================================================================
-\pageheader[06 Clos \& M-LAG]{Ch 4: Spine-Leaf Clos Underlay \& M-LAG Dual-Homing}{L3 ECMP Spine-Leaf Underlay (OSPF / EBGP), M-LAG DFS Sync, Peer-Link Unidirectional Isolation, DAD \& Hitless ISSU}
+\pageheader[06 Clos \& M-LAG]{Ch 4: Spine-Leaf Clos Underlay \& M-LAG Dual-Homing}{L3 ECMP Spine-Leaf Underlay (OSPF / EBGP), M-LAG DFS/DAD, Hitless ISSU \& CloudEngine VRPv8 CLI}
 
 \noindent
 \begin{minipage}[t]{0.55\textwidth}
@@ -18,28 +18,48 @@
 
   \sectitle[ceeBlue]{M-LAG vs iStack / CSS in Telecom Cloud DCs}
   {%
-    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
-    \begin{tabularx}{\linewidth}{M{2.10cm} M{3.30cm} L}
+    \hwTabStyle{6.9}{8.7}{1.28}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.10cm} M{3.25cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{Criterion} & \hdrtext{iStack / CSS} & \hdrtext{M-LAG (Telco Cloud Std!)} \\
-      \textbf{Control Plane} & Single shared control plane & \textbf{Independent control planes} (no fate sharing!) \\ \tabhline
-      \textbf{Software Upgrade} & Service interruption on reboot & \textbf{Hitless ISSU} (upgrade 1 Leaf at a time!) \\ \tabhline
-      \textbf{Split-Brain Guard} & MAD detection & \textbf{DAD heartbeat} $\to$ Backup \cmd{Error-Down}! \\ \tabbottomrule
+      \hdrstrut\hdrtext{Criterion} & \hdrtext{iStack / CSS} & \hdrtext{M-LAG (Telco Cloud Std)} \\
+      \textbf{Control Plane} & Single shared control plane & \textbf{Independent control planes} (no fate sharing) \\ \tabhline
+      \textbf{Software Upgrade} & Service interruption on reboot & \textbf{Hitless ISSU} (upgrade 1 Leaf at a time) \\ \tabhline
+      \textbf{Split-Brain Guard} & MAD detection & \textbf{DAD heartbeat} $\to$ Backup \cmd{Error-Down} \\ \tabhline
+      \textbf{Underlay Routing} & \multicolumn{2}{L}{OSPF Area 0 P2P (single-PoD) or EBGP (multi-PoD: unique ASN/Leaf pair).} \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
 \hfill
 \begin{minipage}[t]{0.435\textwidth}
-  \sectitle[ceeViolet]{Underlay Routing Choice: OSPF vs EBGP}
+  \sectitle[wireOrange]{CloudEngine M-LAG DFS, Peer-Link \& DAD CLI}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.20cm} L}
+    \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{4.95cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{Underlay IGP/BGP} & \hdrtext{Best Telco Cloud Fit} \\
-      \textbf{OSPF Area 0 (P2P)} & Fast, simple single-PoD underlay; pair with \cmd{ospf peer hold-max-cost timer 300000} for M-LAG! \\ \tabhline
-      \textbf{EBGP Underlay} & Hyperscale multi-PoD Telco Clouds (unique ASN per Leaf pair, shared ASN on Spines)! \\ \tabbottomrule
+      \hdrstrut\hdrtext{CloudEngine VRPv8 Command} & \hdrtext{Function} \\
+      \cmd{dfs-group 1} / \cmd{priority 150} & Create DFS group; set Master priority \\ \tabhline
+      \cmd{source ip 10.1.1.1} & Bind unique \cmd{LoopBack1} DFS IP \\ \tabhline
+      \cmd{dual-active detection source ip ...} & Enable OOB DAD split-brain heartbeat \\ \tabhline
+      \cmd{interface Eth-Trunk 0} / \cmd{peer-link 1} & Designate M-LAG Peer-Link trunk \\ \tabhline
+      \cmd{interface Eth-Trunk 10} / \cmd{dfs-group 1 m-lag 10} & Bind server dual-homed M-LAG port \\ \tabhline
+      \cmd{ospf peer hold-max-cost timer 300000} & Prevent blackholing during Leaf reboot \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{4pt}
+  \sectitle[ceeViolet]{M-LAG \& Underlay \cmd{display} Verification}
+  {%
+    \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{4.85cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Verification Command} & \hdrtext{Key Output Checked} \\
+      \cmd{display dfs-group 1 m-lag} & M-LAG ID, local/peer state (\cmd{active}) \\ \tabhline
+      \cmd{display dfs-group 1 node} & Master/Backup role, Peer-Link \& DAD status \\ \tabhline
+      \cmd{display dfs-group 1 consistency-check} & Type-1/Type-2 config consistency audit \\ \tabhline
+      \cmd{display ospf peer brief} & Spine-Leaf P2P underlay \cmd{Full} sessions \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{Peer-Link Isolation:} \normalfont Traffic arriving across the M-LAG Peer-Link is \textbf{never} forwarded out a dual-homed M-LAG port (unidirectional isolation prevents L2 loops).}
 \end{minipage}
 
 \clearpage
@@ -47,7 +67,7 @@
 % ==============================================================================
 % PAGE 7 [VXLAN]: Ch 4 VXLAN Encapsulation, Anycast VTEP & Distributed GW
 % ==============================================================================
-\pageheader[07 VXLAN Core]{Ch 4: VXLAN Encapsulation, Anycast VTEP \& Distributed Gateway}{RFC 7348 MAC-in-UDP (+50B / UDP 4789), 24-Bit VNI (16.7M), Shared LoopBack0 VTEP vs Unique LoopBack1 RID \& Jumbo MTU}
+\pageheader[07 VXLAN Core]{Ch 4: VXLAN Encapsulation, Anycast VTEP \& Distributed Gateway}{RFC 7348 MAC-in-UDP (+50B / UDP 4789), 24-Bit VNI (16.7M), Shared LoopBack0 VTEP vs LoopBack1 RID \& CLI}
 
 \noindent
 \begin{minipage}[t]{0.55\textwidth}
@@ -58,30 +78,50 @@
     \vspace{-4pt}
   \end{center}
 
-  \sectitle[ceeBlue]{VXLAN Key Architectural Advantages for Telco Cloud}
+  \sectitle[ceeBlue]{VXLAN Capabilities \& Centralized vs Distributed Gateway}
   {%
-    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
+    \hwTabStyle{6.9}{8.7}{1.28}{2.4pt}
     \begin{tabularx}{\linewidth}{M{2.30cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{VXLAN Capability} & \hdrtext{Value for Virtualized VNFs} \\
-      \textbf{16.7M Tenant VNIs} & 24-bit VNI breaks the 4,094 VLAN ceiling for multi-tenant 5GC / IMS / Enterprise slices! \\ \tabhline
-      \textbf{Live VNF Migration} & Stretches L2 across L3 Spine-Leaf fabric so VNFs migrate across racks without changing IP/MAC! \\ \tabhline
-      \textbf{Spine ECMP Entropy} & Hash of inner 5-tuple into outer UDP Source Port load-balances VNF flows evenly across all Spines! \\ \tabbottomrule
+      \hdrstrut\hdrtext{VXLAN Capability} & \hdrtext{Value for Virtualized Telecom VNFs} \\
+      \textbf{16.7M VNIs + Jumbo} & 24-bit VNI breaks 4,094 VLAN limit; set underlay MTU $\ge$1600\,B (9216\,B std) for +50\,B overhead. \\ \tabhline
+      \textbf{Live VNF Migration} & Stretches L2 across L3 Spine-Leaf so VNFs migrate racks without changing IP/MAC. \\ \tabhline
+      \textbf{Spine ECMP Entropy} & Hash of inner 5-tuple into outer UDP Src Port load-balances flows across all Spines. \\ \tabhline
+      \textbf{Distributed GW} & Anycast \cmd{Vbdif} on every Server Leaf eliminates Spine hairpining \& scales ARP linearly. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
 \hfill
 \begin{minipage}[t]{0.435\textwidth}
-  \sectitle[wireOrange]{Centralized vs Distributed VXLAN Gateway}
+  \sectitle[wireOrange]{CloudEngine VXLAN BD, NVE \& Anycast Vbdif CLI}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.20cm} L}
+    \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{4.95cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{Gateway Model} & \hdrtext{Telco Cloud Impact} \\
-      \textbf{Centralized GW} & L3 \cmd{Vbdif} on Spine/Border only — East-West VNF traffic hairpins up to Spine! \\ \tabhline
-      \textbf{Distributed GW} & Anycast \cmd{Vbdif} on every Server Leaf — optimal shortest East-West VNF routing + linear ARP scale! \\ \tabbottomrule
+      \hdrstrut\hdrtext{CloudEngine VRPv8 Command} & \hdrtext{Function} \\
+      \cmd{bridge-domain 10} / \cmd{vxlan vni 10010} & Map Bridge Domain 10 to L2 VNI 10010 \\ \tabhline
+      \cmd{interface Nve1} & Create VXLAN VTEP logical interface \\ \tabhline
+      \cmd{source 10.0.0.10} & Bind shared Anycast \cmd{LoopBack0} VTEP IP \\ \tabhline
+      \cmd{vni 10010 head-end peer-list protocol bgp} & Auto-build BUM list via EVPN Type 3 \\ \tabhline
+      \cmd{interface Vbdif10} / \cmd{ip binding vpn-instance T1} & Create L3 distributed gateway in VRF \\ \tabhline
+      \cmd{vxlan anycast-gateway enable} & Share identical GW IP + MAC across Leafs \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{4pt}
+  \sectitle[ceeBlue]{VXLAN \cmd{display} Verification Commands}
+  {%
+    \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{4.65cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Verification Command} & \hdrtext{Key Output Checked} \\
+      \cmd{display vxlan tunnel} & Tunnel ID, Source/Dest VTEP IP, State \cmd{Up} \\ \tabhline
+      \cmd{display vxlan vni} & VNI-to-BD mapping \& active state \\ \tabhline
+      \cmd{display vxlan peer} & Remote VTEP BUM replication peer list \\ \tabhline
+      \cmd{display bridge-domain 10} & Bound L2 sub-interfaces \& VNI state \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{Dual LoopBack Rule:} \normalfont On M-LAG Leaf pairs, \cmd{LoopBack0} is \textbf{shared} (Anycast VTEP source), whereas \cmd{LoopBack1} is \textbf{unique} per Leaf (OSPF RID, DFS IP, BGP EVPN peering).}
 \end{minipage}
 
 \clearpage
@@ -89,7 +129,7 @@
 % ==============================================================================
 % PAGE 8 [EVPN]: Ch 4 BGP EVPN Control Plane & Symmetric IRB
 % ==============================================================================
-\pageheader[08 EVPN Control]{Ch 4: BGP EVPN Control Plane (Type 2/3/5) \& Symmetric IRB}{MP-BGP EVPN Route Types 2, 3 \& 5, L2 VNI vs L3 VNI Symmetric IRB Routing, ARP Broadcast Suppression \& Unique RDs}
+\pageheader[08 EVPN Control]{Ch 4: BGP EVPN Control Plane (Type 2/3/5) \& Symmetric IRB}{MP-BGP EVPN Route Types 2, 3 \& 5, L2 VNI vs L3 VNI Symmetric IRB, ARP Suppression \& CloudEngine CLI}
 
 \noindent
 \begin{minipage}[t]{0.55\textwidth}
@@ -102,26 +142,45 @@
 
   \sectitle[ceeBlue]{BGP EVPN Route Types in CloudFabric Telco DCs}
   {%
-    \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
-    \begin{tabularx}{\linewidth}{K{0.95cm} M{2.45cm} L}
+    \hwTabStyle{6.9}{8.7}{1.28}{2.4pt}
+    \begin{tabularx}{\linewidth}{K{0.95cm} M{2.40cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Type} & \hdrtext{Route Name} & \hdrtext{Exact Role in VXLAN Overlay} \\
-      \textbf{Type 2} & \textbf{MAC / IP Adv} & Advertises VNF MAC (L2) + Host /32 IP (IRB L3) + ARP Suppression! \\ \tabhline
-      \textbf{Type 3} & \textbf{IMET} & Auto-discovers remote VTEPs \& builds Ingress Replication BUM lists! \\ \tabhline
-      \textbf{Type 5} & \textbf{IP Prefix Route} & Advertises external subnets (\cmd{0/0}) from Border Leaf / DCGW! \\ \tabbottomrule
+      \textbf{Type 2} & \textbf{MAC / IP Adv} & Advertises VNF MAC (L2) + Host /32 IP (IRB L3) + ARP Suppression. \\ \tabhline
+      \textbf{Type 3} & \textbf{IMET} & Auto-discovers remote VTEPs \& builds Ingress Replication BUM lists. \\ \tabhline
+      \textbf{Type 5} & \textbf{IP Prefix Route} & Advertises external subnets (\cmd{0/0}) from Border Leaf / DCGW. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
 \hfill
 \begin{minipage}[t]{0.435\textwidth}
-  \sectitle[ceeViolet]{Critical EVPN Control-Plane Rules}
+  \sectitle[wireOrange]{CloudEngine EVPN \& Symmetric IRB VRPv8 CLI}
   {%
-    \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
-    \begin{tabularx}{\linewidth}{M{2.20cm} L}
+    \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{4.95cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{EVPN Rule} & \hdrtext{Why It Matters in Production} \\
-      \textbf{Unique RDs} & Assign unique RDs to LeafA vs LeafB in an M-LAG pair so Spine RRs reflect BOTH paths! \\ \tabhline
-      \textbf{ARP Suppression} & Local Leaf answers ARP Requests from Type 2 cache — eliminates VXLAN broadcast storms! \\ \tabbottomrule
+      \hdrstrut\hdrtext{CloudEngine VRPv8 Command} & \hdrtext{Function} \\
+      \cmd{evpn-overlay enable} & Activate BGP EVPN for VXLAN globally \\ \tabhline
+      \cmd{bridge-domain 10} / \cmd{evpn} / \cmd{rd 10.1.1.1:10} & Bind unique RD + L2 RT per BD \\ \tabhline
+      \cmd{arp broadcast-suppress enable} & Answer ARP locally from Type 2 cache \\ \tabhline
+      \cmd{ip vpn-instance T1} / \cmd{vxlan vni 10099} & Bind L3 VNI for Symmetric IRB \\ \tabhline
+      \cmd{bgp 65001} / \cmd{l2vpn-family evpn} & Establish Leaf$\leftrightarrow$Spine RR EVPN peers \\ \tabhline
+      \cmd{peer 10.0.0.100 advertise irb} & Advertise MAC+IP Type 2 IRB routes \\ \tabbottomrule
     \end{tabularx}\par
   }
+
+  \vspace{4pt}
+  \sectitle[ceeViolet]{EVPN Control-Plane \cmd{display} Verification}
+  {%
+    \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{4.90cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Verification Command} & \hdrtext{Key Output Checked} \\
+      \cmd{display bgp evpn peer} & Spine RR EVPN sessions (\cmd{Established}) \\ \tabhline
+      \cmd{display bgp evpn all routing-table} & Type 2 MAC/IP, Type 3 IMET, Type 5 routes \\ \tabhline
+      \cmd{display evpn mac routing-table} & Local/remote VNF MAC $\to$ remote VTEP \\ \tabhline
+      \cmd{display ip routing-table vpn-instance T1} & Symmetric IRB /32 host \& /0 egress routes \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{Unique RDs on M-LAG:} \normalfont Assign \textbf{unique RDs} (based on unique \cmd{LoopBack1}) to LeafA and LeafB in an M-LAG pair so Spine RRs reflect both paths instead of hiding one.}
 \end{minipage}

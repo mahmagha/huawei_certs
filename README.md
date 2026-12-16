@@ -1,6 +1,6 @@
 # Huawei Datacom & CT Certification Reference Binders
 
-A LaTeX/TikZ monorepo producing field & exam quick-reference binders for **all 16 Huawei Datacom & CT certification tracks** (HCIA, HCIP, and HCIE), plus a curated, **zero-redundancy master compendium** across 8 unified domains.
+A LaTeX/TikZ monorepo producing field & exam quick-reference binders for **all 17 Huawei Datacom & CT certification tracks** (HCIA, HCIP, and HCIE), plus a curated, **zero-redundancy master compendium** across 8 unified domains.
 
 Every track compiles from a single `.tex` source into **5 formats**:
 
@@ -29,10 +29,10 @@ sudo apt update && sudo apt install -y texlive-full poppler-utils qpdf python3 m
 ## Quick Start
 
 ```bash
-# Build all 16 tracks (all 5 formats) + all 5 deduplicated master compendiums in parallel
+# Build all 17 tracks (all 5 formats) + all 5 deduplicated master compendiums in parallel
 make -j$(nproc) release
 
-# Build a single format across all 16 tracks
+# Build a single format across all 17 tracks
 make -j$(nproc) simplex
 make -j$(nproc) duplex
 make -j$(nproc) portrait
@@ -42,7 +42,7 @@ make -j$(nproc) slides
 # Build deduplicated master compendiums only
 make master master-portrait master-slides
 
-# Run LaTeX hygiene linter + clean rebuild + page/log audit across all 16 tracks
+# Run LaTeX hygiene linter + clean rebuild + page/log audit across all 17 tracks
 make verify-all
 
 # Clean all generated build artifacts and dist/
@@ -59,12 +59,12 @@ make -C binders/hcie-dcn verify       # Lint, rebuild duplex+simplex, verify pag
 make -C binders/hcie-dcn png-audit    # Render 150 DPI PNGs into audit_png/
 ```
 
-## Included Tracks (16)
+## Included Tracks (17)
 
 | Level | Track Slug | Certification Title | Sheets |
 | --- | --- | --- | ---: |
 | HCIA | `hcia-datacom` | Huawei HCIA-Datacom V2.0 (H12-811) | 22 |
-| HCIA | `hcia-ct` | Huawei HCIA-CT V1.0 (H14-511) | 12 |
+| HCIA | `hcia-ct` | Huawei HCIA-CT V1.0 (H14-511) | 16 |
 | HCIP | `hcip-core` | Huawei HCIP-Datacom-Core (H12-821) | 24 |
 | HCIP | `hcip-arst` | Huawei HCIP-Datacom-ARST V1.0 (H12-831) | 20 |
 | HCIP | `hcip-campus` | Huawei HCIP-Datacom-Campus V1.5 (H12-841) | 20 |
@@ -74,6 +74,7 @@ make -C binders/hcie-dcn png-audit    # Render 150 DPI PNGs into audit_png/
 | HCIP | `hcip-netauto` | Huawei HCIP-Datacom-Network Automation Developer V1.0 (H12-881) | 20 |
 | HCIP | `hcip-dcn` | Huawei HCIP-Data Center Network V1.0 (H12-893) | 20 |
 | HCIP | `hcip-sa` | Huawei HCIP-Datacom Solution Architect V1.0 (H12-822) | 16 |
+| HCIP | `hcip-carrier-core` | Huawei HCIP-Datacom-Carrier Core Technology V1.0 (H35-821) | 16 |
 | HCIP | `hcip-carrier-ip` | Huawei HCIP-Datacom-Carrier IP Bearer V1.0 (H35-822) | 16 |
 | HCIP | `hcip-carrier-cloud` | Huawei HCIP-Datacom-Carrier Cloud Bearer V1.0 (H35-823) | 16 |
 | HCIE | `hcie-datacom` | Huawei HCIE-Datacom V1.0 (H12-891 / H12-892) | 24 |
