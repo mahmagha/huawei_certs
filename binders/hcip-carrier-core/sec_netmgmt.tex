@@ -1,0 +1,61 @@
+% ==============================================================================
+% sec_netmgmt.tex — Page 17 [NetMgt]: Carrier Network Management
+% ==============================================================================
+
+\pageheader[17 Carrier NetMgmt]{Carrier Network Management: SNMPv3, NETCONF, gRPC, Syslog \& NTP}{SNMPv1/v2c/v3 (USM / VACM / authPriv), MIB/OID Tree, NETCONF/YANG (TCP 830), gRPC Telemetry, Info-Center Syslog \& NTP}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeViolet]{Carrier O\&M Management Plane: Legacy Pull vs Model-Driven Push}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzCcNetMgmt}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{Carrier Network Management Protocol Matrix (Ports, Security \& Role)}
+  {%
+    \hwTabStyle{6.9}{8.7}{1.27}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} M{1.90cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Protocol} & \hdrtext{Transport / Port} & \hdrtext{Carrier Role, Operations \& Security Model} \\
+      \textbf{SNMPv1 / v2c} & UDP 161 / 162 & Community-string plaintext auth; v2c adds \cmd{GetBulk} and 64-bit counters + reliable \textbf{Inform} (ACKed) vs unACKed \textbf{Trap}. \\ \tabhline
+      \textbf{SNMPv3 (Std)} & UDP 161 / 162 & \textbf{USM} (SHA-256 auth + AES-128/256 privacy via \cmd{authPriv}) + \textbf{VACM} (MIB view access control); mandatory in carrier networks. \\ \tabhline
+      \textbf{NETCONF / YANG} & SSH TCP 830 & XML over SSH with structured YANG models; supports \cmd{lock}, \cmd{validate}, \cmd{edit-config}, and transactional \cmd{commit}/rollback. \\ \tabhline
+      \textbf{gRPC Telemetry} & HTTP/2 TCP & Sub-second GPB (Protobuf) dial-out push streaming of interface/CPU/queue KPIs to iMaster NCE (replaces 5-min SNMP poll). \\ \tabhline
+      \textbf{Syslog / NTP} & UDP 514 / 123 & \textbf{Info-Center} routes 8 severity levels (\textbf{0} Emergency to \textbf{7} Debug) across 10 channels; \textbf{NTP} aligns log timestamps (Stratum 1--15). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[wireOrange]{NetEngine NE8000 VRPv8 Network Management CLI}
+  {%
+    \hwTabStyle{6.9}{8.7}{1.27}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{1.95cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Mgmt Block} & \hdrtext{Huawei NE8000 VRPv8 Config (\cmd{commit})} \\
+      \textbf{1. SNMPv3} & \cmd{snmp-agent sys-info version v3} $\to$ \cmd{snmp-agent mib-view included all-view iso}\\
+      & \cmd{snmp-agent group v3 ops privacy read-view all-view} $\to$ \cmd{snmp-agent usm-user v3 nms group ops} \\ \tabhline
+      \textbf{2. Trap / ACL} & \cmd{snmp-agent trap enable} $\to$ \cmd{snmp-agent target-host trap address udp-domain 10.9.0.5 params securityname nms v3 privacy} \\ \tabhline
+      \textbf{3. NETCONF} & \cmd{snetconf server enable} $\to$ \cmd{ssh user nms authentication-type password} $\to$ \cmd{ssh user nms service-type snetconf} \\ \tabhline
+      \textbf{4. Info-Center} & \cmd{info-center enable} $\to$ \cmd{info-center loghost 10.9.0.6} $\to$ \cmd{info-center source default loghost level warning} \\ \tabhline
+      \textbf{5. NTP + SSH} & \cmd{ntp-service unicast-server 10.9.0.7} $\to$ \cmd{ntp-service authentication enable}; \cmd{stelnet server enable} (SSHv2 only) \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{4pt}
+  \sectitle[ceeGreen]{Management Plane Verification (\cmd{display} Expected Outputs)}
+  {%
+    \hwTabStyle{6.9}{8.7}{1.27}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{3.55cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{VRPv8 Command} & \hdrtext{Expected Healthy Output} \\
+      \cmd{display snmp-agent sys-info} & Version = \cmd{SNMPv3}, EngineID + Contact/Location set \\ \tabhline
+      \cmd{display netconf session} & Active SSH TCP 830 sessions with NCE / automation client \\ \tabhline
+      \cmd{display ntp-service status} & \cmd{clock status: synchronized}, Stratum $\le 4$, offset $<$10\,ms \\ \tabhline
+      \cmd{display info-center} & Loghost IP active, buffer + trap channels enabled \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{SNMP Trap vs Inform \& Syslog Levels:} \normalfont \textbf{Trap} is fire-and-forget UDP 162; \textbf{Inform} requires manager ACK and retries on loss. Lower Syslog severity numbers are MORE critical (0 = Emergency, 4 = Warning, 7 = Debugging).}
+\end{minipage}

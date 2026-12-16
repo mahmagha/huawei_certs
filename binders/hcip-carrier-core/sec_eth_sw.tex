@@ -1,0 +1,61 @@
+% ==============================================================================
+% sec_eth_sw.tex — Page 2 [EthL2]: Carrier Ethernet Switching & L2 Protection
+% ==============================================================================
+
+\pageheader[02 Eth \& L2 HA]{Carrier Ethernet Switching: QinQ, Eth-Trunk, RRPP, SEP \& Smart Link}{802.1Q / Selective QinQ Metro Isolation, LACP Link Aggregation, Sub-50\,ms RRPP / SEP Ring Protection \& Smart Link / Monitor Link}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeBlue]{Carrier Metro Ring (RRPP) \& Selective QinQ Tagging Architecture}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzCcEthSw}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeGreen]{Carrier L2 Switching \& Loop-Protection Protocol Comparison}
+  {%
+    \hwTabStyle{6.9}{8.7}{1.27}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.15cm} M{1.90cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Protocol} & \hdrtext{Failover} & \hdrtext{Carrier Metro Role \& Key Mechanics} \\
+      \textbf{QinQ (802.1ad)} & N/A & Double-tags customer C-VLAN inside carrier S-VLAN (TPID \cmd{0x8100} / \cmd{0x88a8}); \textbf{Selective QinQ} maps C-VLAN ranges to distinct S-VLANs. \\ \tabhline
+      \textbf{MSTP (802.1s)} & $\sim$1\,s & Maps VLANs to multiple MSTIs for per-instance load sharing; slow convergence on large carrier access rings. \\ \tabhline
+      \textbf{RRPP} & \textbf{$<$50\,ms} & Huawei Ethernet ring protocol: 1 \textbf{Master} (Primary + blocked Secondary port) + \textbf{Transit} nodes; Health/Link-Down PDUs unblock Secondary in $<$50\,ms. \\ \tabhline
+      \textbf{SEP / ERPS} & \textbf{$<$50\,ms} & \textbf{SEP} protects open/hybrid ring segments (Primary/Secondary Edge); ITU-T \textbf{G.8032 ERPS} provides multi-vendor ring interop. \\ \tabhline
+      \textbf{Smart Link} & \textbf{$<$50\,ms} & Dual-uplink active/standby (no STP needed); sends \textbf{Flush} packets to update upstream MACs; pairs with \textbf{Monitor Link} for uplink tracking. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[wireOrange]{Carrier Ethernet, QinQ, RRPP \& Smart Link VRPv8 CLI}
+  {%
+    \hwTabStyle{6.9}{8.7}{1.27}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{1.95cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Feature} & \hdrtext{Huawei NetEngine / Switch VRP Configuration} \\
+      \textbf{1. Sel. QinQ} & \cmd{interface GE0/1/1.10} $\to$ \cmd{encapsulation qinq-termination} $\to$ \cmd{qinq termination pe-vid 100 ce-vid 10 to 20} \\ \tabhline
+      \textbf{2. Eth-Trunk} & \cmd{interface Eth-Trunk1} $\to$ \cmd{mode lacp-static} $\to$ \cmd{max active-linknumber 2} $\to$ \cmd{lacp preempt enable} \\ \tabhline
+      \textbf{3. RRPP Ring} & \cmd{rrpp domain 1} $\to$ \cmd{control-vlan 4092} $\to$ \cmd{protected-vlan reference-instance 0 to 10}\\
+      & \cmd{ring 1 node-mode master primary-port GE0/1/1 secondary-port GE0/1/2 level 0} $\to$ \cmd{ring 1 enable} \\ \tabhline
+      \textbf{4. Smart Link} & \cmd{smart-link group 1} $\to$ \cmd{port GE0/1/1 master} $\to$ \cmd{port GE0/1/2 slave} $\to$ \cmd{flush send control-vlan 10} \\ \tabhline
+      \textbf{5. Monitor Link} & \cmd{monitor-link group 1} $\to$ \cmd{port GE0/1/0 uplink} $\to$ \cmd{port GE0/1/1 downlink} (forces switchover on uplink cut) \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{4pt}
+  \sectitle[ceeViolet]{L2 Carrier Verification (\cmd{display} Expected Outputs)}
+  {%
+    \hwTabStyle{6.9}{8.7}{1.27}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{3.55cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{VRP Command} & \hdrtext{Expected Healthy Output} \\
+      \cmd{display rrpp brief} & Domain = \cmd{Enable}, Ring = \cmd{Complete} (Secondary port \cmd{Blocking}) \\ \tabhline
+      \cmd{display smart-link group 1} & Master = \cmd{Active}, Slave = \cmd{Inactive}, Flush = \cmd{Enabled} \\ \tabhline
+      \cmd{display eth-trunk 1} & \cmd{WorkingMode: STATIC}, member ports = \cmd{Selected} \\ \tabhline
+      \cmd{display qinq-termination} & Active PE-VID / CE-VID double-tag mapping entries \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{RRPP Control VLAN Isolation:} \normalfont RRPP \cmd{control-vlan} (plus adjacent Major/Sub-ring control VLANs) must NEVER carry user data or share an STP instance; always disable STP on RRPP ring ports.}
+\end{minipage}

@@ -1,6 +1,6 @@
 % ==============================================================================
 % main.tex — Huawei HCIP-Datacom-Carrier Core Technology V1.0 (H35-821) Binder
-% 16 Pages (8 Duplex A4 Landscape Sheets) | Shared common/ Monorepo Engine
+% 19 Pages (10 Duplex A4 Landscape Sheets) | Shared common/ Monorepo Engine
 % ==============================================================================
 
 \makeatletter
@@ -29,20 +29,24 @@
 
 \begin{document}
 
-\input{sec_index}        % Pg 01 [Idx] Clickable 16-sheet directory, 8-day syllabus & Make
+\input{sec_index}        % Pg 01 [Idx] Clickable 19-sheet directory, 10-day syllabus & Make
 \clearpage
-\input{sec_adv_igp}      % Pg 02-04 [OSPF+, ISIS+, Policy] Adv OSPF, Adv IS-IS & Routing Policy
+\input{sec_eth_sw}       % Pg 02 [EthL2] Carrier Ethernet Switching, QinQ, RRPP, SEP & Smart Link
 \clearpage
-\input{sec_adv_bgp}      % Pg 05-06 [BGP1, BGP2] BGP Best-Path, RR/Confed, Security, ORF & GR/NSR
+\input{sec_adv_igp}      % Pg 03-05 [OSPF+, ISIS+, Policy] Adv OSPF, Adv IS-IS & Routing Policy
 \clearpage
-\input{sec_carrier_vpn}  % Pg 07-08 [MPLS, L3VPN] MPLS/LDP Core & BGP/MPLS IP VPN
+\input{sec_adv_bgp}      % Pg 06-07 [BGP1, BGP2] BGP Best-Path, RR/Confed, Security, ORF & GR/NSR
 \clearpage
-\input{sec_ipv6_tunnels} % Pg 09-10 [IPv6, Tunnl] Carrier IPv6 Routing/6PE/6VPE & Tunnels
+\input{sec_carrier_vpn}  % Pg 08-10 [MPLS, L3VPN, L2VPN] MPLS/LDP, BGP/MPLS L3VPN & L2VPN (VLL/VPLS/EVPN)
 \clearpage
-\input{sec_reliability}  % Pg 11-12 [BFD, FRR-GR] BFD, IP/LDP/VPN FRR, TI-LFA, E-Trunk & GR/NSR
+\input{sec_ipv6_tunnels} % Pg 11-12 [IPv6, Tunnl] Carrier IPv6 Routing/6PE/6VPE & Tunnels
 \clearpage
-\input{sec_mcast_qos}    % Pg 13-14 [MCast, QoS] IGMP/PIM-SM/MSDP & DiffServ/MQC/HQoS
+\input{sec_reliability}  % Pg 13-14 [BFD, FRR-GR] BFD, IP/LDP/VPN FRR, TI-LFA, E-Trunk & GR/NSR
 \clearpage
-\input{sec_scen_exam}    % Pg 15-16 [NetOM, Traps] Carrier Scenarios, NE8000 VRPv8 O&M & Exam Traps
+\input{sec_mcast_qos}    % Pg 15-16 [MCast, QoS] IGMP/PIM-SM/MSDP & DiffServ/MQC/HQoS
+\clearpage
+\input{sec_netmgmt}      % Pg 17 [NetMgt] Carrier Network Mgmt: SNMPv3, NETCONF, gRPC, Syslog & NTP
+\clearpage
+\input{sec_scen_exam}    % Pg 18-19 [ScenOM, Traps] Carrier Scenarios, NE8000 VRPv8 O&M & Exam Traps
 
 \end{document}

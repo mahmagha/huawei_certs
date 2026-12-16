@@ -204,3 +204,87 @@
     \end{tikzpicture}%
   }%
 }
+
+% ---- P02: Carrier Ethernet Ring (RRPP) & Selective QinQ ----------------------
+\newcommand{\tikzCcEthSw}{%
+  \cachetikz{cc-eth-sw}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{7.05, 3.05}{ceeBlue}{RRPP Carrier Metro Ring ($<$50\,ms Failover)}
+
+      \node[hw dev, hw dark, minimum width=1.85cm, minimum height=0.58cm] (m) at (3.52, 2.28) {Master Node\hwSub{Pri: Fwd $\vert$ Sec: Blk}};
+      \node[hw dev, hw blue, minimum width=1.65cm, minimum height=0.54cm] (t1) at (1.35, 1.15) {Transit-1\hwSub{Control VLAN}};
+      \node[hw dev, hw blue, minimum width=1.65cm, minimum height=0.54cm] (t2) at (5.70, 1.15) {Transit-2\hwSub{Link-Down PDU}};
+
+      \draw[hw link, ceeGreen!80!black, line width=0.85pt] (m.west) -- (t1.north);
+      \draw[hw dasharr, withdrawnred, line width=0.85pt] (m.east) -- node[hw lbl, right=1pt, text=withdrawnred] {Blocked} (t2.north);
+      \draw[hw biarr, ceeBlue, line width=0.80pt] (t1.east) -- node[hw lbl, below=1pt, text=ceeBlue] {Health PDU} (t2.west);
+
+      \hwNoteStrip[hw blue]{3.52, 0.34}{6.55cm}{Link fail $\to$ Transit sends Link-Down $\to$ Master unblocks Sec port ($<$50\,ms).}
+
+      \hwPane{7.35, 0.00}{13.80, 3.05}{ceeGreen}{Selective QinQ (802.1ad) Double Tagging}
+
+      \node[hw seg, hw muted, minimum width=1.05cm] (da) at (8.20, 1.78) {DA/SA};
+      \node[hw seg, hw green, minimum width=1.45cm] (sv) at (9.50, 1.78) {\textbf{S-VLAN}\hwSub{0x88a8}};
+      \node[hw seg, hw orange, minimum width=1.45cm] (cv) at (11.00, 1.78) {\textbf{C-VLAN}\hwSub{0x8100}};
+      \node[hw seg, hw blue, minimum width=1.40cm] (pl) at (12.48, 1.78) {Payload};
+
+      \hwNoteStrip[hw green]{10.58, 0.34}{6.00cm}{Isolates 4094$\times$4094 tenant VLANs transparently across carrier metro.}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P10: Carrier L2VPN (VLL/PWE3 vs VPLS vs EVPN) ---------------------------
+\newcommand{\tikzCcLtwoVpn}{%
+  \cachetikz{cc-ltwo-vpn}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{6.65, 3.05}{ceeGreen}{P2P VLL / PWE3 (Two-Label PW over LSP)}
+
+      \node[hw dev, hw orange, minimum width=0.86cm, minimum height=0.58cm] (ce1) at (0.68, 1.74) {CE1};
+      \node[hw dev, hw blue, minimum width=1.32cm, minimum height=0.58cm] (pe1) at (2.14, 1.74) {PE1\hwSub{Push PW+LSP}};
+      \node[hw dev, hw blue, minimum width=1.32cm, minimum height=0.58cm] (pe2) at (4.50, 1.74) {PE2\hwSub{Pop PW}};
+      \node[hw dev, hw orange, minimum width=0.86cm, minimum height=0.58cm] (ce2) at (5.96, 1.74) {CE2};
+
+      \draw[hw link] (ce1) -- (pe1);
+      \draw[hw biarr, ceeGreen!80!black, line width=0.90pt] (pe1) -- node[hw lbl, above=3pt, text=ceeGreen!80!black] {PW (VC)} (pe2);
+      \draw[hw link] (pe2) -- (ce2);
+
+      \hwNoteStrip[hw green]{3.32, 0.34}{6.15cm}{\textbf{Martini (LDP)} / \textbf{Kompella (BGP)}: P2P L2 wire, zero MAC learning on PE.}
+
+      \hwPane{6.95, 0.00}{13.80, 3.05}{ceeViolet}{P2MP VPLS Full-Mesh VSI \& Split-Horizon}
+
+      \node[hw dev, hw violet, minimum width=1.60cm, minimum height=0.56cm] (v1) at (8.35, 2.20) {PE1 (VSI)\hwSub{MAC Learn}};
+      \node[hw dev, hw violet, minimum width=1.60cm, minimum height=0.56cm] (v2) at (12.40, 2.20) {PE2 (VSI)\hwSub{MAC Learn}};
+      \node[hw dev, hw violet, minimum width=1.60cm, minimum height=0.56cm] (v3) at (10.38, 1.08) {PE3 (VSI)\hwSub{Split-Horizon}};
+
+      \draw[hw biarr, ceeViolet] (v1) -- (v2);
+      \draw[hw biarr, ceeViolet] (v1) -- (v3);
+      \draw[hw biarr, ceeViolet] (v2) -- (v3);
+
+      \hwNoteStrip[hw violet]{10.38, 0.34}{6.35cm}{Full-mesh PWs + Split-Horizon (PW$\not\to$PW) prevents L2 loops; EVPN replaces VPLS.}
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- P17: Carrier Network Management Plane -----------------------------------
+\newcommand{\tikzCcNetMgmt}{%
+  \cachetikz{cc-net-mgmt}{%
+    \begin{tikzpicture}[hw pic]
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeViolet}{Carrier O\&M Plane: NMS / iMaster NCE $\leftrightarrow$ NetEngine NE8000 VRPv8}
+
+      \node[hw dev, hw dark, minimum width=2.45cm, minimum height=1.22cm] (nce) at (1.75, 1.70) {\textbf{NMS / iMaster NCE}\hwSub{Collector + Config}\hwSub{Syslog + NTP Stratum}};
+      \node[hw box, hw blue, minimum width=2.45cm, minimum height=0.52cm] (p1) at (6.50, 2.25) {\textbf{SNMPv3} (UDP 161/162)\hwSub{USM authPriv + VACM}};
+      \node[hw box, hw green, minimum width=2.45cm, minimum height=0.52cm] (p2) at (6.50, 1.62) {\textbf{NETCONF / YANG} (830)\hwSub{XML/SSH Transactional}};
+      \node[hw box, hw orange, minimum width=2.45cm, minimum height=0.52cm] (p3) at (6.50, 0.99) {\textbf{gRPC + Syslog / NTP}\hwSub{Sub-sec Push + Log 514}};
+      \node[hw dev, hw aqua, minimum width=2.30cm, minimum height=1.22cm] (ne) at (11.95, 1.70) {\textbf{NE40E / NE8000}\hwSub{MIB + YANG Tree}\hwSub{Info-Center + Clock}};
+
+      \draw[hw biarr, ceeBlue] (nce.east) -- (p1.west);
+      \draw[hw biarr, ceeBlue] (p1.east) -- (ne.west);
+      \draw[hw biarr, ceeGreen!80!black] (nce.east) -- (p2.west);
+      \draw[hw biarr, ceeGreen!80!black] (p2.east) -- (ne.west);
+      \draw[hw arr, wireOrange] (ne.west) -- (p3.east);
+      \draw[hw arr, wireOrange] (p3.west) -- (nce.east);
+
+      \hwNoteStrip[hw violet]{6.90, 0.28}{13.20cm}{\textbf{Modern Shift:} SNMPv3 (legacy pull) $\to$ NETCONF/YANG (config) + gRPC Telemetry (sub-second dial-out push).}
+    \end{tikzpicture}%
+  }%
+}

@@ -13,6 +13,9 @@ TRACKS := \
   hcip-netauto hcip-ensd hcip-sa hcip-carrier-core hcip-carrier-ip hcip-carrier-cloud \
   hcie-datacom hcie-dcn hcie-carrier
 
+MASTER_AUX := master-traps
+ALL_BINDERS := $(TRACKS) $(MASTER_AUX)
+
 DIST_DIR      := dist
 COMMON_DEPS   := $(wildcard common/*.sty) common/binder.mk
 MASTER_SCRIPT := scripts/build_master.py
@@ -84,31 +87,31 @@ $(DIST_DIR)/$(1)_16x9.pdf: binders/$(1)/$(1)_16x9.pdf | $(DIST_DIR)
 	@cp -f $$< $$@
 endef
 
-$(foreach t,$(TRACKS),$(eval $(call track_rules,$(t))))
+$(foreach t,$(ALL_BINDERS),$(eval $(call track_rules,$(t))))
 
-$(DIST_DIR)/huawei-all-tracks.pdf: $(SIMPLEX_PDFS) $(MASTER_SCRIPT)
+$(DIST_DIR)/huawei-all-tracks.pdf: $(SIMPLEX_PDFS) binders/master-traps/master-traps.pdf $(MASTER_SCRIPT)
 	@python3 $(MASTER_SCRIPT) --mode simplex
 
-$(DIST_DIR)/huawei-all-tracks_duplex.pdf: $(DUPLEX_PDFS) $(MASTER_SCRIPT)
+$(DIST_DIR)/huawei-all-tracks_duplex.pdf: $(DUPLEX_PDFS) binders/master-traps/master-traps_duplex.pdf $(MASTER_SCRIPT)
 	@python3 $(MASTER_SCRIPT) --mode duplex
 
-$(DIST_DIR)/huawei-all-tracks_portrait.pdf: $(PORTRAIT_PDFS) $(MASTER_SCRIPT)
+$(DIST_DIR)/huawei-all-tracks_portrait.pdf: $(PORTRAIT_PDFS) binders/master-traps/master-traps_portrait.pdf $(MASTER_SCRIPT)
 	@python3 $(MASTER_SCRIPT) --mode portrait
 
-$(DIST_DIR)/huawei-all-tracks_portrait_duplex.pdf: $(PORTRAIT_DUPLEX_PDFS) $(MASTER_SCRIPT)
+$(DIST_DIR)/huawei-all-tracks_portrait_duplex.pdf: $(PORTRAIT_DUPLEX_PDFS) binders/master-traps/master-traps_portrait_duplex.pdf $(MASTER_SCRIPT)
 	@python3 $(MASTER_SCRIPT) --mode portrait-duplex
 
-$(DIST_DIR)/huawei-all-tracks_16x9.pdf: $(SLIDES_PDFS) $(MASTER_SCRIPT)
+$(DIST_DIR)/huawei-all-tracks_16x9.pdf: $(SLIDES_PDFS) binders/master-traps/master-traps_16x9.pdf $(MASTER_SCRIPT)
 	@python3 $(MASTER_SCRIPT) --mode slides
 
 verify-all:
-	@for t in $(TRACKS); do \
+	@for t in $(ALL_BINDERS); do \
 	  $(MAKE) -C binders/$$t verify || exit 1; \
 	done
-	@echo "ALL 17 TRACKS VERIFIED SUCCESSFULLY!"
+	@echo "ALL 17 TRACKS + MASTER TRAPS APPENDIX VERIFIED SUCCESSFULLY!"
 
 clean-all:
-	@for t in $(TRACKS); do \
+	@for t in $(ALL_BINDERS); do \
 	  $(MAKE) -C binders/$$t clean; \
 	done
 	@rm -rf $(DIST_DIR) .master_build

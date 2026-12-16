@@ -1,0 +1,202 @@
+% ==============================================================================
+% sec_master_traps.tex — 4 Consolidated Zero-Repetition Exam Trap Sheets
+% 80 Unique High-Yield Huawei Traps Across All 8 Unified Domains (10 per Domain)
+% ==============================================================================
+
+% ==============================================================================
+% SHEET 1 [D1-D2]: Domain 1 (Foundations & VRP) + Domain 2 (Routing & MPLS)
+% ==============================================================================
+\pageheader[01 Traps: Found \& Rtg]{Master Exam Traps I: Foundations, VRP, Core Routing \& MPLS}{20 Zero-Repetition Exam Distinctions Covering Domain 1 (HCIA-Datacom V2.0) \& Domain 2 (HCIP-Core, ARST, Carrier Core \& HCIE)}
+
+\noindent
+\begin{minipage}[t]{0.49\textwidth}
+  \sectitle[ceeBlue]{Domain 1: Foundations, Switching, Security \& VRP (Traps 1--10)}
+  {%
+    \hwTabStyle{6.9}{8.7}{1.27}{2.5pt}
+    \begin{tabularx}{\linewidth}{K{0.58cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{\#} & \hdrtext{High-Yield Huawei Foundation Distinction} \\
+      \textbf{1} & \textbf{Route Preferences:} Direct \textbf{0} $<$ OSPF \textbf{10} $<$ IS-IS \textbf{15} $<$ Static \textbf{60} $<$ RIP \textbf{100} $<$ OSPF-ASE/NSSA \textbf{150} $<$ BGP (E/IBGP) \textbf{255}. Lower number wins. \\ \tabhline
+      \textbf{2} & \textbf{Hybrid vs Trunk:} Trunk strips tags ONLY for PVID; \textbf{Hybrid} strips tags for ANY VLAN listed in \cmd{port hybrid untagged vlan} (enables Voice/MUX VLANs). \\ \tabhline
+      \textbf{3} & \textbf{RSTP / MSTP Guards:} \cmd{stp edged-port enable} skips Listening/Learning; if it receives a BPDU it reverts to normal unless \cmd{stp bpdu-protection} shuts it down. \\ \tabhline
+      \textbf{4} & \textbf{Eth-Trunk LACP:} Default LACP system priority = \textbf{32768} (lowest wins Actor). Member ports must match speed, duplex, and count; M:N uses \cmd{max active-linknumber}. \\ \tabhline
+      \textbf{5} & \textbf{ACL Numbering \& Match:} Basic = \textbf{2000--2999} (src IP only); Advanced = \textbf{3000--3999} (5-tuple). Default step = \textbf{5}; Huawei evaluates rules in \textbf{config} (ascending ID) order. \\ \tabhline
+      \textbf{6} & \textbf{NAT Easy IP vs NAT Server:} \textbf{Easy IP} maps outbound traffic to the egress interface IP (no pool); \textbf{NAT Server} creates static 1:1 inbound port mapping + Server-Map entry. \\ \tabhline
+      \textbf{7} & \textbf{IPv6 NDP \& SLAAC:} Huawei routers suppress RAs by default---you must configure \cmd{undo ipv6 nd ra halt} on the gateway interface for hosts to auto-configure via SLAAC. \\ \tabhline
+      \textbf{8} & \textbf{VRPv5 vs VRPv8 / YunShan:} VRPv5 applies commands immediately (\cmd{save} persists); VRPv8/YunShan stages edits in candidate DB until \cmd{commit} (use \cmd{commit trial} for rollback safety). \\ \tabhline
+      \textbf{9} & \textbf{OSPF / STP / CAPWAP Timers:} OSPF Hello/Dead = \textbf{10/40\,s} (BMA/P2P) or \textbf{30/120\,s} (NBMA); STP Hello/Fwd/Max = \textbf{2/15/20\,s}; CAPWAP Ctrl/Data = UDP \textbf{5246/5247}. \\ \tabhline
+      \textbf{10} & \textbf{Python CLI Legacy:} \cmd{telnetlib} is plaintext and was removed in Python 3.13; V2.0 production automation uses SSHv2 via \cmd{paramiko} or \cmd{netmiko}. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.49\textwidth}
+  \sectitle[withdrawnred]{Domain 2: Core, ARST \& Expert Routing / MPLS (Traps 11--20)}
+  {%
+    \hwTabStyle{6.9}{8.7}{1.27}{2.5pt}
+    \begin{tabularx}{\linewidth}{K{0.58cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{\#} & \hdrtext{High-Yield Huawei Routing, MPLS \& HA Distinction} \\
+      \textbf{11} & \textbf{OSPF LSAs \& Grace-LSA:} Type 7 (NSSA) translates to Type 5 ONLY on the ABR with the \textbf{highest Router ID}; RFC 3623 Grace-LSA is strictly \textbf{Type 9} (Link-Local Opaque). \\ \tabhline
+      \textbf{12} & \textbf{IS-IS Defaults \& MT:} DIS Hello = \textbf{3.3\,s} (preemptive, no BDR); narrow max metric = 63, so set \cmd{cost-style wide} for TE/SR/BGP-LS; IPv6 MT requires \cmd{ipv6 enable topology ipv6}. \\ \tabhline
+      \textbf{13} & \textbf{BGP 12-Rule (+ ECMP) Order:} Huawei-local \textbf{PrefVal} (def 0, highest) beats \textbf{Local\_Pref} (def 100, highest); \cmd{Cluster\_List} length is checked BEFORE \cmd{Originator\_ID} / Router ID. \\ \tabhline
+      \textbf{14} & \textbf{RR \& GTSM Rules:} Route Reflectors NEVER reflect \textbf{Non-Client $\to$ Non-Client}. \textbf{GTSM} (\cmd{valid-ttl-hops}) checks $[255-H+1, 255]$ and is mutually exclusive with \cmd{ebgp-max-hop}. \\ \tabhline
+      \textbf{15} & \textbf{OSPFv3 LSA Split:} \textbf{0x2001/0x2002} carry topology ONLY (zero IPv6 prefixes); \textbf{0x0008} carries link-local addresses; \textbf{0x2009} carries intra-area IPv6 prefixes. \\ \tabhline
+      \textbf{16} & \textbf{LDP Defaults \& PHP:} Huawei LDP defaults to \textbf{DU + Ordered + Liberal}, PHP \textbf{Implicit Null (Label 3)} (never on wire), and \cmd{/32} host-only LSP trigger. \\ \tabhline
+      \textbf{17} & \textbf{RD vs RT \& Inter-AS VPN:} \textbf{RD} disambiguates overlapping prefixes; \textbf{RT} controls VRF import/export. Opt A = back-to-back VRF; Opt B = ASBR MP-EBGP; Opt C = RR VPNv4 + BGP-LU. \\ \tabhline
+      \textbf{18} & \textbf{BFD Formula \& NSR:} Detect time $= \text{DM}_{\text{remote}} \times \max(\text{Min\_Rx}_{\text{loc}}, \text{Min\_Tx}_{\text{rem}})$ (uses \textbf{remote} multiplier). \textbf{NSR} (\cmd{nsr}) syncs AMB$\to$SMB with zero peer Helper dependency. \\ \tabhline
+      \textbf{19} & \textbf{PIM-SM RPF \& SPT:} Default RPF selects lowest preference $\to$ longest mask (or longest mask first with \cmd{multicast longest-match}) $\to$ highest NH IP. Huawei \cmd{spt-switch-threshold 0} switches immediately. \\ \tabhline
+      \textbf{20} & \textbf{L2 Access Defense:} DHCP Snooping trusts uplinks only (\cmd{dhcp snooping trusted}); its binding table feeds \textbf{DAI} (anti-ARP spoof) and \textbf{IPSG} (anti-IP/MAC spoof). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% SHEET 2 [D3-D4]: Domain 3 (Campus & Wi-Fi 7) + Domain 4 (IP WAN & SD-WAN)
+% ==============================================================================
+\pageheader[02 Traps: Camp \& WAN]{Master Exam Traps II: CloudCampus, Wi-Fi 7, IP WAN \& SD-WAN}{20 Zero-Repetition Exam Distinctions Covering Domain 3 (HCIP-Campus \& Wi-Fi 7) \& Domain 4 (HCIP-WAN, SD-WAN \& HCIE)}
+
+\noindent
+\begin{minipage}[t]{0.49\textwidth}
+  \sectitle[ceeGreen]{Domain 3: CloudCampus, NAC, VXLAN \& Wi-Fi 7 (Traps 21--30)}
+  {%
+    \hwTabStyle{6.9}{8.7}{1.27}{2.5pt}
+    \begin{tabularx}{\linewidth}{K{0.58cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{\#} & \hdrtext{High-Yield Campus, NAC \& WLAN Distinction} \\
+      \textbf{21} & \textbf{NAC Ports \& RADIUS VLAN:} RADIUS Auth/Acct/CoA = UDP \textbf{1812/1813/3799}; Portal 2.0 = UDP \textbf{2000} (HACA uses TCP/HTTPS). Dynamic VLAN requires \cmd{Tunnel-Type=13}, \cmd{Medium=6}, \cmd{Private-Group-ID}. \\ \tabhline
+      \textbf{22} & \textbf{Free Mobility Architecture:} Separates identity (\textbf{Security Group}) from IP; policies enforce on the \textbf{PEP} (Border/Edge) via a Group-to-Group matrix independent of user subnet. \\ \tabhline
+      \textbf{23} & \textbf{Centralized vs Distributed VXLAN GW:} Centralized GW causes East-West hairpining and single-node ARP/MAC scaling bottlenecks; Distributed GW places Anycast L3 VBDIF on every Edge leaf. \\ \tabhline
+      \textbf{24} & \textbf{EVPN Types 2/3/5 \& IRB:} Type 2 advertises MAC/IP; Type 3 builds BUM Ingress Replication list; Type 5 advertises IP prefixes. Symmetric IRB uses a shared \textbf{L3 VNI} per tenant VRF. \\ \tabhline
+      \textbf{25} & \textbf{DHCP Option 43 vs Option 148:} \textbf{Option 43} delivers AC IP to Fit APs (CAPWAP); \textbf{Option 148} delivers iMaster NCE-Campus IP/port for Plug-and-Play (PnP) device onboarding. \\ \tabhline
+      \textbf{26} & \textbf{Native AC vs Independent AC:} Native AC integrates WLAN control into the CloudEngine S-series core/border switch (zero extra hardware, unified VXLAN/wired-wireless policy). \\ \tabhline
+      \textbf{27} & \textbf{Wi-Fi 7 \& AirEngine Suffixes:} 802.11be adds \textbf{320\,MHz} channels, \textbf{4096-QAM}, and \textbf{MLO} (multi-band aggregation). Outdoor IP68 APs use the \textbf{R} suffix (e.g., \cmd{AirEngine 6776R-51 / 8760R}). \\ \tabhline
+      \textbf{28} & \textbf{PoE PSE vs PD Budgets:} 802.3af = 15.4/12.95\,W; 802.3at (PoE+) = 30/25.5\,W; 802.3bt Type 3 = 60/51\,W; Type 4 = \textbf{90/71.3\,W} (required for flagship Wi-Fi 7 APs and Agile RUs). \\ \tabhline
+      \textbf{29} & \textbf{SVF / Simplified Architecture:} Central switch + optical-electrical PoE (300\,m+) to fanless Remote Units (RUs) collapses 3-tier access into 1 logical management plane (zero access-layer config). \\ \tabhline
+      \textbf{30} & \textbf{CampusInsight 1-3-5 O\&M:} Telemetry + protocol trace playback targets \textbf{1\,min} fault detection, \textbf{3\,min} root-cause location, and \textbf{5\,min} rectification across Assoc/Auth/DHCP/Roam stages. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.49\textwidth}
+  \sectitle[wireOrange]{Domain 4: Enterprise IP WAN \& SD-WAN (Traps 31--40)}
+  {%
+    \hwTabStyle{6.9}{8.7}{1.27}{2.5pt}
+    \begin{tabularx}{\linewidth}{K{0.58cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{\#} & \hdrtext{High-Yield WAN, SRv6 \& SD-WAN Distinction} \\
+      \textbf{31} & \textbf{RSVP-TE vs SR-MPLS:} RSVP-TE maintains $O(N^2)$ per-tunnel state on transit P routers (Make-Before-Break uses SE style); \textbf{SR-MPLS} keeps \textbf{zero transit state} via headend SID stacks. \\ \tabhline
+      \textbf{32} & \textbf{SRGB \& SID Scope:} Configure uniform \cmd{segment-routing global-block 16000 23999} across core; Node-SID = \cmd{SRGB\_Start + Index} (global), while Adj-SID is locally significant per link. \\ \tabhline
+      \textbf{33} & \textbf{SR Policy \& Tunnel Select-Seq:} SR Policy keys on \cmd{<Headend, Color, Endpoint>} (highest candidate preference wins; BSID abstracts segments). LDP fallback keyword is \cmd{cr-lsp lsp} (not \cmd{ldp}). \\ \tabhline
+      \textbf{34} & \textbf{SRv6 BE vs SRv6 TE Policy:} SRv6 BE carries 1 SID in IPv6 DA with \textbf{no SRH}; SRv6 Policy adds SRH (NH=43, Type=4), puts final \cmd{End.DT4} in \cmd{SL[0]}, decrements \cmd{SL} to 0, and PSP pops SRH. \\ \tabhline
+      \textbf{35} & \textbf{TI-LFA Protection:} Uses P-space, Q-space, and PQ-node repair lists for \textbf{100\% topology-independent} sub-50\,ms FRR; VRPv8 IS-IS command is \cmd{ti-lfa level-2} (not \cmd{ti-lfa enable}). \\ \tabhline
+      \textbf{36} & \textbf{GRE over IPsec \& IKE Ports:} IPsec alone cannot carry multicast/OSPF, so wrap GRE inside IPsec Transport/Tunnel mode. IKE = UDP \textbf{500}; NAT-T = UDP \textbf{4500}; ESP = IP Proto \textbf{50}. \\ \tabhline
+      \textbf{37} & \textbf{SD-WAN 3 Planes \& ZTP:} iMaster NCE-WAN = Mgmt/Ctrl, RR/vRR reflects EVPN overlay + TNP attributes, CPE forwards data. ZTP supports Email, USB, and DHCP Option 148 onboarding. \\ \tabhline
+      \textbf{38} & \textbf{App-ID, A-FEC \& MSS:} 3-stage App-ID (SA/FPI/Custom) drives SLA steering; \textbf{A-FEC} recovers up to \textbf{20\%} packet loss on Internet links; clamp TCP MSS to \textbf{1360\,B} to avoid IPsec fragmentation. \\ \tabhline
+      \textbf{39} & \textbf{CAR vs GTS, WRED \& HQoS:} \textbf{CAR} drops/remarks excess immediately; \textbf{GTS} buffers bursts (adds delay). \textbf{WRED} prevents TCP global sync. NE8000 HQoS schedules \textbf{FQ $\to$ SQ $\to$ GQ}. \\ \tabhline
+      \textbf{40} & \textbf{BGP-LS vs PCEP:} \textbf{BGP-LS} (RFC 9552) exports IGP/TE/delay topology northbound to NCE-IP; \textbf{PCEP} (\cmd{pce-client}, TCP \textbf{4189}, \cmd{display pce protocol session}) pushes paths southbound. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% SHEET 3 [D5-D6]: Domain 5 (Data Center & AI) + Domain 6 (Carrier IP, 5G & Cloud)
+% ==============================================================================
+\pageheader[03 Traps: DCN \& Carrier]{Master Exam Traps III: Data Center, AI Fabric, Carrier IP \& 5G Cloud}{20 Zero-Repetition Exam Distinctions Covering Domain 5 (HCIP/HCIE-DCN) \& Domain 6 (Carrier Core, IP/Cloud Bearer \& HCIE-Carrier)}
+
+\noindent
+\begin{minipage}[t]{0.49\textwidth}
+  \sectitle[ceeViolet]{Domain 5: Data Center, M-LAG, EVPN \& AI Fabric (Traps 41--50)}
+  {%
+    \hwTabStyle{6.9}{8.7}{1.27}{2.5pt}
+    \begin{tabularx}{\linewidth}{K{0.58cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{\#} & \hdrtext{High-Yield Data Center \& CloudFabric Distinction} \\
+      \textbf{41} & \textbf{Clos Oversubscription Ratios:} $\text{Ratio} = \text{Downlink Server BW} / \text{Uplink Spine BW}$. General Cloud = \textbf{3:1}; Storage/DB = \textbf{2:1}; AI/HPC RoCEv2 fabrics require strict \textbf{1:1} non-blocking. \\ \tabhline
+      \textbf{42} & \textbf{M-LAG Split-Brain \& DAD:} Independent control planes synced via DFS Peer-Link (\cmd{Eth-Trunk0}); if Peer-Link fails while DAD stays OK, Backup Leaf sets service ports to \cmd{Error-Down} (Master keeps 100\%). \\ \tabhline
+      \textbf{43} & \textbf{M-LAG Recovery Blackhole Guard:} Always configure \cmd{ospf peer hold-max-cost timer 300000} (240\,s M-LAG Up + 60\,s MAC/ARP sync) so a rebooting Leaf delays attracting north-south traffic. \\ \tabhline
+      \textbf{44} & \textbf{Anycast VTEP Loopback Split:} M-LAG Leafs share identical \cmd{LoopBack0} (VXLAN Anycast VTEP IP) for tunnel redundancy, but MUST keep unique \cmd{LoopBack1} for OSPF/BGP Router ID and DFS source. \\ \tabhline
+      \textbf{45} & \textbf{EVPN Multi-Homing \& Split-Horizon:} Binding identical 10-byte \cmd{esi} enables All-Active by default on VRPv8 (match \cmd{lacp system-id}). Type 1 = Aliasing/Mass-Withdraw; Type 4 = DF election. \\ \tabhline
+      \textbf{46} & \textbf{Live VM Mobility Sequence:} New Leaf learns moved VM via Gratuitous ARP, increments EVPN Type 2 \textbf{MAC Mobility Sequence}, withdraws old host route, and stops flooding via ARP Suppression / ND Proxy. \\ \tabhline
+      \textbf{47} & \textbf{Microseg EPG vs SFC:} \textbf{EPG} enforces zero-trust East-West isolation inside the same subnet/BD; \textbf{SFC} steers traffic through USG \cmd{vsys} / SLB service chains via PBR or NSH. \\ \tabhline
+      \textbf{48} & \textbf{iLossless AI Fabric (PFC + ECN):} Even 0.1\% loss slashes RoCEv2 RDMA throughput by 50\%. Set \textbf{ECN threshold $<$ PFC XOFF} so CNP slows senders before PAUSE frames cause head-of-line deadlock. \\ \tabhline
+      \textbf{49} & \textbf{Multi-DC DCI \& Anti-Tromboning:} Border Leafs inject EVPN \cmd{/32} host routes + GSLB for optimal DC ingress; intra-DC loopback/inter-VPN leaking uses \cmd{service type tunnel} internal ports. \\ \tabhline
+      \textbf{50} & \textbf{CloudFabric Easy vs Manual Underlay:} Easy Mode auto-discovers Spine-Leaf topology via LLDP/ZTP; Digital Twin runs pre-change formal verification before committing policy to live CloudEngine switches. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.49\textwidth}
+  \sectitle[fiberAqua]{Domain 6: Carrier IP, 5G Transport \& Telco Cloud (Traps 51--60)}
+  {%
+    \hwTabStyle{6.9}{8.7}{1.27}{2.5pt}
+    \begin{tabularx}{\linewidth}{K{0.58cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{\#} & \hdrtext{High-Yield Carrier, 5G \& Telco Cloud Distinction} \\
+      \textbf{51} & \textbf{PPPoE vs IPoE Broadband:} PPPoE adds 8\,B overhead (MTU \textbf{1492}); \textbf{IPoE} uses DHCP Option 82 (full MTU \textbf{1500}) and native high-efficiency IPTV multicast replication on BNG/BRAS. \\ \tabhline
+      \textbf{52} & \textbf{CGNAT vs DS-Lite:} CGNAT (NAT444) uses RFC 6598 \cmd{100.64.0.0/10} with deterministic port blocks; \textbf{DS-Lite} tunnels IPv4-in-IPv6 (CPE B4 $\to$ Carrier AFTR) over pure IPv6 access. \\ \tabhline
+      \textbf{53} & \textbf{vBRAS CUPS 3 Interfaces:} Control Plane (CP) connects to User Plane (UP) via \textbf{NETCONF} (mgmt), \textbf{CUSP} (TCP 6653 control/sessions), and \textbf{VXLAN} (protocol packet punt for auth). \\ \tabhline
+      \textbf{54} & \textbf{G-SRv6 Compression:} Packs \textbf{4 $\times$ 32-bit C-SIDs} into a single 128-bit IPv6 slot (cutting SRH header overhead by up to 75\%) while preserving full IPv6 forwarding compatibility. \\ \tabhline
+      \textbf{55} & \textbf{BIER / BIERv6 Multicast:} Encodes egress BFRs as a \textbf{BitString} and forwards via stateless BIFT bitwise AND---eliminating per-flow $(S,G)$ PIM/mLDP state on every transit core router. \\ \tabhline
+      \textbf{56} & \textbf{Seamless MPLS \& Carrier EVPN:} Separates Access/Agg/Core IGPs and stitches end-to-end LSPs via \textbf{BGP-LU} (RFC 8277) so ABRs hold zero customer VPN state; FlowSpec uses \textbf{RFC 8955}. \\ \tabhline
+      \textbf{57} & \textbf{FlexE Hard Slicing:} L1.5 64B/66B TDM shim carves 100GE into \textbf{20 $\times$ 5\,Gbit/s} calendar slots (\cmd{flex-channel} in Mbps) delivering zero burst cross-talk for 5G uRLLC/power slices. \\ \tabhline
+      \textbf{58} & \textbf{SyncE vs 1588v2 PTP Math:} \textbf{SyncE} locks \textbf{frequency only}; \textbf{1588v2 PTP} locks \textbf{phase + time} ($\le \pm 1.5\,\mu$s TDD). 1\,m Tx/Rx fiber mismatch = ~5\,ns one-way delay $\Rightarrow$ \textbf{~2.5\,ns phase error}. \\ \tabhline
+      \textbf{59} & \textbf{iFIT (RFC 9341) Telemetry:} Alternate-Marking colors 100\% real packets: \textbf{L-bit} measures $10^{-6}$ hop-by-hop loss (NTP suffices); \textbf{D-bit} measures delay (one-way delay requires \textbf{1588v2 PTP}). \\ \tabhline
+      \textbf{60} & \textbf{USG Firewall, HRP \& NFV:} Zone priorities: Local \textbf{100}, Trust \textbf{85}, DMZ \textbf{50}, Untrust \textbf{5}. HRP/VGMP syncs dual-FW state; \cmd{interface Virtual-if api transform} preps \cmd{vsys}; SR-IOV/DPDK bypasses host kernel. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% SHEET 4 [D7-D8]: Domain 7 (Optical, CT & Wireless) + Domain 8 (Auto & Design)
+% ==============================================================================
+\pageheader[04 Traps: CT \& Auto/Arch]{Master Exam Traps IV: Optical, CT Wireless, Automation \& Design}{20 Zero-Repetition Exam Distinctions Covering Domain 7 (HCIA-CT \& Carrier L2) \& Domain 8 (NetAuto, ENSD \& Solution Architect)}
+
+\noindent
+\begin{minipage}[t]{0.49\textwidth}
+  \sectitle[ceeGreen]{Domain 7: Optical, SDH/OTN, 5G Wireless \& CT (Traps 61--70)}
+  {%
+    \hwTabStyle{6.9}{8.7}{1.27}{2.5pt}
+    \begin{tabularx}{\linewidth}{K{0.58cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{\#} & \hdrtext{High-Yield Optical, Wireless \& CT Distinction} \\
+      \textbf{61} & \textbf{SMF vs MMF \& Windows:} SMF (9/125\,$\mu$m, G.652D/G.655/G.657) operates at \textbf{1310\,nm} (zero dispersion, ~0.35\,dB/km) and \textbf{1550\,nm} (lowest loss, ~0.20\,dB/km); MMF (50/125\,$\mu$m OM3/OM4) uses 850\,nm. \\ \tabhline
+      \textbf{62} & \textbf{UPC vs APC Connectors:} \textbf{UPC} (blue, flat/domed, RL $\ge 50$\,dB) vs \textbf{APC} (green, \textbf{8$^\circ$ angle}, RL $\ge 60$\,dB for PON/CATV). Never mate UPC directly to APC---air gap causes severe loss/damage. \\ \tabhline
+      \textbf{63} & \textbf{SDH \& MSTP Encapsulation:} SDH STM-1 = \textbf{155.52\,Mbps} (9$\times$270\,B, 125\,$\mu$s = 8000\,fps; STM-4/16/64 scale 4$\times$). MSTP carries Ethernet over SDH using \textbf{GFP + VCAT + LCAS} (hitless resize). \\ \tabhline
+      \textbf{64} & \textbf{PON / POL Power Budget:} Passive ODN (zero field power) supports \textbf{20\,km} reach and \textbf{1:64} split (1:64 splitter $\approx 18$\,dB loss); GPON = 1490/1310\,nm, XGS-PON = 1577/1270\,nm, 50G PON = 1342/1286\,nm. \\ \tabhline
+      \textbf{65} & \textbf{DWDM, OTN \& fgOTN:} DWDM packs C/C+L-band channels (ITU G.694.1); OTN (G.709) wraps ODUk with FEC \& overhead; \textbf{fgOTN} extends hard TDM pipes down to \textbf{10\,Mbps} granularity (replaces SDH). \\ \tabhline
+      \textbf{66} & \textbf{F5G-A Optical Sensing:} Uses fiber backscattering physics---Rayleigh (vibration/intrusion), Brillouin (strain/temp), Raman (distributed temperature)---to turn passive fiber into a pipeline/perimeter sensor. \\ \tabhline
+      \textbf{67} & \textbf{5G SA vs NSA \& MEC UPF:} \textbf{NSA} anchors control on 4G EPC; \textbf{SA} uses native 5GC SBA (AMF/SMF/UPF) unlocking Network Slicing \& uRLLC. Local \textbf{UPF sinking} keeps industrial campus traffic on-site. \\ \tabhline
+      \textbf{68} & \textbf{Microwave Fresnel \& Rain Fade:} Keep $\ge 60\%$ of the \textbf{1st Fresnel zone} clear of obstacles; bands $>10$\,GHz suffer rain attenuation---mitigate via \textbf{AMC} (adaptive modulation) and \textbf{XPIC} (dual-pol reuse). \\ \tabhline
+      \textbf{69} & \textbf{LampSite DIS Architecture:} 3-tier indoor 5G: \textbf{BBU} (baseband) $\xrightarrow{\text{CPRI/eCPRI}}$ \textbf{RHUB} (aggregation) $\xrightarrow{\text{Cat6A/Hybrid PoE}}$ \textbf{pRRU} (4T4R MIMO ceiling head) for dense stadiums/airports. \\ \tabhline
+      \textbf{70} & \textbf{Carrier L2VPN \& RRPP:} Martini VLL uses LDP (\cmd{mpls l2vc}), VPLS uses \cmd{vsi} with full-mesh split-horizon; \textbf{RRPP} delivers sub-50\,ms carrier Ethernet ring failover (replaces slow STP in metro rings). \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.49\textwidth}
+  \sectitle[headerbg]{Domain 8: Automation, Sizing \& Architecture (Traps 71--80)}
+  {%
+    \hwTabStyle{6.9}{8.7}{1.27}{2.5pt}
+    \begin{tabularx}{\linewidth}{K{0.58cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{\#} & \hdrtext{High-Yield NetAuto, ENSD \& SA Distinction} \\
+      \textbf{71} & \textbf{Python Copy \& Mutable Traps:} \cmd{dict.copy()} / \cmd{list[:]} are \textbf{shallow} (nested lists stay shared)---use \cmd{copy.deepcopy(d)}. Never use mutable defaults like \cmd{def f(x=[])} (persists across calls). \\ \tabhline
+      \textbf{72} & \textbf{Git 4 Areas \& CodeHub:} Working Dir $\xrightarrow{\text{add}}$ Staging Index $\xrightarrow{\text{commit}}$ Local Repo $\xrightarrow{\text{push}}$ Remote (CodeHub). \cmd{git reset --soft} keeps staged edits; \cmd{--hard} wipes working tree. \\ \tabhline
+      \textbf{73} & \textbf{SNMPv3 vs SSH/NETCONF:} SNMPv3 \cmd{authPriv} encrypts polling/traps (UDP 161/162) but lacks transactional rollback; \textbf{NETCONF} (SSH TCP 830, XML/YANG) supports \cmd{lock}, \cmd{validate}, and atomic \cmd{commit}. \\ \tabhline
+      \textbf{74} & \textbf{ncclient \& RESTCONF:} Huawei VRP \cmd{ncclient} requires \cmd{device\_params=\{'name':'huaweiyang'\}}. \textbf{RESTCONF} (RFC 8040) maps YANG paths to HTTPS/JSON CRUD (\cmd{GET/POST/PUT/PATCH/DELETE}). \\ \tabhline
+      \textbf{75} & \textbf{gRPC Telemetry Streaming:} Replaces 5-min SNMP pull with sub-second HTTP/2 + Protobuf (GPB) dial-out push from NE8000/CloudEngine to iMaster NCE / FabricInsight / CampusInsight. \\ \tabhline
+      \textbf{76} & \textbf{Huawei OPS vs AOC:} \textbf{OPS} runs event-driven Python scripts on-box (CloudEngine); \textbf{AOC} (Agile Open Container) uses \textbf{SND} (device driver) + \textbf{SSP} (service Jinja2/YANG) with dry-run diff \& atomic commit. \\ \tabhline
+      \textbf{77} & \textbf{Availability \& RTO/RPO Math:} $A = \text{MTBF}/(\text{MTBF}+\text{MTTR})$. \textbf{99.99\%} = 52.6\,min/yr downtime; \textbf{99.999\%} = \textbf{5.26\,min/yr}. \textbf{RTO} = max recovery time; \textbf{RPO} = max acceptable data loss window. \\ \tabhline
+      \textbf{78} & \textbf{Optical Transceiver Reaches:} \textbf{SR} = 100\,m (MMF 850\,nm); \textbf{LR} = 10\,km (SMF 1310\,nm); \textbf{ER} = 40\,km (SMF 1550\,nm); \textbf{ZR} = 80\,km (SMF 1550\,nm). Form factors: SFP+ (10G), SFP28 (25G), QSFP28 (100G), QSFP-DD (400G). \\ \tabhline
+      \textbf{79} & \textbf{Huawei N1 Licensing \& TCO:} N1 bundles \textbf{Foundation} (base OS/mgmt) + \textbf{Advanced} (VXLAN/EVPN/SRv6/telemetry) + \textbf{Add-On} + mandatory \textbf{SnS} (software maintenance). 5-yr TCO is ~35\% CAPEX / ~65\% OPEX. \\ \tabhline
+      \textbf{80} & \textbf{HLD vs LLD \& Lab Survival:} \textbf{HLD} defines architecture, redundancy \& BoQ; \textbf{LLD} locks IP/VLAN/RD/RT/port tables \& CLI scripts. On NE8000 labs run \cmd{system-view immediately}, \cmd{undo dcn} on \cmd{GE0/0/0}, \& \cmd{save}. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}

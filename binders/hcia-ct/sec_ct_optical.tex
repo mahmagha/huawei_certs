@@ -1,11 +1,70 @@
 % ==============================================================================
-% sec_ct_optical.tex — Pages 8-10 [OptAc, OptTr, F5G]: Optical Communication
+% sec_ct_optical.tex — Pages 8-11 [Fiber, OptAc, OptTr, F5G]: Optical Communication
 % ==============================================================================
 
 % ==============================================================================
-% PAGE 8 [OptAc]: Optical Access Network (PON / POL)
+% PAGE 8 [Fiber]: Optical Fiber Basics, Attenuation/Dispersion, SDH & MSTP
 % ==============================================================================
-\pageheader[08 Optical Access]{Optical Access Network: GPON / 10G PON / 50G PON \& Campus POL}{Passive Optical Network (OLT / ODN / ONU), Wavelengths, Optical Power Budget Formula, TDMA/DBA \& POL Advantages}
+\pageheader[08 Fiber \& SDH]{Optical Fiber Fundamentals, Impairments, SDH (G.707) \& MSTP}{SMF vs MMF Wavelengths, Attenuation/Dispersion, UPC vs APC Connectors, SDH STM-N Hierarchy \& MSTP (GFP / VCAT / LCAS)}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeGreen]{Optical Fiber Propagation, Connectors \& SDH / MSTP Frame Structure}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzCtFiberSdh}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{Optical Fiber Standards, Windows \& Transmission Impairments}
+  {%
+    \hwTabStyle{6.9}{8.7}{1.27}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Fiber Topic} & \hdrtext{Core Physics, ITU-T Standard \& Engineering Value} \\
+      \textbf{SMF Types} & \textbf{G.652D} (standard metro/long-haul); \textbf{G.655} (NZDSF, reduces FWM in DWDM); \textbf{G.657} (bend-insensitive FTTH drop cable). \\ \tabhline
+      \textbf{Operating Windows} & \textbf{850\,nm} (MMF SR); \textbf{1310\,nm} O-band (zero dispersion, $\approx 0.35$\,dB/km); \textbf{1550\,nm} C-band (lowest loss, $\approx 0.20$\,dB/km, EDFA amp). \\ \tabhline
+      \textbf{Attenuation} & Caused by absorption, \textbf{Rayleigh scattering} ($\propto \lambda^{-4}$), macro/micro bending, splices ($\approx 0.1$\,dB), and connectors ($\approx 0.5$\,dB). \\ \tabhline
+      \textbf{Dispersion \& NL} & \textbf{CD} (chromatic, pulse broadening vs $\lambda$); \textbf{PMD} (critical at $\ge 10$\,G); nonlinear \textbf{SPM/XPM/FWM} at high launch power. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[ceeViolet]{SDH (ITU-T G.707) Bitrates, Multiplexing \& Protection}
+  {%
+    \hwTabStyle{6.9}{8.7}{1.27}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{SDH Concept} & \hdrtext{Exact Specification \& Carrier Behavior} \\
+      \textbf{STM-N Rates} & \textbf{STM-1} = 155.52\,Mbps $\vert$ \textbf{STM-4} = 622.08\,Mbps $\vert$ \textbf{STM-16} = 2.488\,Gbps $\vert$ \textbf{STM-64} = 9.953\,Gbps ($N \times 155.52$\,M). \\ \tabhline
+      \textbf{Mux Hierarchy} & Container (C) $\to$ Virtual Container (VC + POH) $\to$ TU/TUG $\to$ AU/AUG $\to$ STM-N (2\,M E1 maps into VC-12; 140\,M into VC-4). \\ \tabhline
+      \textbf{RSOH vs MSOH} & \textbf{RSOH} (Rows 1--3): terminated at every regenerator; \textbf{MSOH} (Rows 5--9): terminated at multiplex section endpoints; \textbf{AU-PTR} locates VC-4. \\ \tabhline
+      \textbf{SDH Protection} & Linear \textbf{MSP 1+1}, dual-fed \textbf{SNCP}, and \textbf{MS-SPRing} all deliver deterministic \textbf{$<$50\,ms} TDM failover. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{4pt}
+  \sectitle[wireOrange]{MSTP (Multi-Service Transport Platform) Key Protocols}
+  {%
+    \hwTabStyle{6.9}{8.7}{1.27}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{MSTP Mechanism} & \hdrtext{Role in Carrying Ethernet Over SDH} \\
+      \textbf{GFP (G.7041)} & Generic Framing Procedure maps variable Ethernet/IP frames cleanly into synchronous SDH VC payloads (GFP-F / GFP-T). \\ \tabhline
+      \textbf{VCAT} & Virtual Concatenation groups non-contiguous VC-12/VC-3/VC-4 channels (e.g., VC-4-7v) to match Ethernet rates efficiently. \\ \tabhline
+      \textbf{LCAS (G.7042)} & Link Capacity Adjustment Scheme dynamically adds/removes VCAT members \textbf{hitlessly} without dropping live traffic. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{UPC vs APC \& Optical Connector Types:} \normalfont \textbf{LC} (compact SFP/QSFP), \textbf{SC} (square PON/OLT), \textbf{FC} (threaded test/SDH), \textbf{MPO} (12/24-fiber 40G/100G/400G). Never mate flat blue \textbf{UPC} to $8^\circ$ green \textbf{APC}.}
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+% PAGE 9 [OptAc]: Optical Access Network (PON / POL)
+% ==============================================================================
+\pageheader[09 Optical Access]{Optical Access Network: GPON / 10G PON / 50G PON \& Campus POL}{Passive Optical Network (OLT / ODN / ONU), Wavelengths, Optical Power Budget Formula, TDMA/DBA \& POL Advantages}
 
 \noindent
 \begin{minipage}[t]{0.55\textwidth}
@@ -62,9 +121,9 @@
 \clearpage
 
 % ==============================================================================
-% PAGE 9 [OptTr]: Optical Transport Network (DWDM / OTN / fgOTN)
+% PAGE 10 [OptTr]: Optical Transport Network (DWDM / OTN / fgOTN)
 % ==============================================================================
-\pageheader[09 Optical Trans]{Optical Transport Network: DWDM, OTN, fgOTN \& ASON Protection}{DWDM C/C+L Band Wavelength Spacing (G.694.1), OTN ODU Hierarchy (G.709), fgOTN 10\,Mbps Hard Pipes \& ASON $<$50\,ms}
+\pageheader[10 Optical Trans]{Optical Transport Network: DWDM, OTN, fgOTN \& ASON Protection}{DWDM C/C+L Band Wavelength Spacing (G.694.1), OTN ODU Hierarchy (G.709), fgOTN 10\,Mbps Hard Pipes \& ASON $<$50\,ms}
 
 \noindent
 \begin{minipage}[t]{0.55\textwidth}
@@ -120,9 +179,9 @@
 \clearpage
 
 % ==============================================================================
-% PAGE 10 [F5G]: F5G-Advanced (F5G-A) & Optical Fiber Sensing
+% PAGE 11 [F5G]: F5G-Advanced (F5G-A) & Optical Fiber Sensing
 % ==============================================================================
-\pageheader[10 F5G-A \& Sense]{F5G-Advanced (F5G-A): All-Optical Evolution \& Optical Sensing}{ETSI F5G-A 6 Dimensions, FTTR/FTTO All-Optical Access, Backscattering Physics (Rayleigh/Brillouin/Raman) \& Green Savings}
+\pageheader[11 F5G-A \& Sense]{F5G-Advanced (F5G-A): All-Optical Evolution \& Optical Sensing}{ETSI F5G-A 6 Dimensions, FTTR/FTTO All-Optical Access, Backscattering Physics (Rayleigh/Brillouin/Raman) \& Green Savings}
 
 \noindent
 \begin{minipage}[t]{0.55\textwidth}

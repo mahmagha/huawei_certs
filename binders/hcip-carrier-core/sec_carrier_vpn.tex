@@ -3,9 +3,9 @@
 % ==============================================================================
 
 % ==============================================================================
-% PAGE 7 [MPLS]: Carrier VPNs I — MPLS / LDP Core Architecture & PHP
+% PAGE 8 [MPLS]: Carrier VPNs I — MPLS / LDP Core Architecture & PHP
 % ==============================================================================
-\pageheader[07 MPLS \& LDP]{Carrier VPNs I: MPLS Shim Header, Forwarding Tables \& LDP Core Engine}{32-Bit Shim Header, Reserved Labels (0--15), FTN/ILM/NHLFE, LDP DU+Ordered+Liberal, PHP, LSP Triggers \& Verification}
+\pageheader[08 MPLS \& LDP]{Carrier VPNs I: MPLS Shim Header, Forwarding Tables \& LDP Core Engine}{32-Bit Shim Header, Reserved Labels (0--15), FTN/ILM/NHLFE, LDP DU+Ordered+Liberal, PHP, LSP Triggers \& Verification}
 
 \noindent
 \begin{minipage}[t]{0.55\textwidth}
@@ -65,9 +65,9 @@
 \clearpage
 
 % ==============================================================================
-% PAGE 8 [L3VPN]: Carrier VPNs II — BGP/MPLS IP VPN (RD/RT, VPNv4, PE-CE)
+% PAGE 9 [L3VPN]: Carrier VPNs II — BGP/MPLS IP VPN (RD/RT, VPNv4, PE-CE)
 % ==============================================================================
-\pageheader[08 BGP/MPLS VPN]{Carrier VPNs II: BGP/MPLS IP VPN (RD/RT, VPNv4, 2-Label Fwd \& PE--CE)}{VRF Isolation, 96-Bit VPNv4, Export/Import RT Matching, 2-Label Stack, OSPF/BGP PE--CE Loop Prevention \& Hub-and-Spoke}
+\pageheader[09 BGP/MPLS VPN]{Carrier VPNs II: BGP/MPLS IP VPN (RD/RT, VPNv4, 2-Label Fwd \& PE--CE)}{VRF Isolation, 96-Bit VPNv4, Export/Import RT Matching, 2-Label Stack, OSPF/BGP PE--CE Loop Prevention \& Hub-and-Spoke}
 
 \noindent
 \begin{minipage}[t]{0.55\textwidth}
@@ -123,4 +123,65 @@
       \textbf{4. L2VPN Scope} & \textbf{VLL/PWE3} (\cmd{mpls l2vc}, P2P Martini/Kompella), \textbf{VPLS} (\cmd{vsi}, P2MP LDP/BGP), \& \textbf{EVPN} (modern unified L2/L3 control plane) \\ \tabbottomrule
     \end{tabularx}\par
   }
+\end{minipage}
+\clearpage
+
+% ==============================================================================
+% PAGE 10 [L2VPN]: Carrier L2VPN — VLL / PWE3, VPLS & Evolution to EVPN
+% ==============================================================================
+\pageheader[10 Carrier L2VPN]{Carrier L2VPN: VLL / PWE3 (Martini \& Kompella), VPLS \& EVPN}{P2P Pseudowires (LDP Martini vs BGP Kompella vs CCC), PW Redundancy, P2MP VPLS Full-Mesh Split-Horizon, H-VPLS \& EVPN}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \sectitle[ceeGreen]{P2P VLL / PWE3 Two-Label Forwarding vs P2MP VPLS Full-Mesh VSI}
+  \begin{center}
+    \vspace{-2pt}
+    \resizebox{\linewidth}{!}{\tikzCcLtwoVpn}
+    \vspace{-4pt}
+  \end{center}
+
+  \sectitle[ceeBlue]{Carrier L2VPN Signaling Modes \& Architecture Comparison}
+  {%
+    \hwTabStyle{6.9}{8.7}{1.27}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{2.20cm} M{2.10cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{L2VPN Mode} & \hdrtext{Signaling} & \hdrtext{Scalability, Mechanics \& Carrier Role} \\
+      \textbf{CCC} & Static LSP & Single-label local/remote cross-connect; zero signaling overhead, poor scalability (static manual labels). \\ \tabhline
+      \textbf{Martini VLL} & Targeted LDP & P2P PWE3 using VC-ID + VC-Type (Ethernet/VLAN); remote LDP exchanges inner VC label (most deployed P2P VLL). \\ \tabhline
+      \textbf{Kompella VLL} & MP-BGP & Allocates CE-ID label blocks via BGP (no full-mesh LDP needed); simplifies inter-AS L2VPN provisioning. \\ \tabhline
+      \textbf{VPLS (LDP/BGP)} & LDP or BGP & P2MP emulated LAN via Virtual Switch Instance (\cmd{vsi}) with MAC learning; \textbf{Split-Horizon} blocks PW$\to$PW flooding. \\ \tabhline
+      \textbf{H-VPLS / EVPN} & SPE-UPE / BGP & \textbf{H-VPLS} cuts $N(N-1)/2$ PW mesh via UPE$\to$SPE hierarchy; \textbf{EVPN} replaces VPLS with BGP MAC/All-Active ESI control. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.435\textwidth}
+  \sectitle[wireOrange]{NetEngine NE8000 VRPv8 VLL (Martini) \& VPLS CLI}
+  {%
+    \hwTabStyle{6.9}{8.7}{1.27}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{1.95cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{L2VPN Block} & \hdrtext{Huawei NE8000 VRPv8 Config (\cmd{commit})} \\
+      \textbf{1. Global L2VPN} & \cmd{mpls l2vpn} $\to$ \cmd{mpls ldp remote-peer PE2} $\to$ \cmd{remote-ip 10.0.0.2} \\ \tabhline
+      \textbf{2. Martini VLL} & \cmd{interface GE0/1/1.10} $\to$ \cmd{vlan-type dot1q 10} $\to$ \cmd{mpls l2vc 10.0.0.2 100} (add \cmd{secondary} for PW Redundancy) \\ \tabhline
+      \textbf{3. LDP VPLS} & \cmd{vsi VPLS1} $\to$ \cmd{pwsignal ldp} $\to$ \cmd{vsi-id 100} $\to$ \cmd{peer 10.0.0.2} $\to$ \cmd{peer 10.0.0.3} \\ \tabhline
+      \textbf{4. Bind AC} & \cmd{interface GE0/1/2.20} $\to$ \cmd{vlan-type dot1q 20} $\to$ \cmd{l2 binding vsi VPLS1} \\ \tabhline
+      \textbf{5. Tunnel Pol.} & \cmd{mpls l2vc 10.0.0.2 100 tunnel-policy TP1} (steers PW over RSVP-TE / SR-MPLS) \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+  \vspace{4pt}
+  \sectitle[ceeViolet]{L2VPN Verification (\cmd{display} Expected Outputs)}
+  {%
+    \hwTabStyle{6.9}{8.7}{1.27}{2.4pt}
+    \begin{tabularx}{\linewidth}{M{3.55cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{VRPv8 Command} & \hdrtext{Expected Healthy Output} \\
+      \cmd{display mpls l2vc} & \cmd{session state: up}, AC status = \cmd{up}, local/remote VC labels \\ \tabhline
+      \cmd{display vsi name VPLS1 verbose} & VSI state = \cmd{up}, full-mesh peer PWs = \cmd{up}, Split-Horizon active \\ \tabhline
+      \cmd{display mac-address vsi VPLS1} & Dynamic CE MACs learned on AC and remote PW peers \\ \tabhline
+      \cmd{display mpls ldp remote-peer} & Targeted LDP session = \cmd{Operational} with peer PE \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+  \notebox[hybridbg]{withdrawnred}{\trap{Martini VLL Up Checklist:} \normalfont A Martini PW stays \cmd{Down} if VC-ID, encapsulation type (\cmd{Ethernet} vs \cmd{VLAN}), or interface MTU mismatches between PE1 and PE2 (or if no outer LSP tunnel exists).}
 \end{minipage}

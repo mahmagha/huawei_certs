@@ -1,0 +1,28 @@
+% ==============================================================================
+% main.tex — Consolidated Master Exam Traps Appendix (4 Sheets, 80 Unique Traps)
+% ==============================================================================
+\makeatletter
+\@ifundefined{ifdrafttabs}{\newif\ifdrafttabs\drafttabsfalse}{}
+\@ifundefined{ifextcache}{\newif\ifextcache\extcachetrue}{}
+\@ifundefined{ifduplexprint}{\newif\ifduplexprint\duplexprintfalse}{}
+\@ifundefined{ifportraitmode}{\newif\ifportraitmode\portraitmodefalse}{}
+\@ifundefined{ifslidesmode}{\newif\ifslidesmode\slidesmodefalse}{}
+\makeatother
+
+\ifduplexprint
+  \PassOptionsToClass{twoside}{article}
+\fi
+
+\ifportraitmode
+  \documentclass[10pt,a4paper]{article}
+\else
+  \documentclass[10pt,a4paper,landscape]{article}
+\fi
+
+\input{track_config}
+\usepackage{hw_binder}
+\usepackage{hw_tikz}
+
+\begin{document}
+\input{sec_master_traps}
+\end{document}

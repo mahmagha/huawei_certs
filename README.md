@@ -1,6 +1,6 @@
 # Huawei Datacom & CT Certification Reference Binders
 
-A LaTeX/TikZ monorepo producing field & exam quick-reference binders for **all 17 Huawei Datacom & CT certification tracks** (HCIA, HCIP, and HCIE), plus a curated, **zero-redundancy master compendium** across 8 unified domains.
+A LaTeX/TikZ monorepo producing field & exam quick-reference binders for **all 17 Huawei Datacom & CT certification tracks** (HCIA, HCIP, and HCIE), plus a curated, **zero-redundancy master compendium** across 8 unified domains with a consolidated 4-sheet **Master Exam Traps** appendix (80 distinct traps, zero repetition).
 
 Every track compiles from a single `.tex` source into **5 formats**:
 
@@ -64,7 +64,7 @@ make -C binders/hcie-dcn png-audit    # Render 150 DPI PNGs into audit_png/
 | Level | Track Slug | Certification Title | Sheets |
 | --- | --- | --- | ---: |
 | HCIA | `hcia-datacom` | Huawei HCIA-Datacom V2.0 (H12-811) | 22 |
-| HCIA | `hcia-ct` | Huawei HCIA-CT V1.0 (H14-511) | 16 |
+| HCIA | `hcia-ct` | Huawei HCIA-CT V1.0 (H14-511) | 17 |
 | HCIP | `hcip-core` | Huawei HCIP-Datacom-Core (H12-821) | 24 |
 | HCIP | `hcip-arst` | Huawei HCIP-Datacom-ARST V1.0 (H12-831) | 20 |
 | HCIP | `hcip-campus` | Huawei HCIP-Datacom-Campus V1.5 (H12-841) | 20 |
@@ -74,14 +74,14 @@ make -C binders/hcie-dcn png-audit    # Render 150 DPI PNGs into audit_png/
 | HCIP | `hcip-netauto` | Huawei HCIP-Datacom-Network Automation Developer V1.0 (H12-881) | 20 |
 | HCIP | `hcip-dcn` | Huawei HCIP-Data Center Network V1.0 (H12-893) | 20 |
 | HCIP | `hcip-sa` | Huawei HCIP-Datacom Solution Architect V1.0 (H12-822) | 16 |
-| HCIP | `hcip-carrier-core` | Huawei HCIP-Datacom-Carrier Core Technology V1.0 (H35-821) | 16 |
+| HCIP | `hcip-carrier-core` | Huawei HCIP-Datacom-Carrier Core Technology V1.0 (H35-821) | 19 |
 | HCIP | `hcip-carrier-ip` | Huawei HCIP-Datacom-Carrier IP Bearer V1.0 (H35-822) | 16 |
 | HCIP | `hcip-carrier-cloud` | Huawei HCIP-Datacom-Carrier Cloud Bearer V1.0 (H35-823) | 16 |
 | HCIE | `hcie-datacom` | Huawei HCIE-Datacom V1.0 (H12-891 / H12-892) | 24 |
 | HCIE | `hcie-dcn` | Huawei HCIE-Data Center Network V1.0 (H12-921 / H12-922) | 20 |
 | HCIE | `hcie-carrier` | Huawei HCIE-Datacom-Carrier V1.0 (H35-831 / H35-832) | 20 |
 
-All compiled PDFs are collected in `dist/`, including the curated master compendiums (`dist/huawei-all-tracks*.pdf`).
+All compiled PDFs are collected in `dist/`, including the curated master compendiums (`dist/huawei-all-tracks*.pdf`), which append the deduplicated 4-sheet `binders/master-traps/` appendix (80 non-repeating exam traps covering Domains 1–8).
 
 ## Repository Layout
 

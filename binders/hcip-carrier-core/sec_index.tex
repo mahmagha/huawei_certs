@@ -1,33 +1,36 @@
 % ==============================================================================
-% sec_index.tex — Page 1 [Idx]: Clickable 16-Sheet Directory & 8-Day Syllabus
+% sec_index.tex — Page 1 [Idx]: Clickable 19-Sheet Directory & 10-Day Syllabus
 % ==============================================================================
 
-\pageheader[01 Index \& Directory]{Huawei HCIP-Datacom-Carrier Core Technology V1.0 (H35-821) Reference Binder}{Clickable 16-Sheet Directory, 10-Day Carrier Core Syllabus (10 Modules), Key NetEngine Defaults \& Build Controls}
+\pageheader[01 Index \& Directory]{Huawei HCIP-Datacom-Carrier Core Technology V1.0 (H35-821) Reference Binder}{Clickable 19-Sheet Directory, 10-Day Carrier Core Syllabus (10 Modules), Key NetEngine Defaults \& Build Controls}
 
 \noindent
 \begin{minipage}[t]{0.565\textwidth}
-  \sectitle[ceeBlue]{Clickable 16-Sheet Directory (Tap Any Row to Jump)}
+  \sectitle[ceeBlue]{Clickable 19-Sheet Directory (Tap Any Row to Jump)}
   {%
-    \hwTabStyle{7.0}{8.8}{1.44}{3.0pt}
-    \begin{tabularx}{\linewidth}{M{3.20cm} L K{1.34cm} M{2.35cm}}
+    \hwTabStyle{6.7}{8.3}{1.20}{2.6pt}
+    \begin{tabularx}{\linewidth}{M{3.05cm} L K{1.34cm} M{2.35cm}}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Sheet / Jump} & \hdrtext{HCIP-Datacom-Carrier Core V1.0 (H35-821) Topics} & \hdrtext{Module} & \hdrtext{Source File} \\
-      \dirlink{1}{Master Index} & Clickable 16-sheet directory, 10-day map \& Make controls & \dombadge{headerbg}{INDEX} & \cmd{sec\_index} \\ \grprule
-      \dirlink{2}{OSPF Fast Conv} & PRC, I-SPF, Intelligent Timers, IP FRR, Stub-Router \& FA & \dombadge{ceeBlue}{IGP I} & \cmd{sec\_adv\_igp} \\ \dirhline
-      \dirlink{3}{Adv IS-IS} & L1/L2, PRC, LSP Fast-Flood, MT, Overload Bit \& Leaking & \dombadge{ceeBlue}{IGP II} & \cmd{sec\_adv\_igp} \\ \dirhline
-      \dirlink{4}{Route Policy} & \cmd{route-policy}, \cmd{ip-prefix}, AS/Comm Filter \& \cmd{route-tag} & \dombadge{ceeBlue}{IGP III} & \cmd{sec\_adv\_igp} \\ \grprule
-      \dirlink{5}{Adv BGP I} & Attributes, Huawei 12-Rule (+ ECMP) Best-Path, RR \& Confederation & \dombadge{ceeViolet}{BGP I} & \cmd{sec\_adv\_bgp} \\ \dirhline
-      \dirlink{6}{Adv BGP II} & Peer Groups, MD5/GTSM/Limit, ORF, Add-Path \& GR/NSR & \dombadge{ceeViolet}{BGP II} & \cmd{sec\_adv\_bgp} \\ \grprule
-      \dirlink{7}{MPLS \& LDP} & Shim Header, DU+Ordered+Liberal, PHP \& LSP Triggers & \dombadge{ceeGreen}{VPN I} & \cmd{sec\_carrier\_vpn} \\ \dirhline
-      \dirlink{8}{BGP/MPLS VPN} & RD/RT, MP-BGP VPNv4, 2-Label Fwd, PE--CE \& Hub-Spoke & \dombadge{ceeGreen}{VPN II} & \cmd{sec\_carrier\_vpn} \\ \grprule
-      \dirlink{9}{Carrier IPv6} & OSPFv3 (0x2001--0x2009), IS-IS MT, BGP4+, 6PE \& 6VPE & \dombadge{fiberAqua}{IPv6} & \cmd{sec\_ipv6\_tunnels} \\ \dirhline
-      \dirlink{10}{Carrier Tunnels} & GRE, MPLS RSVP-TE / CSPF, SR-MPLS BE/TE \& Tunnel Policy & \dombadge{fiberAqua}{TUNNL} & \cmd{sec\_ipv6\_tunnels} \\ \grprule
-      \dirlink{11}{BFD Engine} & Single/Multi-Hop, Echo \& OSPF/IS-IS/BGP/VRRP Linkage & \dombadge{wireOrange}{HA I} & \cmd{sec\_reliability} \\ \dirhline
-      \dirlink{12}{FRR, E-Trunk, GR} & IP/LDP/VPN FRR, TI-LFA, VRRP/E-Trunk \& NSF/GR vs NSR & \dombadge{wireOrange}{HA II} & \cmd{sec\_reliability} \\ \grprule
-      \dirlink{13}{Multicast} & IGMPv2/v3, PIM-SM (RP, RPT$\to$SPT), BSR, Anycast-RP/MSDP & \dombadge{withdrawnred}{MCAST} & \cmd{sec\_mcast\_qos} \\ \dirhline
-      \dirlink{14}{Carrier QoS} & DiffServ DSCP/EXP, MQC, CAR/GTS, PQ/WFQ/CBQ, WRED \& HQoS & \dombadge{withdrawnred}{QoS} & \cmd{sec\_mcast\_qos} \\ \grprule
-      \dirlink{15}{Scenarios \& O\&M} & Metro/Backbone Convergence, NE8000 VRPv8 \cmd{commit} \& Matrix & \dombadge{headerbg}{O\&M} & \cmd{sec\_scen\_exam} \\ \dirhline
-      \dirlink{16}{Exam Traps} & Top 10 HCIP-Datacom-Carrier Core Technology (H35-821) Traps & \dombadge{withdrawnred}{EXAM} & \cmd{sec\_scen\_exam} \\ \tabbottomrule
+      \dirlink{1}{Master Index} & Clickable 19-sheet directory, 10-day map \& Make controls & \dombadge{headerbg}{INDEX} & \cmd{sec\_index} \\ \grprule
+      \dirlink{2}{Eth \& L2 HA} & Selective QinQ, Eth-Trunk LACP, RRPP, SEP \& Smart Link & \dombadge{ceeBlue}{ETH L2} & \cmd{sec\_eth\_sw} \\ \grprule
+      \dirlink{3}{OSPF Fast Conv} & PRC, I-SPF, Intelligent Timers, IP FRR, Stub-Router \& FA & \dombadge{ceeBlue}{IGP I} & \cmd{sec\_adv\_igp} \\ \dirhline
+      \dirlink{4}{Adv IS-IS} & L1/L2, PRC, LSP Fast-Flood, MT, Overload Bit \& Leaking & \dombadge{ceeBlue}{IGP II} & \cmd{sec\_adv\_igp} \\ \dirhline
+      \dirlink{5}{Route Policy} & \cmd{route-policy}, \cmd{ip-prefix}, AS/Comm Filter \& \cmd{route-tag} & \dombadge{ceeBlue}{IGP III} & \cmd{sec\_adv\_igp} \\ \grprule
+      \dirlink{6}{Adv BGP I} & Attributes, Huawei 12-Rule (+ ECMP) Best-Path, RR \& Confederation & \dombadge{ceeViolet}{BGP I} & \cmd{sec\_adv\_bgp} \\ \dirhline
+      \dirlink{7}{Adv BGP II} & Peer Groups, MD5/GTSM/Limit, ORF, Add-Path \& GR/NSR & \dombadge{ceeViolet}{BGP II} & \cmd{sec\_adv\_bgp} \\ \grprule
+      \dirlink{8}{MPLS \& LDP} & Shim Header, DU+Ordered+Liberal, PHP \& LSP Triggers & \dombadge{ceeGreen}{VPN I} & \cmd{sec\_carrier\_vpn} \\ \dirhline
+      \dirlink{9}{BGP/MPLS L3VPN} & RD/RT, MP-BGP VPNv4, 2-Label Fwd, PE--CE \& Hub-Spoke & \dombadge{ceeGreen}{VPN II} & \cmd{sec\_carrier\_vpn} \\ \dirhline
+      \dirlink{10}{Carrier L2VPN} & P2P VLL/PWE3 (Martini/Kompella), VPLS Split-Horizon \& EVPN & \dombadge{ceeGreen}{VPN III} & \cmd{sec\_carrier\_vpn} \\ \grprule
+      \dirlink{11}{Carrier IPv6} & OSPFv3 (0x2001--0x2009), IS-IS MT, BGP4+, 6PE \& 6VPE & \dombadge{fiberAqua}{IPv6} & \cmd{sec\_ipv6\_tunnels} \\ \dirhline
+      \dirlink{12}{Carrier Tunnels} & GRE, MPLS RSVP-TE / CSPF, SR-MPLS BE/TE \& Tunnel Policy & \dombadge{fiberAqua}{TUNNL} & \cmd{sec\_ipv6\_tunnels} \\ \grprule
+      \dirlink{13}{BFD Engine} & Single/Multi-Hop, Echo \& OSPF/IS-IS/BGP/VRRP Linkage & \dombadge{wireOrange}{HA I} & \cmd{sec\_reliability} \\ \dirhline
+      \dirlink{14}{FRR, E-Trunk, GR} & IP/LDP/VPN FRR, TI-LFA, VRRP/E-Trunk \& NSF/GR vs NSR & \dombadge{wireOrange}{HA II} & \cmd{sec\_reliability} \\ \grprule
+      \dirlink{15}{Multicast} & IGMPv2/v3, PIM-SM (RP, RPT$\to$SPT), BSR, Anycast-RP/MSDP & \dombadge{withdrawnred}{MCAST} & \cmd{sec\_mcast\_qos} \\ \dirhline
+      \dirlink{16}{Carrier QoS} & DiffServ DSCP/EXP, MQC, CAR/GTS, PQ/WFQ/CBQ, WRED \& HQoS & \dombadge{withdrawnred}{QoS} & \cmd{sec\_mcast\_qos} \\ \grprule
+      \dirlink{17}{Carrier NetMgmt} & SNMPv3 (authPriv), NETCONF/YANG, gRPC, Info-Center \& NTP & \dombadge{ceeViolet}{MGMT} & \cmd{sec\_netmgmt} \\ \dirhline
+      \dirlink{18}{Scenarios \& O\&M} & Metro/Backbone Convergence, NE8000 VRPv8 \cmd{commit} \& Matrix & \dombadge{headerbg}{O\&M} & \cmd{sec\_scen\_exam} \\ \dirhline
+      \dirlink{19}{Exam Traps} & Top 10 HCIP-Datacom-Carrier Core Technology (H35-821) Traps & \dombadge{withdrawnred}{EXAM} & \cmd{sec\_scen\_exam} \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
@@ -69,7 +72,7 @@
     \begin{tabularx}{\linewidth}{M{2.75cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Make Target} & \hdrtext{Generated Output \& Verification Action} \\
-      \cmd{make verify} & Run \cmd{validate\_tex.py} + build duplex/simplex + audit 16/16 pages \& 0 overfulls \\ \tabhline
+      \cmd{make verify} & Run \cmd{validate\_tex.py} + build duplex/simplex + audit 19/19 pages \& 0 overfulls \\ \tabhline
       \cmd{make} / \cmd{make duplex} & Build \cmd{hcip-carrier-core.pdf} (simplex) or \cmd{hcip-carrier-core\_duplex.pdf} \\ \tabhline
       \cmd{make portrait} / \cmd{slides} & Build A4 portrait (\cmd{\_portrait.pdf}) or 16:9 presentation (\cmd{\_16x9.pdf}) \\ \tabbottomrule
     \end{tabularx}\par

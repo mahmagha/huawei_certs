@@ -46,18 +46,21 @@ DEDUP_CURRICULUM = [
     ("5. Data Center",  "hcie-dcn",           "2-19",          "Clos, M-LAG, VXLAN/EVPN, Microseg, SFC, iLossless AI, MDC \\& Lab"),
 
     # 6. Carrier IP, 5G & Telco Cloud (Carrier Core + HCIE-Carrier + unique HCIP Carrier pages)
-    ("6. Carrier/5G",   "hcip-carrier-core",  "11-12,15",      "Carrier HA (BFD, E-Trunk, NSF/GR/NSR) \\& NE8000 VRPv8 Ops"),
+    ("6. Carrier/5G",   "hcip-carrier-core",  "2,10,13-14,17-18", "Eth/RRPP, Carrier L2VPN, BFD/FRR/NSR, NetMgmt \\& NE8000 Ops"),
     ("6. Carrier/5G",   "hcie-carrier",       "2-19",          "5G Transport, vBRAS CUPS, Inter-AS/CSC, G-SRv6, FlexE, 1588v2, BIERv6 \\& ADN"),
     ("6. Carrier/5G",   "hcip-carrier-ip",    "3,13,15",       "CGNAT/DS-Lite, Active OAM (TWAMP / Y.1731) \\& 5G Core SBA"),
     ("6. Carrier/5G",   "hcip-carrier-cloud", "2-3,5,9-11,14", "ETSI NFV MANO, SDN Protos, USG Firewall/NAT/HRP/vsys \\& SR-IOV/DPDK"),
 
     # 7. Optical & Enterprise Wireless (CT)
-    ("7. Optical/CT",   "hcia-ct",            "8-13,15",       "PON/POL, DWDM/OTN/fgOTN, F5G-A Sensing, 5G Private, Microwave \\& DIS"),
+    ("7. Optical/CT",   "hcia-ct",            "8-14,16",       "Fiber/SDH/MSTP, PON/POL, DWDM/OTN/fgOTN, F5G-A, 5G Private \\& DIS"),
 
     # 8. Automation, Security & Solution Architecture
     ("8. Auto/Arch",    "hcip-netauto",       "2-19",          "Python, Git, NETCONF/YANG, RESTCONF, gRPC, OPS, NCE API, AOC \\& CI/CD"),
     ("8. Auto/Arch",    "hcip-sa",            "3,9-14",        "Industry Mapping, SASE Security, HW Portfolio, HLD/LLD \\& BoQ/N1"),
     ("8. Auto/Arch",    "hcip-ensd",          "2-6,12",        "Enterprise Network Solution Design Architecture, Methodology \\& Cutover"),
+
+    # 9. Consolidated High-Yield Exam Traps (Zero-Repetition Across All 8 Domains)
+    ("9. Exam Traps",   "master-traps",       "1-4",           "80 Zero-Repetition High-Yield Exam Traps Across All 8 Unified Domains"),
 ]
 
 MODE_MAP = {
@@ -245,13 +248,16 @@ def main() -> None:
         )
 
     geom_pkg = (
-        r"\usepackage[paperwidth=288mm,paperheight=162mm,left=11mm,right=11mm,top=8mm,bottom=8mm]{geometry}"
+        r"\usepackage[paperwidth=288mm,paperheight=162mm,left=10mm,right=10mm,top=6mm,bottom=6mm]{geometry}"
         if orient == "slides"
         else r"\usepackage[margin=1.1cm]{geometry}"
     )
     cover_break = "\\clearpage\n"
     unit_label = "Slides" if orient == "slides" else ("Total Pages (Parity-Aligned)" if is_duplex else "Unique Pages")
-    table_stretch = "1.08" if orient == "slides" else "1.22"
+    table_stretch = "1.03" if orient == "slides" else "1.20"
+    title_size = r"\Large" if orient == "slides" else r"\LARGE"
+    table_font = r"\scriptsize" if orient == "slides" else r"\footnotesize"
+    header_gap = "3pt" if orient == "slides" else "6pt"
 
     tex = rf"""\documentclass[{doc_opts}]{{article}}
 {geom_pkg}
@@ -264,17 +270,17 @@ def main() -> None:
   colorlinks=true,
   linkcolor=blue!60!black,
   pdftitle={{Huawei Complete Deduplicated Datacom \& CT Reference Compendium}},
-  pdfsubject={{Zero-Redundancy Master Compendium Across All 17 Huawei Tracks}}
+  pdfsubject={{Zero-Redundancy Master Compendium Across All 17 Huawei Tracks + Consolidated Exam Traps}}
 }}
 \begin{{document}}
 \thispagestyle{{empty}}
 \begin{{center}}
-  {{\LARGE\bfseries Huawei Complete Datacom \& CT Master Compendium (Deduplicated)}}\\[4pt]
-  {{\normalsize Mode: \texttt{{{args.mode}}} \textbullet\ 8 Unified Domains (Curated from 17 Tracks) \textbullet\ {total_pages} {unit_label}}}
+  {{{title_size}\bfseries Huawei Complete Datacom \& CT Master Compendium (Deduplicated)}}\\[3pt]
+  {{\normalsize Mode: \texttt{{{args.mode}}} \textbullet\ 8 Unified Domains + Consolidated Exam Traps (17 Tracks) \textbullet\ {total_pages} {unit_label}}}
 \end{{center}}
-\vspace{{6pt}}
+\vspace{{{header_gap}}}
 \renewcommand{{\arraystretch}}{{{table_stretch}}}
-\footnotesize
+{table_font}
 \begin{{tabularx}}{{\linewidth}}{{|l|X|l|r|r|}}
   \hline
   \textbf{{Domain}} & \textbf{{Unified Topic Module (Click to Jump)}} & \textbf{{Source (Sheets)}} & \textbf{{Qty}} & \textbf{{Start}} \\ \hline
