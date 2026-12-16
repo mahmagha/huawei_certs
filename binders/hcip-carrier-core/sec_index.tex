@@ -2,7 +2,7 @@
 % sec_index.tex — Page 1 [Idx]: Clickable 16-Sheet Directory & 8-Day Syllabus
 % ==============================================================================
 
-\pageheader[01 Index \& Directory]{Huawei HCIP-Datacom-Carrier Core Technology V1.0 (H35-821) Reference Binder}{Clickable 16-Sheet Directory, 8-Day Carrier Core Syllabus Weights, Key NetEngine Defaults \& Build Controls}
+\pageheader[01 Index \& Directory]{Huawei HCIP-Datacom-Carrier Core Technology V1.0 (H35-821) Reference Binder}{Clickable 16-Sheet Directory, 10-Day Carrier Core Syllabus (10 Modules), Key NetEngine Defaults \& Build Controls}
 
 \noindent
 \begin{minipage}[t]{0.565\textwidth}
@@ -12,11 +12,11 @@
     \begin{tabularx}{\linewidth}{M{3.20cm} L K{1.34cm} M{2.35cm}}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Sheet / Jump} & \hdrtext{HCIP-Datacom-Carrier Core V1.0 (H35-821) Topics} & \hdrtext{Module} & \hdrtext{Source File} \\
-      \dirlink{1}{Master Index} & Clickable 16-sheet directory, 8-day map \& Make controls & \dombadge{headerbg}{INDEX} & \cmd{sec\_index} \\ \grprule
+      \dirlink{1}{Master Index} & Clickable 16-sheet directory, 10-day map \& Make controls & \dombadge{headerbg}{INDEX} & \cmd{sec\_index} \\ \grprule
       \dirlink{2}{OSPF Fast Conv} & PRC, I-SPF, Intelligent Timers, IP FRR, Stub-Router \& FA & \dombadge{ceeBlue}{IGP I} & \cmd{sec\_adv\_igp} \\ \dirhline
       \dirlink{3}{Adv IS-IS} & L1/L2, PRC, LSP Fast-Flood, MT, Overload Bit \& Leaking & \dombadge{ceeBlue}{IGP II} & \cmd{sec\_adv\_igp} \\ \dirhline
       \dirlink{4}{Route Policy} & \cmd{route-policy}, \cmd{ip-prefix}, AS/Comm Filter \& \cmd{route-tag} & \dombadge{ceeBlue}{IGP III} & \cmd{sec\_adv\_igp} \\ \grprule
-      \dirlink{5}{Adv BGP I} & Attributes, Huawei 13-Step Best-Path, RR \& Confederation & \dombadge{ceeViolet}{BGP I} & \cmd{sec\_adv\_bgp} \\ \dirhline
+      \dirlink{5}{Adv BGP I} & Attributes, Huawei 12-Rule (+ ECMP) Best-Path, RR \& Confederation & \dombadge{ceeViolet}{BGP I} & \cmd{sec\_adv\_bgp} \\ \dirhline
       \dirlink{6}{Adv BGP II} & Peer Groups, MD5/GTSM/Limit, ORF, Add-Path \& GR/NSR & \dombadge{ceeViolet}{BGP II} & \cmd{sec\_adv\_bgp} \\ \grprule
       \dirlink{7}{MPLS \& LDP} & Shim Header, DU+Ordered+Liberal, PHP \& LSP Triggers & \dombadge{ceeGreen}{VPN I} & \cmd{sec\_carrier\_vpn} \\ \dirhline
       \dirlink{8}{BGP/MPLS VPN} & RD/RT, MP-BGP VPNv4, 2-Label Fwd, PE--CE \& Hub-Spoke & \dombadge{ceeGreen}{VPN II} & \cmd{sec\_carrier\_vpn} \\ \grprule
@@ -33,21 +33,20 @@
 \end{minipage}%
 \hfill
 \begin{minipage}[t]{0.420\textwidth}
-  \sectitle[ceeGreen]{Official 8-Day Carrier Core V1.0 Syllabus Weights}
+  \sectitle[ceeGreen]{Official 10-Day Carrier Core V1.0 Syllabus (10 Modules)}
   {%
-    \hwTabStyle{7.1}{9.0}{1.35}{2.6pt}
+    \hwTabStyle{6.9}{8.7}{1.28}{2.5pt}
     \begin{tabularx}{\linewidth}{M{2.85cm} K{0.95cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{Curriculum Domain} & \hdrtext{Days} & \hdrtext{Primary Exam Coverage (H35-821)} \\
-      \textbf{Adv IGP \& Policy} & 1.5D & OSPF/IS-IS Fast Conv, \cmd{route-policy}, Tags \\ \tabhline
-      \textbf{Advanced BGP} & 1.5D & 13-Step Best-Path, RR/Confed, GTSM, ORF, GR \\ \tabhline
-      \textbf{MPLS \& IP VPN} & 1.5D & LDP (DU/Ord/Lib, PHP), VPNv4, PE--CE, Hub-Spoke \\ \tabhline
-      \textbf{IPv6 \& Tunnels} & 1.0D & OSPFv3, IS-IS MT, BGP4+, 6PE/6VPE, RSVP-TE/SR \\ \tabhline
-      \textbf{High Availability} & 1.0D & BFD, IP/LDP/VPN FRR, TI-LFA, E-Trunk, GR/NSR \\ \tabhline
-      \textbf{Multicast \& QoS} & 1.5D & IGMPv2/v3, PIM-SM/MSDP, DiffServ MQC, HQoS \\ \tabbottomrule
+      \hdrstrut\hdrtext{Curriculum Module} & \hdrtext{Days} & \hdrtext{Primary Exam Coverage (H35-821)} \\
+      \textbf{Adv IP Routing} & 3.0D & OSPF/IS-IS Fast Conv, Policy, BGP 12-Rule, RR/GTSM \\ \tabhline
+      \textbf{Carrier VPNs} & 2.5D & MPLS/LDP, BGP/MPLS L3VPN, L2VPN (VLL/VPLS/EVPN) \\ \tabhline
+      \textbf{IPv6 \& Tunnels} & 1.5D & OSPFv3, IS-IS MT, BGP4+, 6PE/6VPE (1D); GRE/TE/SR (0.5D) \\ \tabhline
+      \textbf{HA, Eth \& NetMgmt} & 1.5D & BFD/FRR/NSR, Eth/RRPP/E-Trunk, SNMP/NETCONF (0.5D ea) \\ \tabhline
+      \textbf{Multicast, QoS \& Scen.} & 1.5D & IGMP/PIM-SM, DiffServ/HQoS, Carrier Ops (0.5D ea) \\ \tabbottomrule
     \end{tabularx}\par
   }
-  \notebox[hybridbg]{headerbg}{Target Track: \normalfont Foundation exam (\textbf{H35-821}) required before \textbf{HCIP-Carrier IP Bearer (H35-822)} on NetEngine NE40E/NE8000 VRPv8 routers.}
+  \notebox[hybridbg]{headerbg}{Target Track: \normalfont Core foundation track (\textbf{H35-821}) alongside \textbf{Carrier IP Bearer (H35-822)} and \textbf{Cloud Bearer (H35-823)} on NetEngine NE40E/NE8000 VRPv8.}
 
   \vspace{4pt}
   \sectitle[wireOrange]{Key Huawei NetEngine VRPv8 Carrier Defaults}

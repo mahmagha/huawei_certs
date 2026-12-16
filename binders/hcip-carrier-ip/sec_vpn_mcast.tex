@@ -104,7 +104,7 @@
       \cmd{route-distinguisher 65001:10} & Assign per-PE unique RD \\ \tabhline
       \cmd{vpn-target 65001:10 both} & Configure import/export RT \\ \tabhline
       \cmd{esi 0001.0001.0001.0001.0001} & Bind 10-byte ESI on Eth-Trunk \\ \tabhline
-      \cmd{evpn redundancy-mode all-active} & Enable Dual-Active ECMP homing \\ \tabhline
+      (All-Active default once \cmd{esi} is bound) & Enable Dual-Active ECMP homing \\ \tabhline
       \cmd{bgp 65001} / \cmd{l2vpn-family evpn} & Activate MP-BGP EVPN address family \\ \tabhline
       \cmd{peer 10.0.0.10 advertise irb} & Advertise EVPN Type 2 IRB routes \\ \tabbottomrule
     \end{tabularx}\par

@@ -22,10 +22,10 @@
     \begin{tabularx}{\linewidth}{M{2.25cm} M{2.45cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Carrier Tier} & \hdrtext{Huawei Hardware} & \hdrtext{Primary Responsibilities} \\
-      \textbf{Cell-Site / Access} & ATN 900 / NetEngine 8000 M & Base station (gNodeB) \& B2B private line access, 1588v2 clock, FlexE! \\ \tabhline
-      \textbf{Metro / BNG} & NetEngine 8000 / 40E & Broadband subscriber termination (PPPoE/IPoE), mobile aggregation, Edge DC! \\ \tabhline
-      \textbf{IP Backbone} & NetEngine 9000 / 5000E & Dual-plane ultra-high-capacity inter-city P/ASBR forwarding (400G/800G)! \\ \tabhline
-      \textbf{Control \& AI} & \textbf{iMaster NCE-IP} & Unified SDN control, BGP-LS/PCE path optimization, iFIT \& ADN autonomy! \\ \tabbottomrule
+      \textbf{Cell-Site / Access} & ATN 900 / NetEngine 8000 M & Base station (gNodeB) \& B2B private line access, 1588v2 clock, FlexE. \\ \tabhline
+      \textbf{Metro / BNG} & NetEngine 8000 / 40E & Broadband subscriber termination (PPPoE/IPoE), mobile aggregation, Edge DC. \\ \tabhline
+      \textbf{IP Backbone} & NetEngine 9000 / 5000E & Dual-plane ultra-high-capacity inter-city P/ASBR forwarding (400G/800G). \\ \tabhline
+      \textbf{Control \& AI} & \textbf{iMaster NCE-IP} & Unified SDN control, BGP-LS/PCE path optimization, iFIT \& ADN autonomy. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
@@ -37,9 +37,9 @@
     \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Carrier Driver} & \hdrtext{Architectural Shift} \\
-      \textbf{FMC (1 Network)} & Converges Mobile Backhaul (5G), Fixed Broadband (FTTH), and B2B Leased Lines onto one SRv6 + EVPN fabric! \\ \tabhline
-      \textbf{CO to Edge DC} & Traditional Central Offices (COs) evolve into Edge DCs hosting vBRAS-UP, MEC, and 5G UPF closer to users! \\ \tabhline
-      \textbf{IPv6+ Evolution} & Simplifies legacy LDP/RSVP-TE/MPLS silos into SRv6 + FlexE Slicing + iFIT + AI! \\ \tabbottomrule
+      \textbf{FMC (1 Network)} & Converges Mobile Backhaul (5G), Fixed Broadband (FTTH), and B2B Leased Lines onto one SRv6 + EVPN fabric. \\ \tabhline
+      \textbf{CO to Edge DC} & Traditional Central Offices (COs) evolve into Edge DCs hosting vBRAS-UP, MEC, and 5G UPF closer to users. \\ \tabhline
+      \textbf{IPv6+ Evolution} & Simplifies legacy LDP/RSVP-TE/MPLS silos into SRv6 + FlexE Slicing + iFIT + AI. \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -70,7 +70,7 @@
       \cmd{display device} / \cmd{display version} & MPU/LPU \cmd{Registered / Normal}; check standby MPU sync \\ \tabbottomrule
     \end{tabularx}\par
   }
-  \notebox[hybridbg]{withdrawnred}{\trap{NE8000 Two-Stage Commit:} \normalfont VRPv8 defaults to two-stage commit—uncommitted CLI stays in candidate DB and NEVER takes effect. Always enter \cmd{system-view immediately} or verify with \cmd{commit} before testing!}
+  \notebox[hybridbg]{withdrawnred}{\trap{NE8000 Two-Stage Commit:} \normalfont VRPv8 defaults to two-stage commit—uncommitted CLI stays in candidate DB and NEVER takes effect. Always enter \cmd{system-view immediately} or verify with \cmd{commit} before testing.}
 \end{minipage}
 
 \clearpage
@@ -95,10 +95,10 @@
     \begin{tabularx}{\linewidth}{M{2.10cm} M{2.85cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Dimension} & \hdrtext{4G LTE Backhaul} & \hdrtext{5G Transport (IPv6+ / SRv6)} \\
-      \textbf{Bandwidth} & GE access / 10GE agg & \textbf{10GE/25GE access} $\to$ \textbf{100GE/400GE core}! \\ \tabhline
-      \textbf{L3 Boundary} & L2 to CSG, L3 at ASG & \textbf{L3-to-Edge (CSG)} for flexible Xn East-West \& MEC! \\ \tabhline
-      \textbf{Latency / SLA} & Best-effort QoS & \textbf{uRLLC ($<$1--10ms)} via \textbf{FlexE Hard Slicing}! \\ \tabhline
-      \textbf{Clock Sync} & $\pm 1.5\,\mu$s (TDD) & $\pm 1.5\,\mu$s basic; \textbf{$\pm 130$\,ns} for CoMP / CA! \\ \tabbottomrule
+      \textbf{Bandwidth} & GE access / 10GE agg & \textbf{10GE/25GE access} $\to$ \textbf{100GE/400GE core}. \\ \tabhline
+      \textbf{L3 Boundary} & L2 to CSG, L3 at ASG & \textbf{L3-to-Edge (CSG)} for flexible Xn East-West \& MEC. \\ \tabhline
+      \textbf{Latency / SLA} & Best-effort QoS & \textbf{uRLLC ($<$1--10ms)} via \textbf{FlexE Hard Slicing}. \\ \tabhline
+      \textbf{Clock Sync} & $\pm 1.5\,\mu$s (TDD) & $\pm 1.5\,\mu$s basic; \textbf{$\pm 130$\,ns} for CoMP / CA. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
@@ -110,9 +110,9 @@
     \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{5G Interface} & \hdrtext{Bearer Network Transport Role} \\
-      \textbf{N3 (User Plane)} & gNodeB $\leftrightarrow$ UPF (Edge/Core DC): highest bandwidth; carried over EVPN L3VPN / SRv6! \\ \tabhline
-      \textbf{N2 (Control Plane)} & gNodeB $\leftrightarrow$ AMF: low BW, ultra-high reliability ($<50$\,ms TI-LFA + VPN FRR)! \\ \tabhline
-      \textbf{Xn (Inter-gNodeB)} & Horizontal East-West handover between adjacent 5G cells $\to$ requires \textbf{L3-to-Edge} optimal routing! \\ \tabbottomrule
+      \textbf{N3 (User Plane)} & gNodeB $\leftrightarrow$ UPF (Edge/Core DC): highest bandwidth; carried over EVPN L3VPN / SRv6. \\ \tabhline
+      \textbf{N2 (Control Plane)} & gNodeB $\leftrightarrow$ AMF: low BW, ultra-high reliability ($<50$\,ms TI-LFA + VPN FRR). \\ \tabhline
+      \textbf{Xn (Inter-gNodeB)} & Horizontal East-West handover between adjacent 5G cells $\to$ requires \textbf{L3-to-Edge} optimal routing. \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -125,7 +125,7 @@
       \hdrstrut\hdrtext{5G Bearer Task} & \hdrtext{Huawei ATN / NE8000 VRPv8 Config} \\
       \textbf{1. 5G VPN VRF} & \cmd{ip vpn-instance 5G\_N3} $\to$ \cmd{ipv4-family} $\to$ \cmd{route-distinguisher 100:3} $\to$ \cmd{vpn-target 100:3 both evpn} \\ \tabhline
       \textbf{2. Bind CSG Sub-IF} & \cmd{interface GE0/1/1.30} $\to$ \cmd{vlan-type dot1q 30} $\to$ \cmd{ip binding vpn-instance 5G\_N3} \\ \tabhline
-      \textbf{3. Xn Local Mesh} & \cmd{vpn-target 100:300 both evpn} on CSGs so Xn loops at ASG/CSG without tromboning to 5GC! \\ \tabhline
+      \textbf{3. Xn Local Mesh} & \cmd{vpn-target 100:300 both evpn} on CSGs so Xn loops at ASG/CSG without tromboning to 5GC. \\ \tabhline
       \textbf{4. Slice Color} & \cmd{route-policy COLOR\_URLLC} $\to$ \cmd{apply extcommunity color 0:100} (steers N3/uRLLC to FlexE SRv6 Policy) \\ \tabbottomrule
     \end{tabularx}\par
   }
@@ -142,7 +142,7 @@
       \cmd{display tunnel-info all} & \cmd{SRv6-TE Policy} or \cmd{SRv6-BE} tunnel state = \cmd{Up} \\ \tabbottomrule
     \end{tabularx}\par
   }
-  \notebox[hybridbg]{withdrawnred}{\trap{4G vs 5G L3 Boundary:} \normalfont In 4G, CSG terminated L2 PW to ASG (causing X2 hairpins); 5G moves \textbf{L3VPN/EVPN all the way to CSG} so Xn traffic routes directly via lowest-cost ring hop!}
+  \notebox[hybridbg]{withdrawnred}{\trap{4G vs 5G L3 Boundary:} \normalfont In 4G, CSG terminated L2 PW to ASG (causing X2 hairpins); 5G moves \textbf{L3VPN/EVPN all the way to CSG} so Xn traffic routes directly via lowest-cost ring hop.}
 \end{minipage}
 
 \clearpage
@@ -167,9 +167,9 @@
     \begin{tabularx}{\linewidth}{M{2.10cm} M{3.30cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Criterion} & \hdrtext{PPPoE (Legacy Broadband)} & \hdrtext{IPoE (Modern FTTH / IPTV)} \\
-      \textbf{Encapsulation} & PPP over Ethernet (+8B overhead, MTU 1492) & Native Ethernet/IP (zero PPP overhead, MTU 1500!) \\ \tabhline
-      \textbf{Auth Trigger} & PADI/PADO/PADR/PADS + CHAP/PAP & \textbf{DHCP Option 82} (Port/VLAN ID) or Web Portal! \\ \tabhline
-      \textbf{Multicast / IPTV} & Poor (point-to-point session) & \textbf{Native IGMP / Multicast} (ideal for 4K IPTV!) \\ \tabbottomrule
+      \textbf{Encapsulation} & PPP over Ethernet (+8B overhead, MTU 1492) & Native Ethernet/IP (zero PPP overhead, MTU 1500.) \\ \tabhline
+      \textbf{Auth Trigger} & PADI/PADO/PADR/PADS + CHAP/PAP & \textbf{DHCP Option 82} (Port/VLAN ID) or Web Portal. \\ \tabhline
+      \textbf{Multicast / IPTV} & Poor (point-to-point session) & \textbf{Native IGMP / Multicast} (ideal for 4K IPTV.) \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
@@ -182,8 +182,8 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{CUPS Interface} & \hdrtext{Protocol \& Exact Function} \\
       \textbf{Mgmt Interface} & \textbf{NETCONF / YANG}: vBRAS-CP pushes static configuration \& resource templates to vBRAS-UP. \\ \tabhline
-      \textbf{Control Interface} & \textbf{CUSP} (Control/User Plane Separation Protocol): pushes dynamic user session tables, QoS \& routes! \\ \tabhline
-      \textbf{Service Interface} & \textbf{VXLAN}: punts subscriber auth packets (PPPoE/DHCP) from UP to CP for centralized processing! \\ \tabbottomrule
+      \textbf{Control Interface} & \textbf{CUSP} (Control/User Plane Separation Protocol): pushes dynamic user session tables, QoS \& routes. \\ \tabhline
+      \textbf{Service Interface} & \textbf{VXLAN}: punts subscriber auth packets (PPPoE/DHCP) from UP to CP for centralized processing. \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -213,5 +213,5 @@
       \cmd{display ip pool name pool1} & Free/Used ratio balanced; UP pool block allocated by CP \\ \tabbottomrule
     \end{tabularx}\par
   }
-  \notebox[hybridbg]{withdrawnred}{\trap{vBRAS CUPS Warm/Hot Backup:} \normalfont CP manages \textbf{1:N} or \textbf{N:1} UP pools; IP address pools are dynamically leased in small CIDR blocks from CP to each UP, saving 40--60\% public IPv4 space!}
+  \notebox[hybridbg]{withdrawnred}{\trap{vBRAS CUPS Warm/Hot Backup:} \normalfont CP manages \textbf{1:N} or \textbf{N:1} UP pools; IP address pools are dynamically leased in small CIDR blocks from CP to each UP, saving 40--60\% public IPv4 space.}
 \end{minipage}

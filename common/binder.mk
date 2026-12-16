@@ -1,5 +1,5 @@
 # ==============================================================================
-# common/binder.mk — Incremental Build & Audit Engine for All 16 Huawei Binders
+# common/binder.mk — Incremental Build & Audit Engine for All 17 Huawei Binders
 # Outputs track-named PDFs (rebuilt ONLY when .tex or common/ sources change):
 #   <track>.pdf                  (Landscape Simplex — default)
 #   <track>_duplex.pdf           (Landscape Duplex)

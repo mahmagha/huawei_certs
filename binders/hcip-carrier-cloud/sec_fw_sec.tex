@@ -99,7 +99,7 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{USG VRPv8 Command} & \hdrtext{Function} \\
       \cmd{nat-policy} / \cmd{rule name SNAT1} & Create outbound Source NAT rule \\ \tabhline
-      \cmd{action source-nat easy-ip} (or \cmd{nat-group}) & Translate Trust$\to$Untrust IP:Port \\ \tabhline
+      \cmd{action source-nat easy-ip} (or \cmd{address-group}) & Translate Trust$\to$Untrust IP:Port \\ \tabhline
       \cmd{nat server WEB protocol tcp global ... inside ...} & Create static DNAT Server-Map \\ \tabhline
       \cmd{hrp interface GE1/0/7 remote 10.255.0.2} & Bind heartbeat Eth-Trunk (in a zone!) \\ \tabhline
       \cmd{hrp track interface GE1/0/1} & VGMP link/BFD health tracking (-2) \\ \tabhline

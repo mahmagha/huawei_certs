@@ -22,11 +22,11 @@
     \begin{tabularx}{\linewidth}{M{2.30cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{BFD Mechanism} & \hdrtext{Exact RFC 5880 / Huawei VRPv8 Behavior} \\
-      \textbf{UDP Ports} & \textbf{UDP 3784}: Single-hop control (TTL=255) $\vert$ \textbf{UDP 4784}: Multi-hop control $\vert$ \textbf{UDP 3785}: Single-hop \textbf{Echo} mode (dest IP = local IP, looped back in peer data plane!). \\ \tabhline
-      \textbf{Async vs Echo} & \textbf{Async (Default)}: both ends periodically send BFD control packets. \textbf{Echo}: only ONE end needs BFD; remote peer simply forwards Echo packet back! \\ \tabhline
-      \textbf{4-State FSM} & \textbf{AdminDown} $\leftrightarrow$ \textbf{Down} $\to$ \textbf{Init} $\to$ \textbf{Up} (3-way handshake prevents false session Up on unidirectional fiber cuts!). \\ \tabhline
-      \textbf{Static vs Dynamic} & \textbf{Static BFD}: manual \cmd{discriminator local/remote} (required for Static Routes, VRRP, One-Arm Echo). \textbf{Dynamic BFD}: auto-negotiated by OSPF/IS-IS/BGP/LDP! \\ \tabhline
-      \textbf{Timer Math} & $\text{Actual\_Tx} = \max(\text{Local\_Min\_Tx}, \text{Remote\_Min\_Rx})$; $\text{Detect} = \text{DM}_{\text{local}} \times \max(\text{Local\_Min\_Rx}, \text{Remote\_Min\_Tx})$. Def Huawei = 10\,ms $\times 3 = \mathbf{30\,\text{ms}}$! \\ \tabbottomrule
+      \textbf{UDP Ports} & \textbf{UDP 3784}: Single-hop control (TTL=255) $\vert$ \textbf{UDP 4784}: Multi-hop control $\vert$ \textbf{UDP 3785}: Single-hop \textbf{Echo} mode (dest IP = local IP, looped back in peer data plane.). \\ \tabhline
+      \textbf{Async vs Echo} & \textbf{Async (Default)}: both ends periodically send BFD control packets. \textbf{Echo}: only ONE end needs BFD; remote peer simply forwards Echo packet back. \\ \tabhline
+      \textbf{4-State FSM} & \textbf{AdminDown} $\leftrightarrow$ \textbf{Down} $\to$ \textbf{Init} $\to$ \textbf{Up} (3-way handshake prevents false session Up on unidirectional fiber cuts.). \\ \tabhline
+      \textbf{Static vs Dynamic} & \textbf{Static BFD}: manual \cmd{discriminator local/remote} (required for Static Routes, VRRP, One-Arm Echo). \textbf{Dynamic BFD}: auto-negotiated by OSPF/IS-IS/BGP/LDP. \\ \tabhline
+      \textbf{Timer Math} & $\text{Actual\_Tx} = \max(\text{Local\_Min\_Tx}, \text{Remote\_Min\_Rx})$; $\text{Detect} = \text{DM}_{\text{remote}} \times \max(\text{Local\_Min\_Rx}, \text{Remote\_Min\_Tx})$. Def Huawei = 10\,ms $\times 3 = \mathbf{30\,\text{ms}}$. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
@@ -38,10 +38,10 @@
     \begin{tabularx}{\linewidth}{M{1.95cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Client Protocol} & \hdrtext{Default Hold vs BFD Speedup \& VRPv8 Linkage} \\
-      \textbf{OSPF / IS-IS} & Dead 40\,s / 30\,s $\to$ \textbf{$<$50\,ms}! Dynamic BFD triggers instant neighbor down + IP FRR switchover. \\ \tabhline
-      \textbf{BGP (E/IBGP)} & Hold 180\,s $\to$ \textbf{30--50\,ms}! Critical on EBGP over L2 switches where physical link stays Up despite peer failure! \\ \tabhline
-      \textbf{Static Route} & Zero native keepalive! Track static BFD session so primary route withdraws immediately when remote gateway dies. \\ \tabhline
-      \textbf{VRRP} & Master\_Down $\approx 3.6$\,s $\to$ \textbf{$<$50\,ms}! Track BFD session to cut Master priority (\cmd{reduced 50}) or trigger instant Backup takeover. \\ \tabbottomrule
+      \textbf{OSPF / IS-IS} & Dead 40\,s / 30\,s $\to$ \textbf{$<$50\,ms}. Dynamic BFD triggers instant neighbor down + IP FRR switchover. \\ \tabhline
+      \textbf{BGP (E/IBGP)} & Hold 180\,s $\to$ \textbf{30--50\,ms}. Critical on EBGP over L2 switches where physical link stays Up despite peer failure. \\ \tabhline
+      \textbf{Static Route} & Zero native keepalive. Track static BFD session so primary route withdraws immediately when remote gateway dies. \\ \tabhline
+      \textbf{VRRP} & Master\_Down $\approx 3.6$\,s $\to$ \textbf{$<$50\,ms}. Track BFD session to cut Master priority (\cmd{reduced 50}) or trigger instant Backup takeover. \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -51,7 +51,7 @@
     \hwTabStyle{7.0}{8.9}{1.31}{2.5pt}
     \begin{tabularx}{\linewidth}{M{1.90cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{Scenario} & \hdrtext{Huawei VRPv8 Commands (\cmd{commit} required!)} \\
+      \hdrstrut\hdrtext{Scenario} & \hdrtext{Huawei VRPv8 Commands (\cmd{commit} required.)} \\
       \textbf{1. Global/Static} & \cmd{bfd} $\to$ \cmd{bfd S1 bind peer-ip 10.1.12.2 interface GE0/1/0}\\
       & \cmd{discriminator local 10} $\to$ \cmd{discriminator remote 20} $\to$ \cmd{min-tx-interval 10} $\to$ \cmd{min-rx-interval 10} $\to$ \cmd{detect-multiplier 3} \\ \tabhline
       \textbf{2. Linkage} & \cmd{[ospf-1] bfd all-interfaces enable} $\vert$ \cmd{[isis-1] bfd all-interfaces enable}\\
@@ -85,11 +85,11 @@
     \begin{tabularx}{\linewidth}{M{2.10cm} M{2.25cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{FRR Layer} & \hdrtext{Coverage / Scope} & \hdrtext{Pre-Calculated Backup Mechanics \& VRPv8 CLI} \\
-      \textbf{IP FRR (LFA)} & $\sim$70--85\% topo & Direct neighbor satisfies Link/Node inequality; fails on rings! \cmd{[isis] frr} $\to$ \cmd{loop-free-alternate}. \\ \tabhline
+      \textbf{IP FRR (LFA)} & $\sim$70--85\% topo & Direct neighbor satisfies Link/Node inequality; fails on rings. \cmd{[isis] frr} $\to$ \cmd{loop-free-alternate}. \\ \tabhline
       \textbf{Remote LFA} & $\sim$90--95\% topo & Tunnels backup via targeted LDP to a \textbf{PQ-Node} (intersection of P-Space \& Q-Space) across rings. \\ \tabhline
-      \textbf{TI-LFA (SR)} & \textbf{100\% Topology!} & Uses SR-MPLS Node/Adj SID stack to follow exact \textbf{post-convergence path} + anti-microloop! \cmd{ti-lfa}. \\ \tabhline
+      \textbf{TI-LFA (SR)} & \textbf{100\% Topology.} & Uses SR-MPLS Node/Adj SID stack to follow exact \textbf{post-convergence path} + anti-microloop. \cmd{ti-lfa}. \\ \tabhline
       \textbf{LDP FRR} & Core MPLS LSPs & Leverages \textbf{Liberal} retention to pre-install backup NHLFE label in LFIB (\cmd{[mpls-ldp] frr}). \\ \tabhline
-      \textbf{VPN FRR} & Dual-Homed PE & Pre-installs primary + backup PE VPN NH/Inner-Label in VRF FIB (\cmd{[vpn-v4] auto-frr})! \\ \tabbottomrule
+      \textbf{VPN FRR} & Dual-Homed PE & Pre-installs primary + backup PE VPN NH/Inner-Label in VRF FIB (\cmd{[vpn-v4] auto-frr}). \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
@@ -102,8 +102,8 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Access HA} & \hdrtext{Carrier Standards, Defaults \& Failover} \\
       \textbf{VRRP (RFC 5798)} & Multicast \cmd{224.0.0.18} (IP Proto 112), Virtual MAC \cmd{0000-5e00-01XX}, Def Priority \textbf{100} (255 = IP Owner), Preempt \textbf{On} (0\,s delay), Adver \textbf{1\,s}. \\ \tabhline
-      \textbf{Eth-Trunk LACP} & IEEE 802.3ad link aggregation on single node (\cmd{mode lacp-static}); \cmd{max active-linknumber} defines M:N active/standby links! \\ \tabhline
-      \textbf{E-Trunk (MC-LAG)} & Extends Eth-Trunk across \textbf{TWO separate PEs} (node-level HA)! PEs exchange E-Trunk heartbeats over \textbf{UDP 1025} (Master/Backup; CE sees 1 logical LACP peer!). \\ \tabbottomrule
+      \textbf{Eth-Trunk LACP} & IEEE 802.3ad link aggregation on single node (\cmd{mode lacp-static}); \cmd{max active-linknumber} defines M:N active/standby links. \\ \tabhline
+      \textbf{E-Trunk / RRPP} & \textbf{E-Trunk}: cross-PE MC-LAG (UDP 1025). \textbf{RRPP / Smart Link}: sub-50\,ms carrier Ethernet ring/uplink L2 protection (replaces slow STP in metro access). \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -114,8 +114,8 @@
     \begin{tabularx}{\linewidth}{M{1.90cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{HA Mechanism} & \hdrtext{Key Distinction \& VRPv8 Config / \cmd{display}} \\
-      \textbf{GR / NSF} & Requires \textbf{Restarter + Helper} support on peers (OSPF Grace-LSA T9/10, IS-IS TLV 211, BGP GR+EoR, LDP FT TLV). Peers retain FIB during AMB$\to$SMB reboot! \\ \tabhline
-      \textbf{NSR (Preferred)} & Real-time protocol/TCP state backup from Active to Standby MPU (\cmd{[ospf/isis/bgp] non-stop-routing}). \textbf{ZERO neighbor awareness} or interoperability issues! \\ \tabhline
+      \textbf{GR / NSF} & Requires \textbf{Restarter + Helper} support on peers (OSPF Type 9 Grace-LSA, IS-IS TLV 211, BGP GR+EoR, LDP FT TLV). Peers retain FIB during AMB$\to$SMB reboot. \\ \tabhline
+      \textbf{NSR (Preferred)} & Real-time protocol/TCP state backup from Active to Standby MPU (\cmd{[ospf/isis/bgp] nsr}). \textbf{ZERO neighbor awareness} or interoperability issues. \\ \tabhline
       \textbf{Verify CLI} & \cmd{display e-trunk 1} $\vert$ \cmd{display vrrp brief} $\vert$ \cmd{display eth-trunk 1}\\
       & \cmd{display isis route verbose} (TI-LFA backup) $\vert$ \cmd{display bgp peer verbose} (GR/NSR) \\ \tabbottomrule
     \end{tabularx}\par

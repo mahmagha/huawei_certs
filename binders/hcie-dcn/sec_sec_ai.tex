@@ -105,7 +105,7 @@
     \begin{tabularx}{\linewidth}{M{2.05cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Block} & \hdrtext{Huawei USG6000E \& CloudEngine VRPv8 CLI} \\
-      \textbf{1. USG vsys} & \cmd{vsys enable} $\to$ \cmd{firewall forward cross-vsys extended} $\to$ \cmd{int Virtual-if 0} $\to$ \cmd{api transform} \\ \tabhline
+      \textbf{1. USG vsys} & \cmd{vsys enable} $\to$ \cmd{firewall forward cross-vsys extended} $\to$ \cmd{interface Virtual-if api transform} \\ \tabhline
       \textbf{2. Create vsys} & \cmd{vsys name vsys-A} $\to$ \cmd{assign interface Eth-Trunk1.10} $\to$ \cmd{switch vsys vsys-A} $\to$ \cmd{security-policy} \\ \tabhline
       \textbf{3. Leaf PBR} & \cmd{traffic behavior to\_fw} $\to$ \cmd{redirect ip-nexthop 10.255.1.2 vpn-instance vpn1} (steers flow to USG!) \\ \tabhline
       \textbf{4. Verify CLI} & \cmd{display vsys} $\vert$ \cmd{display firewall session table vsys vsys-A} $\vert$ \cmd{display nsh service-path} (NSH SPI/SI) \\ \tabbottomrule

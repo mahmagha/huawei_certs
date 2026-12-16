@@ -23,10 +23,10 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Component} & \hdrtext{Range / Default} & \hdrtext{Exact MPLS Forwarding Behavior (RFC 3032)} \\
       \textbf{Reserved 0 / 2} & IPv4 / IPv6 Explicit Null & Preserves EXP QoS bits to Egress LER (Egress pops 0/2 $\to$ IP lookup). \\ \tabhline
-      \textbf{Reserved 3} & \textbf{Implicit Null (PHP)} & Advertised by Egress (never on wire!); penultimate LSR pops outer label! \\ \tabhline
+      \textbf{Reserved 3} & \textbf{Implicit Null (PHP)} & Advertised by Egress (never on wire.); penultimate LSR pops outer label. \\ \tabhline
       \textbf{Label Ranges} & \cmd{16--1023} / \cmd{1024+} & \cmd{16--1023} = Static LSP/CR-LSP; \cmd{1024--1048575} = LDP / RSVP-TE / MP-BGP. \\ \tabhline
       \textbf{FTN / ILM / NHLFE} & Ingress / Transit / Action & \textbf{FTN} maps IP prefix (FIB \cmd{TunnelID != 0x0}) $\to$ NHLFE; \textbf{ILM} maps in-label $\to$ NHLFE (Push/Swap/Pop). \\ \tabhline
-      \textbf{TTL Modes} & \textbf{Uniform (Def)} / Pipe & Uniform copies IP TTL $\leftrightarrow$ MPLS TTL (exposes core); Pipe sets MPLS TTL=255 (hides carrier core!). \\ \tabbottomrule
+      \textbf{TTL Modes} & \textbf{Uniform (Def)} / Pipe & Uniform copies IP TTL $\leftrightarrow$ MPLS TTL (exposes core); Pipe sets MPLS TTL=255 (hides carrier core.). \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
@@ -38,10 +38,10 @@
     \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{LDP Aspect} & \hdrtext{Huawei NetEngine VRPv8 Default \& Rule} \\
-      \textbf{Discovery / TCP} & Basic Link Hello = UDP \textbf{646} to \cmd{224.0.0.2} (5\,s/15\,s); Targeted = unicast UDP 646 (15\,s/45\,s). \textbf{Largest Transport IP} (= \cmd{mpls lsr-id}) initiates \textbf{TCP 646} (Active)! \\ \tabhline
+      \textbf{Discovery / TCP} & Basic Link Hello = UDP \textbf{646} to \cmd{224.0.0.2} (5\,s/15\,s); Targeted = unicast UDP 646 (15\,s/45\,s). \textbf{Largest Transport IP} (= \cmd{mpls lsr-id}) initiates \textbf{TCP 646} (Active). \\ \tabhline
       \textbf{Session FSM} & Non-Existent $\to$ Initialized $\to$ OpenSent/OpenRec $\to$ \textbf{Operational} (Keepalive 15\,s, Hold 45\,s). \\ \tabhline
-      \textbf{3 Policy Modes} & Huawei defaults: \textbf{DU} (Downstream Unsolicited) + \textbf{Ordered} control + \textbf{Liberal} retention (keeps backup labels for LDP FRR!). \\ \tabhline
-      \textbf{LSP Triggers} & Default triggers LDP LSPs ONLY for \textbf{/32 host routes} (Loopbacks)! Use \cmd{[mpls] lsp-trigger all} or \cmd{ip-prefix} for transit subnets. \\ \tabbottomrule
+      \textbf{3 Policy Modes} & Huawei defaults: \textbf{DU} (Downstream Unsolicited) + \textbf{Ordered} control + \textbf{Liberal} retention (keeps backup labels for LDP FRR.). \\ \tabhline
+      \textbf{LSP Triggers} & Default triggers LDP LSPs ONLY for \textbf{/32 host routes} (Loopbacks). Use \cmd{[mpls] lsp-trigger all} or \cmd{ip-prefix} for transit subnets. \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -52,10 +52,10 @@
     \begin{tabularx}{\linewidth}{M{1.85cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Stage} & \hdrtext{Huawei VRPv8 CLI (\cmd{commit} to activate)} \\
-      \textbf{1. Enable LDP} & \cmd{mpls lsr-id 10.0.0.1} (MUST be /32 in IGP!) $\to$ \cmd{mpls} $\to$ \cmd{mpls ldp}\\
-      & \cmd{[GE0/1/0] mpls} $\to$ \cmd{mpls ldp} (enable on every core link!) \\ \tabhline
+      \textbf{1. Enable LDP} & \cmd{mpls lsr-id 10.0.0.1} (MUST be /32 in IGP.) $\to$ \cmd{mpls} $\to$ \cmd{mpls ldp}\\
+      & \cmd{[GE0/1/0] mpls} $\to$ \cmd{mpls ldp} (enable on every core link.) \\ \tabhline
       \textbf{2. PHP / Sync} & \cmd{[mpls] label advertise implicit-null} (or \cmd{explicit-null})\\
-      & \cmd{[isis-1] ldp-sync enable} (avoids LDP--IGP blackhole on link up!) \\ \tabhline
+      & \cmd{[isis-1] ldp-sync enable} (avoids LDP--IGP blackhole on link up.) \\ \tabhline
       \textbf{3. Verify} & \cmd{display mpls ldp session} (\cmd{Status: Operational}, Role: \cmd{Active/Passive})\\
       & \cmd{display mpls lsp} (In/Out Label \cmd{NULL/1024}, \cmd{3}) $\vert$ \cmd{display mpls ldp peer} \\ \tabbottomrule
     \end{tabularx}\par
@@ -84,10 +84,10 @@
     \begin{tabularx}{\linewidth}{M{2.30cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{VPN Element} & \hdrtext{Operational Role \& Carrier Design Rules} \\
-      \textbf{VRF \& RD} & \cmd{ip vpn-instance} creates isolated RIB/FIB per customer. \textbf{64-bit RD} + 32-bit IPv4 = \textbf{96-bit VPNv4} prefix so overlapping \cmd{10.0.0.0/8} sites coexist on RRs! \\ \tabhline
-      \textbf{RT (Ext-Comm)} & \textbf{Export RT} tags outgoing VPNv4 routes; \textbf{Import RT} accepts matching routes into VRF. Enables Full-Mesh, Extranet, and \textbf{Hub-and-Spoke}! \\ \tabhline
-      \textbf{2-Label Stack} & \textbf{Outer Label} (LDP/RSVP-TE/SR-MPLS) steers PE1$\to$PE2 across P core (PHP pops on last hop); \textbf{Inner Label} (MP-BGP) identifies exact VRF / CE egress! \\ \tabhline
-      \textbf{Hub-and-Spoke} & Spokes export \cmd{RT\_Spoke} \& import \cmd{RT\_Hub}; Hub-PE uses \textbf{two sub-IFs/VRFs} (\cmd{VPN\_In} imports \cmd{RT\_Spoke} $\to$ Hub-CE FW $\to$ \cmd{VPN\_Out} exports \cmd{RT\_Hub}) so Spoke$\leftrightarrow$Spoke MUST traverse Hub-CE! \\ \tabbottomrule
+      \textbf{VRF \& RD} & \cmd{ip vpn-instance} creates isolated RIB/FIB per customer. \textbf{64-bit RD} + 32-bit IPv4 = \textbf{96-bit VPNv4} prefix so overlapping \cmd{10.0.0.0/8} sites coexist on RRs. \\ \tabhline
+      \textbf{RT (Ext-Comm)} & \textbf{Export RT} tags outgoing VPNv4 routes; \textbf{Import RT} accepts matching routes into VRF. Enables Full-Mesh, Extranet, and \textbf{Hub-and-Spoke}. \\ \tabhline
+      \textbf{2-Label Stack} & \textbf{Outer Label} (LDP/RSVP-TE/SR-MPLS) steers PE1$\to$PE2 across P core (PHP pops on last hop); \textbf{Inner Label} (MP-BGP) identifies exact VRF / CE egress. \\ \tabhline
+      \textbf{Hub-and-Spoke} & Spokes export \cmd{RT\_Spoke} \& import \cmd{RT\_Hub}; Hub-PE uses \textbf{two sub-IFs/VRFs} (\cmd{VPN\_In} imports \cmd{RT\_Spoke} $\to$ Hub-CE FW $\to$ \cmd{VPN\_Out} exports \cmd{RT\_Hub}) so Spoke$\leftrightarrow$Spoke MUST traverse Hub-CE. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
@@ -99,10 +99,10 @@
     \begin{tabularx}{\linewidth}{M{2.10cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{PE--CE Protocol} & \hdrtext{Carrier Integration \& Loop-Prevention Rules} \\
-      \textbf{OSPF Domain-ID} & Matching \cmd{domain-id} across PEs advertises routes as \textbf{Type 3} (inter-area); mismatched Domain-ID advertises as \textbf{Type 5} (external)! \\ \tabhline
-      \textbf{OSPF DN-Bit/Tag} & PE sets \textbf{DN-Bit=1} on T3/T5/T7 LSAs (plus \cmd{VPN Route Tag} on T5) when exporting MP-BGP$\to$OSPF; any PE seeing DN=1 ignores LSA (zero PE-CE loop!). \\ \tabhline
-      \textbf{OSPF Sham-Link} & Creates virtual intra-area link across MPLS core so OSPF prefers MPLS backbone over a slow customer backdoor link! \\ \tabhline
-      \textbf{EBGP PE--CE} & If sites share same ASN: use \cmd{peer <CE> substitute-as} on PE (or \cmd{allow-as-loop} on CE) + \textbf{SoO} extended community to block loops! \\ \tabbottomrule
+      \textbf{OSPF Domain-ID} & Matching \cmd{domain-id} across PEs advertises routes as \textbf{Type 3} (inter-area); mismatched Domain-ID advertises as \textbf{Type 5} (external). \\ \tabhline
+      \textbf{OSPF DN-Bit/Tag} & PE sets \textbf{DN-Bit=1} on T3/T5/T7 LSAs (plus \cmd{VPN Route Tag} on T5) when exporting MP-BGP$\to$OSPF; any PE seeing DN=1 ignores LSA (zero PE-CE loop.). \\ \tabhline
+      \textbf{OSPF Sham-Link} & Creates virtual intra-area link across MPLS core so OSPF prefers MPLS backbone over a slow customer backdoor link. \\ \tabhline
+      \textbf{EBGP PE--CE} & If sites share same ASN: use \cmd{peer <CE> substitute-as} on PE (or \cmd{allow-as-loop} on CE) + \textbf{SoO} extended community to block loops. \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -119,7 +119,8 @@
       \textbf{2. MP-BGP} & \cmd{[bgp-65100] ipv4-family vpnv4} $\to$ \cmd{peer 10.0.0.2 enable}\\
       & \cmd{ipv4-family vpn-instance VPNA} $\to$ \cmd{peer 10.1.1.2 as-number 65200} \\ \tabhline
       \textbf{3. Verify} & \cmd{display bgp vpnv4 all routing-table} (RD, RT, In/Out Label)\\
-      & \cmd{display ip routing-table vpn-instance VPNA} $\vert$ \cmd{ping -vpn-instance VPNA} \\ \tabbottomrule
+      & \cmd{display ip routing-table vpn-instance VPNA} $\vert$ \cmd{ping -vpn-instance VPNA} \\ \tabhline
+      \textbf{4. L2VPN Scope} & \textbf{VLL/PWE3} (\cmd{mpls l2vc}, P2P Martini/Kompella), \textbf{VPLS} (\cmd{vsi}, P2MP LDP/BGP), \& \textbf{EVPN} (modern unified L2/L3 control plane) \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}

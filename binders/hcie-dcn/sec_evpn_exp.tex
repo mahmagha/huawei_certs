@@ -52,7 +52,7 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{ESI Step} & \hdrtext{Huawei CloudEngine VRPv8 Syntax} \\
       \textbf{1. EVPN Src} & \cmd{evpn source-address 10.1.1.3} (originator IP for Type 4 ES routes!) \\ \tabhline
-      \textbf{2. Bind ESI} & \cmd{int Eth-Trunk10} $\to$ \cmd{mode lacp-static} $\to$ \cmd{esi 0000.0000.0001.0000.0001} $\to$ \cmd{evpn redundancy all-active} \\ \tabhline
+      \textbf{2. Bind ESI} & \cmd{int Eth-Trunk10} $\to$ \cmd{mode lacp-static} $\to$ \cmd{esi 0000.0000.0001.0000.0001} (All-Active default on VRPv8) \\ \tabhline
       \textbf{3. Local Pref} & \cmd{evpn} $\to$ \cmd{local-remote-frr enable} (fast reroute to peer Leaf if access link fails!) \\ \tabhline
       \textbf{4. Verify CLI} & \cmd{display bgp evpn all routing-table ad-route} $\vert$ \cmd{display bgp evpn all routing-table es-route} $\vert$ \cmd{display evpn df} \\ \tabbottomrule
     \end{tabularx}\par

@@ -170,9 +170,10 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Block / CLI} & \hdrtext{Huawei NE8000 / CE VRPv8 Syntax} \\
       \textbf{1. EVPN Inst} & \cmd{evpn vpn-instance evpn1} $\to$ \cmd{route-distinguisher 100:1} $\to$ \cmd{vpn-target 100:1 both} \\ \tabhline
-      \textbf{2. Bind ESI} & \cmd{int Eth-Trunk1} $\to$ \cmd{esi 0000.0000.0001.0000.0001} $\to$ \cmd{evpn redundancy all-active} \\ \tabhline
-      \textbf{3. Verify Routes} & \cmd{display bgp evpn all routing-table ad-route} (Type 1) $\vert$ \cmd{display bgp evpn all routing-table es-route} (Type 4) \\ \tabhline
-      \textbf{4. Verify DF} & \cmd{display evpn vpn-instance name evpn1 df} (exactly 1 \cmd{Primary} DF per ESI!) \\ \tabbottomrule
+      \textbf{2. Bind ESI} & \cmd{int Eth-Trunk1} $\to$ \cmd{esi 0000.0000.0001.0000.0001} (All-Active default on VRPv8) \\ \tabhline
+      \textbf{3. EVPN L3VPN} & \cmd{bgp 100} $\to$ \cmd{l2vpn-family evpn} $\to$ \cmd{peer <RR> enable}; VRF: \cmd{vpn-target 100:1 both evpn} $\to$ \cmd{advertise l2vpn evpn} \\ \tabhline
+      \textbf{4. Verify Routes} & \cmd{display bgp evpn all routing-table ad-route} (T1) $\vert$ \cmd{es-route} (T4) $\vert$ \cmd{prefix-route} (T5) \\ \tabhline
+      \textbf{5. Verify DF} & \cmd{display evpn vpn-instance name evpn1 df} (exactly 1 \cmd{Primary} DF per ESI!) \\ \tabbottomrule
     \end{tabularx}\par
   }
   \notebox[hybridbg]{withdrawnred}{\trap{EVPN ESI Split-Horizon:} \normalfont When CE1 sends BUM to PE1, PE1 tags the packet with its Type 1 Per-ES \textbf{ESI Label} so PE2 drops it before returning to CE1—mismatched ESI causes an instant L2 storm!}

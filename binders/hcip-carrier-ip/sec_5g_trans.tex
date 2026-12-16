@@ -42,7 +42,7 @@
       \cmd{flexe-client-id 10} & Create FlexE client interface ID 10 \\ \tabhline
       \cmd{flexe-bandwidth 25g} & Carve 5 $\times$ 5\,Gbit/s TDM calendar slots \\ \tabhline
       \cmd{interface FlexE-100G0/1/0.10} & Assign L3 IP/SRv6 to FlexE client \\ \tabhline
-      \cmd{network-slice 100 flex-channel 25} & Bind Slice-ID 100 (uRLLC) to 25G pipe \\ \tabbottomrule
+      \cmd{network-slice 100 flex-channel 25000} & Bind Slice-ID 100 (uRLLC) to 25G pipe \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -87,7 +87,7 @@
       \textbf{OC / BC / TC} & \textbf{OC}: GM/Slave; \textbf{BC}: terminates \& regenerates PTP hop-by-hop (carrier std); \textbf{TC}: corrects residence time in transit. \\ \tabhline
       \textbf{BMCA Election} & Selects best clock: \cmd{Priority1 $\to$ ClockClass $\to$ Accuracy $\to$ Variance $\to$ Priority2}. \\ \tabhline
       \textbf{Offset Math} & \cmd{Sync} ($t_1, t_2$) + \cmd{Delay\_Req/Resp} ($t_3, t_4$) $\Rightarrow$ $\text{Offset} = \frac{(t_2-t_1)-(t_4-t_3)}{2}$. \\ \tabhline
-      \textbf{Fiber Symmetry} & 1\,m Tx/Rx fiber length mismatch causes $\sim 5$\,ns phase error (compensate manually). \\ \tabbottomrule
+      \textbf{Fiber Symmetry} & 1\,m Tx/Rx fiber length mismatch causes $\sim 5$\,ns one-way delay ($\sim 2.5$\,ns phase error) (compensate manually). \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
@@ -104,7 +104,7 @@
       \cmd{ptp enable} / \cmd{ptp device-type bc} & Activate 1588v2 Boundary Clock \\ \tabhline
       \cmd{ptp profile g-8275-1} & Apply ITU-T G.8275.1 L2 5G profile \\ \tabhline
       \cmd{ptp domain 24} & Set telecom PTP domain (24--43) \\ \tabhline
-      \cmd{ptp asym-correction 50} (IF view) & Compensate +50\,ns fiber asymmetry \\ \tabbottomrule
+      \cmd{ptp asymmetry-correction positive 25} (IF view) & Compensate +50\,ns fiber asymmetry \\ \tabbottomrule
     \end{tabularx}\par
   }
 

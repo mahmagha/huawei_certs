@@ -83,7 +83,7 @@
     \begin{tabularx}{\linewidth}{M{2.30cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{SDN Protocol} & \hdrtext{Exact Function in Carrier IP Bearer} \\
-      \textbf{BGP-LS (RFC 7752)} & Exports IGP topology, SR/SRv6 SIDs, FlexE slices \& TWAMP link delay from RRs to NCE-IP. \\ \tabhline
+      \textbf{BGP-LS (RFC 9552)} & Exports IGP topology, SR/SRv6 SIDs, FlexE slices \& TWAMP link delay from RRs to NCE-IP. \\ \tabhline
       \textbf{PCEP (TCP 4189)} & Stateful delegation to headend PEs with strict bandwidth/path constraints. \\ \tabhline
       \textbf{BGP SR Policy} & Scales SR Policy delivery via existing BGP RRs (no direct PCEP to 1,000+ PEs). \\ \tabhline
       \textbf{NETCONF / gRPC} & SSH 830 XML atomic \cmd{<commit>} config; gRPC sub-second telemetry push to Analyzer. \\ \tabbottomrule
@@ -114,8 +114,8 @@
     \begin{tabularx}{\linewidth}{M{4.85cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Verification Command} & \hdrtext{Key Output Checked} \\
-      \cmd{display bgp link-state routing-table} & Node, Link \& Prefix NLRIs exported \\ \tabhline
-      \cmd{display pce-client session} & PCEP session state (\cmd{Up}) \& delegated LSPs \\ \tabhline
+      \cmd{display bgp link-state unicast routing-table} & Node, Link \& Prefix NLRIs exported \\ \tabhline
+      \cmd{display pce protocol session} & PCEP session state (\cmd{Up}) \& delegated LSPs \\ \tabhline
       \cmd{display telemetry sensor} & Active gRPC sample intervals \& paths \\ \tabhline
       \cmd{display netconf user} & Active NCE-IP SSH 830 NETCONF sessions \\ \tabbottomrule
     \end{tabularx}\par

@@ -1,9 +1,0 @@
-=== TREE ===
-binders
-binders/hcia-datacom
-binders/hcip-arst
-binders/hcip-arst/sections
-binders/hcip-arst/tikz
-binders/hcip-core
-
-=== TIKZ MACRO SIGNATURES ===

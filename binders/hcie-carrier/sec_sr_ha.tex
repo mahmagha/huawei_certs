@@ -23,7 +23,7 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Dimension} & \hdrtext{Flex-Algo (Algo 128--255)} & \hdrtext{SR-MPLS TE Policy} \\
       \textbf{Path Engine} & Distributed IGP SPF (IS-IS / OSPF) & Centralized PCE (iMaster NCE-IP) \\ \tabhline
-      \textbf{SID Depth} & \textbf{Single Prefix-SID!} (Zero MSD risk) & Multi-SID explicit stack (needs BSID) \\ \tabhline
+      \textbf{SID Depth} & \textbf{Single Prefix-SID.} (Zero MSD risk) & Multi-SID explicit stack (needs BSID) \\ \tabhline
       \textbf{Constraints} & Min-Delay / TE-Metric / Exclude Affinity & Full BW reservation, disjointness, exact hops \\ \tabbottomrule
     \end{tabularx}\par
   }
@@ -36,8 +36,8 @@
     \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Mechanism} & \hdrtext{Carrier Deployment Rule} \\
-      \textbf{Uniform SRGB} & Configure identical SRGB (e.g., 16000--23999) across all metro/backbone routers for predictable Node-SID labels! \\ \tabhline
-      \textbf{BSID Stitching} & Bind an inter-domain SR Policy to a local BSID on ABRs/ASBRs so headend stacks stay within hardware MSD! \\ \tabbottomrule
+      \textbf{Uniform SRGB} & Configure identical SRGB (e.g., 16000--23999) across all metro/backbone routers for predictable Node-SID labels. \\ \tabhline
+      \textbf{BSID Stitching} & Bind an inter-domain SR Policy to a local BSID on ABRs/ASBRs so headend stacks stay within hardware MSD. \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -51,7 +51,7 @@
       \textbf{1. IS-IS SRGB} & \cmd{isis 1} $\to$ \cmd{segment-routing mpls} $\to$ \cmd{segment-routing global-block 16000 23999} \\ \tabhline
       \textbf{2. Prefix-SID} & \cmd{interface LoopBack0} $\to$ \cmd{isis prefix-sid index 10} (label = $16000+10=16010$) \\ \tabhline
       \textbf{3. Flex-Algo} & \cmd{flex-algo 128} $\to$ \cmd{metric-type delay} $\to$ \cmd{isis 1} $\to$ \cmd{flex-algo 128 advertise-definition} \\ \tabhline
-      \textbf{4. SR-TE Policy} & \cmd{segment-routing} $\to$ \cmd{sr-te-policy p1 endpoint 10.0.0.4 color 100} $\to$ \cmd{binding-sid 20001} $\to$ \cmd{candidate-path preference 200} \\ \tabbottomrule
+      \textbf{4. SR-TE Policy} & \cmd{segment-routing} $\to$ \cmd{sr-te policy p1 endpoint 10.0.0.4 color 100} $\to$ \cmd{binding-sid 20001} $\to$ \cmd{candidate-path preference 200} \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -67,7 +67,7 @@
       \cmd{display isis flex-algo 128} & Winning FAD matches across all participating routers \\ \tabbottomrule
     \end{tabularx}\par
   }
-  \notebox[hybridbg]{withdrawnred}{\trap{Flex-Algo FAD Consistency:} \normalfont Every node in Algo 128 MUST run the exact same winning FAD (highest priority, then highest System-ID)—a single node without \cmd{flex-algo 128} creates a blackhole!}
+  \notebox[hybridbg]{withdrawnred}{\trap{Flex-Algo FAD Consistency:} \normalfont Every node in Algo 128 MUST run the exact same winning FAD (highest priority, then highest System-ID)—a single node without \cmd{flex-algo 128} creates a blackhole.}
 \end{minipage}
 
 \clearpage
@@ -92,9 +92,9 @@
     \begin{tabularx}{\linewidth}{M{2.10cm} M{3.30cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Metric} & \hdrtext{Standard SRv6 (128-Bit)} & \hdrtext{G-SRv6 (32-Bit C-SID)} \\
-      \textbf{SID Size} & 16 Bytes per hop & \textbf{4 Bytes per hop} (4 C-SIDs per 128b slot!) \\ \tabhline
-      \textbf{10-Hop SRH Size} & 168 Bytes & \textbf{56 Bytes} (67--75\% overhead reduction!) \\ \tabhline
-      \textbf{Compatibility} & Native RFC 8754 & Fully compatible with standard SRv6 in same SRH! \\ \tabbottomrule
+      \textbf{SID Size} & 16 Bytes per hop & \textbf{4 Bytes per hop} (4 C-SIDs per 128b slot.) \\ \tabhline
+      \textbf{10-Hop SRH Size} & 168 Bytes & \textbf{56 Bytes} (67--75\% overhead reduction.) \\ \tabhline
+      \textbf{Compatibility} & Native RFC 8754 & Fully compatible with standard SRv6 in same SRH. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
@@ -106,8 +106,8 @@
     \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Item} & \hdrtext{Key Carrier Rule} \\
-      \textbf{Locator Plan} & Assign contiguous \cmd{/64} or \cmd{/96} Locator per router; summarize per metro area at ABRs (no BGP-LU needed!). \\ \tabhline
-      \textbf{PSP / USD} & Enable \textbf{PSP} (strip SRH at penultimate hop) or \textbf{USD} (strip outer IPv6+SRH at egress) for optimal MTU! \\ \tabbottomrule
+      \textbf{Locator Plan} & Assign contiguous \cmd{/64} or \cmd{/96} Locator per router; summarize per metro area at ABRs (no BGP-LU needed.). \\ \tabhline
+      \textbf{PSP / USD} & Enable \textbf{PSP} (strip SRH at penultimate hop) or \textbf{USD} (strip outer IPv6+SRH at egress) for optimal MTU. \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -118,10 +118,10 @@
     \begin{tabularx}{\linewidth}{M{2.05cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{SRv6 Block} & \hdrtext{Huawei NE8000 VRPv8 Syntax} \\
-      \textbf{1. Locator/COC} & \cmd{segment-routing ipv6} $\to$ \cmd{encapsulation source-address 2001:db8::1} $\to$ \cmd{locator loc1 ipv6-prefix 2001:db8:1:: 64 static 32 args 16} (add \cmd{compress-static 32} for G-SRv6!) \\ \tabhline
-      \textbf{2. IS-IS Advert} & \cmd{isis 1} $\to$ \cmd{segment-routing ipv6 locator loc1 auto-sid-disable} (advertises End / End.X + Locator) \\ \tabhline
+      \textbf{1. Locator/COC} & \cmd{segment-routing ipv6} $\to$ \cmd{encapsulation source-address 2001:db8::1} $\to$ \cmd{locator loc1 ipv6-prefix 2001:db8:1:: 64 static 32 args 16} (add \cmd{compress-static 32} for G-SRv6.) \\ \tabhline
+      \textbf{2. IS-IS Advert} & \cmd{isis 1} $\to$ \cmd{segment-routing ipv6 locator loc1} (auto-advertises End/End.X + Locator; add \cmd{auto-sid-disable} only for manual opcodes) \\ \tabhline
       \textbf{3. VPN End.DT4} & \cmd{bgp 100} $\to$ \cmd{ipv4-family vpn-instance v1} $\to$ \cmd{segment-routing ipv6 locator loc1} $\to$ \cmd{segment-routing ipv6 best-effort} \\ \tabhline
-      \textbf{4. SRv6 Policy} & \cmd{srv6-te-policy p1 endpoint 2001:db8::4 color 100} $\to$ \cmd{candidate-path preference 100} $\to$ \cmd{segment-list sl1} \\ \tabbottomrule
+      \textbf{4. SRv6 Policy} & \cmd{srv6-te policy p1 endpoint 2001:db8::4 color 100} $\to$ \cmd{candidate-path preference 100} $\to$ \cmd{segment-list sl1} \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -137,7 +137,7 @@
       \cmd{display bgp vpnv4 all routing-table 10.1.1.0} & Prefix SID attribute carries egress \cmd{End.DT4} IPv6 SID \\ \tabbottomrule
     \end{tabularx}\par
   }
-  \notebox[hybridbg]{withdrawnred}{\trap{SRv6 BE vs Policy SRH:} \normalfont \textbf{SRv6 BE} writes the single \cmd{End.DT4} SID directly in outer IPv6 DA (\textbf{NO SRH header!}); \textbf{SRv6 TE Policy} pushes an SRH (NH 43, Type 4) unless \cmd{H.Encaps.Red} reduces a 1-SID list!}
+  \notebox[hybridbg]{withdrawnred}{\trap{SRv6 BE vs Policy SRH:} \normalfont \textbf{SRv6 BE} writes the single \cmd{End.DT4} SID directly in outer IPv6 DA (\textbf{NO SRH header.}); \textbf{SRv6 TE Policy} pushes an SRH (NH 43, Type 4) unless \cmd{H.Encaps.Red} reduces a 1-SID list.}
 \end{minipage}
 
 \clearpage
@@ -162,9 +162,9 @@
     \begin{tabularx}{\linewidth}{M{2.10cm} M{3.30cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Dimension} & \hdrtext{GR (Graceful Restart)} & \hdrtext{NSR (Non-Stop Routing)} \\
-      \textbf{Peer Dependency} & \textbf{Requires Helper support} on all neighbors & \textbf{ZERO peer dependency} (neighbors unaware!) \\ \tabhline
-      \textbf{Mechanism} & Preserves FIB while rebuilding sessions post-switchover & Real-time state sync to standby MPU (hitless!) \\ \tabhline
-      \textbf{Carrier Fit} & Inter-AS / multi-vendor boundaries & \textbf{Preferred} on dual-MPU NE8000 / NE9000! \\ \tabbottomrule
+      \textbf{Peer Dependency} & \textbf{Requires Helper support} on all neighbors & \textbf{ZERO peer dependency} (neighbors unaware.) \\ \tabhline
+      \textbf{Mechanism} & Preserves FIB while rebuilding sessions post-switchover & Real-time state sync to standby MPU (hitless.) \\ \tabhline
+      \textbf{Carrier Fit} & Inter-AS / multi-vendor boundaries & \textbf{Preferred} on dual-MPU NE8000 / NE9000. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
@@ -176,8 +176,8 @@
     \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Aspect} & \hdrtext{Why Carriers Use S-BFD (RFC 7880)} \\
-      \textbf{Zero Handshake} & Classic BFD requires 3-way session negotiation on BOTH ends (overloads egress PE!). \\ \tabhline
-      \textbf{Stateless Reflector} & Egress PE simply reflects S-BFD packets matching its static Discriminator $\to$ scales to 10,000+ SR Policies! \\ \tabbottomrule
+      \textbf{Zero Handshake} & Classic BFD requires 3-way session negotiation on BOTH ends (overloads egress PE.). \\ \tabhline
+      \textbf{Stateless Reflector} & Egress PE simply reflects S-BFD packets matching its static Discriminator $\to$ scales to 10,000+ SR Policies. \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -188,10 +188,10 @@
     \begin{tabularx}{\linewidth}{M{2.05cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{HA Pillar} & \hdrtext{Huawei NE8000 VRPv8 Config} \\
-      \textbf{1. TI-LFA (IPv6)} & \cmd{isis 1} $\to$ \cmd{ipv6 frr} $\to$ \cmd{loop-free-alternate level-2} $\to$ \cmd{ti-lfa enable} (add \cmd{tiebreaker} for node-protect!) \\ \tabhline
-      \textbf{2. S-BFD Refl.} & \cmd{sbfd} $\to$ \cmd{reflector discriminator 100} (egress); headend: \cmd{bfd enable} inside \cmd{srv6-te-policy} \\ \tabhline
+      \textbf{1. TI-LFA (IPv6)} & \cmd{isis 1} $\to$ \cmd{ipv6 frr} $\to$ \cmd{loop-free-alternate level-2} $\to$ \cmd{ti-lfa level-2} (add \cmd{tiebreaker} for node-protect.) \\ \tabhline
+      \textbf{2. S-BFD Refl.} & \cmd{sbfd} $\to$ \cmd{reflector discriminator 100} (egress); headend: \cmd{bfd enable} inside \cmd{srv6-te policy} \\ \tabhline
       \textbf{3. VPN FRR} & \cmd{bgp 100} $\to$ \cmd{ipv4-family vpn-instance v1} $\to$ \cmd{auto-frr} (sub-50\,ms egress PE failover) \\ \tabhline
-      \textbf{4. NSR / GR} & \cmd{isis 1} $\to$ \cmd{non-stop-routing}; \cmd{bgp 100} $\to$ \cmd{non-stop-routing} (or \cmd{graceful-restart} at EBGP edge) \\ \tabbottomrule
+      \textbf{4. NSR / GR} & \cmd{isis 1} $\to$ \cmd{nsr}; \cmd{bgp 100} $\to$ \cmd{nsr} (or \cmd{graceful-restart} at EBGP edge) \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -207,5 +207,5 @@
       \cmd{display bgp routing-table vpnv4 verbose} & Both primary \& \cmd{FRR Backup} NH/Label pre-installed \\ \tabbottomrule
     \end{tabularx}\par
   }
-  \notebox[hybridbg]{withdrawnred}{\trap{TI-LFA vs Microloop Avoidance:} \normalfont TI-LFA protects for $<50$\,ms immediately; pair with \cmd{avoid-microloop segment-routing} so transit routers don't form transient loops during IGP FIB convergence!}
+  \notebox[hybridbg]{withdrawnred}{\trap{TI-LFA vs Microloop Avoidance:} \normalfont TI-LFA protects for $<50$\,ms immediately; pair with \cmd{avoid-microloop segment-routing} so transit routers don't form transient loops during IGP FIB convergence.}
 \end{minipage}

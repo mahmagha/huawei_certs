@@ -22,9 +22,9 @@
     \begin{tabularx}{\linewidth}{M{2.30cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{FlexE Function} & \hdrtext{Carrier Transport Application} \\
-      \textbf{1. Bonding} & Combines multiple PHYs (e.g., 2$\times$100GE $\to$ 200GE logical pipe) without L2 LAG hash polarization! \\ \tabhline
-      \textbf{2. Sub-Rating} & Allocates fractional rate (e.g., 150GE over 2$\times$100GE) to match optical WDM wavelength capacity! \\ \tabhline
-      \textbf{3. Channelization} & Carves 100GE PHY into isolated \textbf{5\,Gbit/s} (or 1G sub-slot) TDM channels for hard 5G uRLLC / Finance slicing! \\ \tabbottomrule
+      \textbf{1. Bonding} & Combines multiple PHYs (e.g., 2$\times$100GE $\to$ 200GE logical pipe) without L2 LAG hash polarization. \\ \tabhline
+      \textbf{2. Sub-Rating} & Allocates fractional rate (e.g., 150GE over 2$\times$100GE) to match optical WDM wavelength capacity. \\ \tabhline
+      \textbf{3. Channelization} & Carves 100GE PHY into isolated \textbf{5\,Gbit/s} (or 1G sub-slot) TDM channels for hard 5G uRLLC / Finance slicing. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
@@ -36,8 +36,8 @@
     \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Slice Layer} & \hdrtext{Technology Binding} \\
-      \textbf{Data Plane} & FlexE Sub-Interfaces (hard isolation) + HQoS (soft isolation) + IPv6 \textbf{Slice-ID} HBH header! \\ \tabhline
-      \textbf{Control Plane} & Flex-Algo / SRv6 TE Policy steering each tenant VPN strictly into its assigned FlexE slice! \\ \tabbottomrule
+      \textbf{Data Plane} & FlexE Sub-Interfaces (hard isolation) + HQoS (soft isolation) + IPv6 \textbf{Slice-ID} HBH header. \\ \tabhline
+      \textbf{Control Plane} & Flex-Algo / SRv6 TE Policy steering each tenant VPN strictly into its assigned FlexE slice. \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -49,7 +49,7 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{FlexE Step} & \hdrtext{Huawei NE8000 / ATN VRPv8 Syntax} \\
       \textbf{1. Port Mode} & \cmd{set flexe card-mode 0/1 flexe} $\to$ \cmd{interface 100GE0/1/0} $\to$ \cmd{port-mode flexe} \\ \tabhline
-      \textbf{2. FlexE Group} & \cmd{flexe-group 1} $\to$ \cmd{flexe-port 100GE0/1/0} (20 $\times$ 5\,Gbit/s TDM slots; group ID matches peer!) \\ \tabhline
+      \textbf{2. FlexE Group} & \cmd{flexe-group 1} $\to$ \cmd{flexe-port 100GE0/1/0} (20 $\times$ 5\,Gbit/s TDM slots; group ID matches peer.) \\ \tabhline
       \textbf{3. FlexE Client} & \cmd{flexe-client 10} $\to$ \cmd{binding flexe-group 1} $\to$ \cmd{bandwidth 20} (4 slots = 20G hard pipe) $\to$ \cmd{client-id 10} \\ \tabhline
       \textbf{4. Slice-ID Bind} & \cmd{interface FlexE-100G0/1/0.10} $\to$ \cmd{network-slice 100 flex-channel 20000} (binds HBH Slice-ID 100) \\ \tabbottomrule
     \end{tabularx}\par
@@ -67,7 +67,7 @@
       \cmd{display network-slice statistics} & Per-slice byte/packet counters increment cleanly (0 drop) \\ \tabbottomrule
     \end{tabularx}\par
   }
-  \notebox[hybridbg]{withdrawnred}{\trap{FlexE Calendar Mismatch:} \normalfont Both ends of a FlexE link MUST match \textbf{Group Number}, \textbf{Client-ID}, and \textbf{Bandwidth/Slot count}; mismatched \cmd{client-id} keeps the L3 FlexE interface permanently Down!}
+  \notebox[hybridbg]{withdrawnred}{\trap{FlexE Calendar Mismatch:} \normalfont Both ends of a FlexE link MUST match \textbf{Group Number}, \textbf{Client-ID}, and \textbf{Bandwidth/Slot count}; mismatched \cmd{client-id} keeps the L3 FlexE interface permanently Down.}
 \end{minipage}
 
 \clearpage
@@ -92,9 +92,9 @@
     \begin{tabularx}{\linewidth}{M{2.25cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{PTP Node / Msg} & \hdrtext{Exact Synchronization Function} \\
-      \textbf{OC / BC / TC} & \textbf{OC} (Ordinary: Grandmaster/Slave), \textbf{BC} (Boundary: terminates \& regenerates PTP hop-by-hop — carrier std!), \textbf{TC} (Transparent: updates residence time!). \\ \tabhline
-      \textbf{BMCA Election} & Best Master Clock Algorithm elects best clock source via \cmd{Priority1 $\to$ ClockClass $\to$ Accuracy $\to$ Priority2}! \\ \tabhline
-      \textbf{Offset Formula} & Exchanges \cmd{Sync} ($t_1, t_2$) + \cmd{Delay\_Req/Resp} ($t_3, t_4$) $\Rightarrow$ $\text{Offset} = \frac{(t_2 - t_1) - (t_4 - t_3)}{2}$! \\ \tabbottomrule
+      \textbf{OC / BC / TC} & \textbf{OC} (Ordinary: Grandmaster/Slave), \textbf{BC} (Boundary: terminates \& regenerates PTP hop-by-hop — carrier std.), \textbf{TC} (Transparent: updates residence time.). \\ \tabhline
+      \textbf{BMCA Election} & Best Master Clock Algorithm elects best clock source via \cmd{Priority1 $\to$ ClockClass $\to$ Accuracy $\to$ Priority2}. \\ \tabhline
+      \textbf{Offset Formula} & Exchanges \cmd{Sync} ($t_1, t_2$) + \cmd{Delay\_Req/Resp} ($t_3, t_4$) $\Rightarrow$ $\text{Offset} = \frac{(t_2 - t_1) - (t_4 - t_3)}{2}$. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
@@ -106,8 +106,8 @@
     \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Best Practice} & \hdrtext{Why Carriers Combine Both} \\
-      \textbf{SyncE + 1588v2} & \textbf{SyncE} locks physical frequency stably immune to packet jitter; \textbf{1588v2} delivers exact phase/time ($\le \pm 1.5\,\mu$s) on top! \\ \tabhline
-      \textbf{Fiber Asymmetry} & Requires symmetric Tx/Rx optical fiber lengths (1\,m fiber mismatch $\approx 5$\,ns phase error — compensate manually if needed!). \\ \tabbottomrule
+      \textbf{SyncE + 1588v2} & \textbf{SyncE} locks physical frequency stably immune to packet jitter; \textbf{1588v2} delivers exact phase/time ($\le \pm 1.5\,\mu$s) on top. \\ \tabhline
+      \textbf{Fiber Asymmetry} & Requires symmetric Tx/Rx optical fiber lengths (1\,m Tx/Rx fiber mismatch $\approx 5$\,ns one-way delay $\Rightarrow$ $\approx 2.5$\,ns phase error — compensate manually if needed.). \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -121,7 +121,7 @@
       \textbf{1. SyncE + SSM} & \cmd{clock ssm-control on} $\to$ \cmd{interface 10GE0/1/0} $\to$ \cmd{clock synchronization enable} $\to$ \cmd{clock priority 1} \\ \tabhline
       \textbf{2. PTP Global} & \cmd{ptp enable} $\to$ \cmd{ptp profile g-8275-1} $\to$ \cmd{ptp device-type bc} $\to$ \cmd{ptp domain 24} \\ \tabhline
       \textbf{3. PTP Port} & \cmd{interface 10GE0/1/0} $\to$ \cmd{ptp enable} $\to$ \cmd{ptp delay-mechanism delay} $\to$ \cmd{ptp asymmetry-correction positive 25} \\ \tabhline
-      \textbf{4. BMCA Tune} & \cmd{ptp local-priority 128} (G.8275.1 telecom profile uses \cmd{clockClass $\to$ localPriority}!) \\ \tabbottomrule
+      \textbf{4. BMCA Tune} & \cmd{ptp local-priority 128} (G.8275.1 telecom profile uses \cmd{clockClass $\to$ localPriority}.) \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -137,7 +137,7 @@
       \cmd{display clock source} & \cmd{Sys Clock State: Locked}, SSM = \cmd{PRC} (0x2), zero DNU loop \\ \tabbottomrule
     \end{tabularx}\par
   }
-  \notebox[hybridbg]{withdrawnred}{\trap{SSM QL-DNU Loop Prevention:} \normalfont Always enable \cmd{clock ssm-control on} on SyncE rings! Without ESMC SSM (\cmd{PRC/SSU-A/SEC/DNU}), a fiber cut can trigger a catastrophic timing loop!}
+  \notebox[hybridbg]{withdrawnred}{\trap{SSM QL-DNU Loop Prevention:} \normalfont Always enable \cmd{clock ssm-control on} on SyncE rings. Without ESMC SSM (\cmd{PRC/SSU-A/SEC/DNU}), a fiber cut can trigger a catastrophic timing loop.}
 \end{minipage}
 
 \clearpage
@@ -162,9 +162,9 @@
     \begin{tabularx}{\linewidth}{M{2.10cm} M{3.30cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Dimension} & \hdrtext{NG-MVPN (mLDP / P2MP TE)} & \hdrtext{BIER / BIERv6 (RFC 8279)} \\
-      \textbf{Core State} & Per-tree stateful $(S,G)$ on every P router & \textbf{ZERO per-flow state} on transit BFRs! \\ \tabhline
-      \textbf{Control Plane} & BGP MVPN (Type 1--7) + PIM/mLDP & IGP (IS-IS/OSPF) floods \textbf{BFR-id} only! \\ \tabhline
-      \textbf{Convergence} & Slow tree rebuild on link failure & \textbf{Instant $<50$\,ms} via IGP / TI-LFA! \\ \tabbottomrule
+      \textbf{Core State} & Per-tree stateful $(S,G)$ on every P router & \textbf{ZERO per-flow state} on transit BFRs. \\ \tabhline
+      \textbf{Control Plane} & BGP MVPN (Type 1--7) + PIM/mLDP & IGP (IS-IS/OSPF) floods \textbf{BFR-id} only. \\ \tabhline
+      \textbf{Convergence} & Slow tree rebuild on link failure & \textbf{Instant $<50$\,ms} via IGP / TI-LFA. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
@@ -176,8 +176,8 @@
     \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{BIER Term} & \hdrtext{Exact Function} \\
-      \textbf{BitString (BS)} & Bitmask where each bit represents a unique egress \textbf{BFR-id} (e.g., 256-bit BSL = 256 egress PEs per Set!). \\ \tabhline
-      \textbf{BIFT Lookup} & Transit BFR performs bitwise \cmd{AND} between packet BitString \& neighbor F-BM to replicate without duplicates! \\ \tabbottomrule
+      \textbf{BitString (BS)} & Bitmask where each bit represents a unique egress \textbf{BFR-id} (e.g., 256-bit BSL = 256 egress PEs per Set.). \\ \tabhline
+      \textbf{BIFT Lookup} & Transit BFR performs bitwise \cmd{AND} between packet BitString \& neighbor F-BM to replicate without duplicates. \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -189,9 +189,9 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{MCast Block} & \hdrtext{Huawei NE8000 VRPv8 Syntax} \\
       \textbf{1. BIER Sub-Dom} & \cmd{bier} $\to$ \cmd{sub-domain 0 ipv6-underlay} $\to$ \cmd{bfr-prefix interface LoopBack0} $\to$ \cmd{bfr-id 1} $\to$ \cmd{encapsulation ipv6 bsl 256} \\ \tabhline
-      \textbf{2. IS-IS Flood} & \cmd{isis 1} $\to$ \cmd{bier sub-domain 0 ipv6-underlay} (floods BFR-id + End.BIER SID in IS-ISv6!) \\ \tabhline
+      \textbf{2. IS-IS Flood} & \cmd{isis 1} $\to$ \cmd{bier sub-domain 0 ipv6-underlay} (floods BFR-id + End.BIER SID in IS-ISv6.) \\ \tabhline
       \textbf{3. MVPN Bind} & \cmd{ip vpn-instance IPTV} $\to$ \cmd{multicast routing-enable} $\to$ \cmd{mvpn} $\to$ \cmd{vpn-target 100:50 both} $\to$ \cmd{ipv6-underlay bier sub-domain 0} \\ \tabhline
-      \textbf{4. BGP MVPN} & \cmd{bgp 100} $\to$ \cmd{ipv4-family mvpn} $\to$ \cmd{peer 10.0.0.9 enable} (signals Type 1 I-PMSI + Type 4 Leaf A-D!) \\ \tabbottomrule
+      \textbf{4. BGP MVPN} & \cmd{bgp 100} $\to$ \cmd{ipv4-family mvpn} $\to$ \cmd{peer 10.0.0.9 enable} (signals Type 1 I-PMSI + Type 4 Leaf A-D.) \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -204,8 +204,8 @@
       \hdrstrut\hdrtext{VRPv8 Command} & \hdrtext{Expected Healthy Output} \\
       \cmd{display bier sub-domain 0 ipv6-underlay bift} & Shows each remote \cmd{BFR-id}, \cmd{F-BM} bitmask \& \cmd{BFR-NBR} \\ \tabhline
       \cmd{display bgp mvpn all routing-table} & Type 1 Intra-AS I-PMSI + Type 4 Leaf A-D (PTA = BIER) \\ \tabhline
-      \cmd{display multicast vpn-instance IPTV routing-table} & Active $(S,G)$ flow bound to BIERv6 tunnel (0 transit PIM!) \\ \tabbottomrule
+      \cmd{display multicast vpn-instance IPTV routing-table} & Active $(S,G)$ flow bound to BIERv6 tunnel (0 transit PIM.) \\ \tabbottomrule
     \end{tabularx}\par
   }
-  \notebox[hybridbg]{withdrawnred}{\trap{Transit BFR BFR-id:} \normalfont Only ingress/egress PEs (BFIR/BFER) need a non-zero \cmd{bfr-id} (1--256); pure transit P routers stay \cmd{bfr-id 0} so they never consume precious BitString positions!}
+  \notebox[hybridbg]{withdrawnred}{\trap{Transit BFR BFR-id:} \normalfont Only ingress/egress PEs (BFIR/BFER) need a non-zero \cmd{bfr-id} (1--256); pure transit P routers stay \cmd{bfr-id 0} so they never consume precious BitString positions.}
 \end{minipage}

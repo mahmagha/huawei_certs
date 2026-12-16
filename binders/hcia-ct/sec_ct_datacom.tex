@@ -164,7 +164,7 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{VRP CLI Command} & \hdrtext{Purpose} \\
       \cmd{ip route-static 0.0.0.0 0 10.0.0.1} & Default static route (pref 60) \\ \tabhline
-      \cmd{ip route-static 10.2.0.0 16 10.0.0.2 pref 80} & Floating backup static route \\ \tabhline
+      \cmd{ip route-static 10.2.0.0 16 10.0.0.2 preference 80} & Floating backup static route \\ \tabhline
       \cmd{ospf 1 router-id 1.1.1.1} & Start OSPF process 1 with manual RID \\ \tabhline
       \cmd{area 0} & Enter backbone Area 0 view \\ \tabhline
       \cmd{network 10.1.1.0 0.0.0.255} & Advertise subnet (wildcard mask!) \\ \tabhline
@@ -351,7 +351,7 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Technology} & \hdrtext{Key Metric / Operational Mechanism} \\
       \textbf{Wi-Fi 7 (802.11be)} & 320\,MHz channels, 4096-QAM, Multi-Link Operation (MLO) aggregating 2.4/5/6\,GHz; up to 18.67\,Gbps AirEngine AP. \\ \tabhline
-      \textbf{SD-WAN A-FEC} & Adaptive Forward Error Correction reconstructs lost voice/video packets over lossy Internet links (up to 30\% loss). \\ \tabhline
+      \textbf{SD-WAN A-FEC} & Adaptive Forward Error Correction reconstructs lost voice/video packets over lossy Internet links (up to 20\% loss). \\ \tabhline
       \textbf{FlexE \& SRv6} & FlexE carves L1/L1.5 5\,Gbps TDM hard slices; SRv6 encodes path SIDs in IPv6 SRH without MPLS LDP/RSVP state. \\ \tabhline
       \textbf{iLossless AI Eth} & PFC + ECN + AI dynamic watermarks achieve 0\% packet loss for RoCEv2 AI training \& NVMe-oF storage. \\ \tabbottomrule
     \end{tabularx}\par

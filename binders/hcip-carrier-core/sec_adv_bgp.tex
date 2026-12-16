@@ -5,7 +5,7 @@
 % ==============================================================================
 % PAGE 5 [BGP1]: Advanced BGP I — Attributes, Best-Path, RR & Confederation
 % ==============================================================================
-\pageheader[05 Adv BGP I]{Advanced BGP I: Path Attributes, Huawei Best-Path Order, RR \& Confederation}{4 Attribute Categories, Huawei 13-Step Best-Path Selection, Route Reflector Scaling Rules \& AS Confederation}
+\pageheader[05 Adv BGP I]{Advanced BGP I: Path Attributes, Huawei Best-Path Order, RR \& Confederation}{4 Attribute Categories, Huawei 12-Rule (+ ECMP) Best-Path Selection, Route Reflector Scaling Rules \& AS Confederation}
 
 \noindent
 \begin{minipage}[t]{0.55\textwidth}
@@ -16,20 +16,20 @@
     \vspace{-4pt}
   \end{center}
 
-  \sectitle[ceeBlue]{Huawei BGP 13-Step Best-Path Selection Order (Memorize 1--13!)}
+  \sectitle[ceeBlue]{Huawei BGP 12-Rule (+ ECMP) Best-Path Selection Order}
   {%
     \hwTabStyle{6.9}{8.8}{1.28}{2.5pt}
     \begin{tabularx}{\linewidth}{K{0.65cm} M{2.55cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{\#} & \hdrtext{Attribute / Tie-Breaker} & \hdrtext{Winner Rule, Scope \& Huawei VRPv8 Default} \\
-      \textbf{1} & \textbf{PrefVal} (Huawei-only) & \textbf{Highest} wins (def \textbf{0}); local to router only (never advertised!). \\ \tabhline
+      \textbf{1} & \textbf{PrefVal} (Huawei-only) & \textbf{Highest} wins (def \textbf{0}); local to router only (never advertised.). \\ \tabhline
       \textbf{2} & \textbf{Local\_Pref} (WD) & \textbf{Highest} wins (def \textbf{100}); IBGP-wide AS egress control. \\ \tabhline
       \textbf{3} & \textbf{Locally Originated} & Manual agg $>$ Auto agg $>$ \cmd{network} $>$ \cmd{import-route} $>$ peer-learned. \\ \tabhline
-      \textbf{4} & \textbf{AS\_Path} (WM) & \textbf{Shortest} length wins (ignores \cmd{AS\_CONFED\_SEQ/SET} length!). \\ \tabhline
+      \textbf{4} & \textbf{AS\_Path} (WM) & \textbf{Shortest} length wins (ignores \cmd{AS\_CONFED\_SEQ/SET} length.). \\ \tabhline
       \textbf{5} & \textbf{Origin} (WM) & \textbf{IGP (\cmd{i})} $<$ \textbf{EGP (\cmd{e})} $<$ \textbf{Incomplete (\cmd{?})}. \\ \tabhline
       \textbf{6} & \textbf{MED} (ONT) & \textbf{Lowest} wins (def 0); only same adjacent AS (unless \cmd{compare-different-as-med}). \\ \tabhline
       \textbf{7--8} & \textbf{EBGP$>$IBGP} / \textbf{IGP Cost} & \textbf{7.} EBGP beats IBGP $\to$ \textbf{8.} Lowest IGP metric to \cmd{Next\_Hop}. \\ \tabhline
-      \textbf{9--13} & \textbf{ECMP \& Router IDs} & \textbf{9.} \cmd{maximum load-balancing} $\to$ \textbf{10.} Shortest \cmd{Cluster\_List} $\to$ \textbf{11.} Lowest \cmd{Originator\_ID} / RID $\to$ \textbf{12--13.} Lowest Peer IP. \\ \tabbottomrule
+      \textbf{9--12} & \textbf{ECMP \& Tie-Breakers} & \textbf{ECMP:} \cmd{maximum load-balancing} $\to$ \textbf{9.} Shortest \cmd{Cluster\_List} $\to$ \textbf{10.} Lowest \cmd{Originator\_ID} $\to$ \textbf{11.} Lowest Router ID $\to$ \textbf{12.} Lowest Peer IP. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
@@ -42,9 +42,9 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Category / Tool} & \hdrtext{Exact Classification \& Carrier Scaling Logic} \\
       \textbf{4 Attr Types} & \textbf{WM} (AS\_Path, Origin, Next\_Hop) $\vert$ \textbf{WD} (Local\_Pref, Atomic\_Agg) $\vert$ \textbf{OT} (Community, Aggregator) $\vert$ \textbf{ONT} (MED, Originator\_ID, Cluster\_List). \\ \tabhline
-      \textbf{RR Reflection} & Client$\to$All; Non-Client$\to$Clients ONLY (NEVER Non-Client$\to$Non-Client!); EBGP$\to$All. RR reflects \textbf{best path only} \& preserves Next\_Hop! \\ \tabhline
+      \textbf{RR Reflection} & Client$\to$All; Non-Client$\to$Clients ONLY (NEVER Non-Client$\to$Non-Client.); EBGP$\to$All. RR reflects \textbf{best path only} \& preserves Next\_Hop. \\ \tabhline
       \textbf{RR Redundancy} & Dual RRs in \textbf{same cluster} share identical \cmd{reflector cluster-id} (saves RAM, prevents intra-cluster loop; requires full IBGP backup path if client link drops). \\ \tabhline
-      \textbf{Confederation} & Splits giant AS into private sub-ASs (\cmd{64512--65535}); sub-ASs run EBGP while preserving Local\_Pref, MED \& Next\_Hop! External peers see only \cmd{confederation id}. \\ \tabbottomrule
+      \textbf{Confederation} & Splits giant AS into private sub-ASs (\cmd{64512--65535}); sub-ASs run EBGP while preserving Local\_Pref, MED \& Next\_Hop. External peers see only \cmd{confederation id}. \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -57,10 +57,10 @@
       \hdrstrut\hdrtext{Scenario} & \hdrtext{Huawei VRPv8 Config (\cmd{[\textasciitilde NE-bgp]}) \& \cmd{display}} \\
       \textbf{1. RR Config} & \cmd{bgp 65100} $\to$ \cmd{ipv4-family unicast}\\
       & \cmd{reflector cluster-id 10.0.0.1} $\to$ \cmd{peer 10.1.1.1 reflect-client}\\
-      & \cmd{peer 10.1.1.1 next-hop-local} (only for EBGP-learned routes!) \\ \tabhline
+      & \cmd{peer 10.1.1.1 next-hop-local} (only for EBGP-learned routes.) \\ \tabhline
       \textbf{2. Confed} & \cmd{bgp 65101} $\to$ \cmd{confederation id 65100}\\
       & \cmd{confederation peer-as 65102} $\to$ \cmd{peer 10.2.2.2 as-number 65102} \\ \tabhline
-      \textbf{3. Verify} & \cmd{display bgp routing-table 10.9.0.0 24} (inspect \cmd{PrefVal}, \cmd{LocPrf}, \cmd{Originator}, \cmd{Cluster list}, \cmd{*>} = valid \& best!) \\ \tabbottomrule
+      \textbf{3. Verify} & \cmd{display bgp routing-table 10.9.0.0 24} (inspect \cmd{PrefVal}, \cmd{LocPrf}, \cmd{Originator}, \cmd{Cluster list}, \cmd{*>} = valid \& best.) \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}
@@ -88,9 +88,9 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Scaling Feature} & \hdrtext{Carrier Mechanism \& Huawei VRPv8 CLI} \\
       \textbf{Peer Groups} & Simplifies bulk CLI AND \textbf{packs BGP Updates once} for all members with identical export policy: \cmd{group IBGP internal} $\to$ \cmd{peer 10.1.1.2 group IBGP} $\to$ \cmd{[ipv4] peer IBGP enable}. \\ \tabhline
-      \textbf{BGP ORF} & Receiver pushes its inbound \cmd{ip-prefix} via \textbf{Route-Refresh} so Sender filters BEFORE transmitting (saves WAN BW \& PE CPU!):\\
+      \textbf{BGP ORF} & Receiver pushes its inbound \cmd{ip-prefix} via \textbf{Route-Refresh} so Sender filters BEFORE transmitting (saves WAN BW \& PE CPU.):\\
       & \cmd{peer <ip> capability-advertise orf ip-prefix send|receive|both} \\ \tabhline
-      \textbf{BGP Add-Path} & Solves RR single-best-path hiding! Advertises multiple paths per prefix with a 4-byte \textbf{Path ID} for BGP ECMP \& BGP PIC/FRR:\\
+      \textbf{BGP Add-Path} & Solves RR single-best-path hiding. Advertises multiple paths per prefix with a 4-byte \textbf{Path ID} for BGP ECMP \& BGP PIC/FRR:\\
       & \cmd{peer <ip> capability-advertise add-path send} $\to$ \cmd{peer <ip> advertise add-path path-number 2} \\ \tabhline
       \textbf{Active Adv} & \cmd{active-route-advertise} ensures BGP advertises ONLY routes active in IP RIB (prevents forwarding asymmetry). \\ \tabbottomrule
     \end{tabularx}\par
@@ -104,8 +104,8 @@
     \begin{tabularx}{\linewidth}{M{2.10cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Defense Layer} & \hdrtext{Attack Mitigated \& VRPv8 Config} \\
-      \textbf{MD5 / Keychain} & Blocks spoofed TCP 179 RST/Updates: \cmd{peer <ip> password cipher Hw@2026} (static) or \cmd{peer <ip> keychain K1} (hitless key rotation!). \\ \tabhline
-      \textbf{GTSM (5082)} & Checks IP TTL $\in [255 - \text{hops} + 1,\; 255]$ to drop remote CPU DoS: \cmd{peer <ip> valid-ttl-hops 1}. \textbf{Mutually exclusive} with \cmd{ebgp-max-hop}! \\ \tabhline
+      \textbf{MD5 / Keychain} & Blocks spoofed TCP 179 RST/Updates: \cmd{peer <ip> password cipher Hw@2026} (static) or \cmd{peer <ip> keychain K1} (hitless key rotation.). \\ \tabhline
+      \textbf{GTSM (5082)} & Checks IP TTL $\in [255 - \text{hops} + 1,\; 255]$ to drop remote CPU DoS: \cmd{peer <ip> valid-ttl-hops 1}. \textbf{Mutually exclusive} with \cmd{ebgp-max-hop}. \\ \tabhline
       \textbf{Route-Limit} & Caps prefix count from CE/peer to prevent RAM exhaustion: \cmd{peer <ip> route-limit 5000 80 alert-only | idle-forever | idle-timeout 10}. \\ \tabbottomrule
     \end{tabularx}\par
   }
@@ -117,8 +117,8 @@
     \begin{tabularx}{\linewidth}{M{1.90cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Feature / Verify} & \hdrtext{VRPv8 Commands \& Key Status Flags} \\
-      \textbf{BGP GR} & \cmd{[bgp] graceful-restart} $\to$ \cmd{graceful-restart timer restart 120} $\to$ \cmd{timer wait-for-rib 600} (needs Helper peer + EoR marker!). \\ \tabhline
-      \textbf{BGP NSR} & \cmd{[bgp] non-stop-routing} (syncs TCP + BGP RIB to standby MPU in real time; \textbf{ZERO} peer awareness needed!). \\ \tabhline
+      \textbf{BGP GR} & \cmd{[bgp] graceful-restart} $\to$ \cmd{graceful-restart timer restart 120} $\to$ \cmd{timer wait-for-rib 600} (needs Helper peer + EoR marker.). \\ \tabhline
+      \textbf{BGP NSR} & \cmd{[bgp] nsr} (syncs TCP + BGP RIB to standby MPU in real time; \textbf{ZERO} peer awareness needed.). \\ \tabhline
       \textbf{Verify CLI} & \cmd{display bgp routing-table} (Status flags: \cmd{*}=Valid, \cmd{>}=Best, \cmd{i}=Internal, \cmd{d}=Damped, \cmd{s}=Suppressed, \cmd{h}=History)\\
       & \cmd{display bgp peer verbose} (check \cmd{ORF}, \cmd{Add-Path}, \cmd{GR}, \cmd{GTSM}) $\vert$ \cmd{display bgp peer <ip> orf ip-prefix} \\ \tabbottomrule
     \end{tabularx}\par

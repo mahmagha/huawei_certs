@@ -22,9 +22,9 @@
     \begin{tabularx}{\linewidth}{M{2.30cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Standard / Tool} & \hdrtext{Carrier Production Role} \\
-      \textbf{OpenConfig YANG} & Operator-driven vendor-neutral YANG models (BGP, Interfaces, Telemetry) for multi-vendor carrier parity! \\ \tabhline
-      \textbf{NETCONF + Candidate} & Stateful SSH 830 XML config with \cmd{<lock>}, \cmd{<validate>}, \cmd{<confirmed-commit>} \& rollback! \\ \tabhline
-      \textbf{Huawei AOC} & Decouples business service (\textbf{SSP}) from vendor NE driver (\textbf{SND}); guarantees Dry-Run preview \& all-or-nothing multi-NE commit! \\ \tabbottomrule
+      \textbf{OpenConfig YANG} & Operator-driven vendor-neutral YANG models (BGP, Interfaces, Telemetry) for multi-vendor carrier parity. \\ \tabhline
+      \textbf{NETCONF + Candidate} & Stateful SSH 830 XML config with \cmd{<lock>}, \cmd{<validate>}, \cmd{<confirmed-commit>} \& rollback. \\ \tabhline
+      \textbf{Huawei AOC} & Decouples business service (\textbf{SSP}) from vendor NE driver (\textbf{SND}); guarantees Dry-Run preview \& all-or-nothing multi-NE commit. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
@@ -36,8 +36,8 @@
     \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Safety Gate} & \hdrtext{Preventing Carrier-Scale Outages} \\
-      \textbf{1. Dry-Run Diff} & Inspect exact XML/CLI diff across all target PEs before touching production! \\ \tabhline
-      \textbf{2. Confirmed-Commit} & Auto-reverts router config if controller loses management reachability! \\ \tabbottomrule
+      \textbf{1. Dry-Run Diff} & Inspect exact XML/CLI diff across all target PEs before touching production. \\ \tabhline
+      \textbf{2. Confirmed-Commit} & Auto-reverts router config if controller loses management reachability. \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -51,7 +51,7 @@
       \textbf{1. Enable NC} & \cmd{snetconf server enable} $\to$ \cmd{netconf} $\to$ \cmd{protocol inbound ssh port 830} \\ \tabhline
       \textbf{2. AAA User} & \cmd{aaa} $\to$ \cmd{local-user aoc service-type ssh} $\to$ \cmd{ssh user aoc service-type snetconf} \\ \tabhline
       \textbf{3. Call-Home} & \cmd{netconf} $\to$ \cmd{callhome nce1} $\to$ \cmd{endpoint e1} $\to$ \cmd{peer-ip 10.9.0.10 port 4334} (ZTP behind NAT) \\ \tabhline
-      \textbf{4. Rollback} & \cmd{commit trial 300} (CLI confirmed-commit!) $\vert$ \cmd{rollback configuration to commit-id <id>} \\ \tabbottomrule
+      \textbf{4. Rollback} & \cmd{commit trial 300} (CLI confirmed-commit.) $\vert$ \cmd{rollback configuration to commit-id <id>} \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -67,7 +67,7 @@
       \cmd{display ssh server status} & \cmd{SSH v2.0}, \cmd{SNETCONF: Enable}, port 830 listening \\ \tabbottomrule
     \end{tabularx}\par
   }
-  \notebox[hybridbg]{withdrawnred}{\trap{AOC SSP vs SND:} \normalfont \textbf{SSP} (Specific Service Package) holds service YANG + Jinja2 business intent; \textbf{SND} (Specific NE Driver) translates to vendor device YANG/NETCONF—never hardcode device CLI in SSP!}
+  \notebox[hybridbg]{withdrawnred}{\trap{AOC SSP vs SND:} \normalfont \textbf{SSP} (Specific Service Package) holds service YANG + Jinja2 business intent; \textbf{SND} (Specific NE Driver) translates to vendor device YANG/NETCONF—never hardcode device CLI in SSP.}
 \end{minipage}
 
 \clearpage
@@ -92,9 +92,9 @@
     \begin{tabularx}{\linewidth}{M{2.30cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Carrier Symptom} & \hdrtext{Top Root Causes to Verify First} \\
-      \textbf{SRv6 Policy Down} & Missing \cmd{cost-style wide}, Locator \cmd{/96} unreachable in IS-ISv6 MT, S-BFD reflector down, or MSD exceeded! \\ \tabhline
-      \textbf{1588v2 Sync Fail} & Asymmetric Tx/Rx fiber length, intermediate switch missing BC/TC hardware timestamping, or BMCA priority conflict! \\ \tabhline
-      \textbf{EVPN Traffic Loop} & Mismatched 10-byte ESI on dual-homed PEs, Type 4 DF election split, or missing Split-Horizon ESI label! \\ \tabbottomrule
+      \textbf{SRv6 Policy Down} & Missing \cmd{cost-style wide}, Locator \cmd{/96} unreachable in IS-ISv6 MT, S-BFD reflector down, or MSD exceeded. \\ \tabhline
+      \textbf{1588v2 Sync Fail} & Asymmetric Tx/Rx fiber length, intermediate switch missing BC/TC hardware timestamping, or BMCA priority conflict. \\ \tabhline
+      \textbf{EVPN Traffic Loop} & Mismatched 10-byte ESI on dual-homed PEs, Type 4 DF election split, or missing Split-Horizon ESI label. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
@@ -106,8 +106,8 @@
     \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Defense} & \hdrtext{Protects Router MPU Against} \\
-      \textbf{CPCAR / CoPP} & Rate-limits punted control packets (BGP/OSPF/ICMP/ARP) to protect router CPU during DDoS! \\ \tabhline
-      \textbf{GTSM + Keychain} & Rejects spoofed off-link EBGP packets (TTL$<$255) \& rotates TCP auth keys without tearing down BGP! \\ \tabbottomrule
+      \textbf{CPCAR / CoPP} & Rate-limits punted control packets (BGP/OSPF/ICMP/ARP) to protect router CPU during DDoS. \\ \tabhline
+      \textbf{GTSM + Keychain} & Rejects spoofed off-link EBGP packets (TTL$<$255) \& rotates TCP auth keys without tearing down BGP. \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -118,10 +118,10 @@
     \begin{tabularx}{\linewidth}{M{2.05cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Hardening} & \hdrtext{Huawei NE8000 VRPv8 Configuration} \\
-      \textbf{1. BGP GTSM} & \cmd{bgp 100} $\to$ \cmd{peer 10.1.1.2 valid-ttl-hops 1} (accepts TTL $\ge 255$; drops forged remote TCP!) \\ \tabhline
+      \textbf{1. BGP GTSM} & \cmd{bgp 100} $\to$ \cmd{peer 10.1.1.2 valid-ttl-hops 1} (accepts TTL $\ge 255$; drops forged remote TCP.) \\ \tabhline
       \textbf{2. Keychain} & \cmd{keychain kc1 mode periodic daily} $\to$ \cmd{key-id 1} $\to$ \cmd{algorithm hmac-sha-256} $\to$ \cmd{peer ... keychain kc1} \\ \tabhline
       \textbf{3. CPCAR} & \cmd{cpu-defend policy p1} $\to$ \cmd{car packet-type bgp cir 256} $\to$ \cmd{cpu-defend-policy p1} (per slot) \\ \tabhline
-      \textbf{4. Loose uRPF} & \cmd{interface 100GE0/1/0} $\to$ \cmd{ip urpf loose allow-default-route} (stops spoofed DDoS sources at peering!) \\ \tabbottomrule
+      \textbf{4. Loose uRPF} & \cmd{interface 100GE0/1/0} $\to$ \cmd{ip urpf loose allow-default-route} (stops spoofed DDoS sources at peering.) \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -132,12 +132,12 @@
     \begin{tabularx}{\linewidth}{M{3.55cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{VRPv8 Command} & \hdrtext{Expected Healthy Output} \\
-      \cmd{display cpu-defend statistics packet-type bgp} & \cmd{Drop-Packets = 0} (nonzero drop means CPCAR throttled BGP!) \\ \tabhline
+      \cmd{display cpu-defend statistics packet-type bgp} & \cmd{Drop-Packets = 0} (nonzero drop means CPCAR throttled BGP.) \\ \tabhline
       \cmd{display bgp peer 10.1.1.2 verbose} & Shows \cmd{GTSM: Enabled (Hops=1)} \& active \cmd{Keychain} \\ \tabhline
       \cmd{display bgp flow routing-table statistics} & Active FlowSpec rules matching DDoS diversion counters \\ \tabbottomrule
     \end{tabularx}\par
   }
-  \notebox[hybridbg]{withdrawnred}{\trap{GTSM Symmetry Rule:} \normalfont Enable \cmd{valid-ttl-hops} on \textbf{BOTH} EBGP peers simultaneously—if only one side runs GTSM, the neighbor sends TTL=1 and the BGP session drops immediately!}
+  \notebox[hybridbg]{withdrawnred}{\trap{GTSM Symmetry Rule:} \normalfont Enable \cmd{valid-ttl-hops} on \textbf{BOTH} EBGP peers simultaneously—if only one side runs GTSM, the neighbor sends TTL=1 and the BGP session drops immediately.}
 \end{minipage}
 
 \clearpage
@@ -156,7 +156,7 @@
     \vspace{-4pt}
   \end{center}
 
-  \sectitle[ceeGreen]{Mandatory Layer-by-Layer Verification Gates (Pass Before Advancing!)}
+  \sectitle[ceeGreen]{Mandatory Layer-by-Layer Verification Gates (Pass Before Advancing.)}
   {%
     \hwTabStyle{6.8}{8.6}{1.25}{2.4pt}
     \begin{tabularx}{\linewidth}{K{0.55cm} M{2.05cm} L}
@@ -165,7 +165,7 @@
       \textbf{1} & \textbf{Underlay/Clock} & \cmd{display isis peer} (L2 Up), \cmd{display flexe client} (Up), \cmd{display ptp all} (\cmd{Locked}, Class 6) \\ \tabhline
       \textbf{2} & \textbf{SRv6 / HA} & \cmd{display segment-routing ipv6 local-sid} + \cmd{display isis route ipv6 verbose} (TI-LFA) + \cmd{display bfd session all} (S-BFD Up) \\ \tabhline
       \textbf{3} & \textbf{BGP / EVPN} & \cmd{display bgp evpn all peer} + \cmd{display evpn vpn-instance df} + \cmd{display ip routing-table vpn-instance <v>} \\ \tabhline
-      \textbf{4} & \textbf{NCE / iFIT / Save} & \cmd{display bgp link-state unicast routing-table} + \cmd{display ifit flow-statistics} + \cmd{display bier bift} + \cmd{save} ALL NEs! \\ \tabbottomrule
+      \textbf{4} & \textbf{NCE / iFIT / Save} & \cmd{display bgp link-state unicast routing-table} + \cmd{display ifit flow-statistics} + \cmd{display bier bift} + \cmd{save} ALL NEs. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
@@ -191,11 +191,11 @@
     \begin{tabularx}{\linewidth}{K{0.55cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{\#} & \hdrtext{Critical Exam Execution Habit} \\
-      \textbf{1} & \textbf{Commit Discipline:} Start every NE8000 with \cmd{system-view immediately} (or verify \cmd{commit} + \cmd{display configuration candidate} empty!). \\ \tabhline
+      \textbf{1} & \textbf{Commit Discipline:} Start every NE8000 with \cmd{system-view immediately} (or verify \cmd{commit} + \cmd{display configuration candidate} empty.). \\ \tabhline
       \textbf{2} & \textbf{Underlay First (Hr 0--2):} Never configure EVPN/SRv6 Policy until IS-ISv6 MT, FlexE clients, and 1588v2 PTP are 100\% Green. \\ \tabhline
-      \textbf{3} & \textbf{MPLS-to-SRv6 Coexistence:} Legacy P routers forward SRv6 natively via IPv6 LPM; summarize Locators at ABRs (zero BGP-LU!). \\ \tabhline
+      \textbf{3} & \textbf{MPLS-to-SRv6 Coexistence:} Legacy P routers forward SRv6 natively via IPv6 LPM; summarize Locators at ABRs (zero BGP-LU.). \\ \tabhline
       \textbf{4} & \textbf{Respect Constraints:} Watch forbidden static routes, exact Flex-Algo ID (128+), exact Color values, and exact RD/RT formats. \\ \tabhline
-      \textbf{5} & \textbf{Milestone Saves:} Run \cmd{save} on every NE8000/ATN after each phase AND reserve final 45\,min for end-to-end ping/iFIT/NCE audit! \\ \tabbottomrule
+      \textbf{5} & \textbf{Milestone Saves:} Run \cmd{save} on every NE8000/ATN after each phase AND reserve final 45\,min for end-to-end ping/iFIT/NCE audit. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}
@@ -215,11 +215,11 @@
     \begin{tabularx}{\linewidth}{K{0.60cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{\#} & \hdrtext{Critical Carrier Distinction} \\
-      \textbf{1} & \textbf{vBRAS CUPS Interfaces:} Mgmt = \textbf{NETCONF}; Control = \textbf{CUSP}; Service (auth punt) = \textbf{VXLAN}! \\ \tabhline
-      \textbf{2} & \textbf{BGP PIC Core vs Edge:} PIC Core protects \textbf{IGP Next-Hop} failure; PIC Edge protects \textbf{Egress PE / PE--CE} failure ($<50$\,ms)! \\ \tabhline
-      \textbf{3} & \textbf{CSC Label Stack:} Carrier's Carrier uses \textbf{3 labels}; Level-1 backbone holds \textbf{ZERO} Level-2 customer end routes! \\ \tabhline
-      \textbf{4} & \textbf{G-SRv6 Compression:} Packs \textbf{4 $\times$ 32-bit C-SIDs} per 128-bit slot (cuts SRH overhead up to 75\%) while staying RFC 8754 compatible! \\ \tabhline
-      \textbf{5} & \textbf{GR vs NSR:} \textbf{GR} requires peer Helper support; \textbf{NSR} syncs state to standby MPU with \textbf{zero peer dependency}! \\ \tabbottomrule
+      \textbf{1} & \textbf{vBRAS CUPS Interfaces:} Mgmt = \textbf{NETCONF}; Control = \textbf{CUSP}; Service (auth punt) = \textbf{VXLAN}. \\ \tabhline
+      \textbf{2} & \textbf{BGP PIC Core vs Edge:} PIC Core protects \textbf{IGP Next-Hop} failure; PIC Edge protects \textbf{Egress PE / PE--CE} failure ($<50$\,ms). \\ \tabhline
+      \textbf{3} & \textbf{CSC Label Stack:} Carrier's Carrier uses \textbf{3 labels}; Level-1 backbone holds \textbf{ZERO} Level-2 customer end routes. \\ \tabhline
+      \textbf{4} & \textbf{G-SRv6 Compression:} Packs \textbf{4 $\times$ 32-bit C-SIDs} per 128-bit slot (cuts SRH overhead up to 75\%) while staying RFC 8754 compatible. \\ \tabhline
+      \textbf{5} & \textbf{GR vs NSR:} \textbf{GR} requires peer Helper support; \textbf{NSR} syncs state to standby MPU with \textbf{zero peer dependency}. \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -230,7 +230,7 @@
     \begin{tabularx}{\linewidth}{M{3.00cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Carrier Parameter} & \hdrtext{Exact Standard / Value to Memorize} \\
-      \textbf{5G 1588v2 Phase SLA} & $\le \pm 1.5\,\mu$s (TDD E2E); $\pm 130$\,ns (CoMP); 1\,m fiber diff $\approx 5$\,ns \\ \tabhline
+      \textbf{5G 1588v2 Phase SLA} & $\le \pm 1.5\,\mu$s (TDD E2E); $\pm 130$\,ns (CoMP); 1\,m fiber diff $\approx 2.5$\,ns phase \\ \tabhline
       \textbf{FlexE Calendar Unit} & \textbf{5\,Gbit/s} slots (100GE = 20 slots; 64B/66B L1.5 shim) \\ \tabhline
       \textbf{G-SRv6 / SRv6 Header} & SRH NH=43, Type=4; G-SRv6 = 32b C-SID (4 per 128b slot) \\ \tabhline
       \textbf{iFIT / S-BFD / PCEP} & iFIT $10^{-6}$ (RFC 9341); S-BFD UDP 7784; PCEP TCP 4189; CUSP TCP 6653 \\ \tabhline
@@ -246,11 +246,11 @@
     \begin{tabularx}{\linewidth}{K{0.60cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{\#} & \hdrtext{Critical Carrier Distinction} \\
-      \textbf{6} & \textbf{FlexE Slot Size:} FlexE L1.5 TDM shim carves 100GE into \textbf{20 $\times$ 5\,Gbit/s} hard-isolated calendar slots (64B/66B)! \\ \tabhline
-      \textbf{7} & \textbf{SyncE vs 1588v2:} \textbf{SyncE} syncs \textbf{Frequency ONLY} (L1); \textbf{1588v2 PTP} syncs \textbf{Phase + Time} ($\le \pm 1.5\,\mu$s for 5G TDD)! \\ \tabhline
-      \textbf{8} & \textbf{BIER / BIERv6:} Eliminates per-flow $(S,G)$ state on transit BFRs using a \textbf{BitString} + BIFT bitwise AND! \\ \tabhline
-      \textbf{9} & \textbf{iFIT vs TWAMP:} \textbf{iFIT} colors \textbf{100\% real customer packets} ($10^{-6}$ loss, hop-by-hop) vs synthetic TWAMP probes! \\ \tabhline
-      \textbf{10} & \textbf{FlowSpec vs RTBH:} RTBH drops ALL traffic to victim IP; \textbf{BGP FlowSpec} filters surgical L3/L4 tuples! \\ \tabbottomrule
+      \textbf{6} & \textbf{FlexE Slot Size:} FlexE L1.5 TDM shim carves 100GE into \textbf{20 $\times$ 5\,Gbit/s} hard-isolated calendar slots (64B/66B). \\ \tabhline
+      \textbf{7} & \textbf{SyncE vs 1588v2:} \textbf{SyncE} syncs \textbf{Frequency ONLY} (L1); \textbf{1588v2 PTP} syncs \textbf{Phase + Time} ($\le \pm 1.5\,\mu$s for 5G TDD). \\ \tabhline
+      \textbf{8} & \textbf{BIER / BIERv6:} Eliminates per-flow $(S,G)$ state on transit BFRs using a \textbf{BitString} + BIFT bitwise AND. \\ \tabhline
+      \textbf{9} & \textbf{iFIT vs TWAMP:} \textbf{iFIT} colors \textbf{100\% real customer packets} ($10^{-6}$ loss, hop-by-hop) vs synthetic TWAMP probes. \\ \tabhline
+      \textbf{10} & \textbf{FlowSpec vs RTBH:} RTBH drops ALL traffic to victim IP; \textbf{BGP FlowSpec} filters surgical L3/L4 tuples. \\ \tabbottomrule
     \end{tabularx}\par
   }
 

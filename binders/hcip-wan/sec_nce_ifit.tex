@@ -22,7 +22,7 @@
     \begin{tabularx}{\linewidth}{M{2.50cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Southbound Protocol} & \hdrtext{Direction, Role \& Lab 3 Usage} \\
-      \textbf{BGP-LS (RFC 7752)} & \textbf{RR $\to$ NCE-IP}: exports IS-IS / OSPF network topology, Node/Adj SIDs, SRv6 Locators, TE bandwidth \& TWAMP delay to PCE! \\ \tabhline
+      \textbf{BGP-LS (RFC 9552)} & \textbf{RR $\to$ NCE-IP}: exports IS-IS / OSPF network topology, Node/Adj SIDs, SRv6 Locators, TE bandwidth \& TWAMP delay to PCE! \\ \tabhline
       \textbf{BGP SR Policy} & \textbf{NCE-IP $\to$ RR $\to$ PEs}: pushes computed SR-MPLS (\cmd{ipv4-family sr-policy}) or SRv6 (\cmd{ipv6-family sr-policy}) candidate paths! \\ \tabhline
       \textbf{NETCONF / YANG} & \textbf{NCE-IP $\leftrightarrow$ All NEs}: delivers L3VPN/EVPN instances, interfaces, tunnel policies, and SR-TE tunnels transactionally! \\ \tabhline
       \textbf{SNMP + LLDP + SSH} & Basic device discovery, inventory sync, L2 physical link restore, and alarm/config backup over management GE0/0/0. \\ \tabbottomrule

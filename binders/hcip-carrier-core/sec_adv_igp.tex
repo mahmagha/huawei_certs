@@ -28,7 +28,7 @@
       \textbf{SPF Schedule} & \textbf{500 / 1000 / 10000\,ms} & \cmd{spf-schedule-interval intelligent-timer <max> <start> <hold>} (protects MPU during core link flaps). \\ \tabbottomrule
     \end{tabularx}\par
   }
-  \notebox[hybridbg]{headerbg}{Backoff Cycle: \normalfont Event 1 waits \cmd{start}; Event $n \ge 2$ waits $\min(\text{hold}\times 2^{n-2},\,\text{max})$. After \textbf{3 consecutive} runs at \cmd{max}, resets to \cmd{start}!}
+  \notebox[hybridbg]{headerbg}{Backoff Cycle: \normalfont Event 1 waits \cmd{start}; Event $n \ge 2$ waits $\min(\text{hold}\times 2^{n-2},\,\text{max})$. After \textbf{3 consecutive} runs at \cmd{max}, resets to \cmd{start}.}
 \end{minipage}%
 \hfill
 \begin{minipage}[t]{0.435\textwidth}
@@ -38,9 +38,9 @@
     \begin{tabularx}{\linewidth}{M{2.20cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Feature} & \hdrtext{Exact Carrier Logic \& Exam Rules} \\
-      \textbf{IP FRR (LFA)} & Pre-computes loop-free backup NH into FIB ($<$50\,ms). \textbf{Node-and-Link} ($D(N,D)<D(N,E)+D(E,D)$) beats Link-only protection! Exclude link via \cmd{[IF] ospf frr block}. \\ \tabhline
+      \textbf{IP FRR (LFA)} & Pre-computes loop-free backup NH into FIB ($<$50\,ms). \textbf{Node-and-Link} ($D(N,D)<D(N,E)+D(E,D)$) beats Link-only protection. Exclude link via \cmd{[IF] ospf frr block}. \\ \tabhline
       \textbf{Stub-Router} & Prevents reboot blackhole when OSPF converges before BGP: sets transit link cost to \textbf{65535} via \cmd{stub-router on-startup [interval]} (def \textbf{500\,s}; omit \cmd{on-startup} = permanent). \\ \tabhline
-      \textbf{Non-Zero FA} & Type 5/7 FA $\ne 0.0.0.0$ routes directly to FA (avoids extra hop) ONLY if egress IF has: (1) OSPF up, (2) non-silent, (3) Broadcast/NBMA, (4) in OSPF \cmd{network}. Route to FA MUST be intra/inter-area! \\ \tabhline
+      \textbf{Non-Zero FA} & Type 5/7 FA $\ne 0.0.0.0$ routes directly to FA (avoids extra hop) ONLY if egress IF has: (1) OSPF up, (2) non-silent, (3) Broadcast/NBMA, (4) in OSPF \cmd{network}. Route to FA MUST be intra/inter-area. \\ \tabhline
       \textbf{NSSA T7$\to$T5} & Highest-RID ABR translates T7$\to$T5 ONLY if \textbf{P-bit=1} \& \textbf{FA$\ne$0}. \\ \tabbottomrule
     \end{tabularx}\par
   }
@@ -84,10 +84,10 @@
     \begin{tabularx}{\linewidth}{M{2.30cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{IS-IS Feature} & \hdrtext{Carrier Mechanism, TLVs \& Huawei VRPv8 Defaults} \\
-      \textbf{L1 / L2 / L1-2} & Default on Huawei is \textbf{Level-1-2}. L1 shares same Area ID (intra-area); L2 forms contiguous backbone across areas; L1/L2 sets \textbf{ATT=1} so L1 installs default \cmd{0/0} to nearest L1/L2! \\ \tabhline
+      \textbf{L1 / L2 / L1-2} & Default on Huawei is \textbf{Level-1-2}. L1 shares same Area ID (intra-area); L2 forms contiguous backbone across areas; L1/L2 sets \textbf{ATT=1} so L1 installs default \cmd{0/0} to nearest L1/L2. \\ \tabhline
       \textbf{LSP Fast-Flood} & Floods newly received LSPs \textbf{BEFORE} running SPF to slash domain convergence: \cmd{flash-flood [max-lsp-count] [max-timer-interval]} (Def: \textbf{5 LSPs}, \textbf{10\,ms}). \\ \tabhline
       \textbf{I-SPF + PRC} & \textbf{I-SPF} updates changed topology nodes only; \textbf{PRC} updates prefix leaves only; tune via \cmd{timer spf} \& \cmd{timer lsp-generation}. \\ \tabhline
-      \textbf{Wide + MT} & \cmd{cost-style wide} expands link metric from 6-bit (63) to \textbf{24-bit (16,777,215)} and enables \textbf{Multi-Topology} (TLV 222/235/237), Traffic Engineering (TLV 22), and SR-MPLS! \\ \tabbottomrule
+      \textbf{Wide + MT} & \cmd{cost-style wide} expands link metric from 6-bit (63) to \textbf{24-bit (16,777,215)} and enables \textbf{Multi-Topology} (TLV 222/235/237), Traffic Engineering (TLV 22), and SR-MPLS. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
@@ -101,9 +101,9 @@
       \hdrstrut\hdrtext{Control Tool} & \hdrtext{Operational Purpose \& VRPv8 Rules} \\
       \textbf{Overload Bit} & Sets \textbf{OL=1} in LSP header: other routers stop using this node for \textbf{transit} SPF, while keeping its direct/stub routes reachable!\\
       & CLI: \cmd{set-overload on-startup wait-for-bgp [timeout]} (syncs IS-IS with BGP after NE8000 reboot; def 600\,s). \\ \tabhline
-      \textbf{Route Leaking} & Fixes suboptimal L1 exit (nearest L1/L2 via ATT=1 may not be shortest L2 path!). Leaks specific L2 prefixes into L1 via:\\
+      \textbf{Route Leaking} & Fixes suboptimal L1 exit (nearest L1/L2 via ATT=1 may not be shortest L2 path.). Leaks specific L2 prefixes into L1 via:\\
       & \cmd{import-route isis level-2 into level-1 filter-policy ip-prefix P1} \\ \tabhline
-      \textbf{Up/Down Bit} & Leaked L2$\to$L1 prefixes get \textbf{Up/Down bit = 1} in TLV 135; any L1/L2 router seeing U/D=1 \textbf{never re-advertises} it back to L2! \\ \tabhline
+      \textbf{Up/Down Bit} & Leaked L2$\to$L1 prefixes get \textbf{Up/Down bit = 1} in TLV 135; any L1/L2 router seeing U/D=1 \textbf{never re-advertises} it back to L2. \\ \tabhline
       \textbf{ATT Control} & Override ATT=1 on L1/L2 via \cmd{attached-bit advertise never} or ignore on L1 via \cmd{attached-bit avoid-learning}. \\ \tabbottomrule
     \end{tabularx}\par
   }
@@ -140,15 +140,15 @@
     \vspace{-4pt}
   \end{center}
 
-  \sectitle[ceeBlue]{Huawei Carrier Routing Filter Toolbox (All End in Implicit Deny!)}
+  \sectitle[ceeBlue]{Huawei Carrier Routing Filter Toolbox (All End in Implicit Deny.)}
   {%
     \hwTabStyle{7.0}{8.9}{1.32}{2.6pt}
     \begin{tabularx}{\linewidth}{M{2.35cm} M{2.55cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Filter Tool} & \hdrtext{Matches What?} & \hdrtext{Syntax Nuance \& Carrier Best Practice} \\
-      \textbf{\cmd{ip ip-prefix}} & Prefix + Mask Range (\cmd{ge}/\cmd{le}) & \textbf{Preferred over ACL} for routing! \cmd{0.0.0.0 0 less-equal 32} matches ALL; \cmd{0.0.0.0 0} matches default only! \\ \tabhline
+      \textbf{\cmd{ip ip-prefix}} & Prefix + Mask Range (\cmd{ge}/\cmd{le}) & \textbf{Preferred over ACL} for routing. \cmd{0.0.0.0 0 less-equal 32} matches ALL; \cmd{0.0.0.0 0} matches default only. \\ \tabhline
       \textbf{\cmd{as-path-filter}} & BGP \cmd{AS\_Path} Regex & ID 1--256 or name. \cmd{\^{}\$} = local AS; \cmd{\^{}65100\_} = direct peer AS 65100; \cmd{\_65200\$} = originated in AS 65200. \\ \tabhline
-      \textbf{\cmd{community-filter}} & BGP Communities & \textbf{Basic (1--99)}: exact \cmd{AA:NN} (same line = AND, diff lines = OR). \textbf{Adv (100--199)}: regex. Needs \cmd{advertise-community}! \\ \tabhline
+      \textbf{\cmd{community-filter}} & BGP Communities & \textbf{Basic (1--99)}: exact \cmd{AA:NN} (same line = AND, diff lines = OR). \textbf{Adv (100--199)}: regex. Needs \cmd{advertise-community}. \\ \tabhline
       \textbf{\cmd{route-policy}} & Multi-Attr Match + Modify & Same node \cmd{if-match} = \textbf{AND}; nodes evaluated ascending = \textbf{OR}; stops on first match unless \cmd{goto next-node}. \\ \tabbottomrule
     \end{tabularx}\par
   }
@@ -161,10 +161,10 @@
     \begin{tabularx}{\linewidth}{M{2.10cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Failure Mode} & \hdrtext{Root Cause \& Deterministic Carrier Solution} \\
-      \textbf{Suboptimal / Loop} & Importing IS-IS (Pref \textbf{15}) into OSPF creates OSPF-ASE (Pref \textbf{150}). Importing OSPF (Pref \textbf{10}) into IS-IS creates IS-IS Ext (Pref \textbf{15}) $\Rightarrow$ ASBR-2 prefers IS-IS (15) over OSPF-ASE (150) and feeds routes back! \\ \tabhline
-      \textbf{Fix 1: Route-Tag} & Tag OSPF$\to$IS-IS routes with \textbf{Tag 100} and deny Tag 100 on IS-IS$\to$OSPF. Tag IS-IS$\to$OSPF with \textbf{Tag 200} and deny Tag 200 on OSPF$\to$IS-IS! (\textbf{Note:} IS-IS tags require \cmd{cost-style wide}!) \\ \tabhline
-      \textbf{Fix 2: Preference} & Raise imported external protocol preference (e.g., \cmd{preference ase 150} vs IS-IS external) so native IGP always wins! \\ \tabhline
-      \textbf{Filter-Policy} & \cmd{[ospf-1] filter-policy ip-prefix P1 import} filters local RIB installation only (LSDB still holds LSA!); \cmd{export} filters ASBR Type 5 origination. \\ \tabbottomrule
+      \textbf{Suboptimal / Loop} & Importing IS-IS (Pref \textbf{15}) into OSPF creates OSPF-ASE (Pref \textbf{150}). Importing OSPF (Pref \textbf{10}) into IS-IS creates IS-IS Ext (Pref \textbf{15}) $\Rightarrow$ ASBR-2 prefers IS-IS (15) over OSPF-ASE (150) and feeds routes back. \\ \tabhline
+      \textbf{Fix 1: Route-Tag} & Tag OSPF$\to$IS-IS routes with \textbf{Tag 100} and deny Tag 100 on IS-IS$\to$OSPF. Tag IS-IS$\to$OSPF with \textbf{Tag 200} and deny Tag 200 on OSPF$\to$IS-IS. (\textbf{Note:} IS-IS tags require \cmd{cost-style wide}.) \\ \tabhline
+      \textbf{Fix 2: Preference} & Raise imported external protocol preference (OSPF-ASE already defaults to 150; raise IS-IS external via \cmd{preference route-policy}) so native IGP always wins. \\ \tabhline
+      \textbf{Filter-Policy} & \cmd{[ospf-1] filter-policy ip-prefix P1 import} filters local RIB installation only (LSDB still holds LSA.); \cmd{export} filters ASBR Type 5 origination. \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -180,7 +180,7 @@
       & \cmd{[isis-1] import-route ospf 1 route-policy O2I} \\ \tabhline
       \textbf{2. BGP Policy} & \cmd{route-policy SET\_LP permit node 10} $\to$ \cmd{if-match ip-prefix P1}\\
       & \cmd{apply local-preference 200} $\to$ \cmd{apply community 65100:10 additive} \\ \tabhline
-      \textbf{3. Verify} & \cmd{display route-policy O2I} (hit counters!) $\vert$ \cmd{display ip ip-prefix P1}\\
+      \textbf{3. Verify} & \cmd{display route-policy O2I} (hit counters.) $\vert$ \cmd{display ip ip-prefix P1}\\
       & \cmd{display ip routing-table 10.1.0.0 24 verbose} (inspect \cmd{Tag: 100}) \\ \tabbottomrule
     \end{tabularx}\par
   }

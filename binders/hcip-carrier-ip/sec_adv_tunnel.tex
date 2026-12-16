@@ -57,7 +57,7 @@
       \cmd{display mpls te tunnel-interface} & RSVP-TE LSP state, bandwidth, FRR \\ \tabhline
       \cmd{display segment-routing prefix mpls forwarding} & Prefix-SID labels \& primary/backup NHLFE \\ \tabhline
       \cmd{display isis segment-routing prefix-sid} & Flooded Node-SIDs \& SRGB consistency \\ \tabhline
-      \cmd{display sr-te policy} & Active SR-MPLS Policy, Color, BSID \\ \tabbottomrule
+      \cmd{display srv6-te policy} & Active SR-MPLS Policy, Color, BSID \\ \tabbottomrule
     \end{tabularx}\par
   }
   \notebox[hybridbg]{withdrawnred}{\trap{SRGB \& Flex-Algo:} \normalfont Keep \textbf{SRGB identical} across all routers in an SR-MPLS domain to simplify troubleshooting. \textbf{Flex-Algo (128--255)} computes delay/affinity slices using a single Prefix-SID.}
@@ -119,7 +119,7 @@
       \hdrstrut\hdrtext{Verification Command} & \hdrtext{Key Output Checked} \\
       \cmd{display segment-routing ipv6 locator} & Locator prefix, static/dynamic SID blocks \\ \tabhline
       \cmd{display segment-routing ipv6 local-sid} & Active \cmd{End}, \cmd{End.X}, \cmd{End.DT4/6} table \\ \tabhline
-      \cmd{display sr-te policy} & SRv6 Policy endpoint, Color, CP, SIDs \\ \tabhline
+      \cmd{display srv6-te policy} & SRv6 Policy endpoint, Color, CP, SIDs \\ \tabhline
       \cmd{display ipv6 routing-table} & Reachability of remote Locator prefixes \\ \tabbottomrule
     \end{tabularx}\par
   }

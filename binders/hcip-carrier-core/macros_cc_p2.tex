@@ -67,7 +67,7 @@
       \draw[hw biarr, wireOrange, line width=0.90pt] (r1.east) -- node[hw lbl, above=1pt, text=wireOrange] {Async Control (1-Hop / Multi-Hop)\\UDP 3784 / UDP 4784} (r2.west);
       \draw[hw dasharr, ceeViolet, line width=0.80pt] (r1.south east) to[bend right=20] node[hw lbl, below=1pt, text=ceeViolet] {Echo Mode (UDP 3785): Looped Back in Data Plane!} (r2.south west);
 
-      \hwNoteStrip[hw orange]{3.52, 0.36}{6.55cm}{\textbf{Detect Time} $= \text{DM}_{\text{local}} \times \max(\text{Min\_Rx}_{\text{local}}, \text{Min\_Tx}_{\text{remote}})$ (e.g., $3 \times 10\text{\,ms} = 30\text{\,ms}$)}
+      \hwNoteStrip[hw orange]{3.52, 0.36}{6.55cm}{\textbf{Detect Time} $= \text{DM}_{\text{remote}} \times \max(\text{Min\_Rx}_{\text{local}}, \text{Min\_Tx}_{\text{remote}})$ (e.g., $3 \times 10\text{\,ms} = 30\text{\,ms}$)}
 
       \hwPane{7.35, 0.00}{13.80, 3.05}{ceeBlue}{BFD Upper-Layer Linkage (Trigger $<$50\,ms Convergence)}
 

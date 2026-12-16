@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 r"""
 build_master.py — Builds a ZERO-REDUNDANCY Huawei Datacom & CT Master Compendium
-Cherry-picks only unique, highest-authority page ranges from all 16 tracks
-(drops all 16 per-track Page 1 indexes and removes cross-track topic overlaps).
+Cherry-picks only unique, highest-authority page ranges from all 17 tracks
+(drops all 17 per-track Page 1 indexes and removes cross-track topic overlaps).
 
 Usage:
     python3 scripts/build_master.py --mode simplex          # dist/huawei-all-tracks.pdf
@@ -158,45 +158,90 @@ def resolve_slide_spec(pdf_path: Path, sheet_spec: str) -> tuple[str, int]:
     return compress_pages(slide_pages), len(slide_pages)
 
 
+def split_contiguous_runs(pages: list[int]) -> list[tuple[int, int]]:
+    if not pages:
+        return []
+    runs: list[tuple[int, int]] = []
+    start = prev = pages[0]
+    for p in pages[1:]:
+        if p == prev + 1:
+            prev = p
+        else:
+            runs.append((start, prev))
+            start = prev = p
+    runs.append((start, prev))
+    return runs
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--mode", choices=list(MODE_MAP.keys()), default="simplex")
     args = ap.parse_args()
 
     suffix, out_name, orient = MODE_MAP[args.mode]
+    is_duplex = "duplex" in args.mode
     DIST.mkdir(exist_ok=True)
     BUILD.mkdir(exist_ok=True)
 
     entries = []
-    cur_page = 3 if "duplex" in args.mode else 2
+    includes = []
+    cur_page = 2  # Page 1 is the cover sheet; duplex parity padding is added automatically per run
     for idx, (domain, slug, page_spec, title) in enumerate(DEDUP_CURRICULUM, 1):
-        pdf_path = BINDERS / slug / f"{slug}{suffix}.pdf"
+        pdf_path = (BINDERS / slug / f"{slug}{suffix}.pdf").resolve()
         if not pdf_path.exists():
             raise SystemExit(f"ERROR: Missing {pdf_path}. Run 'make {args.mode}' first.")
+        bm_title = title.replace(r"\&", "&")
+
         if orient == "slides":
             include_spec, pages = resolve_slide_spec(pdf_path, page_spec)
+            start_p = cur_page
+            includes.append(
+                f"\\phantomsection\\hypertarget{{sec:{idx}}}{{}}\n"
+                f"\\pdfbookmark[1]{{{domain} — {bm_title}}}{{bm:{idx}}}\n"
+                f"\\includepdf[pages={{{include_spec}}},fitpaper=true]{{{pdf_path.as_posix()}}}\n"
+            )
+            cur_page += pages
+        elif is_duplex:
+            # Preserve exact odd/even parity for every included run so outer-edge tabs NEVER land in the gutter
+            runs = split_contiguous_runs(expand_spec(page_spec))
+            content_pages = sum(b - a + 1 for a, b in runs)
+            first_run_padded = False
+            chunk_lines = []
+            for r_i, (a, b) in enumerate(runs):
+                if (cur_page % 2) != (a % 2):
+                    chunk_lines.append("\\thispagestyle{empty}\\mbox{}\\clearpage")
+                    cur_page += 1
+                    if r_i == 0:
+                        first_run_padded = True
+                if r_i == 0:
+                    start_p = cur_page
+                    chunk_lines.append(f"\\phantomsection\\hypertarget{{sec:{idx}}}{{}}")
+                    chunk_lines.append(f"\\pdfbookmark[1]{{{domain} — {bm_title}}}{{bm:{idx}}}")
+                run_spec = f"{a}-{b}" if a != b else str(a)
+                chunk_lines.append(f"\\includepdf[pages={{{run_spec}}},fitpaper=true]{{{pdf_path.as_posix()}}}")
+                cur_page += (b - a + 1)
+            includes.append("\n".join(chunk_lines) + "\n")
+            pages = content_pages
         else:
             include_spec, pages = page_spec, count_spec_pages(page_spec)
-        entries.append((idx, domain, slug, page_spec, include_spec, title, pdf_path.resolve(), cur_page, pages))
-        cur_page += pages
+            start_p = cur_page
+            includes.append(
+                f"\\phantomsection\\hypertarget{{sec:{idx}}}{{}}\n"
+                f"\\pdfbookmark[1]{{{domain} — {bm_title}}}{{bm:{idx}}}\n"
+                f"\\includepdf[pages={{{include_spec}}},fitpaper=true]{{{pdf_path.as_posix()}}}\n"
+            )
+            cur_page += pages
+
+        entries.append((idx, domain, slug, page_spec, title, start_p, pages))
 
     total_pages = cur_page - 1
     doc_opts = "10pt,a4paper,landscape" if orient == "landscape" else "10pt,a4paper"
 
     rows = []
-    for idx, domain, slug, page_spec, _, title, _, start_p, pages in entries:
+    for idx, domain, slug, page_spec, title, start_p, pages in entries:
         rows.append(
             f"\\textbf{{{domain}}} & \\hyperlink{{sec:{idx}}}{{\\textbf{{{title}}}}} & "
             f"\\texttt{{{slug}}} (p.\\,{page_spec}) & {pages} & \\hyperlink{{sec:{idx}}}{{p.\\,{start_p}}} \\\\ \\hline"
-        )
-
-    includes = []
-    for idx, domain, slug, _, include_spec, title, pdf_path, _, _ in entries:
-        bm_title = title.replace(r"\&", "&")
-        includes.append(
-            f"\\phantomsection\\hypertarget{{sec:{idx}}}{{}}\n"
-            f"\\pdfbookmark[1]{{{domain} — {bm_title}}}{{bm:{idx}}}\n"
-            f"\\includepdf[pages={{{include_spec}}},fitpaper=true]{{{pdf_path.as_posix()}}}\n"
         )
 
     geom_pkg = (
@@ -204,8 +249,8 @@ def main() -> None:
         if orient == "slides"
         else r"\usepackage[margin=1.1cm]{geometry}"
     )
-    duplex_blank = "\\clearpage\\thispagestyle{empty}\\mbox{}\\clearpage\n" if "duplex" in args.mode else "\\clearpage\n"
-    unit_label = "Slides" if orient == "slides" else "Unique Pages"
+    cover_break = "\\clearpage\n"
+    unit_label = "Slides" if orient == "slides" else ("Total Pages (Parity-Aligned)" if is_duplex else "Unique Pages")
     table_stretch = "1.08" if orient == "slides" else "1.22"
 
     tex = rf"""\documentclass[{doc_opts}]{{article}}
@@ -235,7 +280,7 @@ def main() -> None:
   \textbf{{Domain}} & \textbf{{Unified Topic Module (Click to Jump)}} & \textbf{{Source (Sheets)}} & \textbf{{Qty}} & \textbf{{Start}} \\ \hline
   {chr(10).join(rows)}
 \end{{tabularx}}
-{duplex_blank}
+{cover_break}
 {chr(10).join(includes)}
 \end{{document}}
 """

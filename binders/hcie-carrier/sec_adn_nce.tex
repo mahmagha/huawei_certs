@@ -24,8 +24,8 @@
       \hdrstrut\hdrtext{Level} & \hdrtext{Autonomy Tier} & \hdrtext{Operational Characteristics} \\
       \textbf{L0 / L1} & Manual / Assisted & Human executes all O\&M; basic CLI scripts \& static NMS alarms. \\ \tabhline
       \textbf{L2} & Partial Autonomous & Automated workflows for specific tasks; human handles complex fault locating. \\ \tabhline
-      \textbf{L3} & Conditional Auto & \textbf{Real-time perception} (iFIT/Telemetry) + self-healing in defined domains! \\ \tabhline
-      \textbf{L4 / L5} & High / Full Auto & \textbf{Intent-driven} predictive self-optimization across cross-domain networks! \\ \tabbottomrule
+      \textbf{L3} & Conditional Auto & \textbf{Real-time perception} (iFIT/Telemetry) + self-healing in defined domains. \\ \tabhline
+      \textbf{L4 / L5} & High / Full Auto & \textbf{Intent-driven} predictive self-optimization across cross-domain networks. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
@@ -37,8 +37,8 @@
     \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{ADN Innovation} & \hdrtext{Carrier Value} \\
-      \textbf{1. Full-Stack AI} & Device AI (ms sensing) + Network AI (online inference) + Cloud AI (model training-as-a-service)! \\ \tabhline
-      \textbf{2. Domain Autonomy} & Single-domain closed-loop autonomy (IP, Optical, Wireless) + cross-domain BSS/OSS orchestration! \\ \tabbottomrule
+      \textbf{1. Full-Stack AI} & Device AI (ms sensing) + Network AI (online inference) + Cloud AI (model training-as-a-service). \\ \tabhline
+      \textbf{2. Domain Autonomy} & Single-domain closed-loop autonomy (IP, Optical, Wireless) + cross-domain BSS/OSS orchestration. \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -68,7 +68,7 @@
       \cmd{display alarm active} & Zero optical power/FEC/CRC alarms before SLA cutover \\ \tabbottomrule
     \end{tabularx}\par
   }
-  \notebox[hybridbg]{withdrawnred}{\trap{ADN L3 vs L4 Exam Distinction:} \normalfont \textbf{L3} = real-time telemetry perception + closed-loop fault self-healing within a single domain; \textbf{L4} adds \textbf{predictive AI} (preventing faults BEFORE SLA drops) + intent-driven cross-domain optimization!}
+  \notebox[hybridbg]{withdrawnred}{\trap{ADN L3 vs L4 Exam Distinction:} \normalfont \textbf{L3} = real-time telemetry perception + closed-loop fault self-healing within a single domain; \textbf{L4} adds \textbf{predictive AI} (preventing faults BEFORE SLA drops) + intent-driven cross-domain optimization.}
 \end{minipage}
 
 \clearpage
@@ -93,10 +93,10 @@
     \begin{tabularx}{\linewidth}{M{2.30cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Protocol} & \hdrtext{Exact Role Between NCE-IP and Carrier Routers} \\
-      \textbf{BGP-LS (RFC 7752)} & Collects live IGP topology, SR/SRv6 SIDs, FlexE slices, and TWAMP link delay from RRs! \\ \tabhline
-      \textbf{BGP SR Policy} & Standard scalable delivery of SR-MPLS / SRv6 Policies to headend PEs via RRs (preferred for large carriers!). \\ \tabhline
-      \textbf{PCEP (Stateful)} & Direct TCP 4189 session to headend PE for real-time bandwidth-constrained path delegation! \\ \tabhline
-      \textbf{NETCONF / gRPC} & NETCONF (XML/YANG) pushes service configs; gRPC Telemetry streams sub-second KPIs! \\ \tabbottomrule
+      \textbf{BGP-LS (RFC 9552)} & Collects live IGP topology, SR/SRv6 SIDs, FlexE slices, and TWAMP link delay from RRs. \\ \tabhline
+      \textbf{BGP SR Policy} & Standard scalable delivery of SR-MPLS / SRv6 Policies to headend PEs via RRs (preferred for large carriers.). \\ \tabhline
+      \textbf{PCEP (Stateful)} & Direct TCP 4189 session to headend PE for real-time bandwidth-constrained path delegation. \\ \tabhline
+      \textbf{NETCONF / gRPC} & NETCONF (XML/YANG) pushes service configs; gRPC Telemetry streams sub-second KPIs. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
@@ -108,8 +108,8 @@
     \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Trigger} & \hdrtext{Automated NCE-IP Action} \\
-      \textbf{Congestion Threshold} & When trunk load exceeds threshold (e.g., 70\%), PCE shifts selected SR Policies to under-utilized paths! \\ \tabhline
-      \textbf{SLA Deterioration} & When iFIT/TWAMP reports delay or loss breach, PCE computes a compliant backup path and pushes it instantly! \\ \tabbottomrule
+      \textbf{Congestion Threshold} & When trunk load exceeds threshold (e.g., 70\%), PCE shifts selected SR Policies to under-utilized paths. \\ \tabhline
+      \textbf{SLA Deterioration} & When iFIT/TWAMP reports delay or loss breach, PCE computes a compliant backup path and pushes it instantly. \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -123,7 +123,7 @@
       \textbf{1. IS-IS BGP-LS} & \cmd{isis 1} $\to$ \cmd{bgp-ls enable level-2} $\to$ \cmd{bgp-ls identifier 100} (feeds TE/SRv6/delay to BGP-LS) \\ \tabhline
       \textbf{2. BGP-LS Peer} & \cmd{bgp 100} $\to$ \cmd{link-state-family unicast} $\to$ \cmd{peer 10.9.0.10 enable} (to NCE-IP controller) \\ \tabhline
       \textbf{3. SRv6 Policy} & \cmd{ipv6-family srv6-te-policy} $\to$ \cmd{peer 10.9.0.10 enable} $\to$ \cmd{peer 10.0.0.1 reflect-client} \\ \tabhline
-      \textbf{4. PCEP Client} & \cmd{pcep} $\to$ \cmd{connect-server 10.9.0.10} $\to$ \cmd{preference 1} (TCP 4189; enable \cmd{pce-delegate} on policy!) \\ \tabbottomrule
+      \textbf{4. PCEP Client} & \cmd{pce-client} $\to$ \cmd{connect-server 10.9.0.10} $\to$ \cmd{preference 1} (TCP 4189; enable \cmd{pce-delegate} on policy.) \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -135,11 +135,11 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{VRPv8 Command} & \hdrtext{Expected Healthy Output} \\
       \cmd{display bgp link-state unicast routing-table} & Shows Node, Link, Prefix \& SRv6 SID NLRI entries \\ \tabhline
-      \cmd{display pce client session} & Session = \cmd{Up}, \cmd{Stateful/Initiation: Yes} (TCP 4189) \\ \tabhline
+      \cmd{display pce protocol session} & Session = \cmd{Up}, \cmd{Stateful/Initiation: Yes} (TCP 4189) \\ \tabhline
       \cmd{display bgp ipv6 srv6-te-policy routing-table} & Controller-pushed Color/Endpoint candidate paths active \\ \tabbottomrule
     \end{tabularx}\par
   }
-  \notebox[hybridbg]{withdrawnred}{\trap{BGP-LS Without Cost-Style Wide:} \normalfont If IS-IS lacks \cmd{cost-style wide} or \cmd{traffic-eng level-2}, BGP-LS exports Nodes only—link bandwidth, affinity, and TWAMP delay TLVs remain empty in NCE-IP!}
+  \notebox[hybridbg]{withdrawnred}{\trap{BGP-LS Without Cost-Style Wide:} \normalfont If IS-IS lacks \cmd{cost-style wide} or \cmd{traffic-eng level-2}, BGP-LS exports Nodes only—link bandwidth, affinity, and TWAMP delay TLVs remain empty in NCE-IP.}
 \end{minipage}
 
 \clearpage
@@ -164,9 +164,9 @@
     \begin{tabularx}{\linewidth}{M{2.10cm} M{3.30cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Dimension} & \hdrtext{TWAMP / NQA (Active)} & \hdrtext{iFIT (In-Band — RFC 9341)} \\
-      \textbf{Measured Traffic} & Synthetic probe packets (can miss ECMP hash!) & \textbf{100\% real customer service packets!} \\ \tabhline
-      \textbf{Loss Precision} & Coarse ($10^{-3}$--$10^{-4}$) & \textbf{Ultra-high ($10^{-6}$)} per-flow precision! \\ \tabhline
-      \textbf{Fault Pinpoint} & E2E only (cannot locate transit drop hop) & \textbf{Hop-by-hop} demarcation in seconds! \\ \tabbottomrule
+      \textbf{Measured Traffic} & Synthetic probe packets (can miss ECMP hash.) & \textbf{100\% real customer service packets.} \\ \tabhline
+      \textbf{Loss Precision} & Coarse ($10^{-3}$--$10^{-4}$) & \textbf{Ultra-high ($10^{-6}$)} per-flow precision. \\ \tabhline
+      \textbf{Fault Pinpoint} & E2E only (cannot locate transit drop hop) & \textbf{Hop-by-hop} demarcation in seconds. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
@@ -178,8 +178,8 @@
     \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{iFIT Mode} & \hdrtext{Operational Scope} \\
-      \textbf{Static / Dynamic} & \textbf{Static}: configured per VPN/5-tuple; \textbf{Dynamic}: ingress PE auto-learns active flows and signals transit/egress! \\ \tabhline
-      \textbf{SRv6 iFIT Header} & Inserts iFIT Flow-ID + L/D coloring bits inside IPv6 \textbf{Hop-by-Hop / Destination Options} header! \\ \tabbottomrule
+      \textbf{Static / Dynamic} & \textbf{Static}: configured per VPN/5-tuple; \textbf{Dynamic}: ingress PE auto-learns active flows and signals transit/egress. \\ \tabhline
+      \textbf{SRv6 iFIT Header} & Inserts iFIT Flow-ID + L/D coloring bits inside IPv6 \textbf{Hop-by-Hop / Destination Options} header. \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -191,7 +191,7 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Telemetry Step} & \hdrtext{Huawei NE8000 VRPv8 Syntax} \\
       \textbf{1. iFIT Global} & \cmd{ifit} $\to$ \cmd{node-id 1} $\to$ \cmd{dynamic-flow-hop enable} (transit/egress auto-detect iFIT header) \\ \tabhline
-      \textbf{2. Static Flow} & \cmd{flow-locator f1} $\to$ \cmd{flow-id 1001} $\to$ \cmd{measure-mode e2e} (or \cmd{trace} for hop-by-hop!) $\to$ \cmd{interval 10} \\ \tabhline
+      \textbf{2. Static Flow} & \cmd{flow-locator f1} $\to$ \cmd{flow-id 1001} $\to$ \cmd{measure-mode e2e} (or \cmd{trace} for hop-by-hop.) $\to$ \cmd{interval 10} \\ \tabhline
       \textbf{3. gRPC Dest} & \cmd{telemetry} $\to$ \cmd{destination-group dg1} $\to$ \cmd{ipv4-address 10.9.0.20 port 50051 protocol grpc} \\ \tabhline
       \textbf{4. Subscribe} & \cmd{sensor-group sg1} $\to$ \cmd{sensor-path huawei-ifit:ifit/flow-statistics} $\to$ \cmd{subscription sub1} $\to$ \cmd{sample-interval 10000} \\ \tabbottomrule
     \end{tabularx}\par
@@ -206,8 +206,8 @@
       \hdrstrut\hdrtext{VRPv8 Command} & \hdrtext{Expected Healthy Output} \\
       \cmd{display ifit flow-statistics} & Shows \cmd{Packet-Loss}, \cmd{Delay(us)} \& \cmd{Period} per Flow-ID \\ \tabhline
       \cmd{display telemetry subscription sub1} & State=\cmd{Active}, \cmd{Encoding: GPB}, \cmd{Sent-Pkts} rising \\ \tabhline
-      \cmd{display telemetry sensor} & Sensor path status=\cmd{Resolved} (no invalid YANG path!) \\ \tabbottomrule
+      \cmd{display telemetry sensor} & Sensor path status=\cmd{Resolved} (no invalid YANG path.) \\ \tabbottomrule
     \end{tabularx}\par
   }
-  \notebox[hybridbg]{withdrawnred}{\trap{iFIT Clock Dependency:} \normalfont \textbf{Packet loss} (L-bit) only needs NTP, but accurate \textbf{one-way delay} (D-bit) requires \textbf{1588v2 PTP} synchronized across ingress, transit, and egress routers!}
+  \notebox[hybridbg]{withdrawnred}{\trap{iFIT Clock Dependency:} \normalfont \textbf{Packet loss} (L-bit) only needs NTP, but accurate \textbf{one-way delay} (D-bit) requires \textbf{1588v2 PTP} synchronized across ingress, transit, and egress routers.}
 \end{minipage}

@@ -87,7 +87,7 @@
       \textbf{16.7M VNIs + Jumbo} & 24-bit VNI breaks 4,094 VLAN limit; set underlay MTU $\ge$1600\,B (9216\,B std) for +50\,B overhead. \\ \tabhline
       \textbf{Live VNF Migration} & Stretches L2 across L3 Spine-Leaf so VNFs migrate racks without changing IP/MAC. \\ \tabhline
       \textbf{Spine ECMP Entropy} & Hash of inner 5-tuple into outer UDP Src Port load-balances flows across all Spines. \\ \tabhline
-      \textbf{Distributed GW} & Anycast \cmd{Vbdif} on every Server Leaf eliminates Spine hairpining \& scales ARP linearly. \\ \tabbottomrule
+      \textbf{Distributed GW} & Anycast \cmd{Vbdif} on every Server Leaf eliminates Spine hairpinning \& scales ARP linearly. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{minipage}%
@@ -161,7 +161,7 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{CloudEngine VRPv8 Command} & \hdrtext{Function} \\
       \cmd{evpn-overlay enable} & Activate BGP EVPN for VXLAN globally \\ \tabhline
-      \cmd{bridge-domain 10} / \cmd{evpn} / \cmd{rd 10.1.1.1:10} & Bind unique RD + L2 RT per BD \\ \tabhline
+      \cmd{bridge-domain 10} / \cmd{evpn} / \cmd{route-distinguisher 10.1.1.1:10} & Bind unique RD + L2 RT per BD \\ \tabhline
       \cmd{arp broadcast-suppress enable} & Answer ARP locally from Type 2 cache \\ \tabhline
       \cmd{ip vpn-instance T1} / \cmd{vxlan vni 10099} & Bind L3 VNI for Symmetric IRB \\ \tabhline
       \cmd{bgp 65001} / \cmd{l2vpn-family evpn} & Establish Leaf$\leftrightarrow$Spine RR EVPN peers \\ \tabhline
