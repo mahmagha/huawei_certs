@@ -16,14 +16,14 @@ Every track compiles from a single `.tex` source into **5 formats**:
 
 - **TeX Live** (`pdflatex` with `tikz`, `tabularx`, `geometry`, `hyperref`, `pdfpages`, `microtype`, `lmodern`, `helvet`, `xcolor`, `booktabs`, `enumitem`)
 - **Python 3.10+**
-- **Poppler utilities** (`pdfinfo`, `pdftoppm`) for page audits and PNG rendering
+- **Poppler utilities** (`pdfinfo`, `pdftoppm`) and **Pillow** (`python3-pil`) for page audits
 - **qpdf** for mapping logical sheet destinations in 16:9 master slide builds
 - **GNU Make** & **`flock`** (`util-linux`)
 
 On Ubuntu / WSL:
 
 ```bash
-sudo apt update && sudo apt install -y texlive-full poppler-utils qpdf python3 make util-linux
+sudo apt update && sudo apt install -y texlive-full poppler-utils qpdf python3 python3-pil make util-linux
 ```
 
 ## Quick Start
@@ -42,7 +42,10 @@ make -j$(nproc) slides
 # Build deduplicated master compendiums only
 make master master-portrait master-slides
 
-# Run LaTeX hygiene linter + clean rebuild + page/log audit across all 17 tracks
+# Audit existing builds: lint, page counts, overfull boxes, page fill, master integrity
+make check-all
+
+# The same audit after rebuilding every variant with an empty diagram cache (slow)
 make verify-all
 
 # Clean all generated build artifacts and dist/
@@ -55,7 +58,8 @@ make clean-all
 # Inside any binders/<track>/ directory (or using make -C binders/<track>):
 make -C binders/hcie-dcn              # Build hcie-dcn.pdf (landscape simplex)
 make -C binders/hcie-dcn all-variants # Build all 5 formats for one track
-make -C binders/hcie-dcn verify       # Lint, rebuild duplex+simplex, verify pages & logs
+make -C binders/hcie-dcn verify       # Rebuild all 5 formats, then lint and audit pages & logs
+make -C binders/hcie-dcn check        # The same audit without rebuilding
 make -C binders/hcie-dcn png-audit    # Render 150 DPI PNGs into audit_png/
 ```
 
@@ -83,12 +87,29 @@ make -C binders/hcie-dcn png-audit    # Render 150 DPI PNGs into audit_png/
 
 All compiled PDFs are collected in `dist/`, including the curated master compendiums (`dist/huawei-all-tracks*.pdf`), which append the deduplicated 4-sheet `binders/master-traps/` appendix (80 non-repeating exam traps covering Domains 1–8).
 
+## Writing Sheets
+
+A sheet is a `\pageheader` followed by columns:
+
+```latex
+\begin{hwcol}{0.55\textwidth} ... \hwdiagram{\tikzFoo} ... \end{hwcol}%
+\hfill
+\begin{hwcol}{0.435\textwidth} ... \end{hwcol}
+```
+
+`hwcol` places columns side by side in landscape, stacks them in portrait, and puts them on slides in 16:9. A column that does not fill its share of the page gets a larger table font first and then taller rows, so sparse sheets still use the page. If a long command no longer fits its cell, cap the font growth of that column with `\begin{hwcol}[1.1]{...}`. For a long column, put `\hwbreak` before a `\sectitle`: the slides then continue on a new slide when the rest does not fit, and print layouts ignore it. `scripts/audit_layout.py --check` also fails when a track drops below its minimum words per page. Sizing needs the two passes that `make` runs.
+
+The master compendiums are navigated from the cover page and the PDF bookmarks. Edge tabs inside them are print-only, because PDF merging drops links; the per-track PDFs keep clickable tabs.
+
 ## Repository Layout
 
 - `common/hw_binder.sty` — Shared page geometry, typography, clickable edge tabs, duplex mirroring, portrait stacking, and 16:9 auto-fit slide engine
 - `common/hw_tikz.sty` — Shared TikZ color tokens, layers, node styles, and diagram helpers
 - `common/binder.mk` — Shared incremental per-track build & verification rules
 - `common/tools/validate_tex.py` — Pre-flight LaTeX & TikZ hygiene validator
+- `scripts/audit_layout.py` — Page-fill and word-density audit (`--pages` for detail, `--check` for thresholds)
+- `scripts/audit_master.py` — Master compendium audit: cover, bookmarks, duplex tab side, trap uniqueness
+- `.github/workflows/ci.yml` — Builds all formats and runs `make check-all`
 - `binders/<track>/` — Individual track sources (`main.tex`, `track_config.tex`, `sec_*.tex`, `macros_*.tex`)
 - `scripts/build_master.py` — Curates deduplicated master PDFs across all 5 modes (automatically resolving multi-slide ranges in 16:9 mode)
 - `dist/` — Generated release PDFs (git-ignored)
