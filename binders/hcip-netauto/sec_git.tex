@@ -32,6 +32,21 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[ceeViolet]{Undoing Changes Safely}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.80cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Command} & \hdrtext{Effect} \\
+      \textbf{\cmd{git restore <file>}} & Discards unsaved work in one file; it cannot be recovered. \\ \tabhline
+      \textbf{\cmd{git restore --staged <file>}} & Removes the file from the staging area and keeps the edit. \\ \tabhline
+      \textbf{\cmd{git commit --amend}} & Replaces the last commit. Use it only before pushing. \\ \tabhline
+      \textbf{\cmd{git revert <id>}} & Creates a new commit that undoes an old one; safe on shared branches. \\ \tabhline
+      \textbf{\cmd{git stash}} & Puts work aside for a branch change; \cmd{git stash pop} brings it back. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}
@@ -91,6 +106,24 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[wireOrange]{Commit and Review Rules for Network Code}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.80cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Rule} & \hdrtext{Reason} \\
+      \textbf{One purpose per commit} & A single change can be reviewed, reverted and traced to a ticket. \\ \tabhline
+      \textbf{Clear message} & Say why the change is needed; the difference already shows what changed. \\ \tabhline
+      \textbf{No secrets} & Add credential files to \cmd{.gitignore}. A pushed password must be changed, not only deleted. \\ \tabhline
+      \textbf{Small merge request} & Reviewers find more errors in 50 lines than in 1,000. \\ \tabhline
+      \textbf{Second reviewer} & Required for templates that reach production devices. \\ \tabhline
+      \textbf{Tag releases} & \cmd{git tag v1.2} marks exactly what was deployed, which makes rollback simple. \\ \tabhline
+      \textbf{Pipeline first} & Merge only when syntax checks and tests are green. \\ \tabhline
+      \textbf{Hotfix path} & Merge the hotfix into both master and develop, or the fault returns. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}
@@ -108,6 +141,7 @@
   }
 
   \vspace{7pt}
+  \hwbreak
   \sectitle[ceeViolet]{Collaborative Team Best Practices}
   {%
     \hwTabStyle{7.1}{9.1}{1.35}{2.6pt}
@@ -119,4 +153,17 @@
     \end{tabularx}\par
   }
 
+  \vspace{4pt}
+  \sectitle[ceeGreen]{Solving a Merge Conflict}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.80cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Step} & \hdrtext{Action} \\
+      \textbf{1. Find} & \cmd{git status} lists the files with conflicts. \\ \tabhline
+      \textbf{2. Edit} & Choose the right lines and delete the markers \cmd{<<<<<<<}, \cmd{=======} and \cmd{>>>>>>>}. \\ \tabhline
+      \textbf{3. Finish} & \cmd{git add} the files, then \cmd{git commit}. \\ \tabhline
+      \textbf{Cancel} & \cmd{git merge --abort} returns to the state before the merge. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}

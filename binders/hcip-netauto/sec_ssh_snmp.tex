@@ -29,6 +29,23 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[ceeBlue]{SSH Connection Failures and Fixes}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{3.10cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Exception or Symptom} & \hdrtext{Meaning and Fix} \\
+      \textbf{\cmd{AuthenticationException}} & Wrong user, password or key, or the service type is not allowed for this user. \\ \tabhline
+      \textbf{\cmd{NoValidConnectionsError}} & Port closed or filtered; test reachability and the SSH server state. \\ \tabhline
+      \textbf{\cmd{BadHostKeyException}} & Device replaced or address reused. Confirm the new key before accepting it. \\ \tabhline
+      \textbf{\cmd{socket.timeout}} & Device too slow or path down: set \cmd{timeout} and retry a limited number of times. \\ \tabhline
+      \textbf{Output is cut} & Read until the prompt appears rather than waiting for a fixed time. \\ \tabhline
+      \textbf{Algorithm mismatch} & Old device software and new clients share no cipher; upgrade the device. \\ \tabhline
+      \textbf{Session limit} & Always call \cmd{close()}. Forgotten sessions occupy all VTY lines. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}
@@ -45,6 +62,7 @@
   }
 
   \vspace{7pt}
+  \hwbreak
   \sectitle[ceeViolet]{Huawei VRP SSH Server Pre-Configuration Checklist}
   {%
     \hwTabStyle{7.0}{8.9}{1.32}{2.5pt}
@@ -58,6 +76,18 @@
     \end{tabularx}\par
   }
 
+  \vspace{4pt}
+  \sectitle[ceeViolet]{File Transfer with SFTP}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.80cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Call} & \hdrtext{Purpose} \\
+      \textbf{\cmd{ssh.open\_sftp()}} & Opens SFTP inside the existing SSH connection. \\ \tabhline
+      \textbf{\cmd{sftp.get(remote, local)}} & Downloads a file, for example a configuration backup. \\ \tabhline
+      \textbf{\cmd{sftp.put(local, remote)}} & Uploads a file; compare the size or hash afterwards. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}
 
 \clearpage
@@ -88,6 +118,24 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[ceeGreen]{SNMP Security Levels and Poll Design}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.80cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Topic} & \hdrtext{Rule} \\
+      \textbf{noAuthNoPriv} & User name only: no integrity check and no encryption. \\ \tabhline
+      \textbf{authNoPriv} & Messages are authenticated but readable on the network. \\ \tabhline
+      \textbf{authPriv} & Authenticated and encrypted; the right choice for production. \\ \tabhline
+      \textbf{Counter size} & A 32-bit octet counter wraps in about 34 seconds at 1 Gbps. Use 64-bit \cmd{ifHCInOctets}. \\ \tabhline
+      \textbf{Rate formula} & (new $-$ old) $\times$ 8 / interval in seconds = bits per second. \\ \tabhline
+      \textbf{Interval} & Shorter polls load the device CPU; use telemetry for seconds or less. \\ \tabhline
+      \textbf{Trap or Inform} & A trap can be lost silently; an inform is repeated until it is confirmed. \\ \tabhline
+      \textbf{Access control} & Limit the allowed source addresses with an ACL, and give read-only views. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}
@@ -105,6 +153,7 @@
   }
 
   \vspace{7pt}
+  \hwbreak
   \sectitle[wireOrange]{Common Standard \& Huawei Enterprise OIDs}
   {%
     \hwTabStyle{7.0}{8.9}{1.33}{2.5pt}
@@ -117,4 +166,17 @@
     \end{tabularx}\par
   }
 
+  \vspace{4pt}
+  \sectitle[wireOrange]{Reading SNMP Errors}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.80cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Result} & \hdrtext{Meaning} \\
+      \textbf{Timeout} & Wrong community or user, an ACL, or UDP 161 is filtered. \\ \tabhline
+      \textbf{\cmd{noSuchObject}} & The device does not implement this OID. \\ \tabhline
+      \textbf{\cmd{noSuchInstance}} & The object exists, but the index is wrong or missing. \\ \tabhline
+      \textbf{\cmd{endOfMibView}} & A walk reached the last object; this is not a fault. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}

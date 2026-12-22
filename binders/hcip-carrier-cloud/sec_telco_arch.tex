@@ -29,6 +29,23 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[wireOrange]{VNF Lifecycle Operations in MANO}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Operation} & \hdrtext{What Happens} \\
+      \textbf{Onboard} & NFVO validates the package and descriptors, then stores images in the VIM repository. \\ \tabhline
+      \textbf{Instantiate} & VNFM requests compute, storage and network resources, and the VIM starts the virtual machines. \\ \tabhline
+      \textbf{Scale out / in} & VNFM adds or removes VNF components when load crosses thresholds in the VNFD. \\ \tabhline
+      \textbf{Heal} & A failed component is restarted or rebuilt, on another host if necessary. \\ \tabhline
+      \textbf{Upgrade} & New version runs beside the old one, traffic moves over, and the old instance is removed. \\ \tabhline
+      \textbf{Terminate} & Resources return to the pool; NFVO updates its inventory. \\ \tabhline
+      \textbf{Split of duties} & NFVO decides about the service, VNFM about one VNF, and VIM about infrastructure. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}
@@ -88,6 +105,22 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[ceeBlue]{Plane Design Rules for the NFVI Fabric}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Rule} & \hdrtext{Reason} \\
+      \textbf{Separate NICs} & Service, storage and management use different ports, so a traffic burst cannot block management access. \\ \tabhline
+      \textbf{Bonded links} & Each plane connects to two leaf switches. Losing one switch does not isolate the host. \\ \tabhline
+      \textbf{Lossless storage} & Priority flow control applies to the storage class only; pausing all classes would spread congestion. \\ \tabhline
+      \textbf{Consistent MTU} & Use the same jumbo size on hosts, leaves and spines, because VXLAN packets must not be fragmented. \\ \tabhline
+      \textbf{Management access} & Out-of-band network with its own switches, reachable when the service fabric is down. \\ \tabhline
+      \textbf{Address plan} & Reserve separate ranges per plane and never route storage networks to the outside. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}
@@ -106,6 +139,7 @@
   }
 
   \vspace{4pt}
+  \hwbreak
   \sectitle[ceeBlue]{NFVI Planes \& DCGW \cmd{display} Verification}
   {%
     \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
@@ -120,4 +154,15 @@
   }
   \notebox[hybridbg]{withdrawnred}{\trap{DCGW Dual-Homing:} \normalfont Dual active-active DCGWs (NetEngine 8000 / CE16800) bridge intra-DC VXLAN/EVPN to WAN MPLS/SRv6 with BFD ($<$50\,ms) and zero single point of failure.}
 
+  \vspace{4pt}
+  \sectitle[ceeViolet]{What a Good Result Looks Like}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Check} & \hdrtext{Expected} \\
+      \textbf{Storage plane} & No packet loss in the storage class during a load test. \\ \tabhline
+      \textbf{Host bond} & Both links active, each connected to a different leaf. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}

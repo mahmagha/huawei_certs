@@ -29,6 +29,22 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[wireOrange]{Selecting an Inter-AS Option}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Situation} & \hdrtext{Choice and Reason} \\
+      \textbf{Few VPNs, low trust} & Option A: each VPN has its own interface, so filtering and QoS are simple. \\ \tabhline
+      \textbf{Many VPNs, partner AS} & Option B: one EBGP session carries labeled VPN routes; ASBRs store them all. \\ \tabhline
+      \textbf{Same operator} & Option C: ASBRs carry only labeled loopbacks, while route reflectors exchange VPN routes. \\ \tabhline
+      \textbf{Route targets differ} & Rewrite them at the ASBR, or agree on common values before activation. \\ \tabhline
+      \textbf{Security} & Never accept labeled packets from another AS on interfaces that do not need them. \\ \tabhline
+      \textbf{Troubleshooting} & Check the transport label first, then the VPN route, and the VRF import last. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}
@@ -93,6 +109,22 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[ceeBlue]{All-Active Multi-Homing: How Loops Are Prevented}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Mechanism} & \hdrtext{Function} \\
+      \textbf{ESI} & Identifies the same customer link on two PEs, so both know they share it. \\ \tabhline
+      \textbf{DF election} & Only the designated forwarder sends broadcast and unknown traffic to the customer. \\ \tabhline
+      \textbf{Split horizon} & An ESI label marks flooded traffic, so it never returns to the segment it came from. \\ \tabhline
+      \textbf{Aliasing} & Remote PEs balance over both PEs, even when only one of them learned the MAC address. \\ \tabhline
+      \textbf{Fast withdrawal} & One Type 1 route is withdrawn when the link fails, instead of thousands of MAC routes. \\ \tabhline
+      \textbf{Single-active mode} & One PE forwards and the other waits, for customers who need per-link policing. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}
@@ -157,6 +189,22 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[ceeGreen]{IPTV Bandwidth and Operation Rules}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Topic} & \hdrtext{Rule or Example} \\
+      \textbf{Multicast benefit} & 200 channels at 8 Mbps need 1.6 Gbps in the core, no matter how many viewers there are. \\ \tabhline
+      \textbf{Unicast comparison} & 50,000 viewers at 8 Mbps would need 400 Gbps. \\ \tabhline
+      \textbf{Channel change} & Join delay plus the wait for the next key frame; fast-channel-change servers shorten it. \\ \tabhline
+      \textbf{Snooping} & Without IGMP or MLD snooping, access switches flood every channel to every port. \\ \tabhline
+      \textbf{Loss} & Video has no retransmission by default. Keep loss very low and prioritize the class. \\ \tabhline
+      \textbf{BIER domain edge} & Only edge routers know the groups; core routers read the bit string and copy packets. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}

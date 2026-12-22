@@ -29,7 +29,36 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[ceeBlue]{5G Transport Requirements by Segment}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Segment} & \hdrtext{Typical Requirement} \\
+      \textbf{Fronthaul} & AAU to DU, commonly 25GE eCPRI, with about 100 $\mu$s one-way delay, so at most about 20 km. \\ \tabhline
+      \textbf{Midhaul} & DU to CU over the F1 interface, with a delay in the low millisecond range. \\ \tabhline
+      \textbf{Backhaul} & CU to core over N2 and N3; delay depends on the service, edge UPF for critical ones. \\ \tabhline
+      \textbf{Synchronization} & TDD cells need $\pm 1.5$ $\mu$s phase accuracy end to end. \\ \tabhline
+      \textbf{Bandwidth} & Average load of all cells plus the peak of one cell is a common planning rule. \\ \tabhline
+      \textbf{Resilience} & Two uplinks per hub site and recovery within 50 ms. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 
+  \vspace{4pt}
+  \sectitle[ceeGreen]{FlexE Slot Arithmetic}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Case} & \hdrtext{Slots of 5 Gbps} \\
+      \textbf{One 100GE PHY} & 20 slots. \\ \tabhline
+      \textbf{25 Gbps client} & 5 slots. \\ \tabhline
+      \textbf{Bonded group} & Four 100GE PHYs form one group with 80 slots, for example for a 400 Gbps client. \\ \tabhline
+      \textbf{Remaining capacity} & Clients of 50, 25 and 10 Gbps use 17 slots, so 3 slots (15 Gbps) remain free. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}
@@ -93,6 +122,21 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[ceeGreen]{Time Error Budget and Fault Checks}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Topic} & \hdrtext{Rule} \\
+      \textbf{End-to-end limit} & $\pm 1.5$ $\mu$s at the cell; the network may use about $\pm 1.1$ $\mu$s of it. \\ \tabhline
+      \textbf{Reference clock} & About $\pm 100$ ns is reserved for the GNSS receiver and grandmaster. \\ \tabhline
+      \textbf{Per node} & Class B boundary clocks contribute at most $\pm 20$ ns constant error each. \\ \tabhline
+      \textbf{Asymmetry} & 100 m difference between fiber directions gives 500 ns path difference and 250 ns time error. \\ \tabhline
+      \textbf{Holdover} & When GNSS is lost, SyncE keeps the frequency stable and slows the phase drift. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}

@@ -29,6 +29,22 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[wireOrange]{Why a Subscriber Cannot Connect}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Stage} & \hdrtext{Likely Cause} \\
+      \textbf{No PADO reply} & VLAN or QinQ mismatch between OLT and BNG, or PPPoE is not enabled on the access interface. \\ \tabhline
+      \textbf{LCP fails} & MRU or authentication type cannot be agreed; magic-number errors indicate a loop. \\ \tabhline
+      \textbf{Authentication fails} & Wrong password, wrong domain, or the RADIUS shared key differs on the two sides. \\ \tabhline
+      \textbf{RADIUS timeout} & Server unreachable, UDP 1812 filtered, or the BNG source address is not registered as a client. \\ \tabhline
+      \textbf{No address} & Address pool exhausted, or the pool is not bound to the domain. \\ \tabhline
+      \textbf{Slow Web pages} & MSS not adjusted: PPPoE leaves 1,492 bytes of IP MTU, so TCP MSS must be 1,452 or lower. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}
@@ -92,6 +108,22 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[ceeBlue]{CGNAT Port Block Sizing}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Topic} & \hdrtext{Calculation and Rule} \\
+      \textbf{Usable ports} & Ports 1024 to 65535 give 64,512 per public address and protocol. \\ \tabhline
+      \textbf{Block of 1,024} & 64,512 / 1,024 = 63 subscribers share one public address. \\ \tabhline
+      \textbf{Block of 512} & 126 subscribers per address, but heavy users may run out of ports. \\ \tabhline
+      \textbf{Example} & 100,000 online users with blocks of 1,024 need about 1,588 public addresses. \\ \tabhline
+      \textbf{Logging} & Port blocks need one log entry per block instead of one per session, which cuts log volume sharply. \\ \tabhline
+      \textbf{Broken services} & Inbound connections and some peer-to-peer or gaming applications need PCP, static mapping or native IPv6. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}

@@ -28,6 +28,22 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[wireOrange]{Which Domain Solves Which Problem}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Problem} & \hdrtext{First Domain to Consider} \\
+      \textbf{Two sites 80 km apart} & Optical transport: fiber with WDM or OTN, because Ethernet copper ends at 100 m. \\ \tabhline
+      \textbf{Hundreds of rooms} & Optical access: passive splitters save equipment rooms and power on each floor. \\ \tabhline
+      \textbf{Moving vehicles} & Wireless: private 5G for wide areas, Wi-Fi for indoor use. \\ \tabhline
+      \textbf{Traffic between subnets} & Datacom: routers and Layer 3 switches with routing protocols. \\ \tabhline
+      \textbf{Access rules} & Datacom and security: ACLs, firewalls and authentication. \\ \tabhline
+      \textbf{One operations view} & Network management across all three domains. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}
@@ -44,6 +60,7 @@
   }
 
   \vspace{4pt}
+  \hwbreak
   \sectitle[ceeBlue]{H14-511 Exam Syllabus Weighting \& Product Map}
   {%
     \hwTabStyle{7.0}{8.9}{1.28}{2.6pt}
@@ -58,6 +75,17 @@
   }
   \notebox[hybridbg]{withdrawnred}{\trap{CT vs IT Boundary:} \normalfont CT delivers connectivity (Datacom, Optical, Wireless); IT delivers compute (Kunpeng/Ascend) and storage (OceanStor).}
 
+  \vspace{4pt}
+  \sectitle[ceeGreen]{Units and Orders of Magnitude}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Quantity} & \hdrtext{Value} \\
+      \textbf{Bit and byte} & 1 byte = 8 bits, so 100 Mbps transfers at most 12.5 MB per second. \\ \tabhline
+      \textbf{Wavelengths} & 850 nm for multimode; 1310 and 1550 nm for single-mode fiber. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}
 
 \clearpage
@@ -90,6 +118,22 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[ceeBlue]{Troubleshooting from Layer 1 Upward}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Layer} & \hdrtext{Check} \\
+      \textbf{1 Physical} & Is the interface up? Check cable, optical module, and whether \cmd{shutdown} is configured. \\ \tabhline
+      \textbf{2 Data link} & Is the MAC address learned in the right VLAN? \\ \tabhline
+      \textbf{3 Network} & Is the address and mask correct, and is there a route in both directions? \\ \tabhline
+      \textbf{4 Transport} & Is the TCP or UDP port open, or blocked by an ACL or firewall? \\ \tabhline
+      \textbf{5 to 7 Application} & Does the service run, and does DNS return the right address? \\ \tabhline
+      \textbf{Ping logic} & If the gateway answers but the server does not, the local link is fine and routing is next. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}
@@ -158,6 +202,23 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[ceeGreen]{Worked Example: Subnetting 192.168.10.0/24}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Need} & \hdrtext{Result} \\
+      \textbf{Two LANs, 100 hosts} & /25 gives 126 usable hosts: 192.168.10.0/25 and 192.168.10.128/25. \\ \tabhline
+      \textbf{Four LANs, 50 hosts} & /26 gives 62 usable hosts; networks start at .0, .64, .128 and .192. \\ \tabhline
+      \textbf{Point-to-point link} & /30 gives 2 usable addresses. \\ \tabhline
+      \textbf{Host 192.168.10.77/26} & Block size 64: network .64, broadcast .127, usable .65 to .126. \\ \tabhline
+      \textbf{Usable hosts} & $2^{h} - 2$, where $h$ is the number of host bits. \\ \tabhline
+      \textbf{Summary} & 192.168.8.0/24 to 192.168.11.0/24 combine into 192.168.8.0/22. \\ \tabhline
+      \textbf{Wildcard} & /26 mask 255.255.255.192 becomes 0.0.0.63. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}
@@ -177,6 +238,7 @@
   }
 
   \vspace{4pt}
+  \hwbreak
   \sectitle[ceeBlue]{Routing \& OSPF \cmd{display} Verification}
   {%
     \hwTabStyle{6.9}{8.7}{1.27}{2.4pt}
@@ -191,6 +253,19 @@
   }
   \notebox[hybridbg]{withdrawnred}{\trap{Subnet \& OSPF Traps:} \normalfont Usable hosts = $2^{32-p}-2$. RFC 1918: \cmd{10.0.0.0/8}, \cmd{172.16.0.0/12}, \cmd{192.168.0.0/16}. OSPF DR/BDR is \textbf{non-preemptive}; Hello/Dead/Area/MTU must match for \textbf{Full} state.}
 
+  \vspace{4pt}
+  \sectitle[wireOrange]{How a Router Chooses a Route}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Rule} & \hdrtext{Example} \\
+      \textbf{1. Longest match} & A /24 route beats a /16 route for the same destination. \\ \tabhline
+      \textbf{2. Preference} & For equal prefixes the lower value wins: OSPF 10 beats static 60 on Huawei devices. \\ \tabhline
+      \textbf{3. Cost} & Within one protocol the lowest metric wins; equal costs share the load. \\ \tabhline
+      \textbf{No match} & The default route 0.0.0.0/0 is used; without it the packet is dropped. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}
 
 \clearpage
@@ -221,6 +296,20 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[ceeViolet]{Common VLAN and STP Faults}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Symptom} & \hdrtext{Cause} \\
+      \textbf{Same VLAN, no contact} & The trunk between the switches does not permit this VLAN. \\ \tabhline
+      \textbf{Wrong VLAN} & PVID differs on the two ends of the link, so untagged frames change VLAN. \\ \tabhline
+      \textbf{Broadcast storm} & Loop without STP: utilization rises, MAC addresses move between ports. \\ \tabhline
+      \textbf{Old switch is root} & Lowest bridge ID wins; set the priority instead of relying on MAC addresses. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}
@@ -285,6 +374,20 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[wireOrange]{Rule Design and Fault Checks}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Topic} & \hdrtext{Rule} \\
+      \textbf{ACL order} & Rules are checked from the lowest number; place specific rules before general ones. \\ \tabhline
+      \textbf{Placement} & Filter close to the source with advanced ACLs, close to the destination with basic ones. \\ \tabhline
+      \textbf{DHCP across subnets} & Broadcasts stop at the router, so configure a DHCP relay on the gateway. \\ \tabhline
+      \textbf{Address conflict} & Exclude gateway and server addresses from the DHCP pool. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}
@@ -349,6 +452,24 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[ceeBlue]{Terms Used in Datacom Solutions}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Term} & \hdrtext{Plain Meaning} \\
+      \textbf{Underlay} & The physical IP network that connects all switches or routers. \\ \tabhline
+      \textbf{Overlay} & Virtual networks carried in tunnels on top of the underlay. \\ \tabhline
+      \textbf{VXLAN} & Tunnel technology that carries Layer 2 frames inside UDP packets. \\ \tabhline
+      \textbf{EVPN} & BGP extension that distributes MAC and IP addresses for overlays. \\ \tabhline
+      \textbf{SD-WAN} & Uses several WAN links together and selects a path for each application. \\ \tabhline
+      \textbf{Spine-Leaf} & Every leaf connects to every spine, so any two servers are the same distance apart. \\ \tabhline
+      \textbf{Telemetry} & Devices push measurements continuously, in place of slow polling. \\ \tabhline
+      \textbf{Zero-touch} & New devices find the controller and download their configuration themselves. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}
@@ -366,6 +487,7 @@
   }
 
   \vspace{4pt}
+  \hwbreak
   \sectitle[ceeBlue]{CloudCampus / DCN Quick CLI Checks}
   {%
     \hwTabStyle{6.9}{8.7}{1.27}{2.5pt}
@@ -379,4 +501,15 @@
   }
   \notebox[hybridbg]{withdrawnred}{\trap{WLAN \& DCN Distinction:} \normalfont \textbf{Free Mobility} decouples security policies from IP addresses using Security Groups; \textbf{iLossless} eliminates Ethernet drops for AI/HPC clusters.}
 
+  \vspace{4pt}
+  \sectitle[ceeViolet]{Matching Need and Solution}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Need} & \hdrtext{Solution} \\
+      \textbf{Many small branches} & SD-WAN with zero-touch deployment. \\ \tabhline
+      \textbf{Guaranteed bandwidth} & FlexE slice on the WAN. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}

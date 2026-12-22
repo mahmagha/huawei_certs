@@ -28,6 +28,22 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[wireOrange]{WAN Capacity Planning Rules}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Rule} & \hdrtext{Reasoning} \\
+      \textbf{50\% per link} & With two load-sharing links, each must carry the total when the other fails, so plan at most half load. \\ \tabhline
+      \textbf{Peak, not average} & Use the 95th percentile of the busy hour. Daily averages hide congestion that users notice. \\ \tabhline
+      \textbf{Growth} & At 30\% yearly growth, traffic multiplies by 2.2 in three years ($1.3^3 = 2.197$). \\ \tabhline
+      \textbf{Delay budget} & Fiber adds about 5 $\mu$s per km. A 1,000 km path costs 5 ms one way before any queuing. \\ \tabhline
+      \textbf{Diverse paths} & Two carriers may lease the same duct. Ask for route maps, not only for two contracts. \\ \tabhline
+      \textbf{Slice sizing} & A FlexE slice is reserved even when idle, so reserve only for services that truly need isolation. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}
@@ -86,6 +102,22 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[ceeBlue]{Link Policy Design by Application}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Application} & \hdrtext{Recommended Path Policy} \\
+      \textbf{Voice and video} & Best-quality link with thresholds near 150 ms delay, 30 ms jitter and 1\% loss; switch when exceeded. \\ \tabhline
+      \textbf{ERP and payment} & Prefer the private line; use an encrypted Internet path as backup. \\ \tabhline
+      \textbf{SaaS} & Local Internet breakout with security inspection, instead of a detour through headquarters. \\ \tabhline
+      \textbf{Backup and updates} & Cheapest link, low priority, limited bandwidth, preferably outside working hours. \\ \tabhline
+      \textbf{Management} & Keep controller traffic on every available link, so a site stays reachable after one failure. \\ \tabhline
+      \textbf{Switch-back} & Add a hold time before returning to the primary link; otherwise a flapping line moves sessions repeatedly. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}
@@ -101,6 +133,7 @@
   }
 
   \vspace{5pt}
+  \hwbreak
   \sectitle[ceeViolet]{WAN Traffic Optimization Toolkit \& Worked CPE Sizing}
   {%
     \hwTabStyle{6.8}{8.5}{1.24}{2.4pt}
@@ -113,6 +146,18 @@
     \end{tabularx}\par
   }
 
+  \vspace{4pt}
+  \sectitle[ceeViolet]{Branch Resilience Levels}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Site Type} & \hdrtext{Design} \\
+      \textbf{Small shop} & One router, broadband plus 4G or 5G backup; short outages are acceptable. \\ \tabhline
+      \textbf{Regional office} & One router with two links from different carriers. \\ \tabhline
+      \textbf{Headquarters} & Two routers and two links, with separate power feeds and no shared component. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}
 
 \clearpage
@@ -143,6 +188,22 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[ceeGreen]{Worked Example: Fabric Sizing}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Step} & \hdrtext{Calculation and Result} \\
+      \textbf{Leaf downlinks} & 48 ports $\times$ 25 Gbps = 1,200 Gbps toward servers. \\ \tabhline
+      \textbf{Leaf uplinks} & 8 ports $\times$ 100 Gbps = 800 Gbps, an oversubscription of 1.5:1. \\ \tabhline
+      \textbf{Server scale} & 480 dual-homed servers need 960 ports, or 20 leaves arranged as 10 M-LAG pairs. \\ \tabhline
+      \textbf{Spine ports} & 20 leaves $\times$ 8 uplinks = 160 ports of 100GE; four spines need 40 each. \\ \tabhline
+      \textbf{Spine failure} & With four spines, losing one removes 25\% of fabric bandwidth, not all of it. \\ \tabhline
+      \textbf{AI fabric} & GPU back-end networks need 1:1, so uplink capacity must equal downlink capacity. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}
@@ -158,6 +219,7 @@
   }
 
   \vspace{5pt}
+  \hwbreak
   \sectitle[ceeBlue]{Optical Transceiver \& Form-Factor Selection by Distance}
   {%
     \hwTabStyle{6.8}{8.5}{1.24}{2.4pt}
@@ -172,4 +234,15 @@
   }
   \notebox[hybridbg]{headerbg}{Port Speed Map: \normalfont \textbf{SFP+} = 10G, \textbf{SFP28} = 25G, \textbf{QSFP28} = 100G, \textbf{QSFP-DD / OSFP} = 400G/800G (always match SMF vs MMF wavelength on both ends).}
 
+  \vspace{4pt}
+  \sectitle[wireOrange]{Fabric Design Decisions to Document}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Decision} & \hdrtext{Typical Choice} \\
+      \textbf{Underlay routing} & OSPF for small fabrics, EBGP when many leaves need clear failure domains. \\ \tabhline
+      \textbf{Gateway position} & Distributed on the leaves, so traffic between subnets takes the shortest path. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}

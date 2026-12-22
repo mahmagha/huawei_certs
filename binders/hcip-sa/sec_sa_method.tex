@@ -28,6 +28,23 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[ceeGreen]{Wireless Site Survey Steps}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Step} & \hdrtext{What to Record} \\
+      \textbf{Floor plan} & Scale, wall materials, ceiling height, and areas where cabling is impossible. \\ \tabhline
+      \textbf{Coverage target} & Typically at least $-65$ dBm for voice and high-density areas, $-70$ dBm for basic data. \\ \tabhline
+      \textbf{Interference} & Existing networks, radar on 5 GHz channels, microwave ovens and Bluetooth devices. \\ \tabhline
+      \textbf{Capacity} & Users per area, devices per user, and the bandwidth each main application needs. \\ \tabhline
+      \textbf{Uplink} & Cable length to the switch: 100 m is the copper limit, including patch cords. \\ \tabhline
+      \textbf{Simulation} & Predict AP positions in a planning tool, then confirm the difficult areas on site. \\ \tabhline
+      \textbf{Acceptance} & Agree test points and pass values before installation starts. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}
@@ -43,6 +60,7 @@
   }
 
   \vspace{5pt}
+  \hwbreak
   \sectitle[wireBrown]{Requirement-to-Design Discovery Scorecard (4 Inputs $\to$ Choices)}
   {%
     \hwTabStyle{6.8}{8.5}{1.24}{2.4pt}
@@ -56,6 +74,17 @@
     \end{tabularx}\par
   }
 
+  \vspace{4pt}
+  \sectitle[wireOrange]{Mistakes That Make a Survey Useless}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Mistake} & \hdrtext{Consequence} \\
+      \textbf{Old drawings only} & Moved walls and full cable ducts are discovered during installation. \\ \tabhline
+      \textbf{No traffic data} & Links are sized by guesswork and are either overloaded or too expensive. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}
 
 \clearpage
@@ -85,6 +114,22 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[ceeViolet]{Availability Math for the HLD}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Topic} & \hdrtext{Calculation} \\
+      \textbf{Three nines} & 99.9\% allows 8.76 hours of downtime per year. \\ \tabhline
+      \textbf{Four nines} & 99.99\% allows 52.6 minutes per year. \\ \tabhline
+      \textbf{Five nines} & 99.999\% allows 5.26 minutes per year. \\ \tabhline
+      \textbf{In series} & Two 99.9\% devices that must both work give $0.999^2 = 99.8$\%. \\ \tabhline
+      \textbf{In parallel} & Two redundant 99.9\% devices give $1 - 0.001^2 = 99.9999$\%, if failover works. \\ \tabhline
+      \textbf{Real limit} & Shared power, software bugs and human error break the independence that this formula assumes. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}
@@ -156,6 +201,22 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[wireOrange]{BoQ Review Before Submission}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Check} & \hdrtext{Question to Answer} \\
+      \textbf{Topology match} & Does every device and link on the HLD drawing appear in the quotation, and nothing else? \\ \tabhline
+      \textbf{Port count} & Do ports, optics and cables add up for both ends of each link? \\ \tabhline
+      \textbf{Capacity} & Is the growth margin visible, and can the customer remove it if the budget is cut? \\ \tabhline
+      \textbf{Service scope} & Are installation, migration, training and documentation priced and described? \\ \tabhline
+      \textbf{Assumptions} & Are customer duties such as cabling, power and access permits written down? \\ \tabhline
+      \textbf{Validity} & Are price validity, delivery time and end-of-sale dates acceptable for the project schedule? \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}

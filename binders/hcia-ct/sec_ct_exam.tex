@@ -29,6 +29,24 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[ceeBlue]{What a Management System Does Each Day}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Function} & \hdrtext{Example} \\
+      \textbf{Fault} & Collects alarms and groups them, so one fiber cut is one event rather than hundreds. \\ \tabhline
+      \textbf{Configuration} & Deploys templates, saves backups and compares versions. \\ \tabhline
+      \textbf{Accounting} & Records which user or service used which resources. \\ \tabhline
+      \textbf{Performance} & Shows trends for load, delay and optical power before users complain. \\ \tabhline
+      \textbf{Security} & Controls operator rights and keeps logs of every action. \\ \tabhline
+      \textbf{Memory aid} & These five areas form the FCAPS model. \\ \tabhline
+      \textbf{API use} & Other systems create services or read alarms through RESTful interfaces. \\ \tabhline
+      \textbf{Predictive step} & Falling optical power suggests a dirty connector or an aging laser. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}
@@ -49,6 +67,20 @@
   \vspace{4pt}
   \notebox[hybridbg]{withdrawnred}{\trap{ADN Levels \& NCE Modules:} \normalfont Autonomous Driving Networks scale from L0 (Manual) to L5 (Full Autonomy); iMaster NCE targets \textbf{L3$\to$L4} closed-loop ops. Never confuse \textbf{NCE-T} (OTN/DWDM) with \textbf{NCE-FAN} (PON/POL).}
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[ceeViolet]{Protocols Between Manager and Devices}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Protocol} & \hdrtext{Used For} \\
+      \textbf{SNMP} & Reading status and receiving traps from almost any device. \\ \tabhline
+      \textbf{NETCONF} & Changing configuration as structured data over SSH. \\ \tabhline
+      \textbf{Telemetry} & Continuous measurements at intervals of seconds or less. \\ \tabhline
+      \textbf{Syslog} & Text messages about events, useful for later analysis. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}
 
 \clearpage
@@ -80,6 +112,21 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[ceeGreen]{Method for Case Questions}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Step} & \hdrtext{What to Do} \\
+      \textbf{1. Read} & Underline distance, number of users, mobility, delay and environment. \\ \tabhline
+      \textbf{2. Split} & Divide the case into access, transport, core and management. \\ \tabhline
+      \textbf{3. Match} & Choose one technology per part and give one reason for it. \\ \tabhline
+      \textbf{4. Protect} & Add redundancy for each part whose failure would stop the service. \\ \tabhline
+      \textbf{5. Verify} & Check reach, power budget and capacity with a short calculation. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}

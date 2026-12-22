@@ -28,6 +28,23 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[ceeBlue]{Risks to Address in the Proposal}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Risk} & \hdrtext{Mitigation to Offer} \\
+      \textbf{Migration outage} & Parallel build, pilot site, tested rollback and an agreed maintenance window. \\ \tabhline
+      \textbf{Unknown legacy gear} & Interoperability test with the customer's own device models before the contract is final. \\ \tabhline
+      \textbf{Late delivery} & Phase the project so early sites do not depend on long-lead items. \\ \tabhline
+      \textbf{Skills gap} & Training, operation manuals and a period of supported operation after handover. \\ \tabhline
+      \textbf{Scope growth} & Change-request process with a price list agreed in advance. \\ \tabhline
+      \textbf{Vendor lock-in concern} & Show open standards such as BGP EVPN, NETCONF, YANG and RESTful interfaces. \\ \tabhline
+      \textbf{Budget cut} & Prepare a base offer plus options, so the core design survives. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}
@@ -94,6 +111,22 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[ceeGreen]{Quick Reference: Numbers Used in Sizing Questions}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Topic} & \hdrtext{Value} \\
+      \textbf{Copper reach} & 100 m for Ethernet over twisted pair, including patch cords. \\ \tabhline
+      \textbf{Fiber delay} & About 5 $\mu$s per km one way, or 1 ms round trip per 100 km. \\ \tabhline
+      \textbf{Voice targets} & At most 150 ms one-way delay, 30 ms jitter and 1\% packet loss. \\ \tabhline
+      \textbf{G.711 call} & 64 kbps codec rate, about 87 kbps per direction on Ethernet with 20 ms packets. \\ \tabhline
+      \textbf{IPsec overhead} & Roughly 50 to 80 bytes per packet, so lower the TCP MSS on tunnel interfaces. \\ \tabhline
+      \textbf{VXLAN overhead} & 50 bytes over IPv4; raise the fabric MTU accordingly. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.49\textwidth}
@@ -112,6 +145,7 @@
   }
 
   \vspace{6pt}
+  \hwbreak
   \sectitle[wireOrange]{Quick Reference: Optical Transceivers by Reach}
   {%
     \hwTabStyle{6.9}{8.6}{1.26}{2.5pt}
@@ -124,4 +158,15 @@
     \end{tabularx}\par
   }
 
+  \vspace{4pt}
+  \sectitle[wireOrange]{How to Eliminate Wrong Answers}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Clue in the Question} & \hdrtext{What It Excludes} \\
+      \textbf{Lowest cost} & Full redundancy on every layer. \\ \tabhline
+      \textbf{No local IT staff} & Any design that needs manual configuration at each site. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}

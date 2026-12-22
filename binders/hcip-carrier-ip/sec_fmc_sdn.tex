@@ -28,6 +28,23 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[ceeViolet]{Label Operations Along a Seamless MPLS Path}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Node} & \hdrtext{Labels Handled} \\
+      \textbf{Access node} & Pushes the service label, the BGP-LU label and the IGP transport label. \\ \tabhline
+      \textbf{Access P router} & Swaps only the outer transport label and knows nothing about services. \\ \tabhline
+      \textbf{First ABR} & Swaps the BGP-LU label, because it set itself as next hop, and adds a new transport label. \\ \tabhline
+      \textbf{Core P router} & Swaps the core transport label. \\ \tabhline
+      \textbf{Second ABR} & Swaps the BGP-LU label again and enters the remote access domain. \\ \tabhline
+      \textbf{Remote PE} & Reads the service label and selects the VRF or pseudowire. \\ \tabhline
+      \textbf{Benefit} & Access devices store a few loopback routes rather than the routes of the whole network. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}
@@ -91,6 +108,23 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[wireOrange]{Controller-Based Path Optimization Cycle}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Step} & \hdrtext{Data and Action} \\
+      \textbf{1. Collect} & BGP-LS delivers topology, metrics and link attributes; telemetry delivers load and delay. \\ \tabhline
+      \textbf{2. Analyze} & The controller finds links above the threshold and the flows that cause the load. \\ \tabhline
+      \textbf{3. Compute} & It searches a path that respects bandwidth, delay and disjointness constraints. \\ \tabhline
+      \textbf{4. Deliver} & The new segment list is sent by BGP SR Policy or PCEP to the headend only. \\ \tabhline
+      \textbf{5. Verify} & Measured delay and loss confirm the improvement; otherwise the old path returns. \\ \tabhline
+      \textbf{Fallback} & If the controller is unreachable, headends keep the last policy or use the IGP path. \\ \tabhline
+      \textbf{Stability} & Limit how often paths may change, otherwise optimization creates new congestion. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}

@@ -30,6 +30,23 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[ceeGreen]{Robust HTTP Client Habits}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.80cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Habit} & \hdrtext{Reason} \\
+      \textbf{Set \cmd{timeout}} & Without it \cmd{requests} can wait forever for a silent server. \\ \tabhline
+      \textbf{\cmd{r.raise\_for\_status()}} & Turns 4xx and 5xx answers into exceptions that cannot be overlooked. \\ \tabhline
+      \textbf{Reuse a session} & \cmd{requests.Session()} keeps the connection and headers for many calls. \\ \tabhline
+      \textbf{Retry carefully} & GET, PUT and DELETE can be repeated; repeating POST may create duplicates. \\ \tabhline
+      \textbf{Wait between retries} & 1, 2, 4 and 8 seconds protect a server that is already overloaded. \\ \tabhline
+      \textbf{Check the content} & An error page in HTML breaks \cmd{r.json()}, so test the content type first. \\ \tabhline
+      \textbf{Protect tokens} & Do not print headers in logs. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}
@@ -50,6 +67,7 @@
   }
 
   \vspace{7pt}
+  \hwbreak
   \sectitle[ceeViolet]{REST Architectural Constraints}
   {%
     \hwTabStyle{7.1}{9.1}{1.35}{2.6pt}
@@ -61,6 +79,18 @@
     \end{tabularx}\par
   }
 
+  \vspace{4pt}
+  \sectitle[wireOrange]{Status Codes by Class}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.80cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Class} & \hdrtext{Reaction of the Script} \\
+      \textbf{2xx} & Success: continue. \\ \tabhline
+      \textbf{4xx} & The request is wrong. Correct it, since repeating does not help except for 429. \\ \tabhline
+      \textbf{5xx} & The server has a problem: wait, then repeat a limited number of times. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}
 
 \clearpage
@@ -93,6 +123,23 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[ceeViolet]{RESTCONF Query Parameters (RFC 8040)}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.80cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Parameter} & \hdrtext{Effect on the Reply} \\
+      \textbf{\cmd{content=config}} & Configuration only; \cmd{nonconfig} returns state data, \cmd{all} returns both. \\ \tabhline
+      \textbf{\cmd{depth=2}} & Limits how many levels of the tree are returned. \\ \tabhline
+      \textbf{\cmd{fields=name;mtu}} & Returns only the listed nodes and saves bandwidth. \\ \tabhline
+      \textbf{\cmd{with-defaults}} & Chooses whether default values are shown. \\ \tabhline
+      \textbf{\cmd{insert}, \cmd{point}} & Position of a new entry in a user-ordered list. \\ \tabhline
+      \textbf{Locking} & RESTCONF has no lock. Use \cmd{ETag} with \cmd{If-Match} to detect parallel edits. \\ \tabhline
+      \textbf{Discovery} & \cmd{GET /.well-known/host-meta} shows the root path of the API. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}

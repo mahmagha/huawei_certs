@@ -30,6 +30,23 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[wireOrange]{Data Handling Patterns for Network Scripts}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{3.10cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Code} & \hdrtext{Result and Use} \\
+      \textbf{\cmd{d.get('mtu', 1500)}} & Returns the default instead of raising \cmd{KeyError} when the key is missing. \\ \tabhline
+      \textbf{\cmd{[i for i in ports if i['up']]}} & List comprehension that filters interfaces in one line. \\ \tabhline
+      \textbf{\cmd{set(new) - set(old)}} & VLANs that must be added; swap the operands for those to remove. \\ \tabhline
+      \textbf{\cmd{sorted(d.items())}} & Processes entries in a fixed order, so generated files compare cleanly. \\ \tabhline
+      \textbf{\cmd{f'Vlanif\{vid\}'}} & Builds interface names from variables. \\ \tabhline
+      \textbf{\cmd{ipaddress.ip\_network(p)}} & Standard library check for valid prefixes and host ranges. \\ \tabhline
+      \textbf{Mutable default} & Never write \cmd{def f(x=[])}: the same list is shared by all calls. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}
@@ -88,6 +105,24 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[ceeBlue]{Worked Example: Reading a Device Inventory}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.80cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Step} & \hdrtext{Code or Rule} \\
+      \textbf{1. File} & \cmd{devices.csv} holds the columns name, ip and role. \\ \tabhline
+      \textbf{2. Open} & \cmd{with open('devices.csv') as f:} closes the file even after an error. \\ \tabhline
+      \textbf{3. Parse} & \cmd{rows = list(csv.DictReader(f))} gives one dictionary per device. \\ \tabhline
+      \textbf{4. Select} & \cmd{[r for r in rows if r['role'] == 'leaf']} picks one group. \\ \tabhline
+      \textbf{5. Loop} & Wrap each device in \cmd{try/except}, so one failure does not stop the rest. \\ \tabhline
+      \textbf{6. Report} & Collect errors in a list and print a summary at the end. \\ \tabhline
+      \textbf{Credentials} & Read them from environment variables or \cmd{getpass}, never from the source file. \\ \tabhline
+      \textbf{Exit code} & Call \cmd{sys.exit(1)} when a device failed, so pipelines notice it. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}
@@ -104,6 +139,20 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[ceeViolet]{Variable Scope and Arguments}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.80cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Topic} & \hdrtext{Rule} \\
+      \textbf{Local first} & Python searches local, enclosing, global and built-in names, in this order. \\ \tabhline
+      \textbf{\cmd{*args}} & Collects extra positional arguments in a tuple. \\ \tabhline
+      \textbf{\cmd{**kwargs}} & Collects extra keyword arguments in a dictionary. \\ \tabhline
+      \textbf{Return value} & A function without \cmd{return} gives \cmd{None}. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}
 
 \clearpage
@@ -136,6 +185,23 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[ceeGreen]{Regular Expressions for CLI Output}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.80cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Pattern} & \hdrtext{Matches} \\
+      \textbf{\cmd{\textbackslash{}d+}} & One or more digits, for example a VLAN ID. \\ \tabhline
+      \textbf{\cmd{\textbackslash{}S+}} & Text without spaces, such as an interface name. \\ \tabhline
+      \textbf{\cmd{(\textbackslash{}d\{1,3\}\textbackslash{}.)\{3\}\textbackslash{}d\{1,3\}}} & The shape of an IPv4 address; it does not check that values stay below 256. \\ \tabhline
+      \textbf{\cmd{\textasciicircum{}GE\textbackslash{}S+\textbackslash{}s+up}} & Lines that start with a GE interface in state up; use \cmd{re.M} for line starts. \\ \tabhline
+      \textbf{\cmd{(?P<peer>\textbackslash{}S+)}} & Named group, read with \cmd{m.group('peer')}. \\ \tabhline
+      \textbf{\cmd{.*?}} & Shortest possible match, while \cmd{.*} takes as much as it can. \\ \tabhline
+      \textbf{Raw strings} & Write \cmd{r'...'}, so Python leaves the backslashes alone. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}
@@ -152,6 +218,7 @@
   }
 
   \vspace{7pt}
+  \hwbreak
   \sectitle[wireOrange]{Thread Synchronization \& Generator Snippet}
   {%
     \hwTabStyle{7.0}{8.9}{1.33}{2.5pt}
@@ -163,4 +230,16 @@
     \end{tabularx}\par
   }
 
+  \vspace{4pt}
+  \sectitle[wireOrange]{Choosing the Number of Workers}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.80cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Topic} & \hdrtext{Rule} \\
+      \textbf{I/O tasks} & 20 to 50 threads are usually enough; most of them only wait for devices. \\ \tabhline
+      \textbf{CPU tasks} & One process per core. \\ \tabhline
+      \textbf{Server limits} & AAA servers may reject hundreds of logins at the same moment. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}

@@ -28,6 +28,23 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[ceeGreen]{Building a Reliable API Client}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.80cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Function} & \hdrtext{Behavior} \\
+      \textbf{\cmd{login()}} & Requests a token, stores its expiry time and never logs the password. \\ \tabhline
+      \textbf{\cmd{call()}} & Adds the token header, sets a timeout and checks the status code. \\ \tabhline
+      \textbf{Token renewal} & On 401, log in once and repeat the call; a second 401 is a real error. \\ \tabhline
+      \textbf{Paging} & Yields records page by page, so callers need no page logic. \\ \tabhline
+      \textbf{Dry run} & A flag that prints the request instead of sending it. \\ \tabhline
+      \textbf{Test system} & Run against a lab controller before using production addresses. \\ \tabhline
+      \textbf{Logout} & Delete the token at the end, if the API offers it. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}
@@ -47,6 +64,7 @@
   }
 
   \vspace{4pt}
+  \hwbreak
   \sectitle[wireOrange]{Northbound API Error Handling}
   {%
     \hwTabStyle{7.0}{8.9}{1.32}{2.5pt}
@@ -61,6 +79,18 @@
     \end{tabularx}\par
   }
 
+  \vspace{4pt}
+  \sectitle[wireOrange]{What to Log for Each API Call}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.80cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Field} & \hdrtext{Use} \\
+      \textbf{Method, URL, status} & Shows which call failed without reading code. \\ \tabhline
+      \textbf{Duration} & Slow answers announce an overloaded controller. \\ \tabhline
+      \textbf{Request ID} & Lets the controller team find the same call in their logs. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}
 
 \clearpage
@@ -91,6 +121,23 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[ceeViolet]{Service Model Design for an L3VPN Package}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.80cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Input} & \hdrtext{Why It Belongs in the Model} \\
+      \textbf{Customer name} & Key of the service instance; must be unique. \\ \tabhline
+      \textbf{Site list} & Each entry holds device, interface and address. \\ \tabhline
+      \textbf{VRF name} & Can be generated from the customer name to avoid typing errors. \\ \tabhline
+      \textbf{RD and RT} & Allocate them from a pool, so that operators cannot create overlaps. \\ \tabhline
+      \textbf{Bandwidth} & Limited by a range statement to the products that are sold. \\ \tabhline
+      \textbf{Not in the model} & Vendor commands: these belong in the templates of the device layer. \\ \tabhline
+      \textbf{Result} & The operator fills in five fields, and the package renders the configuration for every PE. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}
@@ -152,6 +199,25 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[wireOrange]{Worked Example: Template and Result}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.80cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Element} & \hdrtext{Content} \\
+      \textbf{Input data} & \cmd{vlans: [10, 20]} \\ \tabhline
+      \textbf{Template line 1} & \cmd{\{\% for v in vlans \%\}} \\ \tabhline
+      \textbf{Template line 2} & \cmd{vlan \{\{ v \}\}} \\ \tabhline
+      \textbf{Template line 3} & \cmd{\{\% endfor \%\}} \\ \tabhline
+      \textbf{Result} & \cmd{vlan 10} and \cmd{vlan 20}, each on its own line. \\ \tabhline
+      \textbf{Idempotence} & Rendering twice gives the same text, so a second run changes nothing. \\ \tabhline
+      \textbf{Test} & Compare the output with a stored reference file in the pipeline. \\ \tabhline
+      \textbf{Error case} & An empty list renders nothing. Decide whether this is allowed. \\ \tabhline
+      \textbf{Logic} & Keep calculations in Python and only simple loops in the template. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}

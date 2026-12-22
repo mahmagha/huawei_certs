@@ -31,6 +31,23 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[ceeViolet]{Safe Change Sequence with the Candidate Datastore}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.80cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Step} & \hdrtext{Purpose} \\
+      \textbf{1. \cmd{<hello>}} & Compare capabilities and confirm that \cmd{:candidate} is supported. \\ \tabhline
+      \textbf{2. \cmd{<lock>}} & Lock running and candidate, so no other session interferes. \\ \tabhline
+      \textbf{3. \cmd{<discard-changes>}} & Start from a clean candidate without somebody else's edits. \\ \tabhline
+      \textbf{4. \cmd{<edit-config>}} & Write the new configuration to the candidate. \\ \tabhline
+      \textbf{5. \cmd{<validate>}} & Find errors before any traffic is affected. \\ \tabhline
+      \textbf{6. \cmd{<commit>}} & Activate everything at once, with a confirmation timer if supported. \\ \tabhline
+      \textbf{7. \cmd{<unlock>}} & Release both datastores, also in the error path of the script. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}
@@ -48,6 +65,7 @@
   }
 
   \vspace{7pt}
+  \hwbreak
   \sectitle[wireOrange]{Huawei VRP NETCONF Server Enable CLI}
   {%
     \hwTabStyle{7.0}{8.9}{1.33}{2.5pt}
@@ -61,6 +79,18 @@
     \end{tabularx}\par
   }
 
+  \vspace{4pt}
+  \sectitle[ceeBlue]{Common Error Tags in \cmd{<rpc-error>}}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.80cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Tag} & \hdrtext{Meaning} \\
+      \textbf{\cmd{lock-denied}} & Another session holds the lock; the reply names its session ID. \\ \tabhline
+      \textbf{\cmd{data-exists}} & A \cmd{create} operation met an existing entry. \\ \tabhline
+      \textbf{\cmd{data-missing}} & A \cmd{delete} operation found nothing to remove. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}
 
 \clearpage
@@ -93,6 +123,24 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[wireOrange]{YANG Statements That Constrain Data}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.80cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Statement} & \hdrtext{Effect} \\
+      \textbf{\cmd{mandatory true}} & The leaf must be present, or validation fails. \\ \tabhline
+      \textbf{\cmd{range "1..4094"}} & Limits a number, for example a VLAN ID. \\ \tabhline
+      \textbf{\cmd{pattern}} & Regular expression that a string has to match. \\ \tabhline
+      \textbf{\cmd{leafref}} & Value must exist elsewhere in the tree, like a reference to an interface name. \\ \tabhline
+      \textbf{\cmd{must}} & XPath condition across several nodes. \\ \tabhline
+      \textbf{\cmd{when}} & The node exists only if a condition is true. \\ \tabhline
+      \textbf{\cmd{augment}} & Adds nodes to a model from another module, without editing that module. \\ \tabhline
+      \textbf{\cmd{deviation}} & Documents where a device differs from the published model. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}
@@ -109,6 +157,7 @@
   }
 
   \vspace{7pt}
+  \hwbreak
   \sectitle[wireOrange]{YANG Reuse (\cmd{typedef}/\cmd{grouping}) \& \cmd{pyang} Tool}
   {%
     \hwTabStyle{7.1}{9.1}{1.35}{2.6pt}
@@ -120,6 +169,20 @@
     \end{tabularx}\par
   }
 
+  \vspace{4pt}
+  \sectitle[ceeGreen]{Reading a \cmd{pyang} Tree}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.80cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Symbol} & \hdrtext{Meaning} \\
+      \textbf{\cmd{rw} / \cmd{ro}} & Configuration that can be written, or state that is only read. \\ \tabhline
+      \textbf{\cmd{?}} & Optional node. \\ \tabhline
+      \textbf{\cmd{*}} & List or leaf-list with several entries. \\ \tabhline
+      \textbf{\cmd{[name]}} & Key of the list. \\ \tabhline
+      \textbf{\cmd{+--:(x)}} & One case of a choice. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}
 
 \clearpage
@@ -156,6 +219,23 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[ceeBlue]{Checks Before and After an Automated Change}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.80cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Check} & \hdrtext{How} \\
+      \textbf{Device identity} & Compare the reported name with the inventory, in case an address was reused. \\ \tabhline
+      \textbf{Current state} & Read the section with \cmd{get\_config} and save it as the rollback copy. \\ \tabhline
+      \textbf{Difference} & Stop if the planned change is empty or much larger than expected. \\ \tabhline
+      \textbf{Locking} & Use \cmd{with m.locked('candidate'):}, which releases the lock even after an exception. \\ \tabhline
+      \textbf{Result} & Read the configuration again and compare it with the intent. \\ \tabhline
+      \textbf{Service} & Verify neighbors, routes and interface state, not only the configuration text. \\ \tabhline
+      \textbf{Record} & Log device, user, time and change number for the audit. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}
@@ -173,6 +253,7 @@
   }
 
   \vspace{4pt}
+  \hwbreak
   \sectitle[wireOrange]{NETCONF \cmd{rpc-error} Tags (RFC 6241) \& Script Reaction}
   {%
     \hwTabStyle{7.0}{8.9}{1.32}{2.5pt}
@@ -188,4 +269,16 @@
     \end{tabularx}\par
   }
 
+  \vspace{4pt}
+  \sectitle[ceeViolet]{Filters for Smaller Replies}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.80cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Filter} & \hdrtext{Rule} \\
+      \textbf{Subtree} & An XML fragment selects branches; every NETCONF server supports it. \\ \tabhline
+      \textbf{XPath} & Needs the \cmd{:xpath} capability of the server. \\ \tabhline
+      \textbf{No filter} & Returns everything and can load a large device heavily. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}

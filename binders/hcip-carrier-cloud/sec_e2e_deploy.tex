@@ -29,6 +29,22 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[ceeGreen]{Order of Events When a VNF Port Is Created}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Step} & \hdrtext{Component and Action} \\
+      \textbf{1. Request} & The VNFM or operator asks Neutron for a port on a network. \\ \tabhline
+      \textbf{2. Allocate} & Neutron assigns MAC and IP addresses and a segmentation ID. \\ \tabhline
+      \textbf{3. Notify} & The ML2 mechanism driver passes the request to the fabric controller. \\ \tabhline
+      \textbf{4. Schedule} & Nova selects a compute host with enough CPU, memory and matching NUMA resources. \\ \tabhline
+      \textbf{5. Bind} & The controller finds the leaf port of that host from LLDP information. \\ \tabhline
+      \textbf{6. Provision} & The leaf receives the sub-interface, bridge domain and VNI mapping. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}
@@ -96,6 +112,22 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[ceeViolet]{Choosing the DCI Model}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Requirement} & \hdrtext{Suitable Choice} \\
+      \textbf{Only routed traffic} & L3 DCI with EVPN Type 5 routes; failures stay inside one site. \\ \tabhline
+      \textbf{Live VM migration} & L2 extension for the selected networks only, with ARP suppression and storm control. \\ \tabhline
+      \textbf{Overlapping VNIs} & Map local VNIs to a common DCI VNI at the border leaves. \\ \tabhline
+      \textbf{Different operators} & EBGP between sites, with route filters and a maximum prefix limit. \\ \tabhline
+      \textbf{Encryption needed} & MACsec on dark fiber or IPsec across a shared WAN; include the overhead in the MTU. \\ \tabhline
+      \textbf{Ingress optimization} & Advertise host routes or use DNS-based load balancing, so users reach the active site directly. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}
@@ -157,6 +189,23 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[wireOrange]{Host Tuning for High-Speed VNFs}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Setting} & \hdrtext{Effect} \\
+      \textbf{Huge pages} & 2 MB or 1 GB pages reduce address-translation misses for packet buffers. \\ \tabhline
+      \textbf{CPU pinning} & Each virtual CPU stays on one physical core, so the scheduler cannot interrupt packet processing. \\ \tabhline
+      \textbf{CPU isolation} & Reserved cores are removed from general scheduling and serve only the data plane. \\ \tabhline
+      \textbf{NUMA alignment} & CPU, memory and NIC belong to the same socket; crossing sockets adds delay to every packet. \\ \tabhline
+      \textbf{Multiqueue} & Several receive queues spread flows over several cores. \\ \tabhline
+      \textbf{IOMMU} & Required for SR-IOV pass-through; it isolates device memory access per virtual machine. \\ \tabhline
+      \textbf{Trade-off} & Pinned and pass-through VNFs are harder to migrate. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}
@@ -175,6 +224,7 @@
   }
 
   \vspace{4pt}
+  \hwbreak
   \sectitle[ceeBlue]{Fabric-to-WAN E2E \cmd{display} Verification Chain}
   {%
     \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
@@ -188,4 +238,15 @@
   }
   \notebox[hybridbg]{withdrawnred}{\trap{NUMA \& Bonding Rule:} \normalfont Pin VNF vCPUs, 1\,GB Hugepages, and SR-IOV/DPDK NICs to the \textbf{same NUMA node} to avoid QPI/UPI cross-socket latency spikes. Use active-backup bonding inside SR-IOV VNFs.}
 
+  \vspace{4pt}
+  \sectitle[ceeGreen]{DPDK or SR-IOV?}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Criterion} & \hdrtext{Decision} \\
+      \textbf{East-west in one host} & DPDK virtual switch, because packets need not leave the server. \\ \tabhline
+      \textbf{Lowest delay to the wire} & SR-IOV, which bypasses the virtual switch. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}

@@ -28,6 +28,22 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[ceeGreen]{Planning a Private 5G Network}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Topic} & \hdrtext{Question or Rule} \\
+      \textbf{Spectrum} & Licensed by the national regulator: own license, or service from an operator. \\ \tabhline
+      \textbf{Coverage} & Lower bands reach farther; mid-band such as 3.5 GHz offers more capacity. \\ \tabhline
+      \textbf{Uplink need} & Cameras send data, so choose a slot ratio with more uplink slots. \\ \tabhline
+      \textbf{Terminals} & Check that devices support the band and stand-alone mode before ordering. \\ \tabhline
+      \textbf{Security} & SIM-based authentication, with traffic kept local through the UPF. \\ \tabhline
+      \textbf{Synchronization} & TDD cells must transmit at the same time, or they interfere. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}
@@ -44,6 +60,7 @@
   }
 
   \vspace{4pt}
+  \hwbreak
   \sectitle[ceeGreen]{5G Private vs Wi-Fi 7 in Industrial Campuses}
   {%
     \hwTabStyle{6.9}{8.7}{1.27}{2.5pt}
@@ -56,6 +73,17 @@
   }
   \notebox[hybridbg]{withdrawnred}{\trap{Local UPF Sinking:} \normalfont Control plane (AMF/SMF) can remain in the carrier core while the \textbf{UPF} sinks to the factory MEC — keeping production traffic 100\% on-premise via \textbf{N6} breakout.}
 
+  \vspace{4pt}
+  \sectitle[wireOrange]{Private 5G Deployment Options}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Model} & \hdrtext{Meaning} \\
+      \textbf{Stand-alone private} & All parts, including the core, are on the site. \\ \tabhline
+      \textbf{Hybrid} & Local UPF for user data; the operator runs the control plane. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}
 
 \clearpage
@@ -85,6 +113,20 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[ceeViolet]{Choosing the Backhaul Medium}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Condition} & \hdrtext{Better Choice} \\
+      \textbf{Fiber available} & Fiber: highest capacity and no weather influence. \\ \tabhline
+      \textbf{River or valley} & Microwave: installed in days, no trenching. \\ \tabhline
+      \textbf{Short hop, high rate} & E-band, up to a few kilometers. \\ \tabhline
+      \textbf{Moving users} & Private wireless, because microwave is point to point. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}
@@ -149,6 +191,22 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[wireOrange]{Indoor Coverage Planning}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Topic} & \hdrtext{Rule} \\
+      \textbf{Wall losses} & Glass and drywall weaken signals slightly; concrete and metal weaken them strongly. \\ \tabhline
+      \textbf{Outdoor cells} & High-band signals hardly enter buildings, so large buildings need indoor systems. \\ \tabhline
+      \textbf{Capacity} & Split one cell into several when user numbers grow; radio units can stay. \\ \tabhline
+      \textbf{Handover} & Overlap neighboring cells at entrances, elevators and stairs. \\ \tabhline
+      \textbf{Cabling} & One network cable carries both data and power to a small radio unit. \\ \tabhline
+      \textbf{Verification} & Walk test for signal strength, speed and handover after installation. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}
@@ -166,6 +224,7 @@
   }
 
   \vspace{4pt}
+  \hwbreak
   \sectitle[ceeGreen]{Target Venues for LampSite DIS}
   {%
     \hwTabStyle{6.9}{8.7}{1.27}{2.5pt}
@@ -178,4 +237,15 @@
   }
   \notebox[hybridbg]{withdrawnred}{\trap{Why Legacy DAS Fails at 5G C-Band:} \normalfont 3.5\,GHz suffers far higher coaxial attenuation than 800/1800\,MHz and requires 4T4R MIMO (4 parallel coax feeds), making fiber/Cat6A \textbf{DIS} mandatory.}
 
+  \vspace{4pt}
+  \sectitle[ceeGreen]{DAS or Digital System?}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Point} & \hdrtext{Difference} \\
+      \textbf{Passive DAS} & Signal splits through coaxial cable; faults in antennas remain invisible. \\ \tabhline
+      \textbf{Digital system} & Each radio unit is monitored and can be managed remotely. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}

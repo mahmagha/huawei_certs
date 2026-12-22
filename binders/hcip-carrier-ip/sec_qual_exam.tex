@@ -28,6 +28,22 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[ceeViolet]{Reading Measurement Results}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Observation} & \hdrtext{Interpretation} \\
+      \textbf{Delay constant, high} & Long fiber path or detour; compare with 5 $\mu$s per km. \\ \tabhline
+      \textbf{Delay varies with load} & Queuing: check the utilization and the queue of this traffic class. \\ \tabhline
+      \textbf{Loss in one direction} & Policing or an optical problem on that direction only. \\ \tabhline
+      \textbf{Loss without congestion} & CRC errors, dirty connectors or duplex problems. \\ \tabhline
+      \textbf{Two-way result only} & Half of the round trip is an estimate. One-way delay needs synchronized clocks. \\ \tabhline
+      \textbf{Good probes, bad service} & Probes may use another ECMP path or class than the customer packets. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}
@@ -91,6 +107,23 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[wireOrange]{How Alternate Marking Counts Loss}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Step} & \hdrtext{Principle} \\
+      \textbf{1. Color} & The ingress sets the marking bit to 0 during one period and to 1 during the next. \\ \tabhline
+      \textbf{2. Count} & Each node counts packets per color, so a finished period has stable counters. \\ \tabhline
+      \textbf{3. Wait} & Reading starts after a guard time, when late packets of the old color have arrived. \\ \tabhline
+      \textbf{4. Compare} & Ingress count minus egress count is the exact loss of that period. \\ \tabhline
+      \textbf{Example} & 1,000,000 packets sent and 999,998 received give a loss ratio of $2 \times 10^{-6}$. \\ \tabhline
+      \textbf{Delay} & A single marked packet per period is timestamped at both ends. \\ \tabhline
+      \textbf{Limit} & Clocks need to agree within a fraction of the period, otherwise colors are mixed. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}
@@ -153,7 +186,36 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[ceeBlue]{From 5G Service Type to Transport Slice}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Element} & \hdrtext{Mapping} \\
+      \textbf{S-NSSAI} & Slice identifier made of the slice type (SST) and an optional differentiator (SD). \\ \tabhline
+      \textbf{SST values} & 1 = eMBB, 2 = URLLC, 3 = massive IoT, as standardized by 3GPP. \\ \tabhline
+      \textbf{Transport input} & VLAN, DSCP or VRF at the cell-site router selects the matching transport slice. \\ \tabhline
+      \textbf{Isolation level} & FlexE for strict isolation, queues for shared slices. \\ \tabhline
+      \textbf{QoS flow} & 5QI values describe delay and loss targets; 5QI 1 is conversational voice, 9 is default data. \\ \tabhline
+      \textbf{Edge breakout} & Local UPF for critical services keeps the traffic near the user. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 
+  \vspace{4pt}
+  \sectitle[ceeGreen]{Delay Budget Example for an Edge Service}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Part} & \hdrtext{One-Way Delay} \\
+      \textbf{Radio access} & About 4 ms for eMBB, below 1 ms for URLLC configurations. \\ \tabhline
+      \textbf{Fiber, 40 km} & $40 \times 5$ $\mu$s = 0.2 ms. \\ \tabhline
+      \textbf{Routers, 5 hops} & About 5 $\times$ 20 $\mu$s = 0.1 ms without congestion. \\ \tabhline
+      \textbf{Conclusion} & Transport is small when the UPF is near; a UPF 1,000 km away adds 5 ms. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}

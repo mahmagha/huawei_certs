@@ -28,7 +28,37 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[ceeBlue]{Layered Fault Isolation}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Layer} & \hdrtext{Question That Clears It} \\
+      \textbf{Application} & Does the VNF process run and listen on the expected address? \\ \tabhline
+      \textbf{Guest OS} & Are the interface, default route and local firewall inside the VM correct? \\ \tabhline
+      \textbf{Virtual switch} & Do packet counters increase on the VM port and on the physical port? \\ \tabhline
+      \textbf{Host NIC} & Is the bond up, and does the VLAN match the leaf configuration? \\ \tabhline
+      \textbf{Leaf} & Is the MAC address learned in the correct bridge domain? \\ \tabhline
+      \textbf{Fabric} & Is the remote VTEP reachable with full-size packets, not only with small pings? \\ \tabhline
+      \textbf{Border} & Do the external router and the VRF exchange the expected routes? \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 
+  \vspace{4pt}
+  \sectitle[ceeGreen]{Maintenance Rules for the Telco Cloud}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.60cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Rule} & \hdrtext{Reason} \\
+      \textbf{One leaf at a time} & Upgrade one M-LAG member, verify both links of every host, then continue. \\ \tabhline
+      \textbf{Drain first} & Raise routing cost before a reboot, so traffic leaves the device without loss. \\ \tabhline
+      \textbf{Snapshot} & Save routes, neighbors and session counts to compare after the change. \\ \tabhline
+      \textbf{Affinity check} & Confirm that active and standby VNFs run on different hosts and racks. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}

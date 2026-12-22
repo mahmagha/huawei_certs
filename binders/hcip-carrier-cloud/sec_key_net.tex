@@ -29,6 +29,22 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[wireOrange]{M-LAG Failure Scenarios}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Failure} & \hdrtext{Expected Result} \\
+      \textbf{One member link} & Traffic moves to the other leaf through its own member link; the server sees one LACP group. \\ \tabhline
+      \textbf{One leaf switch} & The remaining leaf carries all traffic, so plan each at no more than half load. \\ \tabhline
+      \textbf{Peer-link only} & DAD finds both devices alive, and the backup device shuts its service ports to prevent dual-active. \\ \tabhline
+      \textbf{DAD link only} & No forwarding impact, but repair it quickly because split-brain protection is missing. \\ \tabhline
+      \textbf{Both peer-link and DAD} & Both devices act as master; duplicate forwarding and address conflicts become possible. \\ \tabhline
+      \textbf{All uplinks of a leaf} & Monitor Link shuts the server ports, so hosts use the healthy leaf. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}
@@ -92,6 +108,22 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[ceeBlue]{Following One Packet Between Two Leaves}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Stage} & \hdrtext{Header Handling} \\
+      \textbf{1. Ingress} & The VLAN tag or port selects the bridge domain, and the bridge domain selects the VNI. \\ \tabhline
+      \textbf{2. Lookup} & The destination MAC points to a remote VTEP address learned through EVPN. \\ \tabhline
+      \textbf{3. Encapsulate} & Add VXLAN, UDP 4789, outer IP and outer Ethernet headers. \\ \tabhline
+      \textbf{4. Hash} & The outer UDP source port is derived from the inner flow, giving ECMP across spines. \\ \tabhline
+      \textbf{5. Transit} & Spines route on the outer IP only and hold no tenant state. \\ \tabhline
+      \textbf{6. Egress} & The remote leaf removes the outer headers and forwards within the bridge domain. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}
@@ -154,6 +186,23 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[ceeGreen]{EVPN Troubleshooting Order}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Check} & \hdrtext{If It Fails} \\
+      \textbf{Underlay} & VTEP loopbacks cannot reach each other: fix the IGP before looking at EVPN. \\ \tabhline
+      \textbf{BGP session} & EVPN address family missing on one side, or the wrong update source. \\ \tabhline
+      \textbf{Route sent} & No Type 2 route: the host has not sent traffic, or the MAC is not learned locally. \\ \tabhline
+      \textbf{Route accepted} & Import route targets do not match the exported ones. \\ \tabhline
+      \textbf{Tunnel} & Type 3 routes missing: no flooding list, so ARP requests never arrive. \\ \tabhline
+      \textbf{Gateway} & Anycast gateways use different MAC or IP addresses on different leaves. \\ \tabhline
+      \textbf{Symmetric IRB} & L3 VNI or its VRF binding is missing on one of the two leaves. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}

@@ -28,6 +28,22 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[ceeGreen]{Worked Example: Sizing a 1,200-User Office}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.20cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Step} & \hdrtext{Calculation and Result} \\
+      \textbf{Wired ports} & 1,200 desks $\times$ 1 port + 20\% growth = 1,440 ports, or 30 access switches with 48 ports each. \\ \tabhline
+      \textbf{Access points} & 1,200 users $\times$ 2.5 devices = 3,000 clients; at 60 associated clients per AP, plan 50 APs before coverage checks. \\ \tabhline
+      \textbf{AP power} & 50 APs $\times$ 30 W = 1,500 W of PoE budget, spread across access switches. \\ \tabhline
+      \textbf{Uplinks} & Two 10GE uplinks per access switch give 20 Gbps for 48 Gbps of ports, an oversubscription of 2.4:1. \\ \tabhline
+      \textbf{Core ports} & 30 switches $\times$ 2 uplinks = 60 ports, so each of two core switches needs 30 plus interconnects. \\ \tabhline
+      \textbf{Check} & If one core fails, every access switch still has 10 Gbps and no user loses service. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}
@@ -86,6 +102,22 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[ceeViolet]{Wi-Fi 7 Rate and Capacity Math}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.20cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Topic} & \hdrtext{Numbers to Remember} \\
+      \textbf{Peak PHY rate} & One spatial stream at 320 MHz with 4096-QAM reaches 2.88 Gbps; two streams reach 5.76 Gbps. \\ \tabhline
+      \textbf{Real throughput} & Expect about 60 to 70\% of the PHY rate after contention, management frames and acknowledgments. \\ \tabhline
+      \textbf{4096-QAM range} & Needs a very high signal-to-noise ratio, so it applies only within a few meters of the AP. \\ \tabhline
+      \textbf{Channel width} & Wide channels raise single-user speed but leave fewer channels to reuse; dense offices often use 80 MHz. \\ \tabhline
+      \textbf{6 GHz band} & Availability depends on national regulation. Confirm it before promising 320 MHz channels. \\ \tabhline
+      \textbf{MLO} & Multi-Link Operation uses several bands at once for throughput or for lower and more stable latency. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}

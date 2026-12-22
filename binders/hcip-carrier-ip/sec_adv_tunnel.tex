@@ -29,6 +29,22 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[ceeGreen]{Migrating from LDP to SR-MPLS}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Phase} & \hdrtext{Action and Check} \\
+      \textbf{1. Prepare} & Check hardware and software support, and choose one label range that is free on every router. \\ \tabhline
+      \textbf{2. Enable SR} & Turn on Segment Routing beside LDP; assign one unique prefix SID index per loopback. \\ \tabhline
+      \textbf{3. Verify} & Both label tables must contain every PE loopback before traffic moves. \\ \tabhline
+      \textbf{4. Interwork} & A mapping server advertises SIDs for routers that still run only LDP. \\ \tabhline
+      \textbf{5. Prefer SR} & Change the preference on a few PEs first and watch traffic and alarms. \\ \tabhline
+      \textbf{6. Remove LDP} & Only after all services use SR; then the core has one protocol less to operate. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}
@@ -93,6 +109,23 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[ceeViolet]{SRv6 Overhead and MTU Math}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Item} & \hdrtext{Bytes} \\
+      \textbf{Outer IPv6 header} & 40 bytes for every SRv6 packet, also for best effort. \\ \tabhline
+      \textbf{SRH fixed part} & 8 bytes, present only when a segment list is carried. \\ \tabhline
+      \textbf{Each SID} & 16 bytes; five SIDs therefore add 80 bytes. \\ \tabhline
+      \textbf{Policy with 5 SIDs} & $40 + 8 + 80 = 128$ bytes of overhead. A 1,500-byte packet becomes 1,628 bytes. \\ \tabhline
+      \textbf{Compressed 32-bit SIDs} & Four fit into 16 bytes, so five need 32 bytes with padding. \\ \tabhline
+      \textbf{Reduced encapsulation} & The first SID is only in the destination address, saving 16 bytes. \\ \tabhline
+      \textbf{Core MTU} & Configure jumbo frames end to end; IPv6 routers never fragment transit packets. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}

@@ -28,6 +28,22 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[ceeViolet]{Security Policy Design Principles}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Principle} & \hdrtext{How to Apply It} \\
+      \textbf{Default deny} & Allow only documented flows between zones and review rules without hits every quarter. \\ \tabhline
+      \textbf{Least privilege} & Write rules for user groups and applications rather than for whole subnets. \\ \tabhline
+      \textbf{Segmentation} & Separate users, servers, IoT and guests, so one infected device cannot reach everything. \\ \tabhline
+      \textbf{TLS inspection} & Decrypt only where the law and company policy permit it, and exclude banking and health sites. \\ \tabhline
+      \textbf{Log retention} & Agree the retention period first; storage size follows from events per second and days. \\ \tabhline
+      \textbf{High availability} & Size each firewall of a pair for the full load, with session synchronization enabled. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}
@@ -44,6 +60,7 @@
   }
 
   \vspace{5pt}
+  \hwbreak
   \sectitle[withdrawnred]{Security Form-Factor Decision Matrix (SASE vs On-Prem vs vsys)}
   {%
     \hwTabStyle{6.8}{8.5}{1.24}{2.4pt}
@@ -56,6 +73,17 @@
     \end{tabularx}\par
   }
 
+  \vspace{4pt}
+  \sectitle[ceeBlue]{Acceptance Tests for a Firewall Pair}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Test} & \hdrtext{Pass Condition} \\
+      \textbf{Failover} & Power off the active unit: existing sessions continue on the standby. \\ \tabhline
+      \textbf{Policy} & An undocumented flow is denied and appears in the log. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}
 
 \clearpage
@@ -87,6 +115,23 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[wireOrange]{BoQ Items That Are Often Forgotten}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Item} & \hdrtext{Why Projects Stall Without It} \\
+      \textbf{Optics and patch cords} & Both ends need matching modules, and the connector type must fit the patch panel. \\ \tabhline
+      \textbf{Power cords and PSUs} & Plug types differ by country; redundant supplies need two independent feeds. \\ \tabhline
+      \textbf{Rack accessories} & Rails, cable managers and blanking panels are separate line items for many devices. \\ \tabhline
+      \textbf{Stack or M-LAG links} & Interconnect cables consume ports that the port calculation must include. \\ \tabhline
+      \textbf{Licenses} & Feature and capacity licenses for controllers, APs and firewalls start their own renewal cycle. \\ \tabhline
+      \textbf{Spares} & Keep at least one unit per critical model when the replacement time exceeds the SLA. \\ \tabhline
+      \textbf{Management network} & Out-of-band switches and console servers are needed exactly when production fails. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}
@@ -102,6 +147,7 @@
   }
 
   \vspace{5pt}
+  \hwbreak
   \sectitle[ceeBlue]{Datasheet Spec Verification Matrix (Before BoQ Freeze)}
   {%
     \hwTabStyle{6.8}{8.5}{1.24}{2.4pt}
@@ -114,6 +160,17 @@
     \end{tabularx}\par
   }
 
+  \vspace{4pt}
+  \sectitle[ceeGreen]{Power and Cooling Check}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Value} & \hdrtext{How to Calculate} \\
+      \textbf{Heat} & 1 W of power equals 3.412 BTU per hour, so 10 kW needs about 34,000 BTU per hour. \\ \tabhline
+      \textbf{UPS runtime} & Battery energy in Wh divided by the load in W gives the hours available. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}
 
 \clearpage
@@ -144,6 +201,22 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[ceeBlue]{Operations KPIs to Agree with the Customer}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{KPI} & \hdrtext{Definition} \\
+      \textbf{MTTD} & Mean time to detect: from the start of a fault until an alarm reaches the operator. \\ \tabhline
+      \textbf{MTTR} & Mean time to repair: from detection until service is restored for users. \\ \tabhline
+      \textbf{Change success rate} & Share of changes completed without rollback or incident; automation should raise it. \\ \tabhline
+      \textbf{Access success rate} & Share of clients that associate, authenticate and receive an address at the first attempt. \\ \tabhline
+      \textbf{Configuration drift} & Number of devices whose running configuration differs from the approved baseline. \\ \tabhline
+      \textbf{Alarm quality} & Share of alarms that need action. Correlation should reduce repeated and derived alarms. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}

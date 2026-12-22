@@ -28,6 +28,22 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[ceeGreen]{Behavior During a Controller Failure}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Question} & \hdrtext{Answer} \\
+      \textbf{Does traffic stop?} & No. Leaves keep their forwarding tables and BGP EVPN sessions without the controller. \\ \tabhline
+      \textbf{What is lost?} & New networks cannot be provisioned, and orchestration requests from the VIM fail or wait. \\ \tabhline
+      \textbf{VM migration} & Hardware overlay learns the new location through EVPN, so existing networks still work. \\ \tabhline
+      \textbf{Manual changes} & Avoid them. CLI edits create differences that the controller reports or overwrites later. \\ \tabhline
+      \textbf{Recovery} & After restart, compare intended and actual configuration before accepting new requests. \\ \tabhline
+      \textbf{Cluster design} & Three nodes tolerate the loss of one, because two still form a majority. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}
@@ -46,6 +62,7 @@
   }
 
   \vspace{4pt}
+  \hwbreak
   \sectitle[ceeGreen]{SDN Controller Interworking \cmd{display} Checks}
   {%
     \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
@@ -60,6 +77,19 @@
   }
   \notebox[hybridbg]{withdrawnred}{\trap{3 Core SDN Traits:} \normalfont (1) Control/Forwarding separation, (2) Centralized global control (NCE-Fabric Digital Twin), and (3) Open Northbound REST/ML2 APIs for OpenStack/MANO.}
 
+  \vspace{4pt}
+  \sectitle[wireOrange]{Before a Device Is Added to the Controller}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Item} & \hdrtext{Why} \\
+      \textbf{Same time source} & Certificates and logs are only valid with correct clocks. \\ \tabhline
+      \textbf{Unique loopback} & Management, router ID and VTEP addresses must not collide. \\ \tabhline
+      \textbf{Reachable port} & NETCONF over SSH uses TCP 830, so firewalls on the path must permit it. \\ \tabhline
+      \textbf{Supported version} & The controller manages only device models and software versions on its compatibility list. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}
 
 \clearpage
@@ -92,6 +122,23 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[ceeViolet]{Matching the Protocol to the Task}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Task} & \hdrtext{Protocol and Reason} \\
+      \textbf{Change configuration} & NETCONF: structured data, validation before commit, and rollback on error. \\ \tabhline
+      \textbf{Exchange MAC and IP routes} & BGP EVPN: standard, scalable and independent of the controller. \\ \tabhline
+      \textbf{Manage a virtual switch} & OVSDB creates bridges, ports and tunnels; it does not program individual flows. \\ \tabhline
+      \textbf{Program flows} & OpenFlow: match fields and actions in tables, typically on Open vSwitch. \\ \tabhline
+      \textbf{Northbound calls} & RESTful API with JSON over HTTPS, easy to use from OpenStack or a portal. \\ \tabhline
+      \textbf{Collect metrics} & Telemetry pushes data at short intervals; SNMP polling is slower and heavier. \\ \tabhline
+      \textbf{Discover topology} & LLDP on every link lets the controller map hosts to switch ports. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}

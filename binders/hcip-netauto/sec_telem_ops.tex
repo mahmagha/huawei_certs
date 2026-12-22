@@ -28,6 +28,23 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[wireOrange]{Telemetry Data Volume Estimate}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.80cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Item} & \hdrtext{Example} \\
+      \textbf{Input} & 100 devices, 50 interfaces each, 20 counters per interface. \\ \tabhline
+      \textbf{Values per sample} & $100 \times 50 \times 20 = 100,000$. \\ \tabhline
+      \textbf{Every 10 seconds} & 10,000 values per second at the collector. \\ \tabhline
+      \textbf{Storage} & At 16 bytes per value: 160 kB per second, about 13.8 GB per day before compression. \\ \tabhline
+      \textbf{Every second} & Ten times more: 138 GB per day. Choose short intervals only for critical paths. \\ \tabhline
+      \textbf{Retention} & Keep raw data for days and averages for months. \\ \tabhline
+      \textbf{Alert rule} & Trigger on a condition that lasts, not on one single sample. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}
@@ -91,6 +108,21 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[ceeBlue]{When to Automate on the Box}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.80cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Situation} & \hdrtext{Better Place} \\
+      \textbf{Reaction in seconds} & On the device, since it works even without a management connection. \\ \tabhline
+      \textbf{Change on many devices} & External controller or pipeline, with one view of the result. \\ \tabhline
+      \textbf{Collect data at a fault} & On the device: save logs before they are overwritten. \\ \tabhline
+      \textbf{Complex libraries} & External server, because device storage and memory are small. \\ \tabhline
+      \textbf{Approval needed} & Pipeline with review; a local script has no approval step. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}

@@ -29,6 +29,24 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[ceeBlue]{Minimal Pipeline for Network Changes}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.80cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Stage} & \hdrtext{Pass Condition} \\
+      \textbf{1. Lint} & YAML, Python and templates have no syntax errors. \\ \tabhline
+      \textbf{2. Render} & Configurations are generated for every device in the inventory. \\ \tabhline
+      \textbf{3. Policy check} & No forbidden content such as Telnet or default passwords. \\ \tabhline
+      \textbf{4. Lab test} & A virtual topology accepts the configuration and neighbors come up. \\ \tabhline
+      \textbf{5. Approve} & A second engineer reads the difference and agrees. \\ \tabhline
+      \textbf{6. Deploy} & One pilot site first, then batches. \\ \tabhline
+      \textbf{7. Verify} & Automated tests compare the state before and after. \\ \tabhline
+      \textbf{8. Rollback} & The previous version is one command away and has been tested. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}
@@ -91,6 +109,24 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[ceeGreen]{Scenario Questions: Best Tool}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.80cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Requirement} & \hdrtext{Answer and Reason} \\
+      \textbf{Old device, CLI only} & SSH with \cmd{paramiko} or \cmd{netmiko}: no structured interface exists. \\ \tabhline
+      \textbf{All or nothing} & NETCONF with candidate and commit. \\ \tabhline
+      \textbf{Web developer} & RESTCONF or controller API: familiar HTTP methods and JSON. \\ \tabhline
+      \textbf{Second-level graphs} & gRPC telemetry; SNMP is too slow. \\ \tabhline
+      \textbf{Same template, 200 devices} & Ansible: agentless, and inventory groups select the targets. \\ \tabhline
+      \textbf{Local reaction} & On-box script triggered by an event. \\ \tabhline
+      \textbf{Multi-vendor service} & Orchestrator with service models and device drivers. \\ \tabhline
+      \textbf{Track who changed what} & Git history together with merge requests. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}
@@ -111,4 +147,19 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[wireOrange]{Port Numbers to Know}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.80cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Protocol} & \hdrtext{Port} \\
+      \textbf{SSH, SFTP} & TCP 22 \\ \tabhline
+      \textbf{NETCONF over SSH} & TCP 830 \\ \tabhline
+      \textbf{SNMP, SNMP traps} & UDP 161 and UDP 162 \\ \tabhline
+      \textbf{HTTPS, RESTCONF} & TCP 443 \\ \tabhline
+      \textbf{gRPC} & No fixed port; it is configured on both sides. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}

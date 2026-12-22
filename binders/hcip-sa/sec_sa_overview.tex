@@ -29,6 +29,22 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[wireOrange]{Discovery Questions per Network Domain}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.35cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Domain} & \hdrtext{Ask the Customer First} \\
+      \textbf{Campus} & How many wired and wireless users share the busiest building, and which applications must keep working while they roam? \\ \tabhline
+      \textbf{Data center} & Which workloads run today, how much traffic stays between servers, and is GPU or all-flash storage planned? \\ \tabhline
+      \textbf{WAN backbone} & Which services need guaranteed bandwidth, and what one-way delay do they tolerate between sites? \\ \tabhline
+      \textbf{Branch access} & How many sites, which carriers serve them, and is there any IT staff on location? \\ \tabhline
+      \textbf{Security} & Which regulation applies, where is sensitive data stored, and who may reach it remotely? \\ \tabhline
+      \textbf{Operations} & Who runs the network after handover, and which monitoring and ticket systems must be integrated? \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}
@@ -88,6 +104,22 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[ceeBlue]{Design Consequences of Industry Requirements}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.35cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Requirement} & \hdrtext{What It Changes in the Design} \\
+      \textbf{Card payments} & PCI DSS scope: isolate the cardholder network, restrict administration paths and keep audit logs. \\ \tabhline
+      \textbf{Patient records} & Encrypt data in transit, separate medical devices from guest and office users, and record every access. \\ \tabhline
+      \textbf{Exam and lecture peaks} & Size Wi-Fi for simultaneous logins, not for average use; test authentication servers at that rate. \\ \tabhline
+      \textbf{Production lines} & Ring or dual-homed access with fast recovery; schedule changes only in maintenance windows. \\ \tabhline
+      \textbf{Multi-branch retail} & Zero-touch deployment, 4G or 5G backup and local breakout, because stores have no engineers. \\ \tabhline
+      \textbf{Public services} & Physically or logically separate networks for internal and public systems, with controlled exchange points. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}

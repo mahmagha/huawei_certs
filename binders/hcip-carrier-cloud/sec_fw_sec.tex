@@ -29,6 +29,22 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[ceeViolet]{Packet Processing Order on a Stateful Firewall}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Step} & \hdrtext{Decision} \\
+      \textbf{1. Session lookup} & A match forwards the packet immediately, without checking the policy again. \\ \tabhline
+      \textbf{2. Server-Map} & Checked for first packets, so NAT Server and ASPF entries can translate or admit them. \\ \tabhline
+      \textbf{3. Routing} & Finds the outgoing interface and therefore the destination zone. \\ \tabhline
+      \textbf{4. Security policy} & First matching rule wins; without a match the default action denies the packet. \\ \tabhline
+      \textbf{5. Source NAT} & Applied after the policy, so policies refer to the original private source address. \\ \tabhline
+      \textbf{6. Session created} & Return packets of this flow now match in step 1 and need no reverse rule. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}
@@ -48,6 +64,7 @@
   }
 
   \vspace{4pt}
+  \hwbreak
   \sectitle[ceeViolet]{Firewall State \& Policy \cmd{display} Verification}
   {%
     \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
@@ -62,6 +79,17 @@
   }
   \notebox[hybridbg]{withdrawnred}{\trap{First-Packet vs Subsequent:} \normalfont Only the \textbf{first packet} traverses security policy; subsequent \& return packets fast-path via the \textbf{Session Table}. Default inter-zone action is \textbf{DENY}.}
 
+  \vspace{4pt}
+  \sectitle[ceeBlue]{Policy Checks When Traffic Is Denied}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Check} & \hdrtext{Typical Finding} \\
+      \textbf{Zone} & The interface was never added to a security zone. \\ \tabhline
+      \textbf{Rule order} & A broad deny rule stands above the specific permit. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}
 
 \clearpage
@@ -92,6 +120,22 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[wireOrange]{Why Failover Does Not Work: Typical Causes}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Symptom} & \hdrtext{Cause to Check} \\
+      \textbf{Both units active} & Heartbeat link down, wrong peer address, or the security policy blocks heartbeat packets. \\ \tabhline
+      \textbf{Sessions drop at failover} & Session synchronization disabled, or the backup lacks the same NAT pool. \\ \tabhline
+      \textbf{Only one side switches} & Uplink and downlink VRRP groups are not controlled by the same VGMP group. \\ \tabhline
+      \textbf{Traffic to the old unit} & Neighbors did not receive gratuitous ARP, or static routes point to a physical address. \\ \tabhline
+      \textbf{Constant switching} & Preemption delay too short, or a tracked interface keeps flapping. \\ \tabhline
+      \textbf{Different behavior} & Software version, licenses or interface numbering differ between the two units. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}
@@ -154,6 +198,22 @@
     \end{tabularx}\par
   }
 
+  \hwbreak
+  \vspace{4pt}
+  \sectitle[ceeBlue]{Service Chain Design Checklist}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Item} & \hdrtext{Rule} \\
+      \textbf{Path symmetry} & Both directions must cross the same firewall, otherwise the session check drops the return traffic. \\ \tabhline
+      \textbf{Steering point} & Redirect at the service leaf, not on every leaf, to keep the policy in one place. \\ \tabhline
+      \textbf{Bypass decision} & Define whether traffic passes or stops when the service node fails, and test it. \\ \tabhline
+      \textbf{Health check} & Track the service node, so redirection is withdrawn when it stops responding. \\ \tabhline
+      \textbf{Tenant limits} & Give each virtual system guaranteed and maximum sessions, so one tenant cannot exhaust the device. \\ \tabhline
+      \textbf{Address overlap} & Overlapping tenant addresses need separate VRFs and NAT before reaching shared services. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}%
 \hfill
 \begin{hwcol}{0.435\textwidth}
@@ -174,6 +234,7 @@
   }
 
   \vspace{4pt}
+  \hwbreak
   \sectitle[ceeGreen]{Multi-Tenant \cmd{vsys} \cmd{display} Verification}
   {%
     \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
@@ -188,4 +249,15 @@
   }
   \notebox[hybridbg]{withdrawnred}{\trap{SFC Auto-Onboarding:} \normalfont NCE-Fabric steers East-West/North-South VXLAN flows through Service Leaf $\to$ USG \cmd{vsys} automatically via PBR/EVPN only when \cmd{Virtual-if api transform} is enabled.}
 
+  \vspace{4pt}
+  \sectitle[ceeViolet]{Virtual System or VRF?}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Need} & \hdrtext{Choice} \\
+      \textbf{Separate routes only} & A VRF is sufficient and consumes fewer resources. \\ \tabhline
+      \textbf{Own administrator and policies} & A virtual system, with its own rules, sessions and logs. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
 \end{hwcol}
