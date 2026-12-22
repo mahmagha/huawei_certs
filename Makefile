@@ -27,7 +27,7 @@ PORTRAIT_DUPLEX_PDFS := $(foreach t,$(TRACKS),$(DIST_DIR)/$(t)_portrait_duplex.p
 SLIDES_PDFS          := $(foreach t,$(TRACKS),$(DIST_DIR)/$(t)_16x9.pdf)
 
 .PHONY: all simplex duplex portrait portrait-duplex slides \
-        master master-portrait master-slides release verify-all clean-all
+        master master-portrait master-slides release check-all verify-all clean-all
 
 all: simplex duplex
 simplex: $(SIMPLEX_PDFS)
@@ -104,10 +104,17 @@ $(DIST_DIR)/huawei-all-tracks_portrait_duplex.pdf: $(PORTRAIT_DUPLEX_PDFS) binde
 $(DIST_DIR)/huawei-all-tracks_16x9.pdf: $(SLIDES_PDFS) binders/master-traps/master-traps_16x9.pdf $(MASTER_SCRIPT)
 	@python3 $(MASTER_SCRIPT) --mode slides
 
+# Audit existing builds without recompiling (page counts, logs, fill, master integrity)
+check-all: release
+	@for t in $(ALL_BINDERS); do $(MAKE) --no-print-directory -C binders/$$t check || exit 1; done
+	@python3 scripts/audit_layout.py --check
+	@python3 scripts/audit_master.py
+
 verify-all:
 	@for t in $(ALL_BINDERS); do \
 	  $(MAKE) -C binders/$$t verify || exit 1; \
 	done
+	@$(MAKE) check-all
 	@echo "ALL 17 TRACKS + MASTER TRAPS APPENDIX VERIFIED SUCCESSFULLY!"
 
 clean-all:
