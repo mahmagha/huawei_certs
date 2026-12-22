@@ -241,7 +241,7 @@
     \begin{tabularx}{\linewidth}{M{2.30cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Decision} & \hdrtext{Typical Choice} \\
-      \textbf{Underlay routing} & OSPF for small fabrics, EBGP when many leaves need clear failure domains. \\ \tabhline
+      \textbf{Underlay routing} & OSPF below about 200 switches; EBGP above 200 switches or with more than three PoDs. \\ \tabhline
       \textbf{Gateway position} & Distributed on the leaves, so traffic between subnets takes the shortest path. \\ \tabbottomrule
     \end{tabularx}\par
   }

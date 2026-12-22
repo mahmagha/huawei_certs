@@ -126,12 +126,12 @@
     \begin{tabularx}{\linewidth}{M{2.80cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Topic} & \hdrtext{Rule} \\
-      \textbf{noAuthNoPriv} & User name only: no integrity check and no encryption. \\ \tabhline
-      \textbf{authNoPriv} & Messages are authenticated but readable on the network. \\ \tabhline
-      \textbf{authPriv} & Authenticated and encrypted; the right choice for production. \\ \tabhline
+      \textbf{noAuthNoPriv} & Level 3, the weakest: user name only, no integrity check and no encryption. \\ \tabhline
+      \textbf{authNoPriv} & Level 2: messages are authenticated but readable on the network. \\ \tabhline
+      \textbf{authPriv} & Level 1: authenticated and encrypted; the right choice for production. \\ \tabhline
       \textbf{Counter size} & A 32-bit octet counter wraps in about 34 seconds at 1 Gbps. Use 64-bit \cmd{ifHCInOctets}. \\ \tabhline
       \textbf{Rate formula} & (new $-$ old) $\times$ 8 / interval in seconds = bits per second. \\ \tabhline
-      \textbf{Interval} & Shorter polls load the device CPU; use telemetry for seconds or less. \\ \tabhline
+      \textbf{Interval} & SNMP polls every 5 to 15 minutes on average; use telemetry for seconds or less. \\ \tabhline
       \textbf{Trap or Inform} & A trap can be lost silently; an inform is repeated until it is confirmed. \\ \tabhline
       \textbf{Access control} & Limit the allowed source addresses with an ACL, and give read-only views. \\ \tabbottomrule
     \end{tabularx}\par

@@ -115,13 +115,13 @@
     \begin{tabularx}{\linewidth}{M{2.30cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Step} & \hdrtext{Principle} \\
-      \textbf{1. Color} & The ingress sets the marking bit to 0 during one period and to 1 during the next. \\ \tabhline
+      \textbf{1. Color} & The ingress sets the loss flag (L) to 0 during one period and to 1 during the next; the iFIT default period is 10 s. \\ \tabhline
       \textbf{2. Count} & Each node counts packets per color, so a finished period has stable counters. \\ \tabhline
       \textbf{3. Wait} & Reading starts after a guard time, when late packets of the old color have arrived. \\ \tabhline
       \textbf{4. Compare} & Ingress count minus egress count is the exact loss of that period. \\ \tabhline
       \textbf{Example} & 1,000,000 packets sent and 999,998 received give a loss ratio of $2 \times 10^{-6}$. \\ \tabhline
-      \textbf{Delay} & A single marked packet per period is timestamped at both ends. \\ \tabhline
-      \textbf{Limit} & Clocks need to agree within a fraction of the period, otherwise colors are mixed. \\ \tabbottomrule
+      \textbf{Delay} & Packets with the delay flag (D) set are timestamped at both ends. \\ \tabhline
+      \textbf{Limit} & iFIT delay measurement needs 1588v2 on the whole network; TWAMP needs only NTP. \\ \tabbottomrule
     \end{tabularx}\par
   }
 \end{hwcol}%
