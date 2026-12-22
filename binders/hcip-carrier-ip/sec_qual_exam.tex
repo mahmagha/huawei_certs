@@ -8,11 +8,11 @@
 \pageheader[13 Active OAM]{Ch 8: Active Service Quality Measurement (TWAMP, Y.1731 \& RFC 2544)}{L3 TWAMP Two-Way Probing, L2 IEEE 802.1ag / ITU-T Y.1731 Ethernet OAM, Huawei NQA, RFC 2544 \& VRPv8 CLI}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[withdrawnred]{Carrier Active Service Quality Measurement Toolkit}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzCipActiveOam}
+    \hwdiagram{\tikzCipActiveOam}
     \vspace{-4pt}
   \end{center}
 
@@ -27,9 +27,10 @@
       \textbf{RFC 2544 / Y.1564} & Pre-Service & Out-of-service throughput, burst \& multi-CoS SLA turn-up. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[wireOrange]{NE8000 TWAMP-Light \& Y.1731 / CFM VRPv8 CLI}
   {%
     \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
@@ -59,7 +60,7 @@
     \end{tabularx}\par
   }
   \notebox[hybridbg]{withdrawnred}{\trap{MEP vs MIP \& Y.1564:} \normalfont \textbf{MEPs} initiate/terminate CCM, LM \& DM at domain edges; \textbf{MIPs} reply to LBM/LTM in transit. \textbf{Y.1564} tests multiple CoS classes simultaneously, unlike serial RFC 2544.}
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -69,11 +70,11 @@
 \pageheader[14 iFIT Quality]{Ch 8: In-Band Flow Telemetry — iFIT (RFC 9341) \& gRPC Push}{Alternate-Marking Real-Flow Coloring ($10^{-6}$), E2E vs Hop-by-Hop Demarcation, L-Bit/D-Bit \& NE8000 VRPv8 CLI}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[withdrawnred]{iFIT Alternate-Marking Coloring \& Hop-by-Hop Fault Isolation}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzCipIfit}
+    \hwdiagram{\tikzCipIfit}
     \vspace{-4pt}
   \end{center}
 
@@ -89,9 +90,10 @@
       \textbf{Coloring Bits} & N/A & \textbf{L-Bit} (0/1 period count); \textbf{D-Bit} (timestamp) \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[wireOrange]{NE8000 iFIT (RFC 9341) VRPv8 Configuration CLI}
   {%
     \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
@@ -121,7 +123,7 @@
     \end{tabularx}\par
   }
   \notebox[hybridbg]{withdrawnred}{\trap{Why iFIT Needs Clock Sync:} \normalfont E2E/hop-by-hop \textbf{one-way delay (D-Bit)} requires all measured routers to share IEEE 1588v2 PTP (one-way delay) / NTP (loss) time sync; \textbf{L-Bit loss} only requires matching period boundaries.}
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -131,11 +133,11 @@
 \pageheader[15 5G Basics]{Ch 9: 5G Core Architecture (SBA), SA / NSA \& 3 Service Slices}{5G Service-Based Architecture (AMF/SMF/UPF), SA vs NSA Evolution, eMBB / uRLLC / mMTC KPIs \& Bearer Verification}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[fiberAqua]{5G Service-Based Architecture (SBA) \& Control/User Plane Separation}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzCipFiveGBas}
+    \hwdiagram{\tikzCipFiveGBas}
     \vspace{-4pt}
   \end{center}
 
@@ -150,9 +152,11 @@
       \textbf{mMTC} & \textbf{1M devices / km$^2$} & Smart meters, industrial IoT (massive signaling). \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+
+
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeViolet]{5GC SBA Functions, Reference Points \& SA vs NSA}
   {%
     \hwTabStyle{6.9}{8.7}{1.27}{2.4pt}
@@ -179,7 +183,7 @@
     \end{tabularx}\par
   }
   \notebox[hybridbg]{withdrawnred}{\trap{CUPS in 5GC:} \normalfont Separating \textbf{SMF} (central DC) from \textbf{UPF} (Edge MEC) over \textbf{N4 (PFCP)} cuts round-trip latency below 10\,ms while keeping core signaling centralized.}
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -189,7 +193,7 @@
 \pageheader[16 Exam Traps]{Top 10 HCIP-Datacom-Carrier IP Bearer V1.0 (H35-822) Exam Traps}{Rapid-Fire Distinctions Across BNG/CGNAT, SRv6/G-SRv6, Inter-AS/CSC, BIERv6, Seamless MPLS, 5G/FlexE, 1588v2 \& iFIT}
 
 \noindent
-\begin{minipage}[t]{0.49\textwidth}
+\begin{hwcol}{0.49\textwidth}
   \sectitle[withdrawnred]{Traps 1--5: WAN Access, Tunnels, VPN \& Multicast}
   {%
     \hwTabStyle{7.1}{9.0}{1.35}{2.6pt}
@@ -203,9 +207,26 @@
       \textbf{5} & \textbf{BIER / BIERv6:} Eliminates per-flow $(S,G)$ state on transit BFRs using a \textbf{BitString} + BIFT bitwise AND. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+
+  \vspace{4pt}
+  \sectitle[ceeGreen]{Quick Reference: Control \& OAM Transport Ports}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.55cm} M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Protocol} & \hdrtext{Transport} & \hdrtext{Carrier Use} \\
+      \textbf{LDP} & UDP / TCP 646 & Hello discovery (UDP), label session (TCP) \\ \tabhline
+      \textbf{BFD} & UDP 3784 / 4784 & Single-hop / multi-hop liveness \\ \tabhline
+      \textbf{S-BFD} & UDP 7784 & Reflector-based SR Policy path checks \\ \tabhline
+      \textbf{TWAMP} & TCP 862 (control) & Active delay, jitter and loss probes \\ \tabhline
+      \textbf{PCEP} & TCP 4189 & SR Policy delegation to NCE-IP \\ \tabhline
+      \textbf{GTP-U / PFCP} & UDP 2152 / 8805 & N3 user plane / N4 SMF--UPF control \\ \tabhline
+      \textbf{RADIUS} & UDP 1812 / 1813 & BNG authentication / accounting \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.49\textwidth}
+\begin{hwcol}{0.49\textwidth}
   \sectitle[ceeBlue]{Traps 6--10: Seamless MPLS, 5G, FlexE, Clock \& iFIT}
   {%
     \hwTabStyle{7.1}{9.0}{1.35}{2.6pt}
@@ -219,4 +240,21 @@
       \textbf{10} & \textbf{iFIT vs TWAMP:} \textbf{iFIT} (RFC 9341) colors \textbf{100\% real customer packets} ($10^{-6}$ loss, hop-by-hop) vs synthetic TWAMP probes. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+
+  \vspace{4pt}
+  \sectitle[wireOrange]{Quick Reference: Labels, EtherTypes \& Header Values}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.55cm} M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Item} & \hdrtext{Value} & \hdrtext{Meaning} \\
+      \textbf{Label 0 / 2} & Explicit Null & IPv4 / IPv6; keeps EXP (TC) to the egress PE \\ \tabhline
+      \textbf{Label 3} & Implicit Null & Requests PHP; never appears on the wire \\ \tabhline
+      \textbf{Label 7} & ELI & Entropy Label Indicator for ECMP hashing \\ \tabhline
+      \textbf{0x8863 / 0x8864} & PPPoE & Discovery stage / session stage \\ \tabhline
+      \textbf{0x8902} & CFM / Y.1731 & Ethernet OAM fault and performance frames \\ \tabhline
+      \textbf{0x88F7} & PTP over Ethernet & ITU-T G.8275.1 full timing support \\ \tabhline
+      \textbf{NH 43, Type 4} & SRH & IPv6 Routing Header used by SRv6 \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{hwcol}

@@ -8,11 +8,11 @@
 \pageheader[06 Adv VPNs]{Ch 3: Advanced VPNs — Inter-AS Option A/B/C, HoVPN \& CSC}{Inter-AS Scaling Trade-Offs (Option A/B/C1/C2), HoVPN (UPE--SPE), Carrier's Carrier (CSC) \& VRPv8 BGP-LU CLI}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeGreen]{Carrier Multi-Domain VPNs: Inter-AS, HoVPN \& Carrier's Carrier}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzCipAdvVpn}
+    \hwdiagram{\tikzCipAdvVpn}
     \vspace{-4pt}
   \end{center}
 
@@ -28,9 +28,10 @@
       \textbf{HoVPN / CSC} & \multicolumn{3}{L}{HoVPN: UPE holds default$\to$SPE (full VPN); CSC: L1 carries only L2 PE Loopbacks.} \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[wireOrange]{NE8000 Inter-AS Option B / C \& HoVPN CLI}
   {%
     \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
@@ -60,7 +61,7 @@
     \end{tabularx}\par
   }
   \notebox[hybridbg]{withdrawnred}{\trap{Option C1 vs C2:} \normalfont In \textbf{Option C1}, BGP-LU stops at the ASBR (3-label stack: LDP + BGP-LU + VPN); in \textbf{Option C2}, ASBR imports BGP-LU into IGP/LDP for a 2-label stack.}
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -70,11 +71,11 @@
 \pageheader[07 Carrier EVPN]{Ch 3: Carrier EVPN — Unified L2/L3 Control Plane \& Multi-Homing}{EVPN Route Types 1--5, EVPN VPWS/ELAN/L3VPN, 10-Byte ESI All-Active Homing, DF Election \& VRPv8 CLI}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeGreen]{Carrier Unified EVPN \& All-Active ESI Multi-Homing}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzCipEvpn}
+    \hwdiagram{\tikzCipEvpn}
     \vspace{-4pt}
   \end{center}
 
@@ -91,9 +92,10 @@
       \textbf{Type 5} & \textbf{IP Prefix Route} & Pure IPv4/IPv6 subnet routing for \textbf{EVPN L3VPN}. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[wireOrange]{NE8000 Carrier EVPN \& ESI Multi-Homing CLI}
   {%
     \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
@@ -124,7 +126,7 @@
     \end{tabularx}\par
   }
   \notebox[hybridbg]{withdrawnred}{\trap{EVPN vs Legacy VPLS:} \normalfont EVPN replaces PWE3/VPLS with one MP-BGP control plane, enabling \textbf{All-Active ECMP} (via Type 1 Aliasing), split-horizon filtering, and $<$50\,ms Mass-Withdraw.}
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -134,11 +136,11 @@
 \pageheader[08 Adv Multicast]{Ch 4: Advanced Multicast — NG-MVPN, BIER / BIERv6 \& 4K IPTV}{NG-MVPN BGP Type 1--7 \& I-PMSI/S-PMSI Trees vs Stateless BIER BitString Replication, BIFT \& VRPv8 CLI}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeGreen]{Carrier Multicast Evolution: NG-MVPN $\to$ Stateless BIER / BIERv6}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzCipMcast}
+    \hwdiagram{\tikzCipMcast}
     \vspace{-4pt}
   \end{center}
 
@@ -154,9 +156,10 @@
       \textbf{I-PMSI / S-PMSI} & I-PMSI = all VPN PEs; S-PMSI = active IPTV PEs & Stateless BitString replicates only to set bits \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[wireOrange]{NE8000 NG-MVPN \& BIERv6 VRPv8 CLI}
   {%
     \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
@@ -187,4 +190,4 @@
     \end{tabularx}\par
   }
   \notebox[hybridbg]{withdrawnred}{\trap{NG-MVPN S-PMSI vs BIERv6:} \normalfont S-PMSI saves core bandwidth by pruning uninterested PEs; \textbf{BIERv6} goes further by embedding the receiver BitString directly in the IPv6 Destination Options header.}
-\end{minipage}
+\end{hwcol}

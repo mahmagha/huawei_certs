@@ -56,7 +56,7 @@
       \draw[hw biarr, ceeViolet] ([xshift=-2.15cm]l3.south) -- node[hw lbl, right=4pt, text=ceeViolet] {Northbound: RESTful API} ([xshift=-2.15cm]l2.north);
       \draw[hw biarr, ceeGreen!80!black] ([xshift=-2.15cm]l2.south) -- node[hw lbl, right=4pt, text=ceeGreen!80!black] {Southbound: NETCONF / BGP / DTLS / HTTP2} ([xshift=-2.15cm]l1.north);
 
-      \hwNoteStrip[hw blue]{3.32, 0.24}{6.15cm}{Decouples Control \& Forwarding $\to$ intent-driven, zero-touch branch rollout!}
+      \hwNoteStrip[hw blue]{3.32, 0.24}{6.15cm}{Decouples Control \& Forwarding $\to$ intent-driven, zero-touch branch rollout}
 
       % Right Pane: Hybrid WAN Underlay vs Multi-VN IP Overlay
       \hwPane{6.95, 0.00}{13.80, 3.05}{ceeGreen!85!black}{Hybrid WAN Underlay + Flexible Multi-VN IP Overlay}
@@ -100,9 +100,9 @@
 
       \draw[hw biarr, ceeViolet, line width=0.95pt] (sp.east) --
         node[hw lbl, above=1.5pt, text=ceeViolet] {GRE Tunnel (\cmd{gre key 123} + \cmd{gre checksum})}
-        node[hw lbl, below=1.5pt, text=ceeGreen!80!black] {Keepalive: Period 5\,s $\times$ Retry 3 (Detects Peer Unreachable!)} (hb.west);
+        node[hw lbl, below=1.5pt, text=ceeGreen!80!black] {Keepalive: Period 5\,s $\times$ Retry 3 (Detects Peer Unreachable)} (hb.west);
 
-      \hwNoteStrip[hw violet]{6.90, 0.28}{13.20cm}{\textbf{GRE Caveat:} Carries multicast/OSPF/IPv6 transparently, but provides \textbf{NO encryption} (Key is only a numeric ID check — pair with IPsec!).}
+      \hwNoteStrip[hw violet]{6.90, 0.28}{13.20cm}{\textbf{GRE Caveat:} Carries multicast/OSPF/IPv6 transparently, but provides \textbf{NO encryption} (Key is only a numeric ID check — pair with IPsec).}
     \end{tikzpicture}%
   }%
 }
@@ -124,7 +124,7 @@
       \draw[hw biarr, ceeGreen!80!black, line width=0.90pt] (1.25, 0.88) --
         node[hw lbl, above=1pt, text=ceeGreen!80!black] {Encrypted ESP Data (2 Unidir SAs)} (5.45, 0.88);
 
-      \hwNoteStrip[hw blue]{3.35, 0.32}{6.20cm}{\textbf{IKEv2:} Cuts total setup to \textbf{4 msgs} (2 exchanges); built-in NAT-T \& DPD!}
+      \hwNoteStrip[hw blue]{3.35, 0.32}{6.20cm}{\textbf{IKEv2:} Cuts total setup to \textbf{4 msgs} (2 exchanges); built-in NAT-T \& DPD}
 
       % Right Pane: ESP Tunnel vs Transport Mode
       \hwPane{7.00, 0.00}{13.80, 3.05}{ceeGreen!85!black}{IPsec ESP Encapsulation: Tunnel Mode vs Transport Mode}
@@ -141,7 +141,7 @@
       \node[hw seg, hw green, minimum width=1.80cm] (tr3) at (11.60, 1.24) {TCP/GRE+Data};
       \node[hw seg, hw orange, minimum width=1.08cm] (tr4) at (13.05, 1.24) {Trl+Auth};
 
-      \hwNoteStrip[hw green]{10.40, 0.36}{6.28cm}{\textbf{ESP} = Encryption + Auth; \textbf{AH (51)} = Auth ONLY (breaks behind NAT!).}
+      \hwNoteStrip[hw green]{10.40, 0.36}{6.28cm}{\textbf{ESP} = Encryption + Auth; \textbf{AH (51)} = Auth ONLY (breaks behind NAT).}
     \end{tikzpicture}%
   }%
 }
@@ -156,11 +156,11 @@
       \node[hw box, hw orange, minimum width=2.25cm, minimum height=0.82cm] (p1) at (1.42, 1.88)
         {\textbf{1. Original Packet}\hwSub{IPv4 / IPv6 / OSPF}\hwSub{Multicast / Unicast}};
       \node[hw box, hw blue, minimum width=2.75cm, minimum height=0.82cm] (p2) at (4.65, 1.88)
-        {\textbf{2. GRE Encap (Tun0/0/1)}\hwSub{Adds GRE IP + GRE Hdr}\hwSub{Now a Unicast IP Pkt!}};
+        {\textbf{2. GRE Encap (Tun0/0/1)}\hwSub{Adds GRE IP + GRE Hdr}\hwSub{Now a Unicast IP Pkt}};
       \node[hw box, hw green, minimum width=3.15cm, minimum height=0.82cm] (p3) at (8.35, 1.88)
         {\textbf{3. IPsec Profile (\cmd{test1})}\hwSub{Encrypts Entire GRE Pkt}\hwSub{Tunnel or Transport Mode}};
       \node[hw box, hw dark, minimum width=2.55cm, minimum height=0.82cm] (p4) at (12.05, 1.88)
-        {\textbf{4. Internet Transit}\hwSub{Encrypted ESP (50)}\hwSub{Zero Plaintext Leak!}};
+        {\textbf{4. Internet Transit}\hwSub{Encrypted ESP (50)}\hwSub{Zero Plaintext Leak}};
 
       \draw[hw arr, wireOrange] (p1.east) -- (p2.west);
       \draw[hw arr, ceeBlue] (p2.east) -- (p3.west);
@@ -174,7 +174,7 @@
       \node[hw seg, hw orange, minimum width=2.70cm] (w5) at (8.60, 0.92) {Orig IP + Multicast Data};
       \node[hw seg, hw violet, minimum width=2.35cm] (w6) at (11.12, 0.92) {ESP Trl + Auth};
 
-      \hwNoteStrip[hw violet]{6.90, 0.28}{13.20cm}{\textbf{Lab 2.2 Rule:} Apply \cmd{ipsec profile} on the \textbf{Tunnel interface} (NOT physical IF); eliminates complex mirror ACLs \& supports OSPF!}
+      \hwNoteStrip[hw violet]{6.90, 0.28}{13.20cm}{\textbf{Lab 2.2 Rule:} Apply \cmd{ipsec profile} on the \textbf{Tunnel interface} (NOT physical IF); eliminates complex mirror ACLs \& supports OSPF}
     \end{tikzpicture}%
   }%
 }
@@ -202,13 +202,13 @@
       \hwPane{6.95, 0.00}{13.80, 3.05}{ceeBlue}{Token Bucket Rate Control: CAR (Policing) vs GTS (Shaping)}
 
       \node[hw box, hw red, minimum width=2.95cm, minimum height=1.26cm] (car) at (8.62, 1.72)
-        {\textbf{Traffic Policing (CAR)}\hwSub{Inbound \& Outbound}\hwSub{Exceed $\to$ \textbf{Drop / Re-mark}}\hwSub{Zero extra delay (Bursty!)}};
+        {\textbf{Traffic Policing (CAR)}\hwSub{Inbound \& Outbound}\hwSub{Exceed $\to$ \textbf{Drop / Re-mark}}\hwSub{Zero extra delay (Bursty)}};
       \node[hw box, hw green, minimum width=2.95cm, minimum height=1.26cm] (gts) at (12.12, 1.72)
         {\textbf{Traffic Shaping (GTS)}\hwSub{\textbf{Outbound ONLY}}\hwSub{Exceed $\to$ \textbf{Buffer in Queue}}\hwSub{Smooth rate (Adds delay)}};
 
       \draw[hw biarr, headerbg] (car.east) -- node[hw lbl, above=1pt, text=headerbg] {vs} (gts.west);
 
-      \hwNoteStrip[hw blue]{10.38, 0.36}{6.35cm}{\textbf{Token Bucket:} CIR (Committed Rate), CBS (Burst Size), PIR/PBS $\to$ Green/Yellow/Red!}
+      \hwNoteStrip[hw blue]{10.38, 0.36}{6.35cm}{\textbf{Token Bucket:} CIR (Committed Rate), CBS (Burst Size), PIR/PBS $\to$ Green/Yellow/Red}
     \end{tikzpicture}%
   }%
 }

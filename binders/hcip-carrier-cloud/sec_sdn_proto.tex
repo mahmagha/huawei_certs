@@ -8,11 +8,11 @@
 \pageheader[04 SDN Arch]{Ch 2: SDN Architecture \& iMaster NCE-Fabric in Telecom Cloud}{SDN Control/Forwarding Separation, OpenStack/FusionSphere Integration, Hardware vs Software Overlay \& Onboarding CLI}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeViolet]{SDN 3-Layer Architecture in Telecom Cloud (VIM $\to$ NCE-Fabric $\to$ Fabric)}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzCcbSdnArch}
+    \hwdiagram{\tikzCcbSdnArch}
     \vspace{-4pt}
   \end{center}
 
@@ -27,9 +27,10 @@
       \textbf{Hybrid Overlay} & Both Leaf + Host OVS & Unifies OVS-based VNFs and SR-IOV/bare-metal VNFs in one VPC. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[wireOrange]{CloudEngine NCE-Fabric Onboarding CLI}
   {%
     \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
@@ -58,7 +59,8 @@
     \end{tabularx}\par
   }
   \notebox[hybridbg]{withdrawnred}{\trap{3 Core SDN Traits:} \normalfont (1) Control/Forwarding separation, (2) Centralized global control (NCE-Fabric Digital Twin), and (3) Open Northbound REST/ML2 APIs for OpenStack/MANO.}
-\end{minipage}
+
+\end{hwcol}
 
 \clearpage
 
@@ -68,11 +70,11 @@
 \pageheader[05 SDN Protos]{Ch 3: Core SDN Protocols (NETCONF, OVSDB, OpenFlow, EVPN \& REST)}{NETCONF/YANG (TCP 830), OVSDB (TCP 6640), OpenFlow (TCP 6653), BGP EVPN, Protocol Payloads \& Verification CLI}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeViolet]{Core Telecom Cloud SDN Protocol Suite (Southbound \& Northbound)}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzCcbSdnProto}
+    \hwdiagram{\tikzCcbSdnProto}
     \vspace{-4pt}
   \end{center}
 
@@ -89,9 +91,10 @@
       \textbf{RESTful} & HTTPS 443 & \textbf{JSON} & Northbound VIM (OpenStack) $\leftrightarrow$ NCE-Fabric. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[wireOrange]{NETCONF XML Lifecycle \& OVS/OpenFlow CLI}
   {%
     \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
@@ -119,4 +122,4 @@
     \end{tabularx}\par
   }
   \notebox[hybridbg]{withdrawnred}{\trap{OVSDB vs OpenFlow:} \normalfont \textbf{OVSDB (6640)} creates/deletes OVS switches, ports, and tunnels (management plane); \textbf{OpenFlow (6653)} installs packet forwarding flow entries (control plane).}
-\end{minipage}
+\end{hwcol}

@@ -8,11 +8,11 @@
 \pageheader[15 Cloud O\&M]{Telco Cloud O\&M: FabricInsight Telemetry, Digital Twin \& Fault Trees}{Sub-Second gRPC Telemetry, Overlay-Underlay Path Correlation, Digital Twin Pre-Verification \& Diagnostic CLI}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[fiberAqua]{Telco Cloud 4-Layer Fault Demarcation \& FabricInsight Telemetry}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzCcbOps}
+    \hwdiagram{\tikzCcbOps}
     \vspace{-4pt}
   \end{center}
 
@@ -27,9 +27,11 @@
       \textbf{WAN Egress Fail} & Missing EVPN Type 5 default route on Border Leaf, or DCGW missing VRF-to-SRv6/MPLS import. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+
+
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeGreen]{Digital Twin Pre-Change Verification \& Telemetry CLI}
   {%
     \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
@@ -57,7 +59,7 @@
     \end{tabularx}\par
   }
   \notebox[hybridbg]{withdrawnred}{\trap{4-Layer Demarcation Order:} \normalfont Isolate faults bottom-up: (1) Underlay OSPF/EBGP \& MTU $\to$ (2) VXLAN/EVPN Overlay $\to$ (3) USG \cmd{vsys}/HRP Policy $\to$ (4) Host SR-IOV/OVS-DPDK.}
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -67,7 +69,7 @@
 \pageheader[16 Exam Traps]{Top 10 HCIP-Datacom-Carrier Cloud Bearer V1.0 (H35-823) Exam Traps}{Rapid-Fire Distinctions Across ETSI MANO, SDN Protocols, M-LAG/VXLAN/EVPN, USG Zones/ASPF/HRP/vsys \& SR-IOV/DPDK}
 
 \noindent
-\begin{minipage}[t]{0.49\textwidth}
+\begin{hwcol}{0.49\textwidth}
   \sectitle[withdrawnred]{Traps 1--5: NFV MANO, SDN, M-LAG \& VXLAN}
   {%
     \hwTabStyle{7.1}{9.0}{1.35}{2.6pt}
@@ -81,9 +83,26 @@
       \textbf{5} & \textbf{EVPN Unique RDs:} Always assign unique RDs to LeafA vs LeafB in an M-LAG pair so Spine RRs reflect BOTH paths. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+
+  \vspace{4pt}
+  \sectitle[ceeGreen]{Quick Reference: Cloud Bearer Protocol Ports}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.55cm} M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Protocol} & \hdrtext{Transport} & \hdrtext{Role in the Telco Cloud} \\
+      \textbf{NETCONF} & TCP 830 (SSH) & Controller to CE switch / router configuration \\ \tabhline
+      \textbf{OpenFlow} & TCP 6653 & Flow-table programming \\ \tabhline
+      \textbf{OVSDB} & TCP 6640 & vSwitch bridge, port and tunnel management \\ \tabhline
+      \textbf{BGP EVPN} & TCP 179 & VXLAN control plane (Leaf to Spine RR) \\ \tabhline
+      \textbf{VXLAN} & UDP 4789 & Overlay data plane, +50\,B over IPv4 \\ \tabhline
+      \textbf{GENEVE} & UDP 6081 & Overlay with extensible TLV options \\ \tabhline
+      \textbf{IPsec IKE / NAT-T} & UDP 500 / 4500 & Key exchange / NAT traversal \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.49\textwidth}
+\begin{hwcol}{0.49\textwidth}
   \sectitle[ceeBlue]{Traps 6--10: Firewall, HRP, vsys, OpenStack \& SR-IOV}
   {%
     \hwTabStyle{7.1}{9.0}{1.35}{2.6pt}
@@ -97,4 +116,21 @@
       \textbf{10} & \textbf{SR-IOV vs OVS-DPDK:} \textbf{SR-IOV} delivers line-rate 100G+ for user-plane vUPF; \textbf{OVS-DPDK} supports live VNF migration. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+
+  \vspace{4pt}
+  \sectitle[wireOrange]{Quick Reference: OpenStack Services \& EVPN Routes}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.55cm} M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Item} & \hdrtext{Function} & \hdrtext{Exam Hook} \\
+      \textbf{Nova} & Compute & Schedules and runs VNF virtual machines \\ \tabhline
+      \textbf{Neutron} & Networking & Networks, subnets, ports, security groups \\ \tabhline
+      \textbf{Cinder / Glance} & Block / image & VM volumes / VNF image repository \\ \tabhline
+      \textbf{Keystone} & Identity & Tokens and the service catalog \\ \tabhline
+      \textbf{EVPN Type 2} & MAC/IP & Host reachability and ARP suppression \\ \tabhline
+      \textbf{EVPN Type 3} & Inclusive multicast & VTEP discovery and BUM flooding list \\ \tabhline
+      \textbf{EVPN Type 5} & IP prefix & External routes via the Border Leaf / DCGW \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{hwcol}

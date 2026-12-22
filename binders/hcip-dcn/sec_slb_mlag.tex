@@ -8,11 +8,11 @@
 \pageheader[05 SLB \& GSLB]{Data Center Load Balancing: Intra-DC SLB \& Multi-DC DNS GSLB}{L3/L4/L7 Load Balancing Taxonomy, Round-Robin/Least-Conn/Hash/Weight Algorithms, Virtual/Floating IP \& 6-Step GSLB Workflow}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeGreen]{Multi-DC DNS-Based GSLB \& Intra-DC SLB 6-Step Traffic Flow}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzSlbGslb}
+    \hwdiagram{\tikzSlbGslb}
     \vspace{-4pt}
   \end{center}
 
@@ -24,13 +24,13 @@
       \hdrstrut\hdrtext{Layer / Algorithm} & \hdrtext{Typical Tech} & \hdrtext{Forwarding Criteria \& Ideal Use Case} \\
       \textbf{Layer 3 SLB} & Routers / ECMP & Balances strictly by IP address (VIP / OpenStack Floating IP); fastest, no app awareness. \\ \tabhline
       \textbf{Layer 4 SLB} & LVS / HAProxy / ADC & Balances by \textbf{IP + TCP/UDP Port}; high throughput, supports NAT/DR/Tunnel modes. \\ \tabhline
-      \textbf{Layer 7 SLB} & Nginx / HAProxy / ADC & Terminates HTTP/HTTPS; routes by \textbf{URL, Host, Cookie} (richest control, highest CPU!). \\ \tabhline
-      \textbf{4 Core Algorithms} & RR / LC / Hash / Wgt & \textbf{Round-Robin} (cyclic), \textbf{Least Connections} (smart for uneven sessions), \textbf{Hash} (session persistence by Src IP), \textbf{Weighted Random} (heterogeneous servers!). \\ \tabbottomrule
+      \textbf{Layer 7 SLB} & Nginx / HAProxy / ADC & Terminates HTTP/HTTPS; routes by \textbf{URL, Host, Cookie} (richest control, highest CPU). \\ \tabhline
+      \textbf{4 Core Algorithms} & RR / LC / Hash / Wgt & \textbf{Round-Robin} (cyclic), \textbf{Least Connections} (smart for uneven sessions), \textbf{Hash} (session persistence by Src IP), \textbf{Weighted Random} (heterogeneous servers). \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeViolet]{GSLB (Global Server Load Balancing) 6-Step Resolution Logic}
   {%
     \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
@@ -39,9 +39,9 @@
       \hdrstrut\hdrtext{\#} & \hdrtext{DNS-Based GSLB Sequence Across Multi-Region DCs} \\
       \textbf{1} & User browser queries Local DNS server for \cmd{www.huawei.com}. \\ \tabhline
       \textbf{2} & Authoritative DNS NS record delegates resolution to the \textbf{GSLB} device. \\ \tabhline
-      \textbf{3} & GSLB checks synchronized DC health status \& proximity policy $\to$ picks optimal DC's \textbf{SLB VIP} (e.g., Active DC-A)! \\ \tabhline
+      \textbf{3} & GSLB checks synchronized DC health status \& proximity policy $\to$ picks optimal DC's \textbf{SLB VIP} (e.g., Active DC-A). \\ \tabhline
       \textbf{4} & Local DNS returns the chosen SLB VIP to the client. \\ \tabhline
-      \textbf{5--6} & Client connects to DC-A's SLB VIP $\to$ SLB distributes the request to a healthy backend server! \\ \tabbottomrule
+      \textbf{5--6} & Client connects to DC-A's SLB VIP $\to$ SLB distributes the request to a healthy backend server. \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -53,10 +53,10 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Deployment} & \hdrtext{Design Trade-Off in CloudFabric DCs} \\
       \textbf{Inline (Series)} & All traffic crosses LB (simple return path, potential bottleneck/SPOF). \\ \tabhline
-      \textbf{Bypass (One-Arm)} & LB attaches to \textbf{Service Leaf} via M-LAG; SFC/PBR steers only target flows to LB (Huawei DC standard!). \\ \tabbottomrule
+      \textbf{Bypass (One-Arm)} & LB attaches to \textbf{Service Leaf} via M-LAG; SFC/PBR steers only target flows to LB (Huawei DC standard). \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -66,11 +66,11 @@
 \pageheader[06 M-LAG Principles]{M-LAG Architecture: DFS Group, Peer-Link, DAD, V-STP \& Failure Modes}{Device-Level Active-Active Dual-Homing, Independent Control Planes vs iStack, Unidirectional Isolation, Split-Brain DAD \& Consistency Checks}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeGreen]{M-LAG Architecture (DFS + Peer-Link + DAD) \& Split-Brain Handling}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzMlagArch}
+    \hwdiagram{\tikzMlagArch}
     \vspace{-4pt}
   \end{center}
 
@@ -80,30 +80,30 @@
     \begin{tabularx}{\linewidth}{M{2.45cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{M-LAG Element} & \hdrtext{Exact Role on CloudEngine Switches} \\
-      \textbf{DFS Group} & \textbf{Dynamic Fabric Service}: pairs two ToR switches via a shared \cmd{dfs-group 1}; negotiates \textbf{Master/Backup} (highest \cmd{priority}, def 100 $\to$ smallest System MAC) and syncs MAC, ARP, IGMP \& LACP state! \\ \tabhline
+      \textbf{DFS Group} & \textbf{Dynamic Fabric Service}: pairs two ToR switches via a shared \cmd{dfs-group 1}; negotiates \textbf{Master/Backup} (highest \cmd{priority}, def 100 $\to$ smallest System MAC) and syncs MAC, ARP, IGMP \& LACP state. \\ \tabhline
       \textbf{Peer-Link} & Dedicated L2 Eth-Trunk (\cmd{peer-link 1}, $\ge 2$ links) carrying DFS sync packets + cross-switch backup data traffic when one access/uplink fails. \\ \tabhline
-      \textbf{DAD (Dual-Active)} & Independent L3 heartbeat link (usually management \cmd{MEth0/0/0} or L3 Spine path): detects \textbf{Peer-Link failure vs Peer dead} to prevent split-brain! \\ \tabhline
-      \textbf{V-STP (\cmd{stp v-stp})} & Virtualizes both M-LAG switches into ONE STP root/bridge ID (alternative: Root-Bridge mode with identical manual Bridge ID!). \\ \tabbottomrule
+      \textbf{DAD (Dual-Active)} & Independent L3 heartbeat link (usually management \cmd{MEth0/0/0} or L3 Spine path): detects \textbf{Peer-Link failure vs Peer dead} to prevent split-brain. \\ \tabhline
+      \textbf{V-STP (\cmd{stp v-stp})} & Virtualizes both M-LAG switches into ONE STP root/bridge ID (alternative: Root-Bridge mode with identical manual Bridge ID). \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[wireOrange]{M-LAG vs Traditional Stacking (iStack / CSS)}
   {%
     \hwTabStyle{7.2}{9.2}{1.36}{2.5pt}
     \begin{tabularx}{\linewidth}{M{2.05cm} M{2.65cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{Dimension} & \hdrtext{iStack / CSS} & \hdrtext{M-LAG (Cloud DC Standard!)} \\
-      \textbf{Control Plane} & Single shared control plane (1 bug crashes both!) & \textbf{Independent control planes} (high fault isolation!) \\ \tabhline
-      \textbf{OS Upgrade} & Full stack reboot (service outage!) & \textbf{Hitless upgrade}: upgrade Backup, then Master! \\ \tabhline
+      \hdrstrut\hdrtext{Dimension} & \hdrtext{iStack / CSS} & \hdrtext{M-LAG (Cloud DC Standard)} \\
+      \textbf{Control Plane} & Single shared control plane (1 bug crashes both) & \textbf{Independent control planes} (high fault isolation) \\ \tabhline
+      \textbf{OS Upgrade} & Full stack reboot (service outage) & \textbf{Hitless upgrade}: upgrade Backup, then Master. \\ \tabhline
       \textbf{Hardware Match} & Strict model/version match & Flexible; supports independent management IPs \\ \tabhline
-      \textbf{Complexity} & Simple single CLI & Requires config consistency (checked automatically!) \\ \tabbottomrule
+      \textbf{Complexity} & Simple single CLI & Requires config consistency (checked automatically) \\ \tabbottomrule
     \end{tabularx}\par
   }
 
   \vspace{7pt}
-  \sectitle[withdrawnred]{M-LAG Consistency Check — 6 Failure Codes (Lab 1 Output!)}
+  \sectitle[withdrawnred]{M-LAG Consistency Check — 6 Failure Codes (Lab 1 Output)}
   {%
     \hwTabStyle{7.1}{9.1}{1.34}{2.5pt}
     \begin{tabularx}{\linewidth}{K{0.65cm} L}
@@ -115,7 +115,7 @@
       \textbf{6} & Number of M-LAG member ports mismatch (non-fatal warning) \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -125,11 +125,11 @@
 \pageheader[07 M-LAG Lab 1 CLI]{M-LAG Implementation Playbook: Dual-Homing \& Monitor-Link (Lab 1)}{Reserved Main-IF VLANs, DFS/Peer-Link/V-STP CLI, Identical Anycast Vlanif Gateway MAC, Monitor-Link Uplink Protection \& Fault Verification}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeBlue]{Lab 1 Topology: M-LAG Dual-Homing \& Monitor-Link Failover}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzMlagLabOne}
+    \hwdiagram{\tikzMlagLabOne}
     \vspace{-4pt}
   \end{center}
 
@@ -139,15 +139,15 @@
     \begin{tabularx}{\linewidth}{M{2.35cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Simulated Fault} & \hdrtext{Exact Data-Plane Behavior \& ARP Table Proof} \\
-      \textbf{1. Access Link Down} & Shutdown \cmd{10GE1/0/47} on Leaf1A $\to$ VM1 shifts to Leaf1B via LACP with 0\% ping loss; Leaf1A's ARP for VM1 automatically points to \cmd{Eth-Trunk0} (Peer-Link)! \\ \tabhline
-      \textbf{2. Uplink Down (With Monitor-Link)} & Shutdown \cmd{10GE1/0/1} on Leaf1A $\to$ \textbf{Monitor-Link} forces downlinks \cmd{47/48} Down $\to$ VM1/VM2 shift cleanly to Leaf1B's active uplink! \\ \tabhline
-      \textbf{3. Uplink Recovers} & \cmd{undo shutdown 10GE1/0/1} $\to$ Monitor-Link holds downlinks Down for \textbf{\cmd{timer recover-time 60} (60\,s)} so OSPF fully reconverges BEFORE traffic returns! \\ \tabhline
-      \textbf{4. Anycast Vlanif} & Both Leaf1A \& Leaf1B configure identical \cmd{Vlanif1300} IP (\cmd{.10.254/24}) + manual \cmd{mac-address 0000-5e00-0101} so VMs forward active-active through either Leaf! \\ \tabbottomrule
+      \textbf{1. Access Link Down} & Shutdown \cmd{10GE1/0/47} on Leaf1A $\to$ VM1 shifts to Leaf1B via LACP with 0\% ping loss; Leaf1A's ARP for VM1 automatically points to \cmd{Eth-Trunk0} (Peer-Link). \\ \tabhline
+      \textbf{2. Uplink Down (With Monitor-Link)} & Shutdown \cmd{10GE1/0/1} on Leaf1A $\to$ \textbf{Monitor-Link} forces downlinks \cmd{47/48} Down $\to$ VM1/VM2 shift cleanly to Leaf1B's active uplink. \\ \tabhline
+      \textbf{3. Uplink Recovers} & \cmd{undo shutdown 10GE1/0/1} $\to$ Monitor-Link holds downlinks Down for \textbf{\cmd{timer recover-time 60} (60\,s)} so OSPF fully reconverges BEFORE traffic returns. \\ \tabhline
+      \textbf{4. Anycast Vlanif} & Both Leaf1A \& Leaf1B configure identical \cmd{Vlanif1300} IP (\cmd{.10.254/24}) + manual \cmd{mac-address 0000-5e00-0101} so VMs forward active-active through either Leaf. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeViolet]{Complete CloudEngine M-LAG + Monitor-Link CLI (Lab 1 — Leaf1A)}
   {%
     \hwTabStyle{7.0}{8.9}{1.31}{2.5pt}
@@ -170,4 +170,4 @@
       \textbf{6. Verify} & \cmd{display dfs-group 1 m-lag} $\vert$ \cmd{display dfs-group node 1 m-lag brief} \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}

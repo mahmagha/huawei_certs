@@ -17,7 +17,7 @@
       \draw[hw biarr, ceeGreen!80!black] (olt.east) -- node[hw lbl, above=1pt, text=ceeGreen!80!black] {S+C VLAN} (bng.west);
       \draw[hw biarr, ceeViolet] (bng.east) -- node[hw lbl, above=1pt, text=ceeViolet] {UDP 1812} (rad.west);
 
-      \hwNoteStrip[hw blue]{6.90, 0.34}{13.20cm}{\textbf{QinQ Identification:} Outer S-VLAN identifies the OLT/area; Inner C-VLAN identifies the exact subscriber port on the OLT!}
+      \hwNoteStrip[hw blue]{6.90, 0.34}{13.20cm}{\textbf{QinQ Identification:} Outer S-VLAN identifies the OLT/area; Inner C-VLAN identifies the exact subscriber port on the OLT}
     \end{tikzpicture}%
   }%
 }
@@ -30,12 +30,12 @@
       \hwPane{0.00, 0.00}{6.65, 3.05}{ceeBlue}{Carrier IPv4 Exhaustion: CGNAT (NAT444) vs DS-Lite}
 
       \node[hw box, hw orange, minimum width=2.85cm, minimum height=1.24cm] (n4) at (1.68, 1.72)
-        {\textbf{CGNAT (NAT444)}\hwSub{RFC 6598 \cmd{100.64/10}}\hwSub{CPE NAT $\to$ BNG NAT}\hwSub{Port-Block Logging!}};
+        {\textbf{CGNAT (NAT444)}\hwSub{RFC 6598 \cmd{100.64/10}}\hwSub{CPE NAT $\to$ BNG NAT}\hwSub{Port-Block Logging}};
       \node[hw box, hw violet, minimum width=2.85cm, minimum height=1.24cm] (ds) at (4.98, 1.72)
-        {\textbf{DS-Lite (IPv6 Core)}\hwSub{IPv4-in-IPv6 Tunnel}\hwSub{B4 (CPE) $\to$ AFTR}\hwSub{Zero IPv4 in Access!}};
+        {\textbf{DS-Lite (IPv6 Core)}\hwSub{IPv4-in-IPv6 Tunnel}\hwSub{B4 (CPE) $\to$ AFTR}\hwSub{Zero IPv4 in Access}};
       \draw[hw biarr, headerbg] (n4.east) -- (ds.west);
 
-      \hwNoteStrip[hw blue]{3.32, 0.34}{6.15cm}{CGNAT shares 1 public IPv4 across 64--256 subscribers via port blocks!}
+      \hwNoteStrip[hw blue]{3.32, 0.34}{6.15cm}{CGNAT shares 1 public IPv4 across 64--256 subscribers via port blocks}
 
       % Right Pane: vBRAS CUPS
       \hwPane{6.95, 0.00}{13.80, 3.05}{ceeViolet}{vBRAS CUPS: Control / User Plane Separation}
@@ -47,7 +47,7 @@
       \draw[hw dasharr, ceeViolet] (cp.south) -- node[hw lbl, left=1pt, text=ceeViolet] {NETCONF/CUSP} (u1.north);
       \draw[hw dasharr, ceeViolet] (cp.south) -- node[hw lbl, right=1pt, text=ceeViolet] {VXLAN} (u2.north);
 
-      \hwNoteStrip[hw violet]{10.38, 0.34}{6.35cm}{Lifts IPv4 pool efficiency from 40\% $\to$ 80\%+ across metro UPs!}
+      \hwNoteStrip[hw violet]{10.38, 0.34}{6.35cm}{Lifts IPv4 pool efficiency from 40\% $\to$ 80\%+ across metro UPs}
     \end{tikzpicture}%
   }%
 }
@@ -59,16 +59,16 @@
       \hwPane{0.00, 0.00}{13.80, 3.05}{ceeViolet}{Carrier Tunneling Evolution: Stateful MPLS RSVP-TE $\to$ Stateless SR-MPLS Policy + TI-LFA}
 
       \node[hw box, hw orange, minimum width=4.05cm, minimum height=1.24cm] (t1) at (2.28, 1.72)
-        {\textbf{MPLS RSVP-TE (Legacy)}\hwSub{CSPF + Path/Resv Signaling}\hwSub{Soft-State Refresh on P!}\hwSub{TE FRR ($<$50\,ms)}};
+        {\textbf{MPLS RSVP-TE (Legacy)}\hwSub{CSPF + Path/Resv Signaling}\hwSub{Soft-State Refresh on P}\hwSub{TE FRR ($<$50\,ms)}};
       \node[hw box, hw blue, minimum width=4.05cm, minimum height=1.24cm] (t2) at (6.90, 1.72)
-        {\textbf{SR-MPLS BE \& Policy}\hwSub{Uniform SRGB + Node/Adj SID}\hwSub{\textbf{ZERO} Transit P State!}\hwSub{\cmd{<Head, Color, End>} + BSID}};
+        {\textbf{SR-MPLS BE \& Policy}\hwSub{Uniform SRGB + Node/Adj SID}\hwSub{\textbf{ZERO} Transit P State}\hwSub{\cmd{<Head, Color, End>} + BSID}};
       \node[hw box, hw green, minimum width=4.05cm, minimum height=1.24cm] (t3) at (11.52, 1.72)
         {\textbf{TI-LFA 100\% Protection}\hwSub{P-Space / Q-Space / PQ}\hwSub{Exact Post-Conv Path}\hwSub{Anti-Microloop}};
 
       \draw[hw arr, wireOrange] (t1.east) -- (t2.west);
       \draw[hw arr, ceeBlue] (t2.east) -- (t3.west);
 
-      \hwNoteStrip[hw violet]{6.90, 0.34}{13.20cm}{\textbf{Why Carriers Migrate:} RSVP-TE requires $O(N^2)$ refresh state on core P routers; \textbf{SR-MPLS} encodes the path in the packet header!}
+      \hwNoteStrip[hw violet]{6.90, 0.34}{13.20cm}{\textbf{Why Carriers Migrate:} RSVP-TE requires $O(N^2)$ refresh state on core P routers; \textbf{SR-MPLS} encodes the path in the packet header}
     \end{tikzpicture}%
   }%
 }
@@ -82,14 +82,14 @@
       \node[hw box, hw blue, minimum width=3.95cm, minimum height=1.24cm] (s1) at (2.25, 1.72)
         {\textbf{128-Bit SRv6 SID}\hwSub{\cmd{Locator : Function : Args}}\hwSub{Native IPv6 LPM Transit}\hwSub{\cmd{End}, \cmd{End.X}, \cmd{End.DT4/6}}};
       \node[hw box, hw orange, minimum width=4.05cm, minimum height=1.24cm] (s2) at (6.90, 1.72)
-        {\textbf{SRv6 BE vs TE Policy}\hwSub{\textbf{BE:} 1 SID in DA (No SRH!)}\hwSub{\textbf{Policy:} SRH (NH 43, Type 4)}\hwSub{PSP / USP / USD Flavors}};
+        {\textbf{SRv6 BE vs TE Policy}\hwSub{\textbf{BE:} 1 SID in DA (No SRH)}\hwSub{\textbf{Policy:} SRH (NH 43, Type 4)}\hwSub{PSP / USP / USD Flavors}};
       \node[hw box, hw green, minimum width=3.95cm, minimum height=1.24cm] (s3) at (11.55, 1.72)
-        {\textbf{G-SRv6 Compression}\hwSub{4$\times$ 32-Bit C-SIDs / Slot}\hwSub{Up to 75\% Less SRH OH!}\hwSub{Fits Hardware MSD}};
+        {\textbf{G-SRv6 Compression}\hwSub{4$\times$ 32-Bit C-SIDs / Slot}\hwSub{Up to 75\% Less SRH OH}\hwSub{Fits Hardware MSD}};
 
       \draw[hw arr, ceeBlue] (s1.east) -- (s2.west);
       \draw[hw arr, wireOrange] (s2.east) -- (s3.west);
 
-      \hwNoteStrip[hw violet]{6.90, 0.34}{13.20cm}{\textbf{Tunnel Policy Recursion:} Bind VRF via \cmd{tunnel select-seq ipv6 srv6-te-policy srv6-be load-balance-number 1}!}
+      \hwNoteStrip[hw violet]{6.90, 0.34}{13.20cm}{\textbf{Tunnel Policy Recursion:} Bind VRF via \cmd{tunnel select-seq ipv6 srv6-te-policy srv6-be load-balance-number 1}}
     \end{tikzpicture}%
   }%
 }
@@ -101,16 +101,16 @@
       \hwPane{0.00, 0.00}{13.80, 3.05}{ceeGreen!85!black}{Carrier Advanced VPNs: Inter-AS Option A/B/C, HoVPN (UPE--SPE) \& Carrier's Carrier (CSC)}
 
       \node[hw box, hw blue, minimum width=3.95cm, minimum height=1.24cm] (v1) at (2.25, 1.72)
-        {\textbf{Inter-AS Option A/B/C}\hwSub{Opt A: Back-to-Back VRF}\hwSub{Opt B: ASBR EBGP VPNv4}\hwSub{Opt C: RR--RR + BGP-LU!}};
+        {\textbf{Inter-AS Option A/B/C}\hwSub{Opt A: Back-to-Back VRF}\hwSub{Opt B: ASBR EBGP VPNv4}\hwSub{Opt C: RR--RR + BGP-LU}};
       \node[hw box, hw orange, minimum width=4.05cm, minimum height=1.24cm] (v2) at (6.90, 1.72)
-        {\textbf{HoVPN Scaling}\hwSub{\textbf{UPE} (Edge): Default Route}\hwSub{\textbf{SPE} (Core): Full VPNv4}\hwSub{Cuts Edge Memory 90\%!}};
+        {\textbf{HoVPN Scaling}\hwSub{\textbf{UPE} (Edge): Default Route}\hwSub{\textbf{SPE} (Core): Full VPNv4}\hwSub{Cuts Edge Memory 90\%}};
       \node[hw box, hw violet, minimum width=3.95cm, minimum height=1.24cm] (v3) at (11.55, 1.72)
         {\textbf{Carrier's Carrier (CSC)}\hwSub{L1 Backbone $\leftrightarrow$ L2 ISP}\hwSub{L1 Holds L2 PEs ONLY}\hwSub{3-Label MPLS Stack}};
 
       \draw[hw biarr, ceeBlue] (v1.east) -- (v2.west);
       \draw[hw biarr, wireOrange] (v2.east) -- (v3.west);
 
-      \hwNoteStrip[hw green]{6.90, 0.34}{13.20cm}{\textbf{Option C1 vs C2:} C1 = 3 labels (BGP-LU not in IGP); C2 = 2 labels (remote PE /32 imported into IGP/LDP)!}
+      \hwNoteStrip[hw green]{6.90, 0.34}{13.20cm}{\textbf{Option C1 vs C2:} C1 = 3 labels (BGP-LU not in IGP); C2 = 2 labels (remote PE /32 imported into IGP/LDP)}
     \end{tikzpicture}%
   }%
 }
@@ -131,7 +131,7 @@
       \draw[hw biarr, ceeBlue] (e1.east) -- (e2.west);
       \draw[hw biarr, ceeViolet] (e2.east) -- (e3.west);
 
-      \hwNoteStrip[hw green]{6.90, 0.34}{13.20cm}{\textbf{Carrier Migration:} EVPN replaces legacy LDP PWE3, VPLS, and BGP VPNv4 with one unified MP-BGP address family!}
+      \hwNoteStrip[hw green]{6.90, 0.34}{13.20cm}{\textbf{Carrier Migration:} EVPN replaces legacy LDP PWE3, VPLS, and BGP VPNv4 with one unified MP-BGP address family}
     \end{tikzpicture}%
   }%
 }
@@ -145,14 +145,14 @@
       \node[hw box, hw orange, minimum width=4.05cm, minimum height=1.24cm] (m1) at (2.28, 1.72)
         {\textbf{NG-MVPN (RFC 6513)}\hwSub{BGP MVPN Type 1--7}\hwSub{I-PMSI / S-PMSI Trees}\hwSub{mLDP or P2MP RSVP-TE}};
       \node[hw box, hw blue, minimum width=4.05cm, minimum height=1.24cm] (m2) at (6.90, 1.72)
-        {\textbf{Stateless BIER (8279)}\hwSub{BFIR $\to$ BFR $\to$ BFER}\hwSub{BitString + BIFT AND}\hwSub{\textbf{ZERO} Transit $(S,G)$!}};
+        {\textbf{Stateless BIER (8279)}\hwSub{BFIR $\to$ BFR $\to$ BFER}\hwSub{BitString + BIFT AND}\hwSub{\textbf{ZERO} Transit $(S,G)$}};
       \node[hw box, hw violet, minimum width=4.05cm, minimum height=1.24cm] (m3) at (11.52, 1.72)
         {\textbf{BIERv6 (IPv6+ Native)}\hwSub{BitString in IPv6 DOH}\hwSub{Zero MPLS / PIM Needed}\hwSub{$<$50ms IGP/TI-LFA}};
 
       \draw[hw arr, wireOrange] (m1.east) -- (m2.west);
       \draw[hw arr, ceeBlue] (m2.east) -- (m3.west);
 
-      \hwNoteStrip[hw green]{6.90, 0.34}{13.20cm}{\textbf{4K IPTV Scale:} BIERv6 eliminates per-channel tree signaling on core routers, enabling instant channel zapping \& fast failover!}
+      \hwNoteStrip[hw green]{6.90, 0.34}{13.20cm}{\textbf{4K IPTV Scale:} BIERv6 eliminates per-channel tree signaling on core routers, enabling instant channel zapping \& fast failover}
     \end{tikzpicture}%
   }%
 }

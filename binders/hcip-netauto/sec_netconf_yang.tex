@@ -8,11 +8,11 @@
 \pageheader[09 NETCONF Core]{Model-Driven Automation I: NETCONF 4-Layer Architecture \& RPCs}{RFC 6241 4-Layer Stack (SSH 830), Candidate/Running/Startup Datastores, Core RPC Operations, Capabilities \& Huawei VRP CLI}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeViolet]{NETCONF 4-Layer Stack \& Atomic Datastore Transaction Flow}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzNetconfLayers}
+    \hwdiagram{\tikzNetconfLayers}
     \vspace{-4pt}
   \end{center}
 
@@ -22,27 +22,28 @@
     \begin{tabularx}{\linewidth}{M{2.65cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{NETCONF RPC} & \hdrtext{Exact Function \& Datastore Target} \\
-      \textbf{\cmd{<get>}} & Reads BOTH \textbf{running configuration AND operational state} (counters, peers)! \\ \tabhline
+      \textbf{\cmd{<get>}} & Reads BOTH \textbf{running configuration AND operational state} (counters, peers). \\ \tabhline
       \textbf{\cmd{<get-config>}} & Reads \textbf{configuration data ONLY} from specified source (\cmd{running} / \cmd{candidate}). \\ \tabhline
-      \textbf{\cmd{<edit-config>}} & Modifies config with \cmd{operation="merge | replace | create | delete | remove"}! \\ \tabhline
-      \textbf{\cmd{<lock>} / \cmd{<unlock>}} & Prevents concurrent controllers from overwriting the same datastore! \\ \tabhline
-      \textbf{\cmd{<validate>} / \cmd{<commit>}} & Syntax/semantic check $\to$ atomic apply from \cmd{candidate} $\to$ \cmd{running}! \\ \tabhline
-      \textbf{\cmd{<discard-changes>}} & Aborts uncommitted edits in \cmd{candidate} (reverts to \cmd{running})! \\ \tabbottomrule
+      \textbf{\cmd{<edit-config>}} & Modifies config with \cmd{operation="merge | replace | create | delete | remove"}. \\ \tabhline
+      \textbf{\cmd{<lock>} / \cmd{<unlock>}} & Prevents concurrent controllers from overwriting the same datastore. \\ \tabhline
+      \textbf{\cmd{<validate>} / \cmd{<commit>}} & Syntax/semantic check $\to$ atomic apply from \cmd{candidate} $\to$ \cmd{running}. \\ \tabhline
+      \textbf{\cmd{<discard-changes>}} & Aborts uncommitted edits in \cmd{candidate} (reverts to \cmd{running}). \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeGreen]{NETCONF Session Bootstrap \& Key Capabilities}
   {%
     \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
     \begin{tabularx}{\linewidth}{M{2.85cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Capability / Step} & \hdrtext{Protocol Behavior} \\
-      \textbf{\cmd{<hello>} Exchange} & Immediately after SSH TCP 830 auth, Client \& Server exchange \cmd{<hello>} XML listing supported NETCONF versions \& YANG model URIs! \\ \tabhline
+      \textbf{\cmd{<hello>} Exchange} & Immediately after SSH TCP 830 auth, Client \& Server exchange \cmd{<hello>} XML listing supported NETCONF versions \& YANG model URIs. \\ \tabhline
       \textbf{\cmd{:candidate}} & Enables staging edits in \cmd{candidate} datastore before atomic \cmd{<commit>}. \\ \tabhline
-      \textbf{\cmd{:confirmed-commit}} & Safety net: automatically rolls back commit after timeout (def 600\,s) unless a confirming \cmd{<commit/>} arrives! \\ \tabhline
-      \textbf{\cmd{:rollback-on-error}} & If ANY part of an \cmd{<edit-config>} fails, entire operation rolls back cleanly! \\ \tabbottomrule
+      \textbf{\cmd{:confirmed-commit}} & Safety net: automatically rolls back commit after timeout (def 600\,s) unless a confirming \cmd{<commit/>} arrives. \\ \tabhline
+      \textbf{\cmd{:rollback-on-error}} & If ANY part of an \cmd{<edit-config>} fails, entire operation rolls back cleanly. \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -53,13 +54,14 @@
     \begin{tabularx}{\linewidth}{M{2.00cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Step} & \hdrtext{Huawei CloudEngine / NetEngine Commands} \\
-      \textbf{1. Enable SSH} & \cmd{snetconf server enable} (opens TCP \textbf{830}!) \\ \tabhline
+      \textbf{1. Enable SSH} & \cmd{snetconf server enable} (opens TCP \textbf{830}) \\ \tabhline
       \textbf{2. Bind User} & \cmd{ssh user netconf authentication-type password}\newline
         \cmd{ssh user netconf service-type snetconf} \\ \tabhline
       \textbf{3. Verify} & \cmd{display netconf session} $\vert$ \cmd{display ssh server status} \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+
+\end{hwcol}
 
 \clearpage
 
@@ -69,11 +71,11 @@
 \pageheader[10 YANG 1.1 Modeling]{Model-Driven Automation II: YANG 1.1 Data Modeling \& XPath}{RFC 7950 Schema Tree, 4 Core Data Nodes, \cmd{config true/false}, Standard (IETF/OpenConfig) vs Huawei YANG \& XPath Filters}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeViolet]{YANG 1.1 Schema Tree $\to$ NETCONF XML \& RESTCONF JSON}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzYangTree}
+    \hwdiagram{\tikzYangTree}
     \vspace{-4pt}
   \end{center}
 
@@ -83,16 +85,17 @@
     \begin{tabularx}{\linewidth}{M{2.25cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{YANG Statement} & \hdrtext{Meaning \& Modeling Rules} \\
-      \textbf{\cmd{leaf}} & Single scalar value (e.g., \cmd{leaf ip \{ type inet:ipv4-address; \}}); has NO child nodes! \\ \tabhline
+      \textbf{\cmd{leaf}} & Single scalar value (e.g., \cmd{leaf ip \{ type inet:ipv4-address; \}}); has NO child nodes. \\ \tabhline
       \textbf{\cmd{leaf-list}} & Sequence/array of scalar values of the same type (e.g., list of DNS server IPs). \\ \tabhline
       \textbf{\cmd{container}} & Logical grouping wrapper (like a folder/struct); holds child leaves, lists, or sub-containers. \\ \tabhline
-      \textbf{\cmd{list} + \cmd{key}} & Table of structured entries; every \cmd{config true} list \textbf{MUST define a \cmd{key}} (unique primary key, e.g., \cmd{key "name";})! \\ \tabhline
-      \textbf{\cmd{config true|false}} & \cmd{true} (default) = writable config data; \cmd{false} = read-only operational state (counters, up/down)! \\ \tabbottomrule
+      \textbf{\cmd{list} + \cmd{key}} & Table of structured entries; every \cmd{config true} list \textbf{MUST define a \cmd{key}} (unique primary key, e.g., \cmd{key "name";}). \\ \tabhline
+      \textbf{\cmd{config true|false}} & \cmd{true} (default) = writable config data; \cmd{false} = read-only operational state (counters, up/down). \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeGreen]{YANG Model Ecosystem (Standard vs OpenConfig vs Native)}
   {%
     \hwTabStyle{7.2}{9.2}{1.36}{2.5pt}
@@ -100,8 +103,8 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{YANG Source} & \hdrtext{Scope \& Trade-Off} \\
       \textbf{IETF YANG} & Standard RFC models (e.g., \cmd{ietf-interfaces}, \cmd{ietf-ip}); wide vendor support, slower feature updates. \\ \tabhline
-      \textbf{OpenConfig} & Operator-driven vendor-neutral models (Google/carriers); popular for multi-vendor Telemetry \& BGP! \\ \tabhline
-      \textbf{Huawei Native} & \cmd{huawei-ifm}, \cmd{huawei-vlan}, \cmd{huawei-bgp} — exposes 100\% of Huawei VRP features! \\ \tabbottomrule
+      \textbf{OpenConfig} & Operator-driven vendor-neutral models (Google/carriers); popular for multi-vendor Telemetry \& BGP. \\ \tabhline
+      \textbf{Huawei Native} & \cmd{huawei-ifm}, \cmd{huawei-vlan}, \cmd{huawei-bgp} — exposes 100\% of Huawei VRP features. \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -112,11 +115,12 @@
     \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Keyword / Tool} & \hdrtext{Developer Usage} \\
-      \textbf{\cmd{grouping} / \cmd{uses}} & Defines reusable block of nodes (\cmd{grouping}) and inserts it elsewhere (\cmd{uses}); \cmd{augment} extends another module! \\ \tabhline
-      \textbf{\cmd{pyang -f tree}} & CLI tool that validates \cmd{.yang} syntax and prints a human-readable ASCII tree (\cmd{rw} = config, \cmd{ro} = state)! \\ \tabbottomrule
+      \textbf{\cmd{grouping} / \cmd{uses}} & Defines reusable block of nodes (\cmd{grouping}) and inserts it elsewhere (\cmd{uses}); \cmd{augment} extends another module. \\ \tabhline
+      \textbf{\cmd{pyang -f tree}} & CLI tool that validates \cmd{.yang} syntax and prints a human-readable ASCII tree (\cmd{rw} = config, \cmd{ro} = state). \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+
+\end{hwcol}
 
 \clearpage
 
@@ -126,11 +130,11 @@
 \pageheader[11 Python ncclient]{Model-Driven Automation III: Python \cmd{ncclient} Huawei VRP Playbook}{\cmd{manager.connect()} Parameters, Subtree vs XPath Filtering, \cmd{edit\_config} XML Payload, \cmd{locked}/\cmd{commit} \& Error Handling}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeBlue]{Python \cmd{ncclient} Automated NETCONF Session Lifecycle}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzNcclientFlow}
+    \hwdiagram{\tikzNcclientFlow}
     \vspace{-4pt}
   \end{center}
 
@@ -151,9 +155,10 @@
         \cmd{  m.commit()} \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeViolet]{\cmd{ncclient} Key Arguments, Filters \& Operations}
   {%
     \hwTabStyle{7.2}{9.2}{1.36}{2.6pt}
@@ -161,9 +166,26 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Parameter / Method} & \hdrtext{Exact Behavior \& Gotcha} \\
       \textbf{\cmd{hostkey\_verify=False}} & Skips \cmd{\~/.ssh/known\_hosts} check in lab/automated pipelines. \\ \tabhline
-      \textbf{\cmd{device\_params}} & Use \cmd{\{'name':'huaweiyang'\}} for CloudEngine/NE8000 (VRPv8 YANG); \cmd{'huawei'} for legacy VRP schema! \\ \tabhline
-      \textbf{XML Operation Attr} & Add \cmd{nc:operation="delete"} (or \cmd{"replace"}) inside XML tag to delete/replace specific list entries! \\ \tabhline
-      \textbf{Parse Reply XML} & Use \cmd{xml.etree.ElementTree} or \cmd{xmltodict.parse(res.data\_xml)} to convert NETCONF XML directly into Python dicts! \\ \tabbottomrule
+      \textbf{\cmd{device\_params}} & Use \cmd{\{'name':'huaweiyang'\}} for CloudEngine/NE8000 (VRPv8 YANG); \cmd{'huawei'} for legacy VRP schema. \\ \tabhline
+      \textbf{XML Operation Attr} & Add \cmd{nc:operation="delete"} (or \cmd{"replace"}) inside XML tag to delete/replace specific list entries. \\ \tabhline
+      \textbf{Parse Reply XML} & Use \cmd{xml.etree.ElementTree} or \cmd{xmltodict.parse(res.data\_xml)} to convert NETCONF XML directly into Python dicts. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+
+  \vspace{4pt}
+  \sectitle[wireOrange]{NETCONF \cmd{rpc-error} Tags (RFC 6241) \& Script Reaction}
+  {%
+    \hwTabStyle{7.0}{8.9}{1.32}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.85cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{\cmd{error-tag}} & \hdrtext{Cause and Correct Handling} \\
+      \textbf{\cmd{lock-denied}} & Another session holds the lock; \cmd{error-info} carries its \cmd{session-id}. Back off and retry. \\ \tabhline
+      \textbf{\cmd{data-exists}} & \cmd{operation="create"} on an existing node; use \cmd{merge} for idempotent scripts. \\ \tabhline
+      \textbf{\cmd{data-missing}} & \cmd{operation="delete"} on an absent node; use \cmd{remove} to ignore it. \\ \tabhline
+      \textbf{\cmd{invalid-value}} & Value violates the YANG type or range; fix the payload, do not retry. \\ \tabhline
+      \textbf{\cmd{access-denied}} & The SSH user lacks the privilege level or NACM rule for this node. \\ \tabhline
+      \textbf{Python hook} & Catch \cmd{ncclient.operations.RPCError}; call \cmd{discard\_changes()} before leaving the lock. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+
+\end{hwcol}

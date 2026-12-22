@@ -8,11 +8,11 @@
 \pageheader[08 VXLAN Expert]{VXLAN Expert: Distributed Gateway, Symmetric IRB \& ARP Suppression (Lab 5)}{RFC 7348 +50B Encap, Centralized vs Distributed GW, Symmetric IRB L3 VNI Forwarding, Anycast VBDIF \& ARP Suppression}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeGreen]{Symmetric IRB Inter-Subnet Forwarding \& ARP Suppression (Lab 5)}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzHcieVxlan}
+    \hwdiagram{\tikzHcieVxlan}
     \vspace{-4pt}
   \end{center}
 
@@ -21,25 +21,25 @@
     \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
     \begin{tabularx}{\linewidth}{M{2.10cm} M{3.30cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{Dimension} & \hdrtext{Centralized GW} & \hdrtext{Distributed GW (IRB — Standard!)} \\
-      \textbf{L3 GW Location} & Core/Border only (\cmd{Vbdif} on Core) & \textbf{Every Edge/Leaf VTEP} (Anycast \cmd{Vbdif})! \\ \tabhline
-      \textbf{East-West Path} & Hairpins to Core (suboptimal) & \textbf{Shortest direct Leaf-to-Leaf} via L3 VNI! \\ \tabhline
-      \textbf{ARP / Host Scale} & Core ARP table bottleneck & Distributed linearly across all Leafs! \\ \tabhline
-      \textbf{Control Plane} & Static tunnels or L2 EVPN & \textbf{BGP EVPN} (Type 2 IRB + Type 3 IMET + Type 5)! \\ \tabbottomrule
+      \hdrstrut\hdrtext{Dimension} & \hdrtext{Centralized GW} & \hdrtext{Distributed GW (IRB — Standard)} \\
+      \textbf{L3 GW Location} & Core/Border only (\cmd{Vbdif} on Core) & \textbf{Every Edge/Leaf VTEP} (Anycast \cmd{Vbdif}). \\ \tabhline
+      \textbf{East-West Path} & Hairpins to Core (suboptimal) & \textbf{Shortest direct Leaf-to-Leaf} via L3 VNI. \\ \tabhline
+      \textbf{ARP / Host Scale} & Core ARP table bottleneck & Distributed linearly across all Leafs. \\ \tabhline
+      \textbf{Control Plane} & Static tunnels or L2 EVPN & \textbf{BGP EVPN} (Type 2 IRB + Type 3 IMET + Type 5). \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[wireOrange]{Mandatory Distributed GW EVPN Rules (Lab 5 Verification)}
   {%
     \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
     \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Expert Rule} & \hdrtext{Exact Huawei VRP Requirement} \\
-      \textbf{EVPN $\to$ VRF RT} & L2 EVPN \cmd{export-extcommunity} MUST match L3 IP VPN \cmd{import-extcommunity evpn} so Type 2 IRB /32 routes enter VRF! \\ \tabhline
-      \textbf{Anycast GW MAC} & Configure identical manual \cmd{mac-address} + \cmd{arp collect host enable} on every Edge \cmd{Vbdif} for seamless VM/user roaming! \\ \tabhline
-      \textbf{ARP Suppression} & Enable \cmd{[bd] arp broadcast-suppress enable} to answer local ARP Requests from EVPN Type 2 host cache without flooding! \\ \tabbottomrule
+      \textbf{EVPN $\to$ VRF RT} & L2 EVPN \cmd{export-extcommunity} MUST match L3 IP VPN \cmd{import-extcommunity evpn} so Type 2 IRB /32 routes enter VRF. \\ \tabhline
+      \textbf{Anycast GW MAC} & Configure identical manual \cmd{mac-address} + \cmd{arp collect host enable} on every Edge \cmd{Vbdif} for seamless VM/user roaming. \\ \tabhline
+      \textbf{ARP Suppression} & Enable \cmd{[bd] arp broadcast-suppress enable} to answer local ARP Requests from EVPN Type 2 host cache without flooding. \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -52,11 +52,11 @@
       \hdrstrut\hdrtext{Stage / CLI} & \hdrtext{Huawei CloudEngine / S-Series VRPv8 Config} \\
       \textbf{1. BD + NVE} & \cmd{evpn-overlay enable} $\to$ \cmd{bridge-domain 10} $\to$ \cmd{vxlan vni 10} $\to$ \cmd{int Nve1} $\to$ \cmd{source 10.0.0.1} $\to$ \cmd{vni 10 head-end peer-list protocol bgp} \\ \tabhline
       \textbf{2. VRF + IRB} & \cmd{ip vpn-instance v1} $\to$ \cmd{vxlan vni 1000} $\vert$ \cmd{int Vbdif10} $\to$ \cmd{arp distribute-gateway enable} $\vert$ \cmd{peer <rr> advertise irb} \\ \tabhline
-      \textbf{3. Verify CLI} & \cmd{display vxlan tunnel} (\cmd{up}) $\vert$ \cmd{display bgp evpn all routing-table mac-route} (check \cmd{L3 VNI} + \cmd{Router-MAC}!) \\ \tabbottomrule
+      \textbf{3. Verify CLI} & \cmd{display vxlan tunnel} (\cmd{up}) $\vert$ \cmd{display bgp evpn all routing-table mac-route} (check \cmd{L3 VNI} + \cmd{Router-MAC}) \\ \tabbottomrule
     \end{tabularx}\par
   }
-  \notebox[hybridbg]{withdrawnred}{\trap{IRB Missing \cmd{advertise irb}:} \normalfont Without \cmd{peer <rr> advertise irb} on BOTH Edge VTEPs AND Spine/Border RRs, BGP EVPN strips the L3 VNI \& IP /32 from Type 2 routes—intra-subnet works, inter-subnet fails!}
-\end{minipage}
+  \notebox[hybridbg]{withdrawnred}{\trap{IRB Missing \cmd{advertise irb}:} \normalfont Without \cmd{peer <rr> advertise irb} on BOTH Edge VTEPs AND Spine/Border RRs, BGP EVPN strips the L3 VNI \& IP /32 from Type 2 routes—intra-subnet works, inter-subnet fails}
+\end{hwcol}
 
 \clearpage
 
@@ -66,11 +66,11 @@
 \pageheader[09 CloudCampus I]{CloudCampus Expert I: Virtualized Campus Fabric \& Automation (Lab 6)}{Underlay/Fabric/Overlay Architecture, Border/Edge/Transparent/Extended Roles, Option 148 PnP, Auto-Underlay \& Inter-VN FW}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeGreen]{CloudCampus Virtualized Fabric \& Multi-VN Role Architecture}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzHcieCampOne}
+    \hwdiagram{\tikzHcieCampOne}
     \vspace{-4pt}
   \end{center}
 
@@ -80,24 +80,24 @@
     \begin{tabularx}{\linewidth}{M{2.25cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Role / Policy} & \hdrtext{Responsibilities in iMaster NCE-Campus} \\
-      \textbf{Border Node} & Fabric egress to WAN/DC/FW; typically hosts \textbf{BGP EVPN RR} + \textbf{Native AC}; advertises \cmd{0/0} via EVPN Type 5! \\ \tabhline
-      \textbf{Edge Node} & VTEP + Distributed GW + NAC Auth Point + Free Mobility PEP (deployed at Agg or Access layer!). \\ \tabhline
-      \textbf{Transparent / Ext} & \textbf{Transparent}: pure L3 IP underlay transit (zero VXLAN). \textbf{Extended}: L2 PoE access switch trunked to Edge! \\ \tabhline
-      \textbf{Inter-VN Security} & VNs are isolated VRFs by default; steer inter-VN traffic through external \textbf{USG Firewall} for L4--L7 inspection! \\ \tabbottomrule
+      \textbf{Border Node} & Fabric egress to WAN/DC/FW; typically hosts \textbf{BGP EVPN RR} + \textbf{Native AC}; advertises \cmd{0/0} via EVPN Type 5. \\ \tabhline
+      \textbf{Edge Node} & VTEP + Distributed GW + NAC Auth Point + Free Mobility PEP (deployed at Agg or Access layer). \\ \tabhline
+      \textbf{Transparent / Ext} & \textbf{Transparent}: pure L3 IP underlay transit (zero VXLAN). \textbf{Extended}: L2 PoE access switch trunked to Edge. \\ \tabhline
+      \textbf{Inter-VN Security} & VNs are isolated VRFs by default; steer inter-VN traffic through external \textbf{USG Firewall} for L4--L7 inspection. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeViolet]{CloudCampus 3 Pillars \& Automated Provisioning Sequence}
   {%
     \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
     \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Stage / Pillar} & \hdrtext{Key Capability (Lab 6 Sequence)} \\
-      \textbf{3 Pillars} & \textbf{Full Scenarios} (SM/Large/Multi-Branch), \textbf{Full Lifecycle} (Day 0--N), \textbf{Full Convergence} (1 NCE for LAN+WAN)! \\ \tabhline
-      \textbf{Auto-Underlay} & Reserves global VLAN/P2P/Loop0 pools $\to$ reads LLDP topology $\to$ pushes OSPF Area 0 + IBGP EVPN automatically! \\ \tabhline
-      \textbf{Reverse Teardown} & NCE enforces strict reverse dependency order when deleting: Auth $\to$ Users $\to$ Policy Matrix $\to$ VNs $\to$ Fabric $\to$ Devices! \\ \tabbottomrule
+      \textbf{3 Pillars} & \textbf{Full Scenarios} (SM/Large/Multi-Branch), \textbf{Full Lifecycle} (Day 0--N), \textbf{Full Convergence} (1 NCE for LAN+WAN). \\ \tabhline
+      \textbf{Auto-Underlay} & Reserves global VLAN/P2P/Loop0 pools $\to$ reads LLDP topology $\to$ pushes OSPF Area 0 + IBGP EVPN automatically. \\ \tabhline
+      \textbf{Reverse Teardown} & NCE enforces strict reverse dependency order when deleting: Auth $\to$ Users $\to$ Policy Matrix $\to$ VNs $\to$ Fabric $\to$ Devices. \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -113,8 +113,8 @@
       \textbf{3. Verify FW} & \cmd{display firewall session table verbose} (5-tuple + NAT + Zone) $\vert$ \cmd{display security-policy hit-count} \\ \tabbottomrule
     \end{tabularx}\par
   }
-  \notebox[hybridbg]{withdrawnred}{\trap{Default Inter-Zone Deny:} \normalfont Huawei USG drops ALL traffic between different zones (and even intra-zone on newer VRPv8) unless an explicit \cmd{security-policy} rule matches—and \cmd{local} zone needs ping/OSPF/BGP permit!}
-\end{minipage}
+  \notebox[hybridbg]{withdrawnred}{\trap{Default Inter-Zone Deny:} \normalfont Huawei USG drops ALL traffic between different zones (and even intra-zone on newer VRPv8) unless an explicit \cmd{security-policy} rule matches—and \cmd{local} zone needs ping/OSPF/BGP permit}
+\end{hwcol}
 
 \clearpage
 
@@ -124,11 +124,11 @@
 \pageheader[10 CloudCampus II]{CloudCampus Expert II: NAC, Free Mobility, Native AC \& CampusInsight (Lab 6)}{802.1X EAP Relay/Term, Portal 2.0 vs HACA, Hybrid Bypass, Free Mobility SG Matrix, 802.11k/v/r Roaming \& 7-Dim AI Scoring}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeBlue]{Unified NAC Admission $\to$ Free Mobility SG Matrix $\to$ CampusInsight AI}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzHcieCampTwo}
+    \hwdiagram{\tikzHcieCampTwo}
     \vspace{-4pt}
   \end{center}
 
@@ -138,23 +138,23 @@
     \begin{tabularx}{\linewidth}{M{2.25cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Technology} & \hdrtext{Expert Design Rule} \\
-      \textbf{802.1X / MAC / Prt} & 802.1X (corporate PCs, EAP Relay for PEAP/TLS); MAC (printers/IoT); Portal 2.0 (UDP 2000) or HACA (HTTPS, NAT-friendly) for guests! \\ \tabhline
-      \textbf{Auth Domains} & Pre-Auth (DHCP/DNS/Portal only) $\to$ Auth (dynamic VLAN/SG) $\vert$ \textbf{Escape} (fallback VLAN if RADIUS unreachable!). \\ \tabhline
-      \textbf{Free Mobility PEP} & \textbf{Source PEP} blocks early (subscribes Dst IP-Group); \textbf{Destination PEP} enforces at Border/DC (subscribes Src IP-Group)! \\ \tabbottomrule
+      \textbf{802.1X / MAC / Prt} & 802.1X (corporate PCs, EAP Relay for PEAP/TLS); MAC (printers/IoT); Portal 2.0 (UDP 2000) or HACA (HTTPS, NAT-friendly) for guests. \\ \tabhline
+      \textbf{Auth Domains} & Pre-Auth (DHCP/DNS/Portal only) $\to$ Auth (dynamic VLAN/SG) $\vert$ \textbf{Escape} (fallback VLAN if RADIUS unreachable). \\ \tabhline
+      \textbf{Free Mobility PEP} & \textbf{Source PEP} blocks early (subscribes Dst IP-Group); \textbf{Destination PEP} enforces at Border/DC (subscribes Src IP-Group). \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[wireOrange]{Native AC WLAN \& CampusInsight 7-Dim AI O\&M}
   {%
     \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
     \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Capability} & \hdrtext{Engineering Value} \\
-      \textbf{Native AC + 11k/v/r} & Core switch runs built-in AC (unified wired/Wi-Fi PEP); \textbf{802.11k/v/r} delivers $<50$\,ms VoIP roaming + Smart Roaming! \\ \tabhline
-      \textbf{7-Dim AI Scoring} & Evaluates Connection Success, Time-to-Connect, Coverage, Capacity, Throughput, Roaming \& Availability + User Journey Replay! \\ \tabhline
-      \textbf{Predictive RF} & Uses 7-day historical load to simulate global channel/power optimization BEFORE pushing (20--50\%+ throughput gain)! \\ \tabbottomrule
+      \textbf{Native AC + 11k/v/r} & Core switch runs built-in AC (unified wired/Wi-Fi PEP); \textbf{802.11k/v/r} delivers $<50$\,ms VoIP roaming + Smart Roaming. \\ \tabhline
+      \textbf{7-Dim AI Scoring} & Evaluates Connection Success, Time-to-Connect, Coverage, Capacity, Throughput, Roaming \& Availability + User Journey Replay. \\ \tabhline
+      \textbf{Predictive RF} & Uses 7-day historical load to simulate global channel/power optimization BEFORE pushing (20--50\%+ throughput gain). \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -171,5 +171,5 @@
       \cmd{display policy-matrix} & Free Mobility SG$\to$SG permit/deny hit counts rising \\ \tabbottomrule
     \end{tabularx}\par
   }
-  \notebox[hybridbg]{withdrawnred}{\trap{Pre-Auth ACL DNS/DHCP Leak:} \normalfont Always permit UDP 67/68 (DHCP), UDP 53 (DNS), and Portal Server HTTPS/TCP in the Pre-Auth domain—otherwise Portal clients cannot obtain an IP or redirect!}
-\end{minipage}
+  \notebox[hybridbg]{withdrawnred}{\trap{Pre-Auth ACL DNS/DHCP Leak:} \normalfont Always permit UDP 67/68 (DHCP), UDP 53 (DNS), and Portal Server HTTPS/TCP in the Pre-Auth domain—otherwise Portal clients cannot obtain an IP or redirect}
+\end{hwcol}

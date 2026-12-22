@@ -8,11 +8,11 @@
 \pageheader[16 NCE-IP Delivery]{iMaster NCE-IP I: Controller Architecture, BGP-LS \& Service Delivery (Lab 3)}{BGP-LS Topology Collection, BGP SRv4/SRv6 Policy Distribution, NETCONF/SNMP Mgmt \& Lab 3.1/3.2 End-to-End Playbook}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[withdrawnred]{iMaster NCE-IP Delivery Architecture: BGP-LS, BGP SR Policy \& NETCONF}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzNceIpLab}
+    \hwdiagram{\tikzNceIpLab}
     \vspace{-4pt}
   \end{center}
 
@@ -22,15 +22,15 @@
     \begin{tabularx}{\linewidth}{M{2.50cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Southbound Protocol} & \hdrtext{Direction, Role \& Lab 3 Usage} \\
-      \textbf{BGP-LS (RFC 9552)} & \textbf{RR $\to$ NCE-IP}: exports IS-IS / OSPF network topology, Node/Adj SIDs, SRv6 Locators, TE bandwidth \& TWAMP delay to PCE! \\ \tabhline
-      \textbf{BGP SR Policy} & \textbf{NCE-IP $\to$ RR $\to$ PEs}: pushes computed SR-MPLS (\cmd{ipv4-family sr-policy}) or SRv6 (\cmd{ipv6-family sr-policy}) candidate paths! \\ \tabhline
-      \textbf{NETCONF / YANG} & \textbf{NCE-IP $\leftrightarrow$ All NEs}: delivers L3VPN/EVPN instances, interfaces, tunnel policies, and SR-TE tunnels transactionally! \\ \tabhline
+      \textbf{BGP-LS (RFC 9552)} & \textbf{RR $\to$ NCE-IP}: exports IS-IS / OSPF network topology, Node/Adj SIDs, SRv6 Locators, TE bandwidth \& TWAMP delay to PCE. \\ \tabhline
+      \textbf{BGP SR Policy} & \textbf{NCE-IP $\to$ RR $\to$ PEs}: pushes computed SR-MPLS (\cmd{ipv4-family sr-policy}) or SRv6 (\cmd{ipv6-family sr-policy}) candidate paths. \\ \tabhline
+      \textbf{NETCONF / YANG} & \textbf{NCE-IP $\leftrightarrow$ All NEs}: delivers L3VPN/EVPN instances, interfaces, tunnel policies, and SR-TE tunnels transactionally. \\ \tabhline
       \textbf{SNMP + LLDP + SSH} & Basic device discovery, inventory sync, L2 physical link restore, and alarm/config backup over management GE0/0/0. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeGreen]{Lab 3.1 / 3.2 Device-Side Pre-Config Playbook (NE8000)}
   {%
     \hwTabStyle{7.0}{8.9}{1.32}{2.6pt}
@@ -38,9 +38,9 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Step} & \hdrtext{Critical NE8000 Commands Before NCE Onboarding} \\
       \textbf{1. Mgmt \& DCN} & \cmd{undo dcn} (all NEs) $\vert$ \cmd{[GE0/0/0] undo ip binding vpn-instance \_\_LOCAL\_OAM\_VPN\_\_} $\to$ \cmd{ip address 172.21.17.X 24} \\ \tabhline
-      \textbf{2. Report IGP} & On RRs (P1/P2): \cmd{[isis-1] bgp-ls enable} + \cmd{bgp-ls identifier 10} (reports IGP/SR/SRv6 topology to BGP-LS!) \\ \tabhline
+      \textbf{2. Report IGP} & On RRs (P1/P2): \cmd{[isis-1] bgp-ls enable} + \cmd{bgp-ls identifier 10} (reports IGP/SR/SRv6 topology to BGP-LS) \\ \tabhline
       \textbf{3. BGP-LS Peer} & \cmd{bgp 65001} $\to$ \cmd{link-state-family unicast} $\to$ \cmd{peer <NCE> enable} \\ \tabhline
-      \textbf{4. SR Policy AF} & \cmd{ipv4-family sr-policy} (or \cmd{ipv6-family sr-policy}): enable NCE-IP + PE clients with \cmd{reflect-client} on RRs! \\ \tabbottomrule
+      \textbf{4. SR Policy AF} & \cmd{ipv4-family sr-policy} (or \cmd{ipv6-family sr-policy}): enable NCE-IP + PE clients with \cmd{reflect-client} on RRs. \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -52,11 +52,11 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{NCE-IP Stage} & \hdrtext{Automated GUI Workflow} \\
       \textbf{1. Onboard NEs} & Add SNMP/NETCONF/SSH templates $\to$ discover PE1--4 \& P1--2 $\to$ verify topology via BGP-LS + LLDP. \\ \tabhline
-      \textbf{2. Push Tunnels} & Create SR-MPLS TE / SR-MPLS Policy (Lab 3.1) or SRv6 Policy (Lab 3.2) with latency/BW constraints $\to$ auto-pushed via BGP SR Policy! \\ \tabhline
-      \textbf{3. Push L3VPN} & Create L3VPNv4 service, attach Color / tunnel binding $\to$ NCE deploys VRF + BGP + recursion to all PEs in 1 click! \\ \tabbottomrule
+      \textbf{2. Push Tunnels} & Create SR-MPLS TE / SR-MPLS Policy (Lab 3.1) or SRv6 Policy (Lab 3.2) with latency/BW constraints $\to$ auto-pushed via BGP SR Policy. \\ \tabhline
+      \textbf{3. Push L3VPN} & Create L3VPNv4 service, attach Color / tunnel binding $\to$ NCE deploys VRF + BGP + recursion to all PEs in 1 click. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -66,11 +66,11 @@
 \pageheader[17 Traffic Opt]{iMaster NCE-IP II: Global Traffic Optimization, TWAMP, PCEP \& Cloud-Map}{Overcoming SPF Congestion \& Tunnel-Order Blocking, 6 Computation Constraints, NETCONF vs PCEP vs BGP SR Policy \& Cloud-Map}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeBlue]{3-Phase Global Traffic Optimization \& Closed-Loop Trigger Cycle}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzWanTrafficOpt}
+    \hwdiagram{\tikzWanTrafficOpt}
     \vspace{-4pt}
   \end{center}
 
@@ -81,15 +81,15 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Constraint / Target} & \hdrtext{Exact Meaning in iMaster NCE-IP PCE} \\
       \textbf{Bandwidth \& Priority} & Reserves required BW; higher-priority tunnels can preempt lower-priority tunnels during congestion. \\ \tabhline
-      \textbf{Hop Count / MSD} & Bounds path length to fit ingress hardware \textbf{MSD (Maximum SID Depth)} for SR-MPLS / SRv6 label stacks! \\ \tabhline
-      \textbf{Delay Threshold} & Uses link delays measured by \textbf{TWAMP} (flooded via IGP $\to$ BGP-LS) to guarantee E2E delay $<$ SLA ceiling! \\ \tabhline
+      \textbf{Hop Count / MSD} & Bounds path length to fit ingress hardware \textbf{MSD (Maximum SID Depth)} for SR-MPLS / SRv6 label stacks. \\ \tabhline
+      \textbf{Delay Threshold} & Uses link delays measured by \textbf{TWAMP} (flooded via IGP $\to$ BGP-LS) to guarantee E2E delay $<$ SLA ceiling. \\ \tabhline
       \textbf{Affinity / Explicit} & Link color filters (\cmd{include-all}, \cmd{include-any}, \cmd{exclude}) + strict/loose node or link inclusion/exclusion. \\ \tabhline
-      \textbf{4 Opt. Targets} & \textbf{Least-Cost} $\vert$ \textbf{Shortest-Delay} $\vert$ \textbf{Bandwidth-Balanced} (most remaining BW) $\vert$ \textbf{Maximum-Availability}! \\ \tabbottomrule
+      \textbf{4 Opt. Targets} & \textbf{Least-Cost} $\vert$ \textbf{Shortest-Delay} $\vert$ \textbf{Bandwidth-Balanced} (most remaining BW) $\vert$ \textbf{Maximum-Availability}. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[wireOrange]{Path Result Delivery: NETCONF vs PCEP vs BGP SR Policy}
   {%
     \hwTabStyle{7.2}{9.2}{1.36}{2.5pt}
@@ -97,8 +97,8 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Protocol} & \hdrtext{Strengths} & \hdrtext{Limitations / Best Fit} \\
       \textbf{NETCONF / YANG} & Standardized YANG models; full config push & Slower for mass dynamic LSP churn; best for static/VPN service config. \\ \tabhline
-      \textbf{PCEP (TCP 4189)} & Fast stateful LSP creation/delegation & No unified vendor tunnel model; mainly used on legacy MPLS RSVP-TE / SR-TE! \\ \tabhline
-      \textbf{BGP SR Policy} & Unified RFC model, RR-scalable, multi-vendor & Preferred standard for \textbf{SR-MPLS Policy \& SRv6 Policy} delivery! \\ \tabbottomrule
+      \textbf{PCEP (TCP 4189)} & Fast stateful LSP creation/delegation & No unified vendor tunnel model; mainly used on legacy MPLS RSVP-TE / SR-TE. \\ \tabhline
+      \textbf{BGP SR Policy} & Unified RFC model, RR-scalable, multi-vendor & Preferred standard for \textbf{SR-MPLS Policy \& SRv6 Policy} delivery. \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -109,11 +109,11 @@
     \begin{tabularx}{\linewidth}{M{2.25cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Optimization Concept} & \hdrtext{How CloudWAN Solves Traditional WAN Limits} \\
-      \textbf{SPF / Order Traps} & Distributed IGP/RSVP-TE overloads shortest links (6G/5G) while 10G links sit idle, and sequential tunnel setup blocks later high-BW tunnels $\to$ \textbf{Global PCE recomputes all paths simultaneously!} \\ \tabhline
-      \textbf{Cloud-Map Algo} & Integrates \textbf{Cloud Factors} (DC compute/storage load from CMP) + \textbf{Network Factors} (BW, delay, cost, reliability) to steer traffic to the optimal cloud DC via SRv6! \\ \tabbottomrule
+      \textbf{SPF / Order Traps} & Distributed IGP/RSVP-TE overloads shortest links (6G/5G) while 10G links sit idle, and sequential tunnel setup blocks later high-BW tunnels $\to$ \textbf{Global PCE recomputes all paths simultaneously} \\ \tabhline
+      \textbf{Cloud-Map Algo} & Integrates \textbf{Cloud Factors} (DC compute/storage load from CMP) + \textbf{Network Factors} (BW, delay, cost, reliability) to steer traffic to the optimal cloud DC via SRv6. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -123,11 +123,11 @@
 \pageheader[18 iFIT \& Telemetry]{iMaster NCE-IP III: iFIT (RFC 9341) In-Band SLA Measurement \& Telemetry}{Alternate Marking (Coloring), E2E vs Hop-by-Hop Counting/Timestamping, 10\textsuperscript{$-$6} Loss Precision, Service Scope \& Telemetry Push}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeGreen]{iFIT (RFC 9341) In-Band Coloring \& Hop-by-Hop Telemetry Pipeline}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzIfitFlow}
+    \hwdiagram{\tikzIfitFlow}
     \vspace{-4pt}
   \end{center}
 
@@ -137,25 +137,25 @@
     \begin{tabularx}{\linewidth}{M{2.40cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{iFIT Capability} & \hdrtext{Exact Technical Detail (Huawei CloudWAN)} \\
-      \textbf{Alternate Marking} & Ingress PE marks real service packets with periodic alternating \textbf{Loss (L)} and \textbf{Delay (D)} color bits (no extra probe traffic!). \\ \tabhline
-      \textbf{Ultra-High Precision} & Measures \textbf{real customer flows} with packet-loss precision up to \textbf{$10^{-6}$} (microsecond delay \& jitter) across MPLS, SR-MPLS, SRv6, L3VPN \& EVPN! \\ \tabhline
-      \textbf{On-Demand Hop-by-Hop} & Runs lightweight \textbf{E2E detection} normally; when E2E KPI crosses SLA threshold, NCE-IP triggers \textbf{hop-by-hop} measurement to pinpoint exact faulty link/node! \\ \tabhline
-      \textbf{Simple Deployment} & Full flow-matching config is required ONLY on \textbf{Ingress \& Egress PEs}; transit P nodes auto-learn colored flows dynamically! \\ \tabbottomrule
+      \textbf{Alternate Marking} & Ingress PE marks real service packets with periodic alternating \textbf{Loss (L)} and \textbf{Delay (D)} color bits (no extra probe traffic). \\ \tabhline
+      \textbf{Ultra-High Precision} & Measures \textbf{real customer flows} with packet-loss precision up to \textbf{$10^{-6}$} (microsecond delay \& jitter) across MPLS, SR-MPLS, SRv6, L3VPN \& EVPN. \\ \tabhline
+      \textbf{On-Demand Hop-by-Hop} & Runs lightweight \textbf{E2E detection} normally; when E2E KPI crosses SLA threshold, NCE-IP triggers \textbf{hop-by-hop} measurement to pinpoint exact faulty link/node. \\ \tabhline
+      \textbf{Simple Deployment} & Full flow-matching config is required ONLY on \textbf{Ingress \& Egress PEs}; transit P nodes auto-learn colored flows dynamically. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[wireOrange]{iFIT vs Traditional Active Probing (NQA / TWAMP)}
   {%
     \hwTabStyle{7.2}{9.2}{1.36}{2.5pt}
     \begin{tabularx}{\linewidth}{M{2.00cm} M{2.65cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Dimension} & \hdrtext{NQA / TWAMP (Active)} & \hdrtext{iFIT (In-Band Hybrid)} \\
-      \textbf{Traffic Measured} & Synthetic probe packets (may take diff ECMP path!) & \textbf{Actual customer service packets} (exact data path!) \\ \tabhline
-      \textbf{Loss Precision} & Coarse ($\sim 10^{-3}$), misses micro-bursts & \textbf{$10^{-6}$ precision} across every colored packet! \\ \tabhline
-      \textbf{Fault Locating} & E2E only (cannot pinpoint transit drop hop) & \textbf{Hop-by-hop} loss/delay + path restoration! \\ \tabhline
-      \textbf{Reporting Speed} & SNMP polling (minutes) & \textbf{gRPC Telemetry push} (second-level!) \\ \tabbottomrule
+      \textbf{Traffic Measured} & Synthetic probe packets (may take diff ECMP path) & \textbf{Actual customer service packets} (exact data path) \\ \tabhline
+      \textbf{Loss Precision} & Coarse ($\sim 10^{-3}$), misses micro-bursts & \textbf{$10^{-6}$ precision} across every colored packet. \\ \tabhline
+      \textbf{Fault Locating} & E2E only (cannot pinpoint transit drop hop) & \textbf{Hop-by-hop} loss/delay + path restoration. \\ \tabhline
+      \textbf{Reporting Speed} & SNMP polling (minutes) & \textbf{gRPC Telemetry push} (second-level) \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -168,7 +168,7 @@
       \hdrstrut\hdrtext{Loop Stage} & \hdrtext{Automated Action on SLA Degradation} \\
       \textbf{1. Detect} & iFIT flags delay $>10$\,ms or loss $>0.001\%$ on SRv6 Policy via gRPC Telemetry. \\ \tabhline
       \textbf{2. Demarcate} & NCE-IP compares per-hop counters (PE1 $\to$ P1 $\to$ P2 $\to$ PE4) to isolate exact degraded link/SFP. \\ \tabhline
-      \textbf{3. Self-Heal} & PCE recomputes low-delay backup path avoiding faulty link \& pushes updated SRv6 SID-list via BGP SR Policy! \\ \tabbottomrule
+      \textbf{3. Self-Heal} & PCE recomputes low-delay backup path avoiding faulty link \& pushes updated SRv6 SID-list via BGP SR Policy. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}

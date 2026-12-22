@@ -22,13 +22,13 @@
         }
       }
 
-      \hwNoteStrip[hw blue]{3.60, 0.34}{6.70cm}{\textbf{Clos Rules:} Full-mesh Leaf$\leftrightarrow$Spine; zero Leaf$\leftrightarrow$Leaf horizontal links (except M-LAG peer-link); Spine=SFU, Leaf=LPU!}
+      \hwNoteStrip[hw blue]{3.60, 0.34}{6.70cm}{\textbf{Clos Rules:} Full-mesh Leaf$\leftrightarrow$Spine; zero Leaf$\leftrightarrow$Leaf horizontal links (except M-LAG peer-link); Spine=SFU, Leaf=LPU}
 
       % Right Pane: ToR vs MoR vs EoR Cabling
       \hwPane{7.50, 0.00}{13.80, 3.05}{wireOrange}{DC Integrated Cabling: ToR vs MoR vs EoR (42U Racks)}
 
       \node[hw box, hw green, minimum width=1.80cm, minimum height=1.35cm] (tor) at (8.62, 1.66)
-        {\textbf{ToR}\hwSub{Top of Rack}\hwSub{Short Cables}\hwSub{Cloud DC Def!}};
+        {\textbf{ToR}\hwSub{Top of Rack}\hwSub{Short Cables}\hwSub{Cloud DC Def}};
       \node[hw box, hw aqua, minimum width=1.80cm, minimum height=1.35cm] (mor) at (10.65, 1.66)
         {\textbf{MoR}\hwSub{Middle of Row}\hwSub{Balanced Cable}\hwSub{Central SW}};
       \node[hw box, hw muted, minimum width=1.80cm, minimum height=1.35cm] (eor) at (12.68, 1.66)
@@ -57,7 +57,7 @@
       \node[hw box, hw muted, minimum width=2.70cm, minimum height=0.36cm] (t2o) at (5.05, 1.44) {\textbf{Host OS} (Win / Linux)};
       \node[hw box, hw dark, minimum width=2.70cm, minimum height=0.34cm] (t2p) at (5.05, 1.02) {\textbf{Server Hardware}};
 
-      \hwNoteStrip[hw blue]{3.38, 0.34}{6.25cm}{Type 1 runs directly on hardware (Enterprise DC standard); Type 2 is for labs!}
+      \hwNoteStrip[hw blue]{3.38, 0.34}{6.25cm}{Type 1 runs directly on hardware (Enterprise DC standard); Type 2 is for labs}
 
       % Right Pane: Memory Virtualization (VA -> PA -> MA) & vSwitch
       \hwPane{7.05, 0.00}{13.80, 3.05}{ceeViolet}{Memory Address Translation (\cmd{VA $\to$ PA $\to$ MA}) \& Server vSwitch}
@@ -94,7 +94,7 @@
       \draw[hw arr, ceeViolet] (cmp.south) -- (cn.north);
       \draw[hw arr, ceeViolet] (cmp.south) -- (nt.north);
 
-      \hwNoteStrip[hw blue]{3.38, 0.44}{6.25cm}{\textbf{Note:} OpenStack orchestrates resource pools via Hypervisors, SDS \& SDN Controllers!}
+      \hwNoteStrip[hw blue]{3.38, 0.44}{6.25cm}{\textbf{Note:} OpenStack orchestrates resource pools via Hypervisors, SDS \& SDN Controllers}
 
       % Right Pane: VM vs Container Architecture
       \hwPane{7.05, 0.00}{13.80, 3.05}{ceeGreen!85!black}{VM (Hardware Virt) vs Container (OS-Level Shared Kernel)}
@@ -102,7 +102,7 @@
       \node[hw box, hw orange, minimum width=2.80cm, minimum height=1.55cm] (vm) at (8.75, 1.66)
         {\textbf{Virtual Machine}\hwSub{App + Bins/Libs}\hwSub{\textbf{Full Guest OS} (Heavy)}\hwSub{Hypervisor (Hardware)}\hwSub{Strong Isolation, Slow Boot}};
       \node[hw box, hw green, minimum width=2.85cm, minimum height=1.55cm] (ct) at (12.10, 1.66)
-        {\textbf{Container (Docker/K8s)}\hwSub{App + Bins/Libs}\hwSub{\textbf{NO Guest OS!}}\hwSub{Container Engine + Host OS}\hwSub{Shared Kernel, ms Boot!}};
+        {\textbf{Container (Docker/K8s)}\hwSub{App + Bins/Libs}\hwSub{\textbf{NO Guest OS}}\hwSub{Container Engine + Host OS}\hwSub{Shared Kernel, ms Boot}};
 
       \draw[hw biarr, headerbg] (vm.east) -- node[hw lbl, above=1pt, text=headerbg] {vs} (ct.west);
 
@@ -144,26 +144,26 @@
 
       \node[hw dev, hw blue, minimum width=1.95cm, minimum height=0.62cm] (la) at (1.55, 2.08) {Leaf1A (Master)\hwSub{DFS Pri 150}\hwSub{V-STP Virtual Bridge}};
       \node[hw dev, hw aqua, minimum width=1.95cm, minimum height=0.62cm] (lb) at (5.20, 2.08) {Leaf1B (Backup)\hwSub{DFS Pri 100}\hwSub{Sync MAC/ARP/IGMP}};
-      \node[hw dev, hw orange, minimum width=2.45cm, minimum height=0.52cm] (sv) at (3.38, 0.96) {Server / FW / AR\hwSub{LACP Bond (Sees 1 Switch!)}};
+      \node[hw dev, hw orange, minimum width=2.45cm, minimum height=0.52cm] (sv) at (3.38, 0.96) {Server / FW / AR\hwSub{LACP Bond (Sees 1 Switch)}};
 
       \draw[hw biarr, ceeBlue, line width=1.0pt] ([yshift=0.14cm]la.east) -- node[hw lbl, above=1pt, text=ceeBlue] {Peer-Link (Eth-Trunk0)} ([yshift=0.14cm]lb.west);
       \draw[hw biarr, withdrawnred, dashed, line width=0.80pt] ([yshift=-0.16cm]la.east) -- node[hw lbl, below=1pt, text=withdrawnred] {DAD Heartbeat (L3)} ([yshift=-0.16cm]lb.west);
       \draw[hw link, ceeGreen!80!black, line width=0.85pt] (la.south) -- node[hw lbl, left=2pt, text=ceeGreen!80!black] {M-LAG 1} (sv.north west);
       \draw[hw link, ceeGreen!80!black, line width=0.85pt] (lb.south) -- node[hw lbl, right=2pt, text=ceeGreen!80!black] {M-LAG 1} (sv.north east);
 
-      \hwNoteStrip[hw green]{3.38, 0.28}{6.25cm}{Independent control planes $\Rightarrow$ \textbf{Hitless ISSU upgrade} (vs iStack)!}
+      \hwNoteStrip[hw green]{3.38, 0.28}{6.25cm}{Independent control planes $\Rightarrow$ \textbf{Hitless ISSU upgrade} (vs iStack)}
 
       % Right Pane: Peer-Link Failure (Split-Brain) & Traffic Isolation Rule
       \hwPane{7.05, 0.00}{13.80, 3.05}{withdrawnred}{M-LAG Anti-Loop Rule \& Peer-Link Failure (DAD Action)}
 
       \node[hw box, hw blue, minimum width=2.85cm, minimum height=1.22cm] (r1) at (8.70, 1.72)
-        {\textbf{Unidirectional Isolation}\hwSub{Traffic arriving on}\hwSub{\textbf{Peer-Link} is NEVER}\hwSub{sent out M-LAG ports!}\hwSub{(Prevents L2 Loops!)}};
+        {\textbf{Unidirectional Isolation}\hwSub{Traffic arriving on}\hwSub{\textbf{Peer-Link} is NEVER}\hwSub{sent out M-LAG ports}\hwSub{(Prevents L2 Loops)}};
       \node[hw box, hw red, minimum width=2.95cm, minimum height=1.22cm] (r2) at (12.08, 1.72)
-        {\textbf{Peer-Link Down + DAD OK}\hwSub{Backup enters \cmd{Error-Down}}\hwSub{on all ports EXCEPT}\hwSub{Peer-Link / Mgmt / DAD}\hwSub{(Master keeps forwarding!)}};
+        {\textbf{Peer-Link Down + DAD OK}\hwSub{Backup enters \cmd{Error-Down}}\hwSub{on all ports EXCEPT}\hwSub{Peer-Link / Mgmt / DAD}\hwSub{(Master keeps forwarding)}};
 
       \draw[hw arr, withdrawnred] (r1.east) -- (r2.west);
 
-      \hwNoteStrip[hw red]{10.42, 0.34}{6.25cm}{If Peer-Link AND DAD both fail $\to$ Peer is dead; surviving node stays Master!}
+      \hwNoteStrip[hw red]{10.42, 0.34}{6.25cm}{If Peer-Link AND DAD both fail $\to$ Peer is dead; surviving node stays Master}
     \end{tikzpicture}%
   }%
 }
@@ -180,21 +180,21 @@
       \node[hw dev, hw blue, minimum width=3.15cm, minimum height=0.66cm] (la) at (3.25, 1.46)
         {Leaf1A (Master — 10.6.140.4)\hwSub{Vlanif1300/1301 (Anycast MAC)}\hwSub{Monitor-Link: 10GE1/0/1 $\to$ 47/48}};
       \node[hw dev, hw green, minimum width=3.15cm, minimum height=0.66cm] (lb) at (10.55, 1.46)
-        {Leaf1B (Backup — 10.6.140.5)\hwSub{Vlanif1300/1301 (Same MAC)}\hwSub{Takes 100\% Traffic on Fault!}};
+        {Leaf1B (Backup — 10.6.140.5)\hwSub{Vlanif1300/1301 (Same MAC)}\hwSub{Takes 100\% Traffic on Fault}};
 
       \node[hw box, hw orange, minimum width=2.85cm, minimum height=0.44cm] (vm1) at (3.65, 0.58)
         {\textbf{VM1} (VLAN 1300: \cmd{.10.1}) $\vert$ M-LAG 1};
       \node[hw box, hw aqua, minimum width=2.85cm, minimum height=0.44cm] (vm2) at (10.15, 0.58)
         {\textbf{VM2} (VLAN 1301: \cmd{.20.1}) $\vert$ M-LAG 2};
 
-      \draw[hw dasharr, withdrawnred, line width=0.90pt] (sp.south west) -- node[hw lbl, left=2pt, text=withdrawnred] {10GE1/0/1 ($\times$ Down!)} (la.north);
+      \draw[hw dasharr, withdrawnred, line width=0.90pt] (sp.south west) -- node[hw lbl, left=2pt, text=withdrawnred] {10GE1/0/1 ($\times$ Down)} (la.north);
       \draw[hw link, ceeGreen!80!black, line width=0.95pt] (sp.south east) -- node[hw lbl, right=2pt, text=ceeGreen!80!black] {Active Uplink} (lb.north);
       \draw[hw biarr, ceeBlue] (la.east) -- node[hw lbl, above=1pt, text=ceeBlue] {Peer-Link Eth-Trunk0} node[hw lbl, below=1pt, text=headerbg] {10GE1/0/11--12} (lb.west);
       \draw[hw dasharr, withdrawnred] (la.south) -- (vm1.north);
       \draw[hw link, ceeGreen!80!black] (lb.south) -- (vm2.north);
       \draw[hw link, ceeGreen!80!black] (lb.south west) -- (vm1.north east);
 
-      \hwNoteStrip[hw blue]{6.90, 0.20}{13.20cm}{\textbf{Why Monitor-Link?} When Leaf1A's uplink fails, Monitor-Link shuts downlines \cmd{47/48} $\to$ VM instantly shifts to Leaf1B; waits \textbf{60\,s} on recovery for OSPF!}
+      \hwNoteStrip[hw blue]{6.90, 0.20}{13.20cm}{\textbf{Why Monitor-Link?} When Leaf1A's uplink fails, Monitor-Link shuts downlines \cmd{47/48} $\to$ VM instantly shifts to Leaf1B; waits \textbf{60\,s} on recovery for OSPF}
     \end{tikzpicture}%
   }%
 }

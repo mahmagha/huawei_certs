@@ -8,11 +8,11 @@
 \pageheader[15 SA Cases]{Integrated Multi-Domain Enterprise Solution Architecture Cases}{Combining CloudCampus (Wi-Fi 7), SD-WAN (200 Branches), CloudWAN (SRv6/FlexE) \& CloudFabric (Dual-DC MDC) into One Proposal}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[headerbg]{End-to-End Multi-Domain Enterprise Solution Architecture Case}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzSaCases}
+    \hwdiagram{\tikzSaCases}
     \vspace{-4pt}
   \end{center}
 
@@ -27,9 +27,10 @@
       \textbf{Unified Security} & Share user/EPG identity across NAC, SASE, USG \cmd{vsys} \& HiSec Insight for end-to-end Zero-Trust. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeGreen]{Executive Proposal Summary Structure}
   {%
     \hwTabStyle{7.0}{8.8}{1.26}{2.5pt}
@@ -55,7 +56,7 @@
       \textbf{Controller} & 3-Node HA \textbf{iMaster NCE} cluster + N1 Advanced + 5-yr SnS + CampusInsight/FabricInsight telemetry. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -65,7 +66,7 @@
 \pageheader[16 SA Traps]{Top 10 HCIP-Datacom Solution Architect V1.0 (H12-822) Exam Traps}{Rapid-Fire Presales, Portfolio, Sizing, Wi-Fi 7, SD-WAN, CloudFabric, SASE \& Licensing Distinctions}
 
 \noindent
-\begin{minipage}[t]{0.49\textwidth}
+\begin{hwcol}{0.49\textwidth}
   \sectitle[withdrawnred]{Traps 1--5: Campus, Wi-Fi 7, WAN \& DCN}
   {%
     \hwTabStyle{7.0}{8.8}{1.28}{2.6pt}
@@ -92,9 +93,10 @@
       \textbf{802.3bt (PoE++)} & 60/51\,W (T3) $\vert$ 90/71.3\,W (T4) & Wi-Fi 7 APs (Type 3/4), Agile RUs \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.49\textwidth}
+\begin{hwcol}{0.49\textwidth}
   \sectitle[ceeBlue]{Traps 6--10: Security, BoQ, Licensing \& Delivery}
   {%
     \hwTabStyle{7.0}{8.8}{1.28}{2.6pt}
@@ -121,4 +123,5 @@
       \textbf{ER/ZR (40/80\,km)} & OS2 SMF & Intra-city DCI (ER) / long-haul (ZR) \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+
+\end{hwcol}

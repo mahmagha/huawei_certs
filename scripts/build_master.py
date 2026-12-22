@@ -161,6 +161,18 @@ def resolve_slide_spec(pdf_path: Path, sheet_spec: str) -> tuple[str, int]:
     return compress_pages(slide_pages), len(slide_pages)
 
 
+def check_spec(pdf_path: Path, spec: str, sheets: int) -> None:
+    """Reject a curriculum entry that points past the end of its binder or repeats a sheet."""
+    wanted = expand_spec(spec)
+    bad = [p for p in wanted if not 1 <= p <= sheets]
+    if bad or len(set(wanted)) != len(wanted):
+        raise SystemExit(f"ERROR: spec '{spec}' is invalid for {pdf_path.name} ({sheets} sheets): {bad or 'repeated sheet'}")
+
+
+def pdf_page_count(pdf_path: Path) -> int:
+    return int(subprocess.check_output(["qpdf", "--show-npages", str(pdf_path)], text=True))
+
+
 def split_contiguous_runs(pages: list[int]) -> list[tuple[int, int]]:
     if not pages:
         return []
@@ -194,6 +206,8 @@ def main() -> None:
         if not pdf_path.exists():
             raise SystemExit(f"ERROR: Missing {pdf_path}. Run 'make {args.mode}' first.")
         bm_title = title.replace(r"\&", "&")
+        if orient != "slides":  # slide specs are resolved, and checked, by sheet destination
+            check_spec(pdf_path, page_spec, pdf_page_count(pdf_path))
 
         if orient == "slides":
             include_spec, pages = resolve_slide_spec(pdf_path, page_spec)
@@ -302,6 +316,9 @@ def main() -> None:
             stdout=subprocess.DEVNULL,
         )
 
+    built = pdf_page_count(BUILD / f"master_{args.mode}.pdf")
+    if built != total_pages:
+        raise SystemExit(f"ERROR: {out_name} has {built} pages, expected {total_pages} (does the cover spill?)")
     out_pdf = DIST / out_name
     out_pdf.write_bytes((BUILD / f"master_{args.mode}.pdf").read_bytes())
     print(f" [OK] Built deduplicated {out_pdf} ({total_pages} {unit_label.lower()})")

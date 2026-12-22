@@ -8,11 +8,11 @@
 \pageheader[14 WAN DiffServ]{Bearer WAN SLA I: DiffServ QoS, PFE / TM Pipeline \& Priority Mapping}{Best-Effort / IntServ / DiffServ Models, Huawei Uplink/Downlink PFE+TM Sequence, DSCP/EXP/802.1p Table, CAR, Shaping \& WRED}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[wireOrange]{Huawei NetEngine DiffServ QoS Processing Sequence (PFE + TM)}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzWanQosPipeline}
+    \hwdiagram{\tikzWanQosPipeline}
     \vspace{-4pt}
   \end{center}
 
@@ -23,26 +23,26 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{802.1p} & \hdrtext{MPLS EXP} & \hdrtext{IP Prec} & \hdrtext{DSCP Range} & \hdrtext{Class Name \& Typical WAN Traffic} \\
       \textbf{7 / 6} & \textbf{7 / 6} & \textbf{7 / 6} & \textbf{56--63 / 48--55} & \textbf{CS7 / CS6}: Network control (BGP, OSPF, IS-IS, BFD) \\ \tabhline
-      \textbf{5} & \textbf{5} & \textbf{5} & \textbf{40--47} & \textbf{EF (46)}: Expedited Forwarding — Voice, Relay Prot. (SP!) \\ \tabhline
+      \textbf{5} & \textbf{5} & \textbf{5} & \textbf{40--47} & \textbf{EF (46)}: Expedited Forwarding — Voice, Relay Prot. (SP) \\ \tabhline
       \textbf{4} & \textbf{4} & \textbf{4} & \textbf{32--39} & \textbf{AF4 (AF41--43)}: Core production, HD video conference \\ \tabhline
       \textbf{3} & \textbf{3} & \textbf{3} & \textbf{24--31} & \textbf{AF3 (AF31--33)}: Signaling, critical enterprise apps \\ \tabhline
       \textbf{2 / 1} & \textbf{2 / 1} & \textbf{2 / 1} & \textbf{16--23 / 8--15} & \textbf{AF2 / AF1}: Office OA, transactional data \\ \tabhline
       \textbf{0} & \textbf{0} & \textbf{0} & \textbf{0--7} & \textbf{BE (0)}: Best-Effort bulk downloads / web \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeGreen]{Four DiffServ QoS Components \& Algorithms}
   {%
     \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
     \begin{tabularx}{\linewidth}{M{2.30cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{QoS Component} & \hdrtext{Mechanism \& Huawei Device Behavior} \\
-      \textbf{1. Classify \& Mark} & \textbf{BA (Behavior Aggregate)}: rough match on DSCP/EXP/802.1p $\to$ internal Service Class + Color. \textbf{MF (Multi-Field)}: granular 5-tuple ACL/MQC match! \\ \tabhline
-      \textbf{2. Police vs Shape} & Both use \textbf{Token Bucket}: \textbf{CAR (Policing)} drops/re-marks excess packets immediately (PFE, In/Out). \textbf{Shaping} buffers excess in queue \& smooths egress rate (TM, Out only!). \\ \tabhline
+      \textbf{1. Classify \& Mark} & \textbf{BA (Behavior Aggregate)}: rough match on DSCP/EXP/802.1p $\to$ internal Service Class + Color. \textbf{MF (Multi-Field)}: granular 5-tuple ACL/MQC match. \\ \tabhline
+      \textbf{2. Police vs Shape} & Both use \textbf{Token Bucket}: \textbf{CAR (Policing)} drops/re-marks excess packets immediately (PFE, In/Out). \textbf{Shaping} buffers excess in queue \& smooths egress rate (TM, Out only). \\ \tabhline
       \textbf{3. Queue Sched.} & \textbf{SP} (Strict Priority: drains EF/CS first; risk of starving low queues) $\vert$ \textbf{WFQ} (weighted fair BW share) $\vert$ \textbf{FIFO} (no priority). \\ \tabhline
-      \textbf{4. Cong. Avoid} & \textbf{Tail Drop} causes TCP global synchronization $\to$ use \textbf{WRED} (drops Yellow/Red packets probabilistically BEFORE queue fills!). \\ \tabbottomrule
+      \textbf{4. Cong. Avoid} & \textbf{Tail Drop} causes TCP global synchronization $\to$ use \textbf{WRED} (drops Yellow/Red packets probabilistically BEFORE queue fills). \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -54,11 +54,11 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{QoS Model} & \hdrtext{Characteristics \& Scaling} \\
       \textbf{Best-Effort} & Zero delay/loss guarantee; default Internet forwarding. \\ \tabhline
-      \textbf{IntServ (RSVP)} & Per-flow end-to-end resource reservation — exact SLA, terrible core scaling! \\ \tabhline
-      \textbf{DiffServ} & Per-Hop Behavior (PHB) by class — stateless in core, standard on WANs! \\ \tabbottomrule
+      \textbf{IntServ (RSVP)} & Per-flow end-to-end resource reservation — exact SLA, terrible core scaling. \\ \tabhline
+      \textbf{DiffServ} & Per-Hop Behavior (PHB) by class — stateless in core, standard on WANs. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -68,11 +68,11 @@
 \pageheader[15 WAN Slicing]{Bearer WAN SLA II: Network Slicing (FlexE Hard Slicing vs Channelized Sub-IF)}{Why Statistical QoS Falls Short for Production SLAs, FlexE TDM Calendar Architecture, Channelized Sub-Interfaces \& Slice Lifecycle}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[wireOrange]{FlexE L1.5 TDM Hard Slicing vs Channelized Sub-IF vs Soft HQoS}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzFlexeSlicing}
+    \hwdiagram{\tikzFlexeSlicing}
     \vspace{-4pt}
   \end{center}
 
@@ -83,25 +83,25 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Dimension} & \hdrtext{FlexE Slicing} & \hdrtext{Channelized Sub-IF} & \hdrtext{QoS / HQoS Queues} \\
       \textbf{Isolation Layer} & \textbf{L1.5 Physical (TDM)} & L2/L3 Logical Sub-IF & L3 Packet Queues \\ \tabhline
-      \textbf{Isolation Type} & \textbf{Hard (100\% BW!)} & Hard/Semi-Hard (TM) & Soft (Statistical) \\ \tabhline
-      \textbf{Granularity} & \textbf{5\,Gbit/s} (or 1G FlexE+) & \textbf{Mbps-level} (fine!) & Kbps / Flow level \\ \tabhline
+      \textbf{Isolation Type} & \textbf{Hard (100\% BW)} & Hard/Semi-Hard (TM) & Soft (Statistical) \\ \tabhline
+      \textbf{Granularity} & \textbf{5\,Gbit/s} (or 1G FlexE+) & \textbf{Mbps-level} (fine) & Kbps / Flow level \\ \tabhline
       \textbf{Deterministic Dly} & \textbf{Best} (zero burst impact) & High (dedicated sched) & Variable under load \\ \tabhline
       \textbf{Best Use Case} & Power relay, train, finance core & Mid/small branch slices & Common enterprise apps \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeGreen]{FlexE (Flexible Ethernet) Architecture \& Key Concepts}
   {%
     \hwTabStyle{7.3}{9.4}{1.38}{2.8pt}
     \begin{tabularx}{\linewidth}{M{2.30cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{FlexE Concept} & \hdrtext{Technical Function (OIF FlexE 2.0 / 2.1)} \\
-      \textbf{FlexE Shim} & Inserted between Ethernet MAC and PHY layers; divides each 100GE PHY into \textbf{20 TDM calendar slots} (5\,Gbit/s each) at 64B/66B block level! \\ \tabhline
-      \textbf{3 Core Functions} & \textbf{1. Bonding} (e.g., $2 \times 100\text{GE} \to 200\text{G}$); \textbf{2. Sub-rating} (e.g., 50G over 100GE); \textbf{3. Channelization} (multiple isolated logical FlexE interfaces on 1 PHY!). \\ \tabhline
-      \textbf{Hierarchical Slice} & Combines \textbf{FlexE hard slices} for major industries/departments + \textbf{Channelized Sub-IFs / HQoS} inside a slice for sub-services! \\ \tabhline
-      \textbf{SRv6 + Slice ID} & Maps a VPN / SRv6 Policy to a dedicated \textbf{FlexE Slice Interface} (or IPv6 Hop-by-Hop \textbf{Slice-ID}) so forwarding stays strictly inside the slice! \\ \tabbottomrule
+      \textbf{FlexE Shim} & Inserted between Ethernet MAC and PHY layers; divides each 100GE PHY into \textbf{20 TDM calendar slots} (5\,Gbit/s each) at 64B/66B block level. \\ \tabhline
+      \textbf{3 Core Functions} & \textbf{1. Bonding} (e.g., $2 \times 100\text{GE} \to 200\text{G}$); \textbf{2. Sub-rating} (e.g., 50G over 100GE); \textbf{3. Channelization} (multiple isolated logical FlexE interfaces on 1 PHY). \\ \tabhline
+      \textbf{Hierarchical Slice} & Combines \textbf{FlexE hard slices} for major industries/departments + \textbf{Channelized Sub-IFs / HQoS} inside a slice for sub-services. \\ \tabhline
+      \textbf{SRv6 + Slice ID} & Maps a VPN / SRv6 Policy to a dedicated \textbf{FlexE Slice Interface} (or IPv6 Hop-by-Hop \textbf{Slice-ID}) so forwarding stays strictly inside the slice. \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -112,8 +112,8 @@
     \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Topic} & \hdrtext{Huawei CloudWAN Key Point} \\
-      \textbf{Absolute BW} & \textbf{FlexE-based network slicing} (NOT SRv6 Policy, iFIT, or Telemetry) is the technology that \textbf{absolutely guarantees bandwidth}! \\ \tabhline
-      \textbf{NCE-IP Lifecycle} & iMaster NCE-IP automates slice planning, FlexE slot allocation, service-to-slice binding, and real-time per-slice SLA monitoring! \\ \tabbottomrule
+      \textbf{Absolute BW} & \textbf{FlexE-based network slicing} (NOT SRv6 Policy, iFIT, or Telemetry) is the technology that \textbf{absolutely guarantees bandwidth}. \\ \tabhline
+      \textbf{NCE-IP Lifecycle} & iMaster NCE-IP automates slice planning, FlexE slot allocation, service-to-slice binding, and real-time per-slice SLA monitoring. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}

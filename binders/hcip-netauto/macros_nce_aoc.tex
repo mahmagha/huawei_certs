@@ -15,14 +15,14 @@
          $\bullet$ \textbf{Dial-Out (Static/Def):} Device initiates\\
          \quad TCP to Collector (e.g., port 57400)\\
          $\bullet$ \textbf{Dial-In (Dynamic):} Collector dials\\
-         \quad device \& subscribes on demand!};
+         \quad device \& subscribes on demand};
       \node[hw box, hw green, minimum width=2.95cm, minimum height=1.24cm] (col) at (11.95, 1.72)
         {\textbf{Telemetry Collector}\hwSub{iMaster NCE / Insight}\hwSub{Decodes \cmd{.proto} GPB}\hwSub{Stores in TSDB / AI}};
 
       \draw[hw arr, ceeBlue, line width=0.90pt] (dev.east) -- node[hw lbl, above=1pt, text=ceeBlue] {Push} (tr.west);
       \draw[hw arr, ceeGreen!80!black, line width=0.90pt] (tr.east) -- node[hw lbl, above=1pt, text=ceeGreen!80!black] {Stream} (col.west);
 
-      \hwNoteStrip[hw yellow]{6.90, 0.34}{13.20cm}{\textbf{GPB (Google Protocol Buffers):} Compact binary serialization defined by \cmd{.proto} files — 3--10$\times$ smaller \& faster than XML/JSON!}
+      \hwNoteStrip[hw yellow]{6.90, 0.34}{13.20cm}{\textbf{GPB (Google Protocol Buffers):} Compact binary serialization defined by \cmd{.proto} files — 3--10$\times$ smaller \& faster than XML/JSON}
     \end{tikzpicture}%
   }%
 }
@@ -36,7 +36,7 @@
       \node[hw box, hw orange, minimum width=2.85cm, minimum height=1.24cm] (ev) at (1.78, 1.72)
         {\textbf{1. Event Triggers}\hwSub{Syslog / Alarm Match}\hwSub{Timer / Cron Schedule}\hwSub{CLI Pattern / SNMP}};
       \node[hw box, hw blue, minimum width=3.45cm, minimum height=1.24cm] (op) at (5.72, 1.72)
-        {\textbf{2. OPS Assistant (On-Box)}\hwSub{Executes Local Python 3}\hwSub{Uses \cmd{ops.OPSConnection()}}\hwSub{Zero External Server!}};
+        {\textbf{2. OPS Assistant (On-Box)}\hwSub{Executes Local Python 3}\hwSub{Uses \cmd{ops.OPSConnection()}}\hwSub{Zero External Server}};
       \node[hw box, hw violet, minimum width=2.85cm, minimum height=1.24cm] (ac) at (9.68, 1.72)
         {\textbf{3. Local Actions}\hwSub{Run VRP CLI / REST}\hwSub{Modify Config / Shut IF}\hwSub{Send Syslog / Email}};
       \node[hw box, hw aqua, minimum width=2.15cm, minimum height=1.24cm] (ex) at (12.58, 1.72)
@@ -46,7 +46,7 @@
       \draw[hw arr, ceeBlue] (op.east) -- (ac.west);
       \draw[hw biarr, fiberAqua!85!black] (ac.east) -- (ex.west);
 
-      \hwNoteStrip[hw green]{6.90, 0.34}{13.20cm}{\textbf{OPS Advantage:} Runs Python directly inside CloudEngine switch Linux/VRP sandbox $\to$ millisecond local self-healing even if WAN is down!}
+      \hwNoteStrip[hw green]{6.90, 0.34}{13.20cm}{\textbf{OPS Advantage:} Runs Python directly inside CloudEngine switch Linux/VRP sandbox $\to$ millisecond local self-healing even if WAN is down}
     \end{tikzpicture}%
   }%
 }
@@ -65,9 +65,9 @@
       \draw[hw arr, ceeGreen!80!black, line width=0.85pt] (11.70, 1.44) --
         node[hw lbl, above=1.2pt, text=ceeGreen!80!black] {2. \cmd{200 OK} + \cmd{token\_id} (or \cmd{X-ACCESS-TOKEN} / \cmd{X-AUTH-TOKEN})} (2.10, 1.44);
       \draw[hw arr, ceeViolet, line width=0.85pt] (2.10, 1.04) --
-        node[hw lbl, above=1.2pt, text=ceeViolet] {3. \cmd{GET/POST/PUT} Service URI with Header \cmd{X-ACCESS-TOKEN: <tok>} $\to$ Auto NETCONF Push!} (11.70, 1.04);
+        node[hw lbl, above=1.2pt, text=ceeViolet] {3. \cmd{GET/POST/PUT} Service URI with Header \cmd{X-ACCESS-TOKEN: <tok>} $\to$ Auto NETCONF Push} (11.70, 1.04);
 
-      \hwNoteStrip[hw red]{6.90, 0.28}{13.20cm}{\textbf{Lifecycle Rule:} Cache the token until expiry (typically 10--30 min), refresh on \cmd{401}, and always \cmd{DELETE} token on logout!}
+      \hwNoteStrip[hw red]{6.90, 0.28}{13.20cm}{\textbf{Lifecycle Rule:} Cache the token until expiry (typically 10--30 min), refresh on \cmd{401}, and always \cmd{DELETE} token on logout}
     \end{tikzpicture}%
   }%
 }
@@ -91,7 +91,7 @@
       \draw[hw arr, ceeViolet] (aoc.east) -- (snd.west);
       \draw[hw arr, ceeGreen!80!black] (snd.east) -- (ne.west);
 
-      \hwNoteStrip[hw violet]{6.90, 0.34}{13.20cm}{\textbf{Decoupling:} \textbf{SSP} models business intent (e.g., L3VPN); \textbf{SND} adapts vendor-specific NE syntax $\to$ plug-and-play multi-vendor automation!}
+      \hwNoteStrip[hw violet]{6.90, 0.34}{13.20cm}{\textbf{Decoupling:} \textbf{SSP} models business intent (e.g., L3VPN); \textbf{SND} adapts vendor-specific NE syntax $\to$ plug-and-play multi-vendor automation}
     \end{tikzpicture}%
   }%
 }
@@ -107,9 +107,9 @@
       \node[hw step, hw violet, minimum width=2.35cm, minimum height=0.98cm] (a2) at (4.18, 1.74)
         {\textbf{2. Jinja2 / Py}\hwSub{Maps Service Data}\hwSub{$\to$ Per-NE XML}\hwSub{via SND Model}};
       \node[hw step, hw orange, minimum width=2.35cm, minimum height=0.98cm] (a3) at (6.90, 1.74)
-        {\textbf{3. Dry-Run Diff}\hwSub{Preview Exact}\hwSub{XML / CLI Diff}\hwSub{Zero Live Touch!}};
+        {\textbf{3. Dry-Run Diff}\hwSub{Preview Exact}\hwSub{XML / CLI Diff}\hwSub{Zero Live Touch}};
       \node[hw step, hw green, minimum width=2.35cm, minimum height=0.98cm] (a4) at (9.62, 1.74)
-        {\textbf{4. 2-Phase Commit}\hwSub{Push to All NEs}\hwSub{All Succeed OR}\hwSub{All Roll Back!}};
+        {\textbf{4. 2-Phase Commit}\hwSub{Push to All NEs}\hwSub{All Succeed OR}\hwSub{All Roll Back}};
       \node[hw step, hw aqua, minimum width=2.30cm, minimum height=0.98cm] (a5) at (12.35, 1.74)
         {\textbf{5. Sync Audit}\hwSub{Detect Drift}\hwSub{Sync-From / To}\hwSub{1-Click Rollback}};
 
@@ -118,7 +118,7 @@
       \draw[hw arr, wireOrange] (a3.east) -- (a4.west);
       \draw[hw arr, ceeGreen!80!black] (a4.east) -- (a5.west);
 
-      \hwNoteStrip[hw blue]{6.90, 0.40}{13.20cm}{\textbf{All-or-Nothing Atomicity:} If NE-3 rejects a cross-network VPN change, AOC automatically rolls back NE-1 \& NE-2!}
+      \hwNoteStrip[hw blue]{6.90, 0.40}{13.20cm}{\textbf{All-or-Nothing Atomicity:} If NE-3 rejects a cross-network VPN change, AOC automatically rolls back NE-1 \& NE-2}
     \end{tikzpicture}%
   }%
 }
@@ -145,7 +145,7 @@
       \draw[hw arr, ceeViolet] (d3.east) -- (d4.west);
       \draw[hw arr, ceeGreen!80!black] (d4.east) -- (d5.west);
 
-      \hwNoteStrip[hw muted]{6.90, 0.40}{13.20cm}{\textbf{Source of Truth (SoT):} Network intent lives in Git (YAML/JSON) — NEVER edit production switches manually via CLI!}
+      \hwNoteStrip[hw muted]{6.90, 0.40}{13.20cm}{\textbf{Source of Truth (SoT):} Network intent lives in Git (YAML/JSON) — NEVER edit production switches manually via CLI}
     \end{tikzpicture}%
   }%
 }
@@ -178,7 +178,7 @@
       \draw[hw arr, ceeViolet] (b2.east) -- (r1.west);
       \draw[hw arr, withdrawnred] (b3.east) -- (r2.west);
 
-      \hwNoteStrip[hw blue]{6.90, 0.30}{13.20cm}{\textbf{Golden Rule:} Prefer model-driven APIs (NETCONF/RESTCONF/gRPC) over screen-scraping CLI (\cmd{paramiko}) whenever supported!}
+      \hwNoteStrip[hw blue]{6.90, 0.30}{13.20cm}{\textbf{Golden Rule:} Prefer model-driven APIs (NETCONF/RESTCONF/gRPC) over screen-scraping CLI (\cmd{paramiko}) whenever supported}
     \end{tikzpicture}%
   }%
 }

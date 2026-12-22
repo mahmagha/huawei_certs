@@ -5,11 +5,11 @@
 \pageheader[04 Huawei VRP CLI]{Huawei VRP Basics, CLI Navigation \& Device Management}{VRP Views, Storage \& File System, Command Levels 0--15, Shortcuts, Boot Management \& Console/VTY/SSH}
 
 \noindent
-\begin{minipage}[t]{0.49\textwidth}
+\begin{hwcol}{0.49\textwidth}
   \sectitle[ceeBlue]{VRP CLI Views \& Navigation Hierarchy}
   \begin{center}
     \vspace{-3pt}
-    \resizebox{\linewidth}{!}{\tikzVRPViews}
+    \hwdiagram{\tikzVRPViews}
     \vspace{-4pt}
   \end{center}
 
@@ -64,9 +64,9 @@
       \cmd{undo ...} & Negate / restore default & \cmd{Ctrl+]} & Terminate Telnet/inbound \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.49\textwidth}
+\begin{hwcol}{0.49\textwidth}
   \sectitle[headerbg]{File System, Configuration \& Startup Management (User View)}
   {%
     \scriptsize
@@ -85,7 +85,7 @@
       \cmd{display current-configuration} & Inspect active running config in \textbf{SDRAM} (any view). \\ \tabhline
       \cmd{display saved-configuration} & Inspect startup config stored in \textbf{Flash}. \\ \tabhline
       \cmd{compare configuration} & Diff running config against next-startup saved config. \\ \tabhline
-      \cmd{reset saved-configuration} & Wipe startup config; takes effect after \cmd{reboot} (answer \textbf{N} to save prompt!). \\ \grprule
+      \cmd{reset saved-configuration} & Wipe startup config; takes effect after \cmd{reboot} (answer \textbf{N} to save prompt). \\ \grprule
       \cmd{display startup} & Verify current \& next-boot VRP image (\cmd{.cc}), config (\cmd{.cfg}), patch (\cmd{.pat}). \\ \tabhline
       \cmd{startup system-software \textit{f.cc}} & Set VRP system image for next boot. \\ \tabhline
       \cmd{startup saved-configuration \textit{f.cfg}} & Bind a specific config file for next boot (must exist in Flash). \\ \tabhline
@@ -117,5 +117,5 @@
   \notebox[hybridbg]{headerbg}{Exam Traps \& Field Checks: \normalfont
     \textbf{1.} Console RS-232 defaults: \textbf{9600 bps, 8 data bits, No parity, 1 stop bit, No flow control}.
     \textbf{2.} \cmd{save}, \cmd{reboot}, \cmd{reset saved-configuration}, \cmd{startup ...}, and \cmd{clock datetime} run ONLY in \textbf{User View} (\cmd{<Huawei>}).
-    \textbf{3.} \trap{When rebooting after \cmd{reset saved-configuration}, choose \textbf{N} if prompted to save current config, or your old config overwrites the wipe!}}
-\end{minipage}
+    \textbf{3.} \trap{When rebooting after \cmd{reset saved-configuration}, choose \textbf{N} if prompted to save current config, or your old config overwrites the wipe}}
+\end{hwcol}

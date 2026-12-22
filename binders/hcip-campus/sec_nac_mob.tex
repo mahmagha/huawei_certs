@@ -8,11 +8,11 @@
 \pageheader[04 NAC \& 802.1X]{Network Admission Control I: NAC Architecture, 802.1X \& RADIUS Attributes}{3-Role NAC Model, EAPoL Mechanics, EAP Relay vs EAP Termination, RADIUS 1812/1813/CoA \& Huawei Authorization Attributes}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[withdrawnred]{IEEE 802.1X Authentication \& RADIUS Authorization Flow}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzNacDotOneX}
+    \hwdiagram{\tikzNacDotOneX}
     \vspace{-4pt}
   \end{center}
 
@@ -23,24 +23,24 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Criterion} & \hdrtext{EAP Relay (Default / Recommended)} & \hdrtext{EAP Termination} \\
       \textbf{Encapsulation} & NAS encapsulates EAP directly into RADIUS (\textbf{EAPoR}) transparently & NAS terminates EAP locally and sends standard \textbf{PAP / CHAP} to RADIUS \\ \tabhline
-      \textbf{Supported Methods} & \textbf{ALL EAP types}: EAP-MD5, \textbf{PEAP}, \textbf{EAP-TLS}, EAP-TTLS & Limited to \textbf{PAP / CHAP} only (NO PEAP or certificate EAP-TLS!) \\ \tabhline
+      \textbf{Supported Methods} & \textbf{ALL EAP types}: EAP-MD5, \textbf{PEAP}, \textbf{EAP-TLS}, EAP-TTLS & Limited to \textbf{PAP / CHAP} only (NO PEAP or certificate EAP-TLS) \\ \tabhline
       \textbf{NAS Load \& Sec} & Lower NAS parsing; end-to-end TLS tunnel between Client \& RADIUS & Higher NAS work; RADIUS server does not need EAP support \\ \tabbottomrule
     \end{tabularx}\par
   }
-  \notebox[hybridbg]{headerbg}{802.1X Port Model: \normalfont Logical port splits into \textbf{Uncontrolled Port} (always open for EAPoL only) and \textbf{Controlled Port} (opens for user data ONLY after Access-Accept!).}
-\end{minipage}%
+  \notebox[hybridbg]{headerbg}{802.1X Port Model: \normalfont Logical port splits into \textbf{Uncontrolled Port} (always open for EAPoL only) and \textbf{Controlled Port} (opens for user data ONLY after Access-Accept).}
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
-  \sectitle[wireOrange]{Mandatory RADIUS Authorization Attributes (Lab 1 Exam Trap!)}
+\begin{hwcol}{0.435\textwidth}
+  \sectitle[wireOrange]{Mandatory RADIUS Authorization Attributes (Lab 1 Exam Trap)}
   {%
     \hwTabStyle{7.3}{9.4}{1.38}{2.6pt}
     \begin{tabularx}{\linewidth}{M{3.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{RADIUS Attribute} & \hdrtext{Exact Value \& Huawei NAS Enforcement} \\
-      \textbf{\cmd{Filter-Id}} & Delivers \textbf{Dynamic ACL ID} (e.g., \cmd{3005}) OR \textbf{UCL User Group}! \trap{If ACL ID does not exist locally, AR treats it as a user group; if neither exists, auth FAILS!} \\ \tabhline
-      \textbf{\cmd{Tunnel-Type}} & \textbf{MUST = \cmd{13}} (\cmd{VLAN}) — required for dynamic VLAN! \\ \tabhline
-      \textbf{\cmd{Tunnel-Medium-Type}} & \textbf{MUST = \cmd{6}} (\cmd{802}) — required for dynamic VLAN! \\ \tabhline
-      \textbf{\cmd{Tunnel-Private-Group-ID}} & Dynamic \textbf{VLAN ID} (e.g., \cmd{300}) or VLAN description. \trap{VLAN 300 \& ACL 3005 MUST be pre-created on NAS!} \\ \tabhline
+      \textbf{\cmd{Filter-Id}} & Delivers \textbf{Dynamic ACL ID} (e.g., \cmd{3005}) OR \textbf{UCL User Group}. \trap{If ACL ID does not exist locally, AR treats it as a user group; if neither exists, auth FAILS} \\ \tabhline
+      \textbf{\cmd{Tunnel-Type}} & \textbf{MUST = \cmd{13}} (\cmd{VLAN}) — required for dynamic VLAN. \\ \tabhline
+      \textbf{\cmd{Tunnel-Medium-Type}} & \textbf{MUST = \cmd{6}} (\cmd{802}) — required for dynamic VLAN. \\ \tabhline
+      \textbf{\cmd{Tunnel-Private-Group-ID}} & Dynamic \textbf{VLAN ID} (e.g., \cmd{300}) or VLAN description. \trap{VLAN 300 \& ACL 3005 MUST be pre-created on NAS} \\ \tabhline
       \textbf{\cmd{HW-Domain-Name}} & Huawei VSA carrying user's AAA authentication domain (\cmd{auth}). \\ \tabbottomrule
     \end{tabularx}\par
   }
@@ -62,7 +62,7 @@
       \textbf{4. Test \& Debug} & \cmd{test-aaa dot1x Huawei@123 radius-template t1 chap} $\vert$ \cmd{display access-user detail} \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -72,11 +72,11 @@
 \pageheader[05 MAC/Portal/Hyb]{Network Admission Control II: MAC Auth, Portal, Hybrid Bypass \& Domains}{MAC Auth Username Formats, Portal 2.0 vs HACA, 802.1X+MAC Bypass Sequence, Pre/Post-Auth/Escape Domains \& Lab 1 CLI}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeBlue]{Portal Authentication (2.0 vs HACA) \& Hybrid 802.1X+MAC Bypass}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzNacPortalBypass}
+    \hwdiagram{\tikzNacPortalBypass}
     \vspace{-4pt}
   \end{center}
 
@@ -86,15 +86,15 @@
     \begin{tabularx}{\linewidth}{M{1.90cm} M{2.55cm} M{2.55cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Criterion} & \hdrtext{802.1X Auth} & \hdrtext{MAC Auth} & \hdrtext{Portal (Web) Auth} \\
-      \textbf{Client Software} & Needs 802.1X supplicant & \textbf{None (Dumb terminals!)} & Browser only (Zero install) \\ \tabhline
+      \textbf{Client Software} & Needs 802.1X supplicant & \textbf{None (Dumb terminals)} & Browser only (Zero install) \\ \tabhline
       \textbf{Security Level} & \textbf{Highest} (L2 block + EAP) & Medium (MAC spoofable) & Medium-High (L3 HTTP/HTTPS) \\ \tabhline
       \textbf{Best Scenario} & Corporate PCs / laptops & \textbf{Printers, IP phones, cameras, IoT} & \textbf{Guests, BYOD, visitors} \\ \tabhline
       \textbf{Auth Trigger} & EAPoL packet (L2) & 1st DHCP / ARP / IP packet & 1st HTTP/HTTPS request (L3) \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[wireOrange]{Access Control Domains \& Bypass / Escape Resilience}
   {%
     \hwTabStyle{7.3}{9.4}{1.38}{2.8pt}
@@ -104,7 +104,7 @@
       \textbf{Pre-Auth Domain} & Minimal rights BEFORE login: permits only \textbf{DHCP, DNS, Portal server, and remediation/patch server} (via Free-Rule / Pre-Auth ACL). \\ \tabhline
       \textbf{Auth Domain} & Normal service access after RADIUS Access-Accept (dynamic VLAN, ACL, Security Group / UCL). \\ \tabhline
       \textbf{Auth-Fail Domain} & Restricted isolation/guest VLAN assigned if credentials fail (optional). \\ \tabhline
-      \textbf{Escape (Server Down)} & \cmd{authentication event server-dead action authorize}: grants temporary fallback VLAN/ACL when RADIUS is unreachable; re-auths when server recovers! \\ \tabbottomrule
+      \textbf{Escape (Server Down)} & \cmd{authentication event server-dead action authorize}: grants temporary fallback VLAN/ACL when RADIUS is unreachable; re-auths when server recovers. \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -115,15 +115,15 @@
     \begin{tabularx}{\linewidth}{M{2.00cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Mode} & \hdrtext{Huawei VRP Commands} \\
-      \textbf{MAC Format} & Default MAC username = \textbf{NO hyphens} (\cmd{286ed48a1345})! Match NCE hyphen format via:\\
+      \textbf{MAC Format} & Default MAC username = \textbf{NO hyphens} (\cmd{286ed48a1345}). Match NCE hyphen format via:\\
       & \cmd{mac-access-profile name m1} $\to$ \cmd{mac-authen username macaddress format with-hyphen} \\ \tabhline
       \textbf{Hybrid Bypass} & \cmd{authentication-profile name p3} $\to$ \cmd{dot1x-access-profile d1}\\
       & \cmd{mac-access-profile m1} $\vert$ \cmd{access-domain auth force}\\
-      & \cmd{authentication dot1x-mac-bypass} (Tries 802.1X FIRST $\to$ falls back to MAC!) \\ \tabhline
+      & \cmd{authentication dot1x-mac-bypass} (Tries 802.1X FIRST $\to$ falls back to MAC) \\ \tabhline
       \textbf{Force Cut User} & \cmd{[aaa] cut access-user user-id 1096} $\vert$ \cmd{display access-user} \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -133,11 +133,11 @@
 \pageheader[06 Free Mobility]{Free Mobility: Identity-Based Security Groups, Policy Matrix \& PEP Design}{Decoupling Policy from IP/VLAN, Security Group (UCL) Mapping, IP-Group Subscriptions, PEP Deployment Modes \& Enforcement Rules}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeGreen]{Huawei Free Mobility Architecture (Security Groups + IP-Group + PEP)}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzFreeMobility}
+    \hwdiagram{\tikzFreeMobility}
     \vspace{-4pt}
   \end{center}
 
@@ -148,22 +148,22 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Free Mobility Term} & \hdrtext{Exact Function in Huawei CloudCampus} \\
       \textbf{Security Group (SG)} & Logical identity group (e.g., \cmd{R\&D}, \cmd{Finance}, \cmd{Guest}, \cmd{Server}) replacing rigid IP-based ACLs. Assigned dynamically on login (802.1X/MAC/Portal) or statically (for servers via IP/subnet). \\ \tabhline
-      \textbf{Policy Control Matrix} & 2D grid on iMaster NCE-Campus defining \textbf{Source SG $\to$ Destination SG} permissions (\cmd{Permit} / \cmd{Deny} / \cmd{QoS / CAR}) once for the entire campus! \\ \tabhline
+      \textbf{Policy Control Matrix} & 2D grid on iMaster NCE-Campus defining \textbf{Source SG $\to$ Destination SG} permissions (\cmd{Permit} / \cmd{Deny} / \cmd{QoS / CAR}) once for the entire campus. \\ \tabhline
       \textbf{IP-Group Entry} & Dynamic binding table (\cmd{User IP $\leftrightarrow$ Security Group}) maintained on iMaster NCE-Campus and pushed to subscribing PEPs via NETCONF/HTTP2. \\ \tabhline
-      \textbf{Auth vs Policy Point} & \textbf{Authentication Point}: where NAC runs (Access/Edge/AC). \textbf{Policy Enforcement Point (PEP)}: where SG-to-SG UCL rules execute (can be co-located or separated!). \\ \tabbottomrule
+      \textbf{Auth vs Policy Point} & \textbf{Authentication Point}: where NAC runs (Access/Edge/AC). \textbf{Policy Enforcement Point (PEP)}: where SG-to-SG UCL rules execute (can be co-located or separated). \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[wireOrange]{PEP Deployment Modes (Where Policy Enforces)}
   {%
     \hwTabStyle{7.3}{9.4}{1.38}{2.6pt}
     \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{PEP Placement} & \hdrtext{Behavior, Subscription Scope \& Best Fit} \\
-      \textbf{Source (Ingress) PEP} & Enforces policy closest to source user (blocks unauthorized traffic immediately before crossing fabric!). Must subscribe to \textbf{Destination SG IP-Group} entries. \\ \tabhline
-      \textbf{Destination (Egress) PEP} & Enforces near target servers/egress (e.g., Border/DC switch); must subscribe to \textbf{Source SG IP-Group} entries (e.g., when access switches lack UCL hardware!). \\ \tabhline
+      \textbf{Source (Ingress) PEP} & Enforces policy closest to source user (blocks unauthorized traffic immediately before crossing fabric). Must subscribe to \textbf{Destination SG IP-Group} entries. \\ \tabhline
+      \textbf{Destination (Egress) PEP} & Enforces near target servers/egress (e.g., Border/DC switch); must subscribe to \textbf{Source SG IP-Group} entries (e.g., when access switches lack UCL hardware). \\ \tabhline
       \textbf{Centralized PEP} & Single Core / Border / Firewall enforces all inter-VN or North-South SG policies (simplifies subscription, but east-west traffic must hairpin through core). \\ \tabhline
       \textbf{Static vs Dynamic SG} & \textbf{Dynamic}: users authenticated via NAC (auto-updated on roam/logout). \textbf{Static}: DC servers / printers mapped by static IP/subnet on NCE-Campus. \\ \tabbottomrule
     \end{tabularx}\par
@@ -177,9 +177,9 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Step} & \hdrtext{Configuration Sequence (Lab 4.2.7)} \\
       \textbf{1. Create SGs} & Define Security Groups (e.g., \cmd{Employee}, \cmd{Guest}, \cmd{Server\_DC}) + static IP-Group bindings for non-auth servers. \\ \tabhline
-      \textbf{2. Bind Auth} & In Authorization Result, attach target \textbf{Security Group} (delivered via RADIUS on login!). \\ \tabhline
-      \textbf{3. Matrix \& PEP} & Configure Src SG $\to$ Dst SG rules in Policy Control Matrix $\to$ select Enforcement Devices (Edge / Border / Core) $\to$ \textbf{Deploy}! \\ \tabhline
+      \textbf{2. Bind Auth} & In Authorization Result, attach target \textbf{Security Group} (delivered via RADIUS on login). \\ \tabhline
+      \textbf{3. Matrix \& PEP} & Configure Src SG $\to$ Dst SG rules in Policy Control Matrix $\to$ select Enforcement Devices (Edge / Border / Core) $\to$ \textbf{Deploy}. \\ \tabhline
       \textbf{4. Verify CLI} & \cmd{display ucl-group all} $\vert$ \cmd{display security-group ip-group} $\vert$ \cmd{display traffic-policy applied-record} \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}

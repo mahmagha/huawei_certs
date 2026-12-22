@@ -8,11 +8,11 @@
 \pageheader[04 iMaster NCE]{Huawei iMaster NCE: Autonomous Driving Network Platform \& 4 Solutions}{Unified Management + Control + Analysis + AI Architecture, 5 Domain Controllers \& Full Lifecycle Automation}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeViolet]{Huawei iMaster NCE Autonomous Driving Platform Architecture}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzNceSuite}
+    \hwdiagram{\tikzNceSuite}
     \vspace{-4pt}
   \end{center}
 
@@ -28,9 +28,9 @@
       \textbf{4. AI Intelligence} & Dynamic KPI baselines, knowledge-graph root-cause inference (30+ yrs Huawei O\&M), and predictive fault/RF optimization. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeGreen]{Four Huawei Enterprise Network Solutions Summary}
   {%
     \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
@@ -57,7 +57,7 @@
     \end{tabularx}\par
   }
   \notebox[hybridbg]{headerbg}{NCE Sizing \& SBI/NBI: \normalfont Deploy a 3-node HA cluster for $>500$ devices (1+1 DR across DCs for critical WAN/DCN). SBI uses NETCONF/YANG, gRPC Telemetry, BGP-LS/PCEP; NBI exposes RESTful APIs.}
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -67,11 +67,11 @@
 \pageheader[05 Campus Design]{Enterprise Campus Network Solution Design: Architecture, WLAN \& Security}{Modular 5-Layer Design, Small/Mid/Large Selection, 6 WLAN Architectures, MSTP+VRRP/iStack/CSS, PBR \& L2 Security Stack}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeGreen]{Modular 5-Layer Campus Physical Design \& Multi-VN Overlay}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzEnsdCampus}
+    \hwdiagram{\tikzEnsdCampus}
     \vspace{-4pt}
   \end{center}
 
@@ -87,9 +87,9 @@
       \textbf{HA \& Monitoring} & \textbf{MSTP+VRRP+BFD} (per-VLAN LB), \textbf{Eth-Trunk + iStack/CSS}, and \textbf{NQA} (ICMP/TCP/DNS/HTTP SLA probing without dedicated probes). \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[withdrawnred]{Campus Access Security Defense Stack (ENSD Mandatory)}
   {%
     \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
@@ -116,4 +116,4 @@
       \textbf{Oversub Ratio} & Access$\to$Agg $\le 20{:}1$; Agg$\to$Core $\le 4{:}1$. Ex: $48\times 1$\,GE over $2\times 10$\,GE LAG $= 48/20 = \mathbf{2.4{:}1}$ (meets 10G campus spec). \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}

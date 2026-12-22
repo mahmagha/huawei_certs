@@ -8,11 +8,11 @@
 \pageheader[07 IPv6 Static \& v3]{IPv6 Routing I: IPv6 Static Routing \& OSPFv3 Core Architecture}{IPv6 Static + BFD/LLA Traps, OSPFv3 vs OSPFv2 Architectural Upgrades, 16-Bit LSA Type Encoding \& Prefix Decoupling}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeViolet]{OSPFv3 16-Bit LSA Type Anatomy \& Topology-Prefix Decoupling}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzOspfvThreeLsaType}
+    \hwdiagram{\tikzOspfvThreeLsaType}
     \vspace{-4pt}
   \end{center}
 
@@ -22,34 +22,34 @@
     \begin{tabularx}{\linewidth}{M{2.40cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Static IPv6 Aspect} & \hdrtext{Exact Rule \& Huawei VRP CLI} \\
-      \textbf{Global Enable} & \textbf{Mandatory first:} \cmd{[sys] ipv6} + \cmd{[IF] ipv6 enable} before any IPv6 routing! \\ \tabhline
+      \textbf{Global Enable} & \textbf{Mandatory first:} \cmd{[sys] ipv6} + \cmd{[IF] ipv6 enable} before any IPv6 routing. \\ \tabhline
       \textbf{Base Syntax} & \cmd{ipv6 route-static <dst> <plen> \{<out-if> [<nh>] | <nh>\} [preference <P>] [tag <T>]}. Default Pref = \textbf{60} (Default route: \cmd{:: 0}). \\ \tabhline
-      \textbf{Link-Local Trap} & \trap{If Next-Hop is Link-Local (\cmd{FE80::...}), you MUST specify the outbound interface!} (LLA is ambiguous across links). \\ \tabhline
+      \textbf{Link-Local Trap} & \trap{If Next-Hop is Link-Local (\cmd{FE80::...}), you MUST specify the outbound interface} (LLA is ambiguous across links). \\ \tabhline
       \textbf{Broadcast vs P2P} & On Ethernet (broadcast), specifying \cmd{out-if} alone fails—must specify \cmd{next-hop} (or both). On P2P, \cmd{out-if} alone works. \\ \tabhline
       \textbf{Static + BFD} & \cmd{ipv6 route-static 2001:DB8:2:: 64 2001:DB8:12::2 track bfd-session V6S1} (sub-second failover on indirect next-hop loss). \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeGreen]{OSPFv3 (RFC 5340) vs OSPFv2 — Exam Comparison Matrix}
   {%
     \hwTabStyle{7.3}{9.4}{1.38}{2.6pt}
     \begin{tabularx}{\linewidth}{M{2.15cm} M{2.75cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Dimension} & \hdrtext{OSPFv2 (IPv4)} & \hdrtext{OSPFv3 (IPv6)} \\
-      \textbf{Link Model} & Per-Subnet (masks must match on broadcast) & \textbf{Per-Link} (runs on LLA; global prefixes need NOT match!) \\ \tabhline
+      \textbf{Link Model} & Per-Subnet (masks must match on broadcast) & \textbf{Per-Link} (runs on LLA; global prefixes need NOT match) \\ \tabhline
       \textbf{Packet Src / Mcast} & Interface IPv4 / \cmd{224.0.0.5/.6} & \textbf{Link-Local (\cmd{FE80::})} / \cmd{FF02::5} \& \cmd{FF02::6} \\ \tabhline
-      \textbf{Header Size} & 24 Bytes (includes AuType + Auth) & \textbf{16 Bytes} (Auth removed; adds \textbf{Instance ID}!) \\ \tabhline
-      \textbf{Authentication} & Built-in Simple / MD5 / HMAC & Delegated to \textbf{IPv6 IPsec (AH/ESP)} ext header! \\ \tabhline
-      \textbf{Router ID} & 32-bit IPv4 (auto-elected) & Still \textbf{32-bit} — \textbf{MUST configure manually} on IPv6-only routers! \\ \tabhline
+      \textbf{Header Size} & 24 Bytes (includes AuType + Auth) & \textbf{16 Bytes} (Auth removed; adds \textbf{Instance ID}) \\ \tabhline
+      \textbf{Authentication} & Built-in Simple / MD5 / HMAC & Delegated to \textbf{IPv6 IPsec (AH/ESP)} ext header. \\ \tabhline
+      \textbf{Router ID} & 32-bit IPv4 (auto-elected) & Still \textbf{32-bit} — \textbf{MUST configure manually} on IPv6-only routers. \\ \tabhline
       \textbf{Multi-Instance} & 1 process per IF & Multiple instances on \textbf{1 link} via \textbf{Instance ID} (0--255, def 0) \\ \tabhline
-      \textbf{Neighbor ID} & IP address (Bcast) or RID (P2P) & \textbf{ALWAYS 32-bit Router ID} on ALL network types! \\ \tabhline
-      \textbf{T1/T2 LSAs} & Carry IPv4 subnet + topology & Carry \textbf{Topology ONLY} (zero IPv6 prefixes!) \\ \tabbottomrule
+      \textbf{Neighbor ID} & IP address (Bcast) or RID (P2P) & \textbf{ALWAYS 32-bit Router ID} on ALL network types. \\ \tabhline
+      \textbf{T1/T2 LSAs} & Carry IPv4 subnet + topology & Carry \textbf{Topology ONLY} (zero IPv6 prefixes) \\ \tabbottomrule
     \end{tabularx}\par
   }
   \notebox[hybridbg]{headerbg}{Instance ID Rule: \normalfont Two OSPFv3 peers on the same link form an adjacency ONLY if their \textbf{Instance ID} matches (default 0; e.g., \cmd{ospfv3 1 area 0 instance 1} in Lab 3).}
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -59,11 +59,11 @@
 \pageheader[08 OSPFv3 Deep Dive]{IPv6 Routing II: OSPFv3 Flooding Scopes, Complete LSA Matrix \& VRP CLI}{Link/Area/AS Flooding Scopes, Router/Network/Link/Intra-Area-Prefix LSAs, IPsec Auth \& Huawei VRP OSPFv3 Commands}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeGreen]{OSPFv3 Three Flooding Scopes (Link-Local, Area-Wide \& AS-Wide)}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzOspfvThreeScopes}
+    \hwdiagram{\tikzOspfvThreeScopes}
     \vspace{-4pt}
   \end{center}
 
@@ -73,29 +73,29 @@
     \begin{tabularx}{\linewidth}{K{1.10cm} M{2.45cm} K{1.05cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Hex Code} & \hdrtext{OSPFv3 LSA Name} & \hdrtext{Scope} & \hdrtext{Originator \& Exact Payload} \\
-      \cmd{0x2001} & \textbf{Router-LSA (T1)} & Area & Every router: interface state/metric/neighbor RID + \textbf{Interface ID} (NO IPv6 prefixes!). \\ \tabhline
-      \cmd{0x2002} & \textbf{Network-LSA (T2)} & Area & DR on Broadcast/NBMA: lists attached Router IDs only (NO mask/prefix!). \\ \tabhline
+      \cmd{0x2001} & \textbf{Router-LSA (T1)} & Area & Every router: interface state/metric/neighbor RID + \textbf{Interface ID} (NO IPv6 prefixes). \\ \tabhline
+      \cmd{0x2002} & \textbf{Network-LSA (T2)} & Area & DR on Broadcast/NBMA: lists attached Router IDs only (NO mask/prefix). \\ \tabhline
       \cmd{0x2003} & \textbf{Inter-Area-Prefix (T3)} & Area & ABR: advertises IPv6 prefixes from other areas (replaces v2 Summary-LSA). \\ \tabhline
       \cmd{0x2004} & \textbf{Inter-Area-Router (T4)} & Area & ABR: advertises path to ASBR's Router ID (replaces v2 ASBR-Summary). \\ \tabhline
       \cmd{0x4005} & \textbf{AS-External (T5)} & \textbf{AS} & ASBR: imported external IPv6 prefixes (E1/E2, optional 128b Forwarding Addr). \\ \tabhline
       \cmd{0x2007} & \textbf{NSSA-LSA (T7)} & Area & NSSA ASBR: external IPv6 routes inside NSSA (translated to \cmd{0x4005} by ABR). \\ \tabhline
       \cmd{0x0008} & \textbf{Link-LSA (T8)} & \textbf{Link} & Every router per link: advertises own \textbf{Link-Local addr}, all link IPv6 prefixes, and Options to DR. \\ \tabhline
-      \cmd{0x2009} & \textbf{Intra-Area-Prefix (T9)} & Area & Router (for Stub/P2P/Loopback) or DR (for Transit, built from T8 Link-LSAs): carries intra-area IPv6 prefixes! \\ \tabbottomrule
+      \cmd{0x2009} & \textbf{Intra-Area-Prefix (T9)} & Area & Router (for Stub/P2P/Loopback) or DR (for Transit, built from T8 Link-LSAs): carries intra-area IPv6 prefixes. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[wireOrange]{OSPFv3 Special Mechanics (DR, Options, Unknown LSAs)}
   {%
     \hwTabStyle{7.3}{9.4}{1.38}{2.8pt}
     \begin{tabularx}{\linewidth}{M{2.30cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{OSPFv3 Detail} & \hdrtext{Exact Protocol Behavior} \\
-      \textbf{Hello / Options} & Options expanded to \textbf{24 bits} (adds \textbf{V6-bit}: if 0, router excluded from IPv6 unicast SPF; \textbf{R-bit}: if 0, router acts as host—no transit forwarding!). \\ \tabhline
-      \textbf{U-Bit Handling} & If a router receives an unknown LSA type: \textbf{U=0} $\to$ treat as Link-local scope only; \textbf{U=1} $\to$ store and flood per S2/S1 bits! \\ \tabhline
+      \textbf{Hello / Options} & Options expanded to \textbf{24 bits} (adds \textbf{V6-bit}: if 0, router excluded from IPv6 unicast SPF; \textbf{R-bit}: if 0, router acts as host—no transit forwarding). \\ \tabhline
+      \textbf{U-Bit Handling} & If a router receives an unknown LSA type: \textbf{U=0} $\to$ treat as Link-local scope only; \textbf{U=1} $\to$ store and flood per S2/S1 bits. \\ \tabhline
       \textbf{DR Role Change} & DR collects all peers' \textbf{Link-LSAs (T8)} on the segment and generates ONE \textbf{Intra-Area-Prefix-LSA (T9)} referencing the Network-LSA. \\ \tabhline
-      \textbf{Next-Hop Source} & Data-plane IPv6 next-hop for intra-area routes is taken from the neighbor's \textbf{Link-LSA (T8)} Link-Local address! \\ \tabbottomrule
+      \textbf{Next-Hop Source} & Data-plane IPv6 next-hop for intra-area routes is taken from the neighbor's \textbf{Link-LSA (T8)} Link-Local address. \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -105,9 +105,9 @@
     \hwTabStyle{7.2}{9.2}{1.36}{2.6pt}
     \begin{tabularx}{\linewidth}{M{2.10cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{Task} & \hdrtext{VRP Commands (Interface-Only Activation!)} \\
+      \hdrstrut\hdrtext{Task} & \hdrtext{VRP Commands (Interface-Only Activation)} \\
       \textbf{1. Process \& RID} & \cmd{[sys] ipv6} $\to$ \cmd{ospfv3 1} $\to$ \cmd{router-id 10.10.10.1}\\
-      & (\trap{NO \cmd{network} command in OSPFv3!}) \\ \tabhline
+      & (\trap{NO \cmd{network} command in OSPFv3}) \\ \tabhline
       \textbf{2. Bind Interface} & \cmd{[GE0/0/2] ipv6 enable} $\to$ \cmd{ipv6 address 2001:DB8:12::1/64}\\
       & \cmd{ospfv3 1 area 0 [instance 1]} \\ \tabhline
       \textbf{3. Summarization / Import} & \cmd{[ospfv3-1-area-0] abr-summary 2001:DB8:: 48}\\
@@ -115,7 +115,7 @@
       \textbf{4. Verify} & \cmd{display ospfv3 peer} $\vert$ \cmd{display ospfv3 lsdb [link | intra-prefix]} $\vert$ \cmd{display ospfv3 routing} \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -125,11 +125,11 @@
 \pageheader[09 IS-IS IPv6 \& MT]{IPv6 Routing III: IS-IS for IPv6 \& Multi-Topology (MT) Architecture}{NLPID 0x8E, IPv6 TLVs (232/236), Multi-Topology TLVs (229/222/237), Single vs Multi-Topology Traps \& VRP Dual-Stack CLI}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeGreen]{Single-Topology (ST) IPv6 Blackhole vs Multi-Topology (MT) Fix}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzIsisMultiTopo}
+    \hwdiagram{\tikzIsisMultiTopo}
     \vspace{-4pt}
   \end{center}
 
@@ -142,14 +142,14 @@
       \cmd{0x8E} & \textbf{NLPID for IPv6} & Carried in TLV 129 (Protocols Supported) inside IIH \& LSPs (IPv4 = \cmd{0xCC}). \\ \tabhline
       \textbf{TLV 232} & \textbf{IPv6 Interface Address} & Carries LLA in IIH packets (for next-hop) and GUA in LSPs (IPv6 equiv of TLV 132). \\ \tabhline
       \textbf{TLV 236} & \textbf{IPv6 Reachability} & Carries IPv6 prefix, 32-bit metric, U/X/S bits (Up/Down, External, Sub-TLV). Used in \textbf{Single-Topology}. \\ \tabhline
-      \textbf{TLV 229} & \textbf{Multi-Topology (MT)} & Advertises supported MTIDs in IIH \& LSPs: \textbf{MTID 0} = IPv4 Unicast, \textbf{MTID 2} = IPv6 Unicast! \\ \tabhline
-      \textbf{TLV 222} & \textbf{MT Intermediate Systems} & Carries MTID + neighbor System ID + wide metric (builds separate per-AF SPT!). \\ \tabhline
-      \textbf{TLV 237} & \textbf{MT IPv6 Reachability} & Identical to TLV 236 + 12-bit \textbf{MTID} prefix (replaces TLV 236 in MT mode!). \\ \tabbottomrule
+      \textbf{TLV 229} & \textbf{Multi-Topology (MT)} & Advertises supported MTIDs in IIH \& LSPs: \textbf{MTID 0} = IPv4 Unicast, \textbf{MTID 2} = IPv6 Unicast. \\ \tabhline
+      \textbf{TLV 222} & \textbf{MT Intermediate Systems} & Carries MTID + neighbor System ID + wide metric (builds separate per-AF SPT). \\ \tabhline
+      \textbf{TLV 237} & \textbf{MT IPv6 Reachability} & Identical to TLV 236 + 12-bit \textbf{MTID} prefix (replaces TLV 236 in MT mode). \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[wireOrange]{Single-Topology (ST) vs Multi-Topology (MT) Matrix}
   {%
     \hwTabStyle{7.3}{9.4}{1.38}{2.6pt}
@@ -157,8 +157,8 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Criterion} & \hdrtext{Single-Topology (ST)} & \hdrtext{Multi-Topology (MT)} \\
       \textbf{SPT Calculation} & \textbf{1 shared SPT} for both IPv4 \& IPv6 & \textbf{Independent SPTs} (MTID 0 vs MTID 2) \\ \tabhline
-      \textbf{Topology Req.} & Physical IPv4 \& IPv6 topologies MUST be identical! & Supports \textbf{incongruent} topologies (IPv4-only links OK!) \\ \tabhline
-      \textbf{Cost Style} & Narrow or Wide & \textbf{MUST use \cmd{cost-style wide}} (or \cmd{wide-compatible})! \\ \tabhline
+      \textbf{Topology Req.} & Physical IPv4 \& IPv6 topologies MUST be identical & Supports \textbf{incongruent} topologies (IPv4-only links OK) \\ \tabhline
+      \textbf{Cost Style} & Narrow or Wide & \textbf{MUST use \cmd{cost-style wide}} (or \cmd{wide-compatible}). \\ \tabhline
       \textbf{VRP Command} & \cmd{ipv6 enable topology standard} (Default) & \cmd{ipv6 enable topology ipv6} (or \cmd{compatible}) \\ \tabhline
       \textbf{IF Metrics} & Shared cost across AFs & Independent \cmd{isis ipv6 cost <C>} supported \\ \tabbottomrule
     \end{tabularx}\par
@@ -175,12 +175,12 @@
       & \cmd{network-entity 49.0001.0100.1001.0002.00} $\vert$ \cmd{is-name R2}\\
       & \cmd{ipv6 enable topology ipv6} \\ \tabhline
       \textbf{2. Interfaces} & Dual-stack IF: \cmd{isis enable 1} + \cmd{isis ipv6 enable 1}\\
-      & IPv4-only IF (R2--R4): \cmd{isis enable 1} ONLY (no v6 blackhole!) \\ \tabhline
+      & IPv4-only IF (R2--R4): \cmd{isis enable 1} ONLY (no v6 blackhole) \\ \tabhline
       \textbf{3. Dual Import} & \cmd{[isis-1] import-route ospf 1} $\vert$ \cmd{ipv6 import-route ospfv3 1} \\ \tabhline
-      \textbf{4. Verify} & \cmd{display isis interface} (shows \cmd{IPV4.State} \& \cmd{IPV6.State}) $\vert$ \cmd{display isis route} (shows LLA next-hops for IPv6!) \\ \tabbottomrule
+      \textbf{4. Verify} & \cmd{display isis interface} (shows \cmd{IPV4.State} \& \cmd{IPV6.State}) $\vert$ \cmd{display isis route} (shows LLA next-hops for IPv6) \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -190,11 +190,11 @@
 \pageheader[10 BGP4+ Dual-Stack]{IPv6 Routing IV: BGP4+ (MP-BGP for IPv6) \& Dual-Stack Backbone (Lab 3)}{MP\_REACH\_NLRI \& MP\_UNREACH\_NLRI Attributes, GUA + LLA Next-Hop Rules, Dual-Stack RR \& Redistribution Design}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeViolet]{BGP4+ \cmd{MP\_REACH\_NLRI} Anatomy \& Dual-Stack Lab 3 Topology}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzBgpFourPlusDual}
+    \hwdiagram{\tikzBgpFourPlusDual}
     \vspace{-4pt}
   \end{center}
 
@@ -205,24 +205,24 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{MP-BGP Element} & \hdrtext{Exact Encoding \& Operational Behavior} \\
       \textbf{\cmd{MP\_REACH\_NLRI}} & Optional Non-Transitive (\textbf{Attr Type 14}): carries \textbf{AFI=2 (IPv6)}, \textbf{SAFI=1 (Unicast)}, Next-Hop length \& address(es), and reachable IPv6 NLRI prefixes. \\ \tabhline
-      \textbf{\cmd{MP\_UNREACH\_NLRI}} & Optional Non-Transitive (\textbf{Attr Type 15}): carries AFI=2, SAFI=1, and withdrawn IPv6 prefixes (no Next-Hop field!). \\ \tabhline
-      \textbf{16B vs 32B Next-Hop} & \textbf{16 Bytes}: Global Unicast (GUA) only (typical IBGP/multi-hop). \textbf{32 Bytes}: \textbf{GUA + Link-Local (LLA)} when EBGP peers share a directly connected link (avoids recursive LLA lookup!). \\ \tabhline
+      \textbf{\cmd{MP\_UNREACH\_NLRI}} & Optional Non-Transitive (\textbf{Attr Type 15}): carries AFI=2, SAFI=1, and withdrawn IPv6 prefixes (no Next-Hop field). \\ \tabhline
+      \textbf{16B vs 32B Next-Hop} & \textbf{16 Bytes}: Global Unicast (GUA) only (typical IBGP/multi-hop). \textbf{32 Bytes}: \textbf{GUA + Link-Local (LLA)} when EBGP peers share a directly connected link (avoids recursive LLA lookup). \\ \tabhline
       \textbf{Transport Independence} & IPv6 prefixes can be carried over an \textbf{IPv6 TCP 179} session (standard) OR even an \textbf{IPv4 TCP 179} session (with IPv6 next-hop override via route-policy). \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[wireOrange]{BGP4+ Configuration Traps \& Lab 3 Dual-Stack Rules}
   {%
     \hwTabStyle{7.3}{9.4}{1.38}{2.8pt}
     \begin{tabularx}{\linewidth}{M{2.30cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{BGP4+ Trap} & \hdrtext{Huawei VRP Requirement \& Fix} \\
-      \textbf{Explicit AF Enable} & Unlike IPv4 unicast (auto-enabled by default on classic VRP), IPv6 peers are \textbf{NOT active} until \cmd{peer <v6> enable} is configured under \cmd{ipv6-family unicast}! \\ \tabhline
-      \textbf{Router ID Required} & BGP4+ still uses a \textbf{32-bit Router ID}. If no IPv4 address exists on the router, you \textbf{MUST} configure \cmd{router-id x.x.x.x} manually or BGP won't start! \\ \tabhline
-      \textbf{IBGP Next-Hop} & Just like IPv4 BGP, EBGP-learned IPv6 routes keep the external Next-Hop inside IBGP $\to$ configure \cmd{peer <RR> next-hop-local} under \cmd{ipv6-family unicast}! \\ \tabhline
-      \textbf{Dual-Stack Peer Group} & One \cmd{group IBGP internal} can hold BOTH IPv4 (\cmd{10.10.10.x}) and IPv6 (\cmd{x::x}) LoopBack0 peers—enable \& set \cmd{reflect-client} inside \textbf{each} address family! \\ \tabbottomrule
+      \textbf{Explicit AF Enable} & Unlike IPv4 unicast (auto-enabled by default on classic VRP), IPv6 peers are \textbf{NOT active} until \cmd{peer <v6> enable} is configured under \cmd{ipv6-family unicast}. \\ \tabhline
+      \textbf{Router ID Required} & BGP4+ still uses a \textbf{32-bit Router ID}. If no IPv4 address exists on the router, you \textbf{MUST} configure \cmd{router-id x.x.x.x} manually or BGP won't start. \\ \tabhline
+      \textbf{IBGP Next-Hop} & Just like IPv4 BGP, EBGP-learned IPv6 routes keep the external Next-Hop inside IBGP $\to$ configure \cmd{peer <RR> next-hop-local} under \cmd{ipv6-family unicast}. \\ \tabhline
+      \textbf{Dual-Stack Peer Group} & One \cmd{group IBGP internal} can hold BOTH IPv4 (\cmd{10.10.10.x}) and IPv6 (\cmd{x::x}) LoopBack0 peers—enable \& set \cmd{reflect-client} inside \textbf{each} address family. \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -241,4 +241,4 @@
       \textbf{Verify} & \cmd{display bgp ipv6 peer} $\vert$ \cmd{display bgp ipv6 routing-table} $\vert$ \cmd{ping ipv6 -a 2001:DB8::1 2001:DB8::2} \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}

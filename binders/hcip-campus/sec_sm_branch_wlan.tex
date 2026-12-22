@@ -8,11 +8,11 @@
 \pageheader[14 Small/Mid Lab 5]{Small \& Medium Cloud-Managed Campus Deployment (Lab 5)}{Cloud Management Mode, MSP vs Tenant Multi-Tenancy, Zero-Touch Onboarding (ZTP), Site Templates \& Lab 5 Playbook}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[wireOrange]{Small \& Medium Cloud-Managed Campus ZTP \& MSP Architecture}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzSmCloudCampus}
+    \hwdiagram{\tikzSmCloudCampus}
     \vspace{-4pt}
   \end{center}
 
@@ -25,27 +25,27 @@
       \textbf{Target Scenarios} & Chain retail stores, hotels, primary/secondary schools, small/mid enterprises with many dispersed sites and \textbf{no onsite IT staff}. \\ \tabhline
       \textbf{3-Tier Tenancy} & \textbf{System Admin} (platform O\&M) $\to$ \textbf{MSP Admin} (Managed Service Provider managing multiple customers) $\to$ \textbf{Tenant Admin} (enterprise customer owning sites). \\ \tabhline
       \textbf{Cloud Mode Switch} & Devices must run in \textbf{Cloud Mode} (NETCONF enabled) instead of Traditional CLI mode: \cmd{ap-mode-switch cloud} (AP) / \cmd{netconf} + \cmd{callhome} (SW/AR). \\ \tabhline
-      \textbf{Site Templates} & Define VLANs, SSIDs, DHCP, ACLs, and Portal auth ONCE in a \textbf{Site Template}, then bind to 100+ branch sites simultaneously (cuts rollout from weeks to hours!). \\ \tabbottomrule
+      \textbf{Site Templates} & Define VLANs, SSIDs, DHCP, ACLs, and Portal auth ONCE in a \textbf{Site Template}, then bind to 100+ branch sites simultaneously (cuts rollout from weeks to hours). \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeGreen]{Lab 5 Small/Medium Cloud Campus Deployment Sequence}
   {%
     \hwTabStyle{7.2}{9.2}{1.36}{2.6pt}
     \begin{tabularx}{\linewidth}{K{0.85cm} M{2.10cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Step} & \hdrtext{Lab 5 Phase} & \hdrtext{Key NCE-Campus Actions} \\
-      \textbf{1} & \textbf{Create Site} & Create branch site (select device types: AR, LSW, AP); import devices via \textbf{ESN} (or barcode scan via CloudCampus App!). \\ \tabhline
-      \textbf{2} & \textbf{ZTP Online} & Power on AR/SW/AP; devices get WAN IP (DHCP/PPPoE) $\to$ query \textbf{RQC / Option 148} $\to$ establish TLS/NETCONF tunnel to NCE-Campus! \\ \tabhline
+      \textbf{1} & \textbf{Create Site} & Create branch site (select device types: AR, LSW, AP); import devices via \textbf{ESN} (or barcode scan via CloudCampus App). \\ \tabhline
+      \textbf{2} & \textbf{ZTP Online} & Power on AR/SW/AP; devices get WAN IP (DHCP/PPPoE) $\to$ query \textbf{RQC / Option 148} $\to$ establish TLS/NETCONF tunnel to NCE-Campus. \\ \tabhline
       \textbf{3} & \textbf{WAN \& LAN} & Push AR WAN uplink + Source NAT + VLANIF gateways + DHCP server pools; configure LSW trunk/access ports \& PoE. \\ \tabhline
-      \textbf{4} & \textbf{Cloud WLAN} & Create Employee SSID (802.1X / PSK) \& Guest SSID (Cloud Portal / SMS / Social auth) pushed straight to Cloud APs (no AC!). \\ \tabhline
-      \textbf{5} & \textbf{Verify} & Confirm all NEs \textbf{Normal (Online)} in NCE dashboard; test wired/wireless Portal login \& Internet access! \\ \tabbottomrule
+      \textbf{4} & \textbf{Cloud WLAN} & Create Employee SSID (802.1X / PSK) \& Guest SSID (Cloud Portal / SMS / Social auth) pushed straight to Cloud APs (no AC). \\ \tabhline
+      \textbf{5} & \textbf{Verify} & Confirm all NEs \textbf{Normal (Online)} in NCE dashboard; test wired/wireless Portal login \& Internet access. \\ \tabbottomrule
     \end{tabularx}\par
   }
-  \notebox[hybridbg]{headerbg}{Deployment Modes: \normalfont NCE-Campus supports \textbf{Huawei Public Cloud}, \textbf{MSP-Owned Cloud}, and \textbf{Enterprise On-Premises} deployment!}
-\end{minipage}
+  \notebox[hybridbg]{headerbg}{Deployment Modes: \normalfont NCE-Campus supports \textbf{Huawei Public Cloud}, \textbf{MSP-Owned Cloud}, and \textbf{Enterprise On-Premises} deployment}
+\end{hwcol}
 
 \clearpage
 
@@ -55,11 +55,11 @@
 \pageheader[15 Multi-Branch]{Campus Multi-Branch Interconnection: GRE, IPsec \& DSVPN / NHRP (Lab 3)}{WAN Tunnel Selection, GRE over IPsec Encapsulation, DSVPN (mGRE + NHRP), Normal vs Shortcut Modes \& Lab 3 VRP CLI}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[wireOrange]{DSVPN (mGRE + NHRP + IPsec) Dynamic Spoke-to-Spoke Architecture}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzMultiBranchDsvpn}
+    \hwdiagram{\tikzMultiBranchDsvpn}
     \vspace{-4pt}
   \end{center}
 
@@ -69,25 +69,25 @@
     \begin{tabularx}{\linewidth}{M{1.95cm} M{2.55cm} M{2.55cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Feature} & \hdrtext{GRE (Proto 47)} & \hdrtext{IPsec (ESP 50)} & \hdrtext{DSVPN (mGRE+NHRP+IPsec)} \\
-      \textbf{Multicast / IGP} & \textbf{Yes} (OSPF/IS-IS OK) & \textbf{No} (Unicast IP only!) & \textbf{Yes} (mGRE carries OSPF/BGP!) \\ \tabhline
-      \textbf{Encryption} & \textbf{None} (Cleartext!) & \textbf{Strong} (AES/SHA2) & \textbf{Strong} (IPsec profile on mGRE) \\ \tabhline
-      \textbf{Dynamic Spoke IP} & Poor (Static peer IP) & Complex / Hub-only & \textbf{Native} (NHRP dynamic register!) \\ \tabhline
-      \textbf{Spoke-to-Spoke} & Static full-mesh $O(N^2)$ & Hairpins via Hub & \textbf{Dynamic Direct Shortcut} ($O(1)$ cfg!) \\ \tabbottomrule
+      \textbf{Multicast / IGP} & \textbf{Yes} (OSPF/IS-IS OK) & \textbf{No} (Unicast IP only) & \textbf{Yes} (mGRE carries OSPF/BGP) \\ \tabhline
+      \textbf{Encryption} & \textbf{None} (Cleartext) & \textbf{Strong} (AES/SHA2) & \textbf{Strong} (IPsec profile on mGRE) \\ \tabhline
+      \textbf{Dynamic Spoke IP} & Poor (Static peer IP) & Complex / Hub-only & \textbf{Native} (NHRP dynamic register) \\ \tabhline
+      \textbf{Spoke-to-Spoke} & Static full-mesh $O(N^2)$ & Hairpins via Hub & \textbf{Dynamic Direct Shortcut} ($O(1)$ cfg) \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeViolet]{DSVPN Operating Modes \& NHRP Core Mechanics}
   {%
     \hwTabStyle{7.3}{9.4}{1.38}{2.8pt}
     \begin{tabularx}{\linewidth}{M{2.25cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{DSVPN Concept} & \hdrtext{Exact Control-Plane Behavior} \\
-      \textbf{mGRE + NHRP} & \textbf{mGRE} (1 tunnel IF maps to many NBMA public IPs) + \textbf{NHRP} (dynamically maps private Tunnel IP $\leftrightarrow$ public NBMA IP on Hub NHS!). \\ \tabhline
-      \textbf{Normal Mode} & Hub does NOT summarize routes; Spoke1 learns Spoke2's subnet with Next-Hop = Spoke2 Tunnel IP $\to$ queries Hub via \textbf{NHRP Resolution Req} directly! \\ \tabhline
-      \textbf{Shortcut Mode} & Hub summarizes routes (Next-Hop = Hub). When Spoke1 sends 1st packet via Hub, Hub returns \textbf{NHRP Redirect} $\to$ Spoke1 resolves Spoke2's NBMA IP and builds direct tunnel! \\ \tabhline
-      \textbf{GRE over IPsec} & Classic combo (Lab 3): GRE encapsulates multicast/OSPF first $\to$ IPsec encrypts GRE packet (Transport mode saves 20B outer IP header!). \\ \tabbottomrule
+      \textbf{mGRE + NHRP} & \textbf{mGRE} (1 tunnel IF maps to many NBMA public IPs) + \textbf{NHRP} (dynamically maps private Tunnel IP $\leftrightarrow$ public NBMA IP on Hub NHS). \\ \tabhline
+      \textbf{Normal Mode} & Hub does NOT summarize routes; Spoke1 learns Spoke2's subnet with Next-Hop = Spoke2 Tunnel IP $\to$ queries Hub via \textbf{NHRP Resolution Req} directly. \\ \tabhline
+      \textbf{Shortcut Mode} & Hub summarizes routes (Next-Hop = Hub). When Spoke1 sends 1st packet via Hub, Hub returns \textbf{NHRP Redirect} $\to$ Spoke1 resolves Spoke2's NBMA IP and builds direct tunnel. \\ \tabhline
+      \textbf{GRE over IPsec} & Classic combo (Lab 3): GRE encapsulates multicast/OSPF first $\to$ IPsec encrypts GRE packet (Transport mode saves 20B outer IP header). \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -103,11 +103,11 @@
         \cmd{nhrp entry multicast dynamic} $\vert$ \cmd{nhrp redirect} \\ \tabhline
       \textbf{Spoke (mGRE)} & \cmd{int Tunnel0/0/0} $\to$ \cmd{tunnel-protocol gre p2mp}\newline
         \cmd{nhrp entry <Hub-Tun> <Hub-Pub> register} $\vert$ \cmd{nhrp shortcut}\newline
-        \cmd{ipsec profile <name>} (binds IPsec encryption to mGRE!) \\ \tabhline
+        \cmd{ipsec profile <name>} (binds IPsec encryption to mGRE) \\ \tabhline
       \textbf{Verify} & \cmd{display nhrp peer all} $\vert$ \cmd{display ike sa} $\vert$ \cmd{display ipsec sa} \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -117,11 +117,11 @@
 \pageheader[16 Campus WLAN+]{Campus WLAN Planning, Native AC, 802.11k/v/r Roaming \& Smart RF}{WLAN Planner Day-0 RF Design, Native AC vs Independent AC, L2/L3 Roaming Anchors, 802.11k/v/r Fast Transition \& Radio Calibration}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[fiberAqua]{Native AC Convergence, 802.11k/v/r Fast Roaming \& Smart RF}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzCampusWlanPlus}
+    \hwdiagram{\tikzCampusWlanPlus}
     \vspace{-4pt}
   \end{center}
 
@@ -131,25 +131,25 @@
     \begin{tabularx}{\linewidth}{M{2.30cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Planning Factor} & \hdrtext{Huawei Enterprise Engineering Guidelines} \\
-      \textbf{Signal Threshold} & Design edge RSSI $\ge \mathbf{-65\text{\,dBm}}$ for voice/video/office (minimum $-70$\,dBm); SNR $\ge \mathbf{25\text{\,dB}}$; cell overlap \textbf{15\%--20\%} for seamless roaming! \\ \tabhline
-      \textbf{2.4 vs 5 GHz} & 2.4\,GHz: ONLY \textbf{3 non-overlapping 20\,MHz channels (1, 6, 11)}. 5\,GHz: prefer \textbf{20/40\,MHz} in high-density halls (avoid 80/160\,MHz co-channel interference!). \\ \tabhline
-      \textbf{AP Concurrency} & Target \textbf{20--30 active STAs per dual-band AP} (max 40--60 in auditoriums using AirEngine Wi-Fi 6/7 high-density APs with OFDMA!). \\ \tabhline
-      \textbf{PoE Budget} & Verify PoE+ (\textbf{802.3at, 30\,W}) or PoE++ (\textbf{802.3bt, 60/90\,W}) for tri-radio Wi-Fi 6/7 APs and check total switch PoE power pool! \\ \tabbottomrule
+      \textbf{Signal Threshold} & Design edge RSSI $\ge \mathbf{-65\text{\,dBm}}$ for voice/video/office (minimum $-70$\,dBm); SNR $\ge \mathbf{25\text{\,dB}}$; cell overlap \textbf{15\%--20\%} for seamless roaming. \\ \tabhline
+      \textbf{2.4 vs 5 GHz} & 2.4\,GHz: ONLY \textbf{3 non-overlapping 20\,MHz channels (1, 6, 11)}. 5\,GHz: prefer \textbf{20/40\,MHz} in high-density halls (avoid 80/160\,MHz co-channel interference). \\ \tabhline
+      \textbf{AP Concurrency} & Target \textbf{20--30 active STAs per dual-band AP} (max 40--60 in auditoriums using AirEngine Wi-Fi 6/7 high-density APs with OFDMA). \\ \tabhline
+      \textbf{PoE Budget} & Verify PoE+ (\textbf{802.3at, 30\,W}) or PoE++ (\textbf{802.3bt, 60/90\,W}) for tri-radio Wi-Fi 6/7 APs and check total switch PoE power pool. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeGreen]{WLAN Roaming Mechanics (L2 vs L3 \& Fast Roaming)}
   {%
     \hwTabStyle{7.3}{9.4}{1.38}{2.8pt}
     \begin{tabularx}{\linewidth}{M{2.20cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Roaming Concept} & \hdrtext{Exact Behavior in Huawei Campus WLAN} \\
-      \textbf{L2 vs L3 Roaming} & \textbf{L2 Roam}: Same service VLAN/subnet across APs (IP unchanged, direct forward). \textbf{L3 Roam}: Different VLAN/subnet $\to$ traffic tunnels back from \textbf{FAC} (Foreign AC) to \textbf{HAC} (Home AC) to keep client IP! \\ \tabhline
-      \textbf{Inter-AC Roaming} & Requires ACs in the same \textbf{Mobility Group} with matching SSID, security profile, and CAPWAP mobility tunnel! \\ \tabhline
-      \textbf{802.11k / v / r} & \textbf{11k}: AP gives neighbor channel list (avoids full scan); \textbf{11v}: AP nudges sticky clients to better AP; \textbf{11r}: pre-derives PMK-R1 keys ($\to$ handoff \textbf{$<50$\,ms} for VoIP!). \\ \tabhline
-      \textbf{Smart Roaming} & Huawei feature detecting sticky STAs (low RSSI/SNR) $\to$ uses 802.11v (or forced Deauth for non-11v STAs) to steer to closer AP! \\ \tabbottomrule
+      \textbf{L2 vs L3 Roaming} & \textbf{L2 Roam}: Same service VLAN/subnet across APs (IP unchanged, direct forward). \textbf{L3 Roam}: Different VLAN/subnet $\to$ traffic tunnels back from \textbf{FAC} (Foreign AC) to \textbf{HAC} (Home AC) to keep client IP. \\ \tabhline
+      \textbf{Inter-AC Roaming} & Requires ACs in the same \textbf{Mobility Group} with matching SSID, security profile, and CAPWAP mobility tunnel. \\ \tabhline
+      \textbf{802.11k / v / r} & \textbf{11k}: AP gives neighbor channel list (avoids full scan); \textbf{11v}: AP nudges sticky clients to better AP; \textbf{11r}: pre-derives PMK-R1 keys ($\to$ handoff \textbf{$<50$\,ms} for VoIP). \\ \tabhline
+      \textbf{Smart Roaming} & Huawei feature detecting sticky STAs (low RSSI/SNR) $\to$ uses 802.11v (or forced Deauth for non-11v STAs) to steer to closer AP. \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -160,8 +160,8 @@
     \begin{tabularx}{\linewidth}{M{2.10cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Capability} & \hdrtext{Deployment Advantage} \\
-      \textbf{Native AC (Core)} & Built into S12700E/S5731-H; shares single chassis HA (CSS/iStack), unified Free Mobility PEP, and eliminates separate AC box! \\ \tabhline
-      \textbf{Radio Calibration} & Auto/Scheduled/Predictive modes tune channel, bandwidth, and Tx power; \textbf{Band Steering} pushes dual-band STAs to 5\,GHz! \\ \tabbottomrule
+      \textbf{Native AC (Core)} & Built into S12700E/S5731-H; shares single chassis HA (CSS/iStack), unified Free Mobility PEP, and eliminates separate AC box. \\ \tabhline
+      \textbf{Radio Calibration} & Auto/Scheduled/Predictive modes tune channel, bandwidth, and Tx power; \textbf{Band Steering} pushes dual-band STAs to 5\,GHz. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}

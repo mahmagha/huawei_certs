@@ -16,7 +16,7 @@
       \node[hw seg, hw green, minimum width=1.65cm] (h5) at (7.83, 2.28) {Inner Eth\hwSub{Orig L2 Frame}};
       \node[hw seg, hw orange, minimum width=2.45cm] (h6) at (9.88, 2.28) {Inner IP + Payload\hwSub{Original User Data}};
       \node[hw seg, hw muted, minimum width=1.35cm] (h7) at (11.78, 2.28) {Outer FCS\hwSub{4 B}};
-      \node[hw lbl, text=withdrawnred, anchor=west] at (12.52, 2.28) {+50B!};
+      \node[hw lbl, text=withdrawnred, anchor=west] at (12.52, 2.28) {+50B};
 
       % Bottom: Lab 2.1 Static VXLAN L2 Tunnel
       \node[hw dev, hw muted, minimum width=1.20cm, minimum height=0.54cm] (pc1) at (0.85, 1.15) {PC1\hwSub{VLAN 100}};
@@ -37,7 +37,7 @@
       \draw[hw biarr, ceeViolet, dashed, line width=0.90pt] (ag1.north) -- (4.70, 1.72) -- (9.20, 1.72) -- (ag2.north);
       \node[hw pill, draw=ceeViolet, text=ceeViolet] at (6.95, 1.72) {Static VXLAN Tunnel (Head-End Replication)};
 
-      \hwNoteStrip[hw violet]{6.90, 0.30}{13.20cm}{\textbf{Key Rule:} CORE1 needs ONLY IP reachability between VTEP LoopBack0s (no VXLAN awareness); L2 sub-IF requires \cmd{vcmp role silent}!}
+      \hwNoteStrip[hw violet]{6.90, 0.30}{13.20cm}{\textbf{Key Rule:} CORE1 needs ONLY IP reachability between VTEP LoopBack0s (no VXLAN awareness); L2 sub-IF requires \cmd{vcmp role silent}}
     \end{tikzpicture}%
   }%
 }
@@ -56,7 +56,7 @@
       \draw[hw arr, wireOrange, line width=0.85pt] (ca1.north) -- node[hw lbl, left=1pt, text=wireOrange] {VNI 1000} (cc.south west);
       \draw[hw arr, wireOrange, line width=0.85pt] (cc.south east) -- node[hw lbl, right=1pt, text=wireOrange] {VNI 2000} (ca2.north);
 
-      \hwNoteStrip[hw orange]{3.35, 0.36}{6.20cm}{\textbf{Pros:} Central policy/mgmt. \textbf{Cons:} Suboptimal hairpin path + Core ARP bottleneck!}
+      \hwNoteStrip[hw orange]{3.35, 0.36}{6.20cm}{\textbf{Pros:} Central policy/mgmt. \textbf{Cons:} Suboptimal hairpin path + Core ARP bottleneck}
 
       % Right Pane: Distributed VXLAN Gateway
       \hwPane{7.00, 0.00}{13.80, 3.05}{ceeGreen!85!black}{Distributed VXLAN Gateway (Anycast Vbdif on Every Edge)}
@@ -69,7 +69,7 @@
       \draw[hw link, shellline] (da2.north) -- (dc.south east);
       \draw[hw biarr, ceeGreen!80!black, dashed, line width=0.95pt] (da1.east) -- node[hw lbl, above=1pt, text=ceeGreen!80!black] {Direct L3} node[hw lbl, below=1pt, text=ceeViolet] {EVPN IRB} (da2.west);
 
-      \hwNoteStrip[hw green]{10.40, 0.36}{6.28cm}{\textbf{Pros:} Optimal East-West routing, distributed ARP scale, seamless roaming!}
+      \hwNoteStrip[hw green]{10.40, 0.36}{6.28cm}{\textbf{Pros:} Optimal East-West routing, distributed ARP scale, seamless roaming}
     \end{tikzpicture}%
   }%
 }
@@ -101,7 +101,7 @@
       \draw[hw biarr, ceeBlue] (bgp.east |- e2.west) -- node[hw lbl, above=1pt, text=ceeBlue] {T2/T3} (e2.west);
       \draw[hw biarr, ceeGreen!80!black] (bgp.east |- v2.west) -- node[hw lbl, below=1pt, text=ceeGreen!80!black] {RT 313:12} (v2.west);
 
-      \hwNoteStrip[hw violet]{6.90, 0.30}{13.20cm}{\textbf{Mandatory Lab 2.3 Rule:} EVPN \cmd{export-extcommunity} (\cmd{313:12}) MUST match IP VPN \cmd{import-extcommunity evpn} (\cmd{313:12})!}
+      \hwNoteStrip[hw violet]{6.90, 0.30}{13.20cm}{\textbf{Mandatory Lab 2.3 Rule:} EVPN \cmd{export-extcommunity} (\cmd{313:12}) MUST match IP VPN \cmd{import-extcommunity evpn} (\cmd{313:12})}
     \end{tikzpicture}%
   }%
 }
@@ -123,7 +123,7 @@
       \draw[hw arr, ceeViolet] (s3.east) -- (s4.west);
       \draw[hw arr, ceeGreen!80!black] (s4.east) -- (s5.west);
 
-      \hwNoteStrip[hw blue]{6.90, 0.38}{13.20cm}{\textbf{Symmetric IRB Key:} BOTH Ingress \& Egress VTEPs perform L3 routing using a shared \textbf{L3 VNI (1020)} + \textbf{Router's MAC} ext-community!}
+      \hwNoteStrip[hw blue]{6.90, 0.38}{13.20cm}{\textbf{Symmetric IRB Key:} BOTH Ingress \& Egress VTEPs perform L3 routing using a shared \textbf{L3 VNI (1020)} + \textbf{Router's MAC} ext-community}
     \end{tikzpicture}%
   }%
 }
@@ -154,7 +154,7 @@
       \draw[hw dasharr, ceeViolet] (bd.north) -- (1.55, 1.82) -- (7.65, 1.82) -- (ed.north);
       \node[hw pill, draw=ceeViolet, text=ceeViolet] at (4.60, 1.82) {VXLAN Fabric Overlay (BGP EVPN)};
 
-      \hwNoteStrip[hw green]{6.90, 0.28}{13.20cm}{\textbf{One Physical Network, Multiple Virtual Networks (VNs):} Each VN maps 1:1 to a VRF + L3 VNI with independent routing \& security!}
+      \hwNoteStrip[hw green]{6.90, 0.28}{13.20cm}{\textbf{One Physical Network, Multiple Virtual Networks (VNs):} Each VN maps 1:1 to a VRF + L3 VNI with independent routing \& security}
     \end{tikzpicture}%
   }%
 }
@@ -181,7 +181,7 @@
       \draw[hw arr, ceeViolet] (p3.east) -- (p4.west);
       \draw[hw arr, ceeGreen!80!black] (p4.east) -- (p5.west);
 
-      \hwNoteStrip[hw blue]{6.90, 0.42}{13.20cm}{\textbf{Zero-Touch Rule:} Switches boot with factory config $\to$ pull IP + Option 148 (\cmd{agilemode=tradition-fit} / NCE IP) $\to$ auto-register via ESN!}
+      \hwNoteStrip[hw blue]{6.90, 0.42}{13.20cm}{\textbf{Zero-Touch Rule:} Switches boot with factory config $\to$ pull IP + Option 148 (\cmd{agilemode=tradition-fit} / NCE IP) $\to$ auto-register via ESN}
     \end{tikzpicture}%
   }%
 }

@@ -8,11 +8,11 @@
 \pageheader[04 CloudCampus]{High-Quality 10\,Gbps CloudCampus Solution Architecture}{Experience-Centric Campus Evolution, Multi-VN VXLAN + Native AC, Simplified Optical-Electrical PoE \& Campus Digital Map}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeGreen]{High-Quality 10\,Gbps CloudCampus: 3 Experience Upgrades}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzSaCampus}
+    \hwdiagram{\tikzSaCampus}
     \vspace{-4pt}
   \end{center}
 
@@ -27,9 +27,10 @@
       \textbf{Large Multi-Svc} & $>2,000$ users & \textbf{VXLAN/EVPN Virtualized Fabric} (Border/Edge/Ext) + Free Mobility + Digital Map. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeViolet]{SVF / Simplified Architecture (Central + RU) vs Campus VXLAN}
   {%
     \hwTabStyle{6.8}{8.5}{1.24}{2.4pt}
@@ -54,7 +55,7 @@
       \textbf{Digital Map O\&M} & 4-layer view (Network/User/App/Device) correlates Wi-Fi KPIs, switch ports, and VXLAN paths on one pane. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -64,11 +65,11 @@
 \pageheader[05 Wi-Fi 7 Design]{Wi-Fi 7 (802.11be) Architecture \& AirEngine AP Selection Guide}{320\,MHz Channels, 4K-QAM, MLO Multi-Link, Wi-Fi Shield Security, Multi-GE PoE++ Uplink Sizing \& AirEngine Portfolio}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeGreen]{Wi-Fi 7 (IEEE 802.11be) Core Innovations \& Wi-Fi Shield}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzSaWifiSeven}
+    \hwdiagram{\tikzSaWifiSeven}
     \vspace{-4pt}
   \end{center}
 
@@ -84,9 +85,10 @@
       \textbf{RU Allocation} & 1 RU per user & 1 RU per user & \textbf{Multi-RU} + Puncturing \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[wireOrange]{AirEngine AP Scenario Selection Guide}
   {%
     \hwTabStyle{7.0}{8.8}{1.26}{2.5pt}
@@ -113,4 +115,4 @@
     \end{tabularx}\par
   }
   \notebox[hybridbg]{headerbg}{RF \& QoS Rule: \normalfont Use 40\,MHz in 5\,GHz (high-density) and 160/320\,MHz in 6\,GHz; map DSCP EF/AF41 to WMM AC\_VO/AC\_VI for jitter-free wireless voice/video.}
-\end{minipage}
+\end{hwcol}

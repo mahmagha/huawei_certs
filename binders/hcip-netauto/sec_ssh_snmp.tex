@@ -8,11 +8,11 @@
 \pageheader[07 SSH \& Paramiko]{CLI Automation: SSHv2, Python \cmd{paramiko}, SFTP \& \cmd{netmiko}}{SSHv2 3-Layer Protocol, \cmd{paramiko} Interactive Shell vs \cmd{exec\_command}, SFTP File Transfer \& \cmd{netmiko} VRP Drivers}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeGreen]{SSHv2 Encrypted Channel \& Python \cmd{paramiko} Automation Flow}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzSshParamiko}
+    \hwdiagram{\tikzSshParamiko}
     \vspace{-4pt}
   \end{center}
 
@@ -22,24 +22,25 @@
     \begin{tabularx}{\linewidth}{M{2.35cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{\cmd{paramiko} Method} & \hdrtext{Exact Role in Huawei VRP Scripting} \\
-      \textbf{\cmd{SSHClient()}} & High-level SSH client; set \cmd{set\_missing\_host\_key\_policy(AutoAddPolicy())} to accept unknown router host keys automatically! \\ \tabhline
+      \textbf{\cmd{SSHClient()}} & High-level SSH client; set \cmd{set\_missing\_host\_key\_policy(AutoAddPolicy())} to accept unknown router host keys automatically. \\ \tabhline
       \textbf{\cmd{connect(...)}} & Opens TCP 22 session (\cmd{hostname}, \cmd{port=22}, \cmd{username}, \cmd{password} or \cmd{key\_filename}). \\ \tabhline
-      \textbf{\cmd{invoke\_shell()}} & Opens interactive VTY shell for multi-step VRP CLI: \cmd{chan.send('sys\textbackslash n')} $\to$ \cmd{time.sleep(1)} $\to$ \cmd{chan.recv(65535).decode()}! \\ \tabhline
-      \textbf{\cmd{open\_sftp()}} & Creates SFTP client on same SSH session: \cmd{sftp.put(local, remote)} / \cmd{sftp.get(remote, local)} for config/image backup! \\ \tabbottomrule
+      \textbf{\cmd{invoke\_shell()}} & Opens interactive VTY shell for multi-step VRP CLI: \cmd{chan.send('sys\textbackslash n')} $\to$ \cmd{time.sleep(1)} $\to$ \cmd{chan.recv(65535).decode()}. \\ \tabhline
+      \textbf{\cmd{open\_sftp()}} & Creates SFTP client on same SSH session: \cmd{sftp.put(local, remote)} / \cmd{sftp.get(remote, local)} for config/image backup. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[wireOrange]{\cmd{paramiko} vs \cmd{netmiko} (Multi-Vendor Network Wrapper)}
   {%
     \hwTabStyle{7.2}{9.2}{1.36}{2.5pt}
     \begin{tabularx}{\linewidth}{M{2.05cm} M{2.60cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Aspect} & \hdrtext{\cmd{paramiko}} & \hdrtext{\cmd{netmiko} (Built on paramiko)} \\
-      \textbf{VRP Paging} & Must send \cmd{screen-length 0} manually & \textbf{Auto-disables paging!} \\ \tabhline
-      \textbf{Prompt Wait} & Manual \cmd{time.sleep()} guesses & \textbf{Smart prompt detection} (\cmd{<R1>}/\cmd{[R1]})! \\ \tabhline
-      \textbf{Config Push} & Raw \cmd{chan.send()} loops & \cmd{send\_config\_set(['vlan 10', ...])} (\cmd{device\_type='huawei'})! \\ \tabbottomrule
+      \textbf{VRP Paging} & Must send \cmd{screen-length 0} manually & \textbf{Auto-disables paging} \\ \tabhline
+      \textbf{Prompt Wait} & Manual \cmd{time.sleep()} guesses & \textbf{Smart prompt detection} (\cmd{<R1>}/\cmd{[R1]}). \\ \tabhline
+      \textbf{Config Push} & Raw \cmd{chan.send()} loops & \cmd{send\_config\_set(['vlan 10', ...])} (\cmd{device\_type='huawei'}). \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -56,7 +57,8 @@
         \cmd{user-interface vty 0 4} $\to$ \cmd{authentication-mode aaa} $\vert$ \cmd{protocol inbound ssh} \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+
+\end{hwcol}
 
 \clearpage
 
@@ -66,11 +68,11 @@
 \pageheader[08 SNMP Automation]{SNMP Automation: Protocol Versions, MIB / OID Tree \& Python \cmd{pysnmp}}{SNMPv1/v2c/v3 Security Evolution, UDP 161/162 PDUs, Huawei Enterprise OID (\cmd{.2011}), \cmd{pysnmp} API \& VRP SNMPv3 CLI}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeBlue]{SNMP Automation Architecture (\cmd{pysnmp} $\leftrightarrow$ VRP Agent \& MIB Tree)}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzSnmpAuto}
+    \hwdiagram{\tikzSnmpAuto}
     \vspace{-4pt}
   \end{center}
 
@@ -80,14 +82,15 @@
     \begin{tabularx}{\linewidth}{M{2.10cm} M{2.25cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Version} & \hdrtext{Security Model} & \hdrtext{Key Operations \& Automation Notes} \\
-      \textbf{SNMPv1} & Cleartext Community & \cmd{Get}, \cmd{GetNext}, \cmd{Set}, \cmd{Response}, \cmd{Trap} (unacknowledged!). \\ \tabhline
-      \textbf{SNMPv2c} & Cleartext Community & Adds \textbf{\cmd{GetBulk}} (efficient table walk), 64-bit counters, and \textbf{\cmd{Inform}} (acknowledged Trap!). \\ \tabhline
-      \textbf{SNMPv3} & \textbf{USM + VACM} & 3 levels: \cmd{noAuthNoPriv}, \cmd{authNoPriv} (SHA2), \textbf{\cmd{authPriv}} (SHA2 + AES128/256 — production standard!). \\ \tabbottomrule
+      \textbf{SNMPv1} & Cleartext Community & \cmd{Get}, \cmd{GetNext}, \cmd{Set}, \cmd{Response}, \cmd{Trap} (unacknowledged). \\ \tabhline
+      \textbf{SNMPv2c} & Cleartext Community & Adds \textbf{\cmd{GetBulk}} (efficient table walk), 64-bit counters, and \textbf{\cmd{Inform}} (acknowledged Trap). \\ \tabhline
+      \textbf{SNMPv3} & \textbf{USM + VACM} & 3 levels: \cmd{noAuthNoPriv}, \cmd{authNoPriv} (SHA2), \textbf{\cmd{authPriv}} (SHA2 + AES128/256 — production standard). \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeViolet]{Python \cmd{pysnmp} High-Level API (hlapi) Mapping}
   {%
     \hwTabStyle{7.2}{9.2}{1.36}{2.6pt}
@@ -96,8 +99,8 @@
       \hdrstrut\hdrtext{\cmd{pysnmp} Function} & \hdrtext{Equivalent SNMP PDU \& Typical Query} \\
       \textbf{\cmd{getCmd()}} & Single OID scalar read (e.g., \cmd{1.3.6.1.2.1.1.5.0} = \cmd{sysName}). \\ \tabhline
       \textbf{\cmd{nextCmd()}} & Walks a MIB subtree (e.g., \cmd{ifDescr} / \cmd{ifOperStatus} table). \\ \tabhline
-      \textbf{\cmd{bulkCmd()}} & High-speed SNMPv2c/v3 table walk (fetches $N$ rows per UDP packet!). \\ \tabhline
-      \textbf{Auth Objects} & \cmd{CommunityData('public')} (v2c) vs \cmd{UsmUserData('u1', authKey, privKey, authProtocol, privProtocol)} (v3)! \\ \tabbottomrule
+      \textbf{\cmd{bulkCmd()}} & High-speed SNMPv2c/v3 table walk (fetches $N$ rows per UDP packet). \\ \tabhline
+      \textbf{Auth Objects} & \cmd{CommunityData('public')} (v2c) vs \cmd{UsmUserData('u1', authKey, privKey, authProtocol, privProtocol)} (v3). \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -113,4 +116,5 @@
       \cmd{1.3.6.1.4.1.2011} & \textbf{Huawei Private Enterprise MIB Root} (CPU/Mem/Temp) \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+
+\end{hwcol}

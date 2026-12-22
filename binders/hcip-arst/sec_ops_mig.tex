@@ -8,11 +8,11 @@
 \pageheader[18 Network O\&M]{Network O\&M: Routine Inspection, Huawei Info-Center \& Diagnostic Tools}{Daily/Weekly/Monthly Inspection KPIs, Info-Center 10 Channels \& Severity Levels 0--7, NQA, Port Mirroring \& VRP CLI}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeBlue]{Huawei Info-Center Architecture (Sources $\to$ Severity $\to$ 10 Channels)}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzInfoCenterFlow}
+    \hwdiagram{\tikzInfoCenterFlow}
     \vspace{-4pt}
   \end{center}
 
@@ -31,9 +31,9 @@
       \textbf{6--7} & \textbf{Info / Debug} & Normal info / Debug traces & \textbf{Ch 6--9}: Custom / Flash \cmd{logfile} \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeGreen]{Routine Network Maintenance Inspection Checklist}
   {%
     \hwTabStyle{7.3}{9.4}{1.38}{2.8pt}
@@ -67,7 +67,7 @@
       & \cmd{[GE0/0/1] port-mirroring to observe-port 1 both} \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -77,11 +77,11 @@
 \pageheader[19 Troubleshooting]{Network Troubleshooting: Structured Process, Methodologies \& Fault Trees}{7-Step Process, Top-Down/Bottom-Up/Divide-and-Conquer Methodologies, Diagnostic Commands \& IGP/BGP/MPLS Playbooks}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[withdrawnred]{Huawei 7-Step Structured Troubleshooting Lifecycle}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzTshootWorkflow}
+    \hwdiagram{\tikzTshootWorkflow}
     \vspace{-4pt}
   \end{center}
 
@@ -93,31 +93,31 @@
       \hdrstrut\hdrtext{Methodology} & \hdrtext{Approach \& Ideal Exam / Field Scenario} \\
       \textbf{Bottom-Up} (L1$\to$L7) & Verify cables/optics $\to$ L2 VLAN/STP $\to$ L3 IP/Routing $\to$ App. Best for \textbf{new deployments} or suspected physical faults. \\ \tabhline
       \textbf{Top-Down} (L7$\to$L1) & Start at application/DNS/HTTP and work down. Best when \textbf{only one application} fails while ping works. \\ \tabhline
-      \textbf{Divide-and-Conquer} & Start at \textbf{Layer 3} (\cmd{ping}/\cmd{tracert}) to bisect problem into L1--L2 vs L4--L7! Fastest for experienced engineers. \\ \tabhline
+      \textbf{Divide-and-Conquer} & Start at \textbf{Layer 3} (\cmd{ping}/\cmd{tracert}) to bisect problem into L1--L2 vs L4--L7. Fastest for experienced engineers. \\ \tabhline
       \textbf{Path-Tracing} & Follow packet hop-by-hop from source to destination checking FIB/ACL/NAT at every router (isolates blackholes/loops). \\ \tabhline
       \textbf{Comparison / Replace} & \textbf{Comparison}: diff working vs broken config/state. \textbf{Replacement}: swap suspect SFP/cable/board to isolate hardware. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[wireOrange]{High-Yield HCIP-ARST Protocol Fault Trees}
   {%
     \hwTabStyle{7.2}{9.2}{1.36}{2.6pt}
     \begin{tabularx}{\linewidth}{M{2.10cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Symptom} & \hdrtext{Root Causes \& Targeted Verification CLI} \\
-      \textbf{OSPF Stuck} & \textbf{Init}: 1-way Hello/ACL $\vert$ \textbf{2-Way}: DRother normal or all Pri=0 $\vert$ \textbf{ExStart}: \textbf{MTU mismatch} or dup RID $\vert$ \textbf{No peer}: Area ID, mask, auth, timers, Stub/NSSA flag mismatch!\\
+      \textbf{OSPF Stuck} & \textbf{Init}: 1-way Hello/ACL $\vert$ \textbf{2-Way}: DRother normal or all Pri=0 $\vert$ \textbf{ExStart}: \textbf{MTU mismatch} or dup RID $\vert$ \textbf{No peer}: Area ID, mask, auth, timers, Stub/NSSA flag mismatch.\\
       & CLI: \cmd{display ospf error} $\vert$ \cmd{display ospf peer last-nbr-down} \\ \tabhline
       \textbf{IS-IS No Adj} & Level mismatch (L1 vs L2), Area ID mismatch (L1), duplicate System ID, MTU $<1497$, P2P vs Broadcast mismatch, auth mismatch.\\
       & CLI: \cmd{display isis error} $\vert$ \cmd{display isis peer verbose} \\ \tabhline
-      \textbf{BGP Not Estab.} & \textbf{Idle}: no route to peer IP $\vert$ \textbf{Active/Connect}: TCP 179 blocked, missing \cmd{connect-interface LoopBack0}, missing \cmd{ebgp-max-hop}, wrong AS, MD5/GTSM mismatch!\\
-      & \textbf{Route hidden}: unreachable Next-Hop (missing \cmd{next-hop-local}) or AS\_Path/Cluster\_List loop! \\ \tabhline
-      \textbf{MPLS / VPN Fail} & LDP not Operational (LSR-ID not \cmd{/32} in IGP), \cmd{TunnelID=0x0}, RT Export/Import mismatch, VRF bound after IP, missing \cmd{peer enable} under \cmd{vpnv4}! \\ \tabbottomrule
+      \textbf{BGP Not Estab.} & \textbf{Idle}: no route to peer IP $\vert$ \textbf{Active/Connect}: TCP 179 blocked, missing \cmd{connect-interface LoopBack0}, missing \cmd{ebgp-max-hop}, wrong AS, MD5/GTSM mismatch.\\
+      & \textbf{Route hidden}: unreachable Next-Hop (missing \cmd{next-hop-local}) or AS\_Path/Cluster\_List loop. \\ \tabhline
+      \textbf{MPLS / VPN Fail} & LDP not Operational (LSR-ID not \cmd{/32} in IGP), \cmd{TunnelID=0x0}, RT Export/Import mismatch, VRF bound after IP, missing \cmd{peer enable} under \cmd{vpnv4}. \\ \tabbottomrule
     \end{tabularx}\par
   }
-  \notebox[hybridbg]{headerbg}{Diagnostic Dump: \normalfont Run \cmd{display diagnostic-information} (saves full state to Flash) + \cmd{debugging} ONLY with ACL filter + \cmd{undo debugging all} immediately after!}
-\end{minipage}
+  \notebox[hybridbg]{headerbg}{Diagnostic Dump: \normalfont Run \cmd{display diagnostic-information} (saves full state to Flash) + \cmd{debugging} ONLY with ACL filter + \cmd{undo debugging all} immediately after}
+\end{hwcol}
 
 \clearpage
 
@@ -127,15 +127,15 @@
 \pageheader[20 Network Cutover]{Network Migration: Cutover Lifecycle, Pre/Mid/Post Checklists \& Rollback}{Cutover Concepts, Pre-Cutover Risk \& Plan Design, Mid-Cutover Execution \& Go/No-Go Gate, Post-Cutover Observation \& Handover}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeGreen]{Enterprise Network Cutover 3-Phase Lifecycle \& Rollback Gate}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzCutoverLifecycle}
+    \hwdiagram{\tikzCutoverLifecycle}
     \vspace{-4pt}
   \end{center}
 
-  \sectitle[ceeBlue]{Phase 1: Pre-Cutover Preparation Deliverables (80\% of Success!)}
+  \sectitle[ceeBlue]{Phase 1: Pre-Cutover Preparation Deliverables (80\% of Success)}
   {%
     \hwTabStyle{7.2}{9.2}{1.35}{2.8pt}
     \begin{tabularx}{\linewidth}{M{2.45cm} L}
@@ -143,24 +143,24 @@
       \hdrstrut\hdrtext{Pre-Cutover Task} & \hdrtext{Mandatory Activities \& Artifacts} \\
       \textbf{1. Live Survey} & Collect topology, IP/VLAN/routing tables, device software/hardware versions, traffic peaks, and SLA business windows. \\ \tabhline
       \textbf{2. Risk Assessment} & Identify single points of failure, protocol reconvergence impact, hardware incompatibilities, and define mitigation actions. \\ \tabhline
-      \textbf{3. Cutover Plan} & Must include: Overview, \textbf{Step-by-Step Implementation CLI}, \textbf{Service Verification Checklist}, \textbf{Rollback Plan}, and Emergency Contacts! \\ \tabhline
+      \textbf{3. Cutover Plan} & Must include: Overview, \textbf{Step-by-Step Implementation CLI}, \textbf{Service Verification Checklist}, \textbf{Rollback Plan}, and Emergency Contacts. \\ \tabhline
       \textbf{4. Lab \& Approval} & Simulate target config in lab/eNSP; hold technical review; get formal customer sign-off on maintenance window \& rollback deadline. \\ \tabhline
       \textbf{5. Staging} & Pre-burn-in new hardware, pre-load tested configs/images, label cables, and verify spare optics/consoles before window opens. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[wireOrange]{Phase 2: Mid-Cutover Execution \& Verification Sequence}
   {%
     \hwTabStyle{7.3}{9.4}{1.38}{2.8pt}
     \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Execution Step} & \hdrtext{Field Actions During Maintenance Window} \\
-      \textbf{1. Freeze \& Backup} & Freeze all unrelated changes; capture pre-cutover baseline (\cmd{display current-configuration}, routing/ARP/MAC/BGP/LDP tables) to PC! \\ \tabhline
+      \textbf{1. Freeze \& Backup} & Freeze all unrelated changes; capture pre-cutover baseline (\cmd{display current-configuration}, routing/ARP/MAC/BGP/LDP tables) to PC. \\ \tabhline
       \textbf{2. Execute} & Perform physical/CLI migration in logical order (e.g., redundant backup path first $\to$ drain traffic via IGP cost/BGP Local\_Pref $\to$ primary path). \\ \tabhline
-      \textbf{3. Verify} & Compare post-cutover routing/peer/interface tables against pre-cutover baseline; run end-to-end customer business application tests! \\ \tabhline
-      \textbf{4. Go / No-Go Gate} & If critical services fail AND cannot be resolved before the \textbf{Rollback Time Point}, \textbf{abort and execute the Rollback Plan immediately}! \\ \tabbottomrule
+      \textbf{3. Verify} & Compare post-cutover routing/peer/interface tables against pre-cutover baseline; run end-to-end customer business application tests. \\ \tabhline
+      \textbf{4. Go / No-Go Gate} & If critical services fail AND cannot be resolved before the \textbf{Rollback Time Point}, \textbf{abort and execute the Rollback Plan immediately}. \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -173,7 +173,7 @@
       \hdrstrut\hdrtext{Closure Task} & \hdrtext{Final Acceptance Deliverables} \\
       \textbf{1. Live Watch} & Monitor CPU/memory, link utilization, logs, alarms, and key business traffic through peak hours (typically 24--72h). \\ \tabhline
       \textbf{2. Decommission} & Power down/remove legacy devices only after observation period confirms stability. \\ \tabhline
-      \textbf{3. Handover} & Deliver updated \textbf{As-Built Topology}, IP/VLAN matrices, final backed-up configs, Cutover Summary Report, and obtain formal acceptance sign-off! \\ \tabbottomrule
+      \textbf{3. Handover} & Deliver updated \textbf{As-Built Topology}, IP/VLAN matrices, final backed-up configs, Cutover Summary Report, and obtain formal acceptance sign-off. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}

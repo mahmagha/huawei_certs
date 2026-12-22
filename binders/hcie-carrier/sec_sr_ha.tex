@@ -8,11 +8,11 @@
 \pageheader[08 SR-MPLS Exp]{Carrier SR-MPLS: SR Policy, Binding SID \& Flex-Algo (RFC 9350)}{Stateless Source Routing, Flex-Algo Definition (FAD 128--255), SR Policy WCMP, BSID Stack Compression \& BGP Color Steering}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeGreen]{Carrier SR-MPLS: Flex-Algo + SR Policy + BSID Architecture}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzCarSrMpls}
+    \hwdiagram{\tikzCarSrMpls}
     \vspace{-4pt}
   \end{center}
 
@@ -27,9 +27,9 @@
       \textbf{Constraints} & Min-Delay / TE-Metric / Exclude Affinity & Full BW reservation, disjointness, exact hops \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeViolet]{SR-MPLS Carrier Scaling Essentials}
   {%
     \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
@@ -61,14 +61,14 @@
     \hwTabStyle{6.8}{8.6}{1.25}{2.4pt}
     \begin{tabularx}{\linewidth}{M{3.55cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{VRPv8 Command} & \hdrtext{Expected Healthy Output} \\
+      \hdrstrut\hdrtext{VRPv8 Command} & \hdrtext{Key Fields to Verify} \\
       \cmd{display segment-routing prefix mpls forwarding} & Prefix-SID labels active in LFIB; check \cmd{Algo 128} entry \\ \tabhline
       \cmd{display sr-te policy} & State = \cmd{Up}, Active Candidate Path + Segment-List labels \\ \tabhline
       \cmd{display isis flex-algo 128} & Winning FAD matches across all participating routers \\ \tabbottomrule
     \end{tabularx}\par
   }
   \notebox[hybridbg]{withdrawnred}{\trap{Flex-Algo FAD Consistency:} \normalfont Every node in Algo 128 MUST run the exact same winning FAD (highest priority, then highest System-ID)—a single node without \cmd{flex-algo 128} creates a blackhole.}
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -78,11 +78,11 @@
 \pageheader[09 SRv6 \& G-SRv6]{Carrier SRv6 Network Programming \& G-SRv6 32-Bit Compression}{128-Bit SRv6 SRH Overhead Challenge, G-SRv6 32-Bit C-SID Compression (75\% Less OH), COC Flavor \& SRv6 BE vs Policy}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeGreen]{Standard 128-Bit SRv6 SRH vs G-SRv6 32-Bit C-SID Compression}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzCarSrvSix}
+    \hwdiagram{\tikzCarSrvSix}
     \vspace{-4pt}
   \end{center}
 
@@ -92,21 +92,21 @@
     \begin{tabularx}{\linewidth}{M{2.10cm} M{3.30cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Metric} & \hdrtext{Standard SRv6 (128-Bit)} & \hdrtext{G-SRv6 (32-Bit C-SID)} \\
-      \textbf{SID Size} & 16 Bytes per hop & \textbf{4 Bytes per hop} (4 C-SIDs per 128b slot.) \\ \tabhline
-      \textbf{10-Hop SRH Size} & 168 Bytes & \textbf{56 Bytes} (67--75\% overhead reduction.) \\ \tabhline
+      \textbf{SID Size} & 16 Bytes per hop & \textbf{4 Bytes per hop} (4 C-SIDs per 128b slot) \\ \tabhline
+      \textbf{10-Hop SRH Size} & 168 Bytes & \textbf{56 Bytes} (67--75\% overhead reduction) \\ \tabhline
       \textbf{Compatibility} & Native RFC 8754 & Fully compatible with standard SRv6 in same SRH. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[wireOrange]{SRv6 Deployment Checklist on Carrier Backbones}
   {%
     \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
     \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Item} & \hdrtext{Key Carrier Rule} \\
-      \textbf{Locator Plan} & Assign contiguous \cmd{/64} or \cmd{/96} Locator per router; summarize per metro area at ABRs (no BGP-LU needed.). \\ \tabhline
+      \textbf{Locator Plan} & Assign contiguous \cmd{/64} or \cmd{/96} Locator per router; summarize per metro area at ABRs (no BGP-LU needed). \\ \tabhline
       \textbf{PSP / USD} & Enable \textbf{PSP} (strip SRH at penultimate hop) or \textbf{USD} (strip outer IPv6+SRH at egress) for optimal MTU. \\ \tabbottomrule
     \end{tabularx}\par
   }
@@ -118,7 +118,7 @@
     \begin{tabularx}{\linewidth}{M{2.05cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{SRv6 Block} & \hdrtext{Huawei NE8000 VRPv8 Syntax} \\
-      \textbf{1. Locator/COC} & \cmd{segment-routing ipv6} $\to$ \cmd{encapsulation source-address 2001:db8::1} $\to$ \cmd{locator loc1 ipv6-prefix 2001:db8:1:: 64 static 32 args 16} (add \cmd{compress-static 32} for G-SRv6.) \\ \tabhline
+      \textbf{1. Locator/COC} & \cmd{segment-routing ipv6} $\to$ \cmd{encapsulation source-address 2001:db8::1} $\to$ \cmd{locator loc1 ipv6-prefix 2001:db8:1:: 64 static 32 args 16} (add \cmd{compress-static 32} for G-SRv6) \\ \tabhline
       \textbf{2. IS-IS Advert} & \cmd{isis 1} $\to$ \cmd{segment-routing ipv6 locator loc1} (auto-advertises End/End.X + Locator; add \cmd{auto-sid-disable} only for manual opcodes) \\ \tabhline
       \textbf{3. VPN End.DT4} & \cmd{bgp 100} $\to$ \cmd{ipv4-family vpn-instance v1} $\to$ \cmd{segment-routing ipv6 locator loc1} $\to$ \cmd{segment-routing ipv6 best-effort} \\ \tabhline
       \textbf{4. SRv6 Policy} & \cmd{srv6-te policy p1 endpoint 2001:db8::4 color 100} $\to$ \cmd{candidate-path preference 100} $\to$ \cmd{segment-list sl1} \\ \tabbottomrule
@@ -131,14 +131,14 @@
     \hwTabStyle{6.8}{8.6}{1.25}{2.4pt}
     \begin{tabularx}{\linewidth}{M{3.55cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{VRPv8 Command} & \hdrtext{Expected Healthy Output} \\
+      \hdrstrut\hdrtext{VRPv8 Command} & \hdrtext{Key Fields to Verify} \\
       \cmd{display segment-routing ipv6 local-sid end-dt4 forwarding} & Shows \cmd{End.DT4} SID bound to VRF \cmd{v1} with \cmd{USD} flavor \\ \tabhline
       \cmd{display srv6-te policy} & State = \cmd{Up}, \cmd{Encap-Mode: H.Encaps.Red}, C-SID flag set \\ \tabhline
       \cmd{display bgp vpnv4 all routing-table 10.1.1.0} & Prefix SID attribute carries egress \cmd{End.DT4} IPv6 SID \\ \tabbottomrule
     \end{tabularx}\par
   }
-  \notebox[hybridbg]{withdrawnred}{\trap{SRv6 BE vs Policy SRH:} \normalfont \textbf{SRv6 BE} writes the single \cmd{End.DT4} SID directly in outer IPv6 DA (\textbf{NO SRH header.}); \textbf{SRv6 TE Policy} pushes an SRH (NH 43, Type 4) unless \cmd{H.Encaps.Red} reduces a 1-SID list.}
-\end{minipage}
+  \notebox[hybridbg]{withdrawnred}{\trap{SRv6 BE vs Policy SRH:} \normalfont \textbf{SRv6 BE} writes the single \cmd{End.DT4} SID directly in outer IPv6 DA (\textbf{NO SRH header}); \textbf{SRv6 TE Policy} pushes an SRH (NH 43, Type 4) unless \cmd{H.Encaps.Red} reduces a 1-SID list.}
+\end{hwcol}
 
 \clearpage
 
@@ -148,11 +148,11 @@
 \pageheader[10 Carrier HA]{Carrier High Availability: TI-LFA (100\%), S-BFD, VPN FRR, GR \& NSR}{Sub-50\,ms Data-Plane Protection (TI-LFA + VPN FRR + BGP PIC), Stateless S-BFD Scaling \& Control-Plane GR vs NSR}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeGreen]{Carrier-Grade $<$50\,ms High Availability 4-Pillar Stack}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzCarHaFrr}
+    \hwdiagram{\tikzCarHaFrr}
     \vspace{-4pt}
   \end{center}
 
@@ -162,21 +162,21 @@
     \begin{tabularx}{\linewidth}{M{2.10cm} M{3.30cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Dimension} & \hdrtext{GR (Graceful Restart)} & \hdrtext{NSR (Non-Stop Routing)} \\
-      \textbf{Peer Dependency} & \textbf{Requires Helper support} on all neighbors & \textbf{ZERO peer dependency} (neighbors unaware.) \\ \tabhline
-      \textbf{Mechanism} & Preserves FIB while rebuilding sessions post-switchover & Real-time state sync to standby MPU (hitless.) \\ \tabhline
+      \textbf{Peer Dependency} & \textbf{Requires Helper support} on all neighbors & \textbf{ZERO peer dependency} (neighbors unaware) \\ \tabhline
+      \textbf{Mechanism} & Preserves FIB while rebuilding sessions post-switchover & Real-time state sync to standby MPU (hitless) \\ \tabhline
       \textbf{Carrier Fit} & Inter-AS / multi-vendor boundaries & \textbf{Preferred} on dual-MPU NE8000 / NE9000. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeViolet]{S-BFD vs Classic BFD for SR Policy Monitoring}
   {%
     \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
     \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Aspect} & \hdrtext{Why Carriers Use S-BFD (RFC 7880)} \\
-      \textbf{Zero Handshake} & Classic BFD requires 3-way session negotiation on BOTH ends (overloads egress PE.). \\ \tabhline
+      \textbf{Zero Handshake} & Classic BFD requires 3-way session negotiation on BOTH ends (overloads egress PE). \\ \tabhline
       \textbf{Stateless Reflector} & Egress PE simply reflects S-BFD packets matching its static Discriminator $\to$ scales to 10,000+ SR Policies. \\ \tabbottomrule
     \end{tabularx}\par
   }
@@ -188,7 +188,7 @@
     \begin{tabularx}{\linewidth}{M{2.05cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{HA Pillar} & \hdrtext{Huawei NE8000 VRPv8 Config} \\
-      \textbf{1. TI-LFA (IPv6)} & \cmd{isis 1} $\to$ \cmd{ipv6 frr} $\to$ \cmd{loop-free-alternate level-2} $\to$ \cmd{ti-lfa level-2} (add \cmd{tiebreaker} for node-protect.) \\ \tabhline
+      \textbf{1. TI-LFA (IPv6)} & \cmd{isis 1} $\to$ \cmd{ipv6 frr} $\to$ \cmd{loop-free-alternate level-2} $\to$ \cmd{ti-lfa level-2} (add \cmd{tiebreaker} for node-protect) \\ \tabhline
       \textbf{2. S-BFD Refl.} & \cmd{sbfd} $\to$ \cmd{reflector discriminator 100} (egress); headend: \cmd{bfd enable} inside \cmd{srv6-te policy} \\ \tabhline
       \textbf{3. VPN FRR} & \cmd{bgp 100} $\to$ \cmd{ipv4-family vpn-instance v1} $\to$ \cmd{auto-frr} (sub-50\,ms egress PE failover) \\ \tabhline
       \textbf{4. NSR / GR} & \cmd{isis 1} $\to$ \cmd{nsr}; \cmd{bgp 100} $\to$ \cmd{nsr} (or \cmd{graceful-restart} at EBGP edge) \\ \tabbottomrule
@@ -196,16 +196,16 @@
   }
 
   \vspace{4pt}
-  \sectitle[ceeGreen]{HA Protection Verification (\cmd{display} Expected Outputs)}
+  \sectitle[ceeGreen]{HA Protection Verification (Key \cmd{display} Fields)}
   {%
     \hwTabStyle{6.8}{8.6}{1.25}{2.4pt}
     \begin{tabularx}{\linewidth}{M{3.55cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{VRPv8 Command} & \hdrtext{Expected Healthy Output} \\
+      \hdrstrut\hdrtext{VRPv8 Command} & \hdrtext{Key Fields to Verify} \\
       \cmd{display isis route ipv6 verbose} & Shows \cmd{Backup Nexthop} + \cmd{TI-LFA} repair SID list \\ \tabhline
       \cmd{display bfd session all} & Type=\cmd{SBFD}, State=\cmd{Up}, DetectTime \cmd{30\,ms} (10\,ms$\times$3) \\ \tabhline
       \cmd{display bgp routing-table vpnv4 verbose} & Both primary \& \cmd{FRR Backup} NH/Label pre-installed \\ \tabbottomrule
     \end{tabularx}\par
   }
   \notebox[hybridbg]{withdrawnred}{\trap{TI-LFA vs Microloop Avoidance:} \normalfont TI-LFA protects for $<50$\,ms immediately; pair with \cmd{avoid-microloop segment-routing} so transit routers don't form transient loops during IGP FIB convergence.}
-\end{minipage}
+\end{hwcol}

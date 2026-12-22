@@ -8,11 +8,11 @@
 \pageheader[14 MPLS Core \& LSP]{MPLS Technology I: Architecture, 32-Bit Shim Header, Tables \& Static LSP}{Label Space (0--15 Reserved), Control vs Forwarding Plane (LIB/LFIB/FTN/ILM/NHLFE), TTL Modes \& Static LSP VRP CLI}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[wireBrown]{MPLS 32-Bit Shim Header \& Push / Swap / Pop LSP Pipeline}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzMplsShimLsp}
+    \hwdiagram{\tikzMplsShimLsp}
     \vspace{-4pt}
   \end{center}
 
@@ -24,14 +24,14 @@
       \hdrstrut\hdrtext{Label Value} & \hdrtext{Assignment / Name} & \hdrtext{Operational Meaning (RFC 3032)} \\
       \textbf{0} / \textbf{2} & \textbf{IPv4 / IPv6 Explicit Null} & Preserves QoS EXP bits to Egress LER (Egress pops 0/2 and does IP lookup). \\ \tabhline
       \textbf{1} & \textbf{Router Alert Label} & Forces transit LSR to punt packet to CPU for local inspection (cannot be BoS). \\ \tabhline
-      \textbf{3} & \textbf{Implicit Null (PHP)} & Advertised by Egress LER only (NEVER put on wire!): instructs penultimate LSR to POP! \\ \tabhline
+      \textbf{3} & \textbf{Implicit Null (PHP)} & Advertised by Egress LER only (NEVER put on wire): instructs penultimate LSR to POP. \\ \tabhline
       \textbf{16--1023} & \textbf{Static LSP / CR-LSP} & Manually allocated static MPLS labels on Huawei VRP. \\ \tabhline
       \textbf{1024--1048575} & \textbf{Dynamic (LDP / MP-BGP)} & Dynamically allocated by LDP, RSVP-TE, and MP-BGP (VPNv4). \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeViolet]{MPLS Forwarding Tables (FTN, NHLFE, ILM) \& TTL Modes}
   {%
     \hwTabStyle{7.3}{9.4}{1.38}{2.8pt}
@@ -43,7 +43,7 @@
       \textbf{ILM} & \textbf{Incoming Label Map} (Transit \& Egress): maps incoming label $\to$ NHLFE (Swap or Pop). \\ \tabhline
       \textbf{NHLFE} & Next Hop Label Forwarding Entry: stores TunnelID, Out-IF, Next-Hop, Out-Label \& Operation (Push/Swap/Pop). \\ \tabhline
       \textbf{TTL: Uniform (Def)} & Copies IP TTL $\to$ MPLS TTL on Push, decrements per hop, copies MPLS TTL back $\to$ IP TTL on Pop (exposes MPLS hops to \cmd{tracert}). \\ \tabhline
-      \textbf{TTL: Pipe} & Sets MPLS TTL=255 on Push; IP TTL decrements only at Ingress/Egress (hides ISP core hops!). \\ \tabbottomrule
+      \textbf{TTL: Pipe} & Sets MPLS TTL=255 on Push; IP TTL decrements only at Ingress/Egress (hides ISP core hops). \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -60,7 +60,7 @@
       \textbf{Egress} & \cmd{static-lsp egress TO\_R3 incoming-interface GE0/0/0 in-label 200} \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -70,11 +70,11 @@
 \pageheader[15 MPLS LDP Engine]{MPLS Technology II: LDP Session Mechanics, Label Modes \& PHP}{UDP/TCP 646 Discovery \& Session FSM, DU/DoD, Ordered/Independent, Liberal/Conservative, PHP \& Huawei VRP LDP CLI}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[wireBrown]{LDP Downstream Unsolicited (DU) Label Mapping \& PHP (Label 3)}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzLdpPhpFlow}
+    \hwdiagram{\tikzLdpPhpFlow}
     \vspace{-4pt}
   \end{center}
 
@@ -86,15 +86,15 @@
       \hdrstrut\hdrtext{LDP Phase} & \hdrtext{Ports, Role Election \& Default Timers} \\
       \textbf{1. Basic Discovery} & Directly connected peers send \textbf{Link Hello} (UDP \textbf{646} to \cmd{224.0.0.2}). Hello = \textbf{5\,s}, Hold = \textbf{15\,s}. \\ \tabhline
       \textbf{1b. Ext. Discovery} & Non-direct peers send unicast \textbf{Targeted Hello} (UDP \textbf{646}). Hello = \textbf{15\,s}, Hold = \textbf{45\,s}. \\ \tabhline
-      \textbf{2. TCP Setup} & Peer with the \textbf{LARGEST Transport Address} (default = \cmd{mpls lsr-id}) acts as \textbf{Active} and initiates \textbf{TCP 646} to Passive peer! \\ \tabhline
+      \textbf{2. TCP Setup} & Peer with the \textbf{LARGEST Transport Address} (default = \cmd{mpls lsr-id}) acts as \textbf{Active} and initiates \textbf{TCP 646} to Passive peer. \\ \tabhline
       \textbf{3. Session FSM} & \textbf{Non-Existent} $\to$ \textbf{Initialized} (Active sends \cmd{Initialization}) $\to$ \textbf{OpenSent / OpenRec} $\to$ \textbf{Operational} (after Keepalive exchange; KA = \textbf{15\,s}, Hold = \textbf{45\,s}). \\ \tabhline
-      \textbf{4. LSP Trigger Trap} & Huawei default triggers LDP LSPs ONLY for \textbf{/32 host routes} (e.g., Loopback0)! Change via \cmd{[mpls] lsp-trigger all}. \\ \tabbottomrule
+      \textbf{4. LSP Trigger Trap} & Huawei default triggers LDP LSPs ONLY for \textbf{/32 host routes} (e.g., Loopback0). Change via \cmd{[mpls] lsp-trigger all}. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
-  \sectitle[ceeViolet]{LDP Label Management Modes (Huawei Defaults Bolded!)}
+\begin{hwcol}{0.435\textwidth}
+  \sectitle[ceeViolet]{LDP Label Management Modes (Huawei Defaults Bolded)}
   {%
     \hwTabStyle{7.3}{9.4}{1.38}{2.6pt}
     \begin{tabularx}{\linewidth}{M{2.15cm} M{2.70cm} L}
@@ -105,7 +105,7 @@
       \textbf{Retention} & \textbf{Liberal} (keeps ALL received peer labels) & \textbf{Conservative}: keeps only optimal next-hop label (saves RAM, slower convergence). \\ \tabbottomrule
     \end{tabularx}\par
   }
-  \notebox[hybridbg]{headerbg}{PHP Control CLI: \normalfont Default on Huawei is \cmd{label advertise implicit-null} (Label 3). Switch to \cmd{explicit-null} (Label 0) to keep EXP QoS bits, or \cmd{non-null} to disable PHP!}
+  \notebox[hybridbg]{headerbg}{PHP Control CLI: \normalfont Default on Huawei is \cmd{label advertise implicit-null} (Label 3). Switch to \cmd{explicit-null} (Label 0) to keep EXP QoS bits, or \cmd{non-null} to disable PHP}
 
   \vspace{6pt}
   \sectitle[ceeGreen]{Huawei VRP MPLS LDP Configuration \& Verification CLI}
@@ -114,14 +114,14 @@
     \begin{tabularx}{\linewidth}{M{2.00cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Task} & \hdrtext{Exact VRP Commands} \\
-      \textbf{1. Global LDP} & \cmd{mpls lsr-id 10.10.10.1} (\textbf{MUST be /32 reachable in IGP!})\\
+      \textbf{1. Global LDP} & \cmd{mpls lsr-id 10.10.10.1} (\textbf{MUST be /32 reachable in IGP})\\
       & \cmd{mpls} $\to$ \cmd{mpls ldp} \\ \tabhline
       \textbf{2. Interface LDP} & \cmd{[GE0/0/1] mpls} $\to$ \cmd{mpls ldp} \\ \tabhline
       \textbf{3. Remote Peer} & \cmd{mpls ldp remote-peer R4} $\to$ \cmd{remote-ip 10.10.10.4} \\ \tabhline
       \textbf{4. Verify} & \cmd{display mpls ldp peer} $\vert$ \cmd{display mpls ldp session} (\cmd{Operational}) $\vert$ \cmd{display mpls lsp [verbose]} \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -131,29 +131,29 @@
 \pageheader[16 MPLS VPN Core]{MPLS Technology III: BGP/MPLS IP VPN Architecture \& Two-Label Data Plane}{PE/P/CE Roles, VRF Isolation, RD (96-Bit VPNv4) vs RT (Extended Community), MP-IBGP Control Plane \& Lab 6 VRP CLI}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeViolet]{BGP/MPLS IP VPN: MP-IBGP VPNv4 Control Plane \& 2-Label Data Plane}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzMplsVpnStack}
+    \hwdiagram{\tikzMplsVpnStack}
     \vspace{-4pt}
   \end{center}
 
-  \sectitle[ceeBlue]{Core BGP/MPLS IP VPN Concepts (RD vs RT — Exam Favorite!)}
+  \sectitle[ceeBlue]{Core BGP/MPLS IP VPN Concepts (RD vs RT — Exam Favorite)}
   {%
     \hwTabStyle{7.2}{9.2}{1.34}{2.8pt}
     \begin{tabularx}{\linewidth}{M{2.35cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Component} & \hdrtext{Exact Role, Bit Length \& Distinction} \\
       \textbf{VRF (VPN-Instance)} & Virtual Routing \& Forwarding table on PE: isolates per-customer RIB, FIB, LFIB, interfaces, and routing processes. \\ \tabhline
-      \textbf{RD (64-bit)} & \textbf{Route Distinguisher} (\cmd{ASN:nn} or \cmd{IP:nn}): prepended to 32-bit IPv4 prefix $\to$ globally unique \textbf{96-bit VPNv4} prefix! Solves overlapping customer IP space (\textbf{NOT} for route policy!). \\ \tabhline
-      \textbf{RT (64-bit Ext-Comm)} & \textbf{Route Target}: controls route sharing \& VPN topology! PE1 tags routes with \textbf{Export RT}; PE2 imports into a VRF ONLY if \textbf{Export RT matches Import RT}! \\ \tabhline
-      \textbf{2-Label Forwarding} & \textbf{Outer Label (LDP/TE)}: guides packet across BGP-free P core to egress PE2 (PHP-popped before PE2). \textbf{Inner Label (MP-BGP)}: tells PE2 which VRF/CE to forward the IPv4 packet to! \\ \tabbottomrule
+      \textbf{RD (64-bit)} & \textbf{Route Distinguisher} (\cmd{ASN:nn} or \cmd{IP:nn}): prepended to 32-bit IPv4 prefix $\to$ globally unique \textbf{96-bit VPNv4} prefix. Solves overlapping customer IP space (\textbf{NOT} for route policy). \\ \tabhline
+      \textbf{RT (64-bit Ext-Comm)} & \textbf{Route Target}: controls route sharing \& VPN topology. PE1 tags routes with \textbf{Export RT}; PE2 imports into a VRF ONLY if \textbf{Export RT matches Import RT}. \\ \tabhline
+      \textbf{2-Label Forwarding} & \textbf{Outer Label (LDP/TE)}: guides packet across BGP-free P core to egress PE2 (PHP-popped before PE2). \textbf{Inner Label (MP-BGP)}: tells PE2 which VRF/CE to forward the IPv4 packet to. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[wireOrange]{End-to-End Packet \& Route Flow Checklist}
   {%
     \hwTabStyle{7.3}{9.4}{1.38}{2.8pt}
@@ -163,7 +163,7 @@
       \textbf{1. Underlay} & IGP (OSPF/IS-IS) advertises PE/P LoopBack0 \cmd{/32} routes; LDP establishes outer LSPs between PE1 \& PE2. \\ \tabhline
       \textbf{2. VPNv4 Adv} & CE2 advertises \cmd{10.1.2.0/24} to PE2 $\to$ PE2 adds RD + Export RT + allocates Inner Label (e.g., \cmd{1027}) $\to$ sends MP-IBGP VPNv4 Update to PE1. \\ \tabhline
       \textbf{3. VRF Import} & PE1 matches RT $\to$ installs \cmd{10.1.2.0/24} in VRF-A with Next-Hop PE2 + Inner Label \cmd{1027} + Outer LDP TunnelID $\to$ advertises IPv4 to CE1. \\ \tabhline
-      \textbf{4. Data Plane} & PE1 pushes \textbf{Inner 1027} then \textbf{Outer LDP} $\to$ P swaps/PHPs Outer $\to$ PE2 pops \textbf{Inner 1027} $\to$ sends pure IPv4 to CE2! \\ \tabbottomrule
+      \textbf{4. Data Plane} & PE1 pushes \textbf{Inner 1027} then \textbf{Outer LDP} $\to$ P swaps/PHPs Outer $\to$ PE2 pops \textbf{Inner 1027} $\to$ sends pure IPv4 to CE2. \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -176,14 +176,14 @@
       \hdrstrut\hdrtext{Block} & \hdrtext{Exact VRP Configuration on PE1} \\
       \textbf{1. VRF + RD/RT} & \cmd{ip vpn-instance VPNA} $\to$ \cmd{ipv4-family}\\
       & \cmd{route-distinguisher 100:1} $\vert$ \cmd{vpn-target 100:1 both} \\ \tabhline
-      \textbf{2. Bind CE IF} & \cmd{[GE0/0/1] ip binding vpn-instance VPNA} (\textbf{BEFORE IP!})\\
+      \textbf{2. Bind CE IF} & \cmd{[GE0/0/1] ip binding vpn-instance VPNA} (\textbf{BEFORE IP})\\
       & \cmd{ip address 10.1.1.2 24} \\ \tabhline
       \textbf{3. MP-IBGP + CE} & \cmd{bgp 100} $\to$ \cmd{ipv4-family vpnv4} $\to$ \cmd{peer 4.4.4.4 enable}\\
       & \cmd{ipv4-family vpn-instance VPNA} $\to$ \cmd{peer 10.1.1.1 as-number 65001} \\ \tabhline
       \textbf{4. Verify} & \cmd{display bgp vpnv4 all routing-table [label]} $\vert$ \cmd{ping -vpn-instance VPNA 10.1.2.1} \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -193,11 +193,11 @@
 \pageheader[17 VPN Deploy/OSPF]{MPLS Technology IV: VPN Topologies (Intranet / Extranet / Hub-Spoke) \& OSPF VPN}{Route-Target Matrix, Hub-and-Spoke 2-VRF Design, OSPF Domain-ID, DN-Bit / Route-Tag Anti-Loop \& Sham-Link CLI}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeViolet]{Hub \& Spoke 2-VRF RT Architecture \& OSPF Sham-Link Fix}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzVpnHubSpokeOspf}
+    \hwdiagram{\tikzVpnHubSpokeOspf}
     \vspace{-4pt}
   \end{center}
 
@@ -209,12 +209,12 @@
       \hdrstrut\hdrtext{Topology} & \hdrtext{RT Export / Import Plan} & \hdrtext{Operational Behavior} \\
       \textbf{Intranet} (Mesh) & All sites: Exp \cmd{100:1}, Imp \cmd{100:1} & Full any-to-any reachability within one customer VPN. \\ \tabhline
       \textbf{Extranet} (Shared) & VPN-A: Imp \cmd{100:1} + \cmd{100:3}; Shared Server: Exp \cmd{100:3} & Selective cross-VPN access (e.g., partner/central servers) without merging full VPNs. \\ \tabhline
-      \textbf{Hub \& Spoke} & Spokes: Exp \cmd{1:1}, Imp \cmd{2:2}; Hub-PE: \cmd{VRF\_in} Imp \cmd{1:1}, \cmd{VRF\_out} Exp \cmd{2:2} & Forces ALL Spoke-to-Spoke traffic through Hub-CE (central firewall/inspection). \trap{If EBGP PE-CE, Hub-PE needs \cmd{peer <CE> allow-as-loop}!} \\ \tabbottomrule
+      \textbf{Hub \& Spoke} & Spokes: Exp \cmd{1:1}, Imp \cmd{2:2}; Hub-PE: \cmd{VRF\_in} Imp \cmd{1:1}, \cmd{VRF\_out} Exp \cmd{2:2} & Forces ALL Spoke-to-Spoke traffic through Hub-CE (central firewall/inspection). \trap{If EBGP PE-CE, Hub-PE needs \cmd{peer <CE> allow-as-loop}} \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeGreen]{OSPF PE-CE Extensions: Superbackbone, Domain-ID \& Anti-Loop}
   {%
     \hwTabStyle{7.3}{9.4}{1.38}{2.8pt}
@@ -222,8 +222,8 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{OSPF VPN Feature} & \hdrtext{Exact Mechanism \& Exam Rules} \\
       \textbf{MPLS Superbackbone} & Treats the MPLS VPN backbone as a layer ABOVE OSPF Area 0; PE routers act like ABRs translating MP-BGP VPNv4 routes back into OSPF LSAs. \\ \tabhline
-      \textbf{Domain-ID} & Carried in BGP Extended Community (default = OSPF Process ID): \textbf{Same Domain-ID} on PE1 \& PE2 $\Rightarrow$ intra/inter-area routes advertised as \textbf{Type 3 LSAs}! \textbf{Different Domain-ID} $\Rightarrow$ \textbf{Type 5 LSAs}. \\ \tabhline
-      \textbf{DN-Bit (Anti-Loop)} & PE sets \textbf{DN=1} in Options of Type 3/5/7 LSAs sent to CE. If another PE receives an LSA with DN=1 from a dual-homed CE, it \textbf{ignores it in SPF} (prevents PE$\to$CE$\to$PE loops!). \\ \tabhline
+      \textbf{Domain-ID} & Carried in BGP Extended Community (default = OSPF Process ID): \textbf{Same Domain-ID} on PE1 \& PE2 $\Rightarrow$ intra/inter-area routes advertised as \textbf{Type 3 LSAs}. \textbf{Different Domain-ID} $\Rightarrow$ \textbf{Type 5 LSAs}. \\ \tabhline
+      \textbf{DN-Bit (Anti-Loop)} & PE sets \textbf{DN=1} in Options of Type 3/5/7 LSAs sent to CE. If another PE receives an LSA with DN=1 from a dual-homed CE, it \textbf{ignores it in SPF} (prevents PE$\to$CE$\to$PE loops). \\ \tabhline
       \textbf{VPN Route-Tag} & 32-bit tag (\cmd{0xD000} + BGP AS) set on Type 5/7 LSAs for legacy/RFC compatibility: PE ignores incoming Type 5/7 matching its own VPN Route-Tag. \\ \tabbottomrule
     \end{tabularx}\par
   }
@@ -235,9 +235,9 @@
     \begin{tabularx}{\linewidth}{M{1.95cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Step} & \hdrtext{Huawei VRP Sham-Link Commands} \\
-      \textbf{1. Endpoint Loop} & Create \cmd{LoopBack10} bound to VRF (\cmd{/32}); advertise via \textbf{MP-BGP ONLY} (do NOT advertise into PE-CE OSPF!). \\ \tabhline
+      \textbf{1. Endpoint Loop} & Create \cmd{LoopBack10} bound to VRF (\cmd{/32}); advertise via \textbf{MP-BGP ONLY} (do NOT advertise into PE-CE OSPF). \\ \tabhline
       \textbf{2. Create Sham} & \cmd{[ospf-100-area-0] sham-link 11.1.1.1 22.2.2.2 [cost 1]} \\ \tabhline
-      \textbf{3. Verify} & \cmd{display ospf 100 sham-link} (State: \cmd{P-2-P}, beats backdoor!) \\ \tabbottomrule
+      \textbf{3. Verify} & \cmd{display ospf 100 sham-link} (State: \cmd{P-2-P}, beats backdoor) \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}

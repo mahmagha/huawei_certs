@@ -9,7 +9,7 @@
 \pageheader[01 Traps: Found \& Rtg]{Master Exam Traps I: Foundations, VRP, Core Routing \& MPLS}{20 Zero-Repetition Exam Distinctions Covering Domain 1 (HCIA-Datacom V2.0) \& Domain 2 (HCIP-Core, ARST, Carrier Core \& HCIE)}
 
 \noindent
-\begin{minipage}[t]{0.49\textwidth}
+\begin{hwcol}{0.49\textwidth}
   \sectitle[ceeBlue]{Domain 1: Foundations, Switching, Security \& VRP (Traps 1--10)}
   {%
     \hwTabStyle{6.9}{8.7}{1.27}{2.5pt}
@@ -28,9 +28,9 @@
       \textbf{10} & \textbf{Python CLI Legacy:} \cmd{telnetlib} is plaintext and was removed in Python 3.13; V2.0 production automation uses SSHv2 via \cmd{paramiko} or \cmd{netmiko}. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.49\textwidth}
+\begin{hwcol}{0.49\textwidth}
   \sectitle[withdrawnred]{Domain 2: Core, ARST \& Expert Routing / MPLS (Traps 11--20)}
   {%
     \hwTabStyle{6.9}{8.7}{1.27}{2.5pt}
@@ -49,7 +49,7 @@
       \textbf{20} & \textbf{L2 Access Defense:} DHCP Snooping trusts uplinks only (\cmd{dhcp snooping trusted}); its binding table feeds \textbf{DAI} (anti-ARP spoof) and \textbf{IPSG} (anti-IP/MAC spoof). \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -59,7 +59,7 @@
 \pageheader[02 Traps: Camp \& WAN]{Master Exam Traps II: CloudCampus, Wi-Fi 7, IP WAN \& SD-WAN}{20 Zero-Repetition Exam Distinctions Covering Domain 3 (HCIP-Campus \& Wi-Fi 7) \& Domain 4 (HCIP-WAN, SD-WAN \& HCIE)}
 
 \noindent
-\begin{minipage}[t]{0.49\textwidth}
+\begin{hwcol}{0.49\textwidth}
   \sectitle[ceeGreen]{Domain 3: CloudCampus, NAC, VXLAN \& Wi-Fi 7 (Traps 21--30)}
   {%
     \hwTabStyle{6.9}{8.7}{1.27}{2.5pt}
@@ -78,9 +78,9 @@
       \textbf{30} & \textbf{CampusInsight 1-3-5 O\&M:} Telemetry + protocol trace playback targets \textbf{1\,min} fault detection, \textbf{3\,min} root-cause location, and \textbf{5\,min} rectification across Assoc/Auth/DHCP/Roam stages. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.49\textwidth}
+\begin{hwcol}{0.49\textwidth}
   \sectitle[wireOrange]{Domain 4: Enterprise IP WAN \& SD-WAN (Traps 31--40)}
   {%
     \hwTabStyle{6.9}{8.7}{1.27}{2.5pt}
@@ -99,7 +99,7 @@
       \textbf{40} & \textbf{BGP-LS vs PCEP:} \textbf{BGP-LS} (RFC 9552) exports IGP/TE/delay topology northbound to NCE-IP; \textbf{PCEP} (\cmd{pce-client}, TCP \textbf{4189}, \cmd{display pce protocol session}) pushes paths southbound. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -109,7 +109,7 @@
 \pageheader[03 Traps: DCN \& Carrier]{Master Exam Traps III: Data Center, AI Fabric, Carrier IP \& 5G Cloud}{20 Zero-Repetition Exam Distinctions Covering Domain 5 (HCIP/HCIE-DCN) \& Domain 6 (Carrier Core, IP/Cloud Bearer \& HCIE-Carrier)}
 
 \noindent
-\begin{minipage}[t]{0.49\textwidth}
+\begin{hwcol}{0.49\textwidth}
   \sectitle[ceeViolet]{Domain 5: Data Center, M-LAG, EVPN \& AI Fabric (Traps 41--50)}
   {%
     \hwTabStyle{6.9}{8.7}{1.27}{2.5pt}
@@ -128,9 +128,9 @@
       \textbf{50} & \textbf{CloudFabric Easy vs Manual Underlay:} Easy Mode auto-discovers Spine-Leaf topology via LLDP/ZTP; Digital Twin runs pre-change formal verification before committing policy to live CloudEngine switches. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.49\textwidth}
+\begin{hwcol}{0.49\textwidth}
   \sectitle[fiberAqua]{Domain 6: Carrier IP, 5G Transport \& Telco Cloud (Traps 51--60)}
   {%
     \hwTabStyle{6.9}{8.7}{1.27}{2.5pt}
@@ -149,7 +149,7 @@
       \textbf{60} & \textbf{USG Firewall, HRP \& NFV:} Zone priorities: Local \textbf{100}, Trust \textbf{85}, DMZ \textbf{50}, Untrust \textbf{5}. HRP/VGMP syncs dual-FW state; \cmd{interface Virtual-if api transform} preps \cmd{vsys}; SR-IOV/DPDK bypasses host kernel. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -159,7 +159,7 @@
 \pageheader[04 Traps: CT \& Auto/Arch]{Master Exam Traps IV: Optical, CT Wireless, Automation \& Design}{20 Zero-Repetition Exam Distinctions Covering Domain 7 (HCIA-CT \& Carrier L2) \& Domain 8 (NetAuto, ENSD \& Solution Architect)}
 
 \noindent
-\begin{minipage}[t]{0.49\textwidth}
+\begin{hwcol}{0.49\textwidth}
   \sectitle[ceeGreen]{Domain 7: Optical, SDH/OTN, 5G Wireless \& CT (Traps 61--70)}
   {%
     \hwTabStyle{6.9}{8.7}{1.27}{2.5pt}
@@ -178,9 +178,9 @@
       \textbf{70} & \textbf{Carrier L2VPN \& RRPP:} Martini VLL uses LDP (\cmd{mpls l2vc}), VPLS uses \cmd{vsi} with full-mesh split-horizon; \textbf{RRPP} delivers sub-50\,ms carrier Ethernet ring failover (replaces slow STP in metro rings). \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.49\textwidth}
+\begin{hwcol}{0.49\textwidth}
   \sectitle[headerbg]{Domain 8: Automation, Sizing \& Architecture (Traps 71--80)}
   {%
     \hwTabStyle{6.9}{8.7}{1.27}{2.5pt}
@@ -199,4 +199,4 @@
       \textbf{80} & \textbf{HLD vs LLD \& Lab Survival:} \textbf{HLD} defines architecture, redundancy \& BoQ; \textbf{LLD} locks IP/VLAN/RD/RT/port tables \& CLI scripts. On NE8000 labs run \cmd{system-view immediately}, \cmd{undo dcn} on \cmd{GE0/0/0}, \& \cmd{save}. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}

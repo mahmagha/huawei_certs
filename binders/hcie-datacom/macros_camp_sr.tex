@@ -24,7 +24,7 @@
       \draw[hw arr, ceeViolet] (s3.east) -- (s4.west);
       \draw[hw arr, ceeGreen!80!black] (s4.east) -- (s5.west);
 
-      \hwNoteStrip[hw green]{6.90, 0.34}{13.20cm}{\textbf{ARP Suppression:} Local VTEP caches remote IP-MAC from EVPN Type 2 routes and answers ARP Requests locally (kills BUM floods)!}
+      \hwNoteStrip[hw green]{6.90, 0.34}{13.20cm}{\textbf{ARP Suppression:} Local VTEP caches remote IP-MAC from EVPN Type 2 routes and answers ARP Requests locally (kills BUM floods)}
     \end{tikzpicture}%
   }%
 }
@@ -52,7 +52,7 @@
       \draw[hw dasharr, ceeViolet] (bd.north) -- (1.58, 1.82) -- (7.68, 1.82) -- (ed.north);
       \node[hw pill, draw=ceeViolet, text=ceeViolet] at (4.63, 1.82) {Automated BGP EVPN Overlay};
 
-      \hwNoteStrip[hw green]{6.90, 0.28}{13.20cm}{\textbf{PnP Onboarding:} DHCP \textbf{Option 148} (or RQC) points switches to iMaster NCE-Campus (NETCONF 10020) $\to$ Auto-Underlay OSPF!}
+      \hwNoteStrip[hw green]{6.90, 0.28}{13.20cm}{\textbf{PnP Onboarding:} DHCP \textbf{Option 148} (or RQC) points switches to iMaster NCE-Campus (NETCONF 10020) $\to$ Auto-Underlay OSPF}
     \end{tikzpicture}%
   }%
 }
@@ -73,7 +73,7 @@
       \draw[hw arr, withdrawnred] (n1.east) -- (n2.west);
       \draw[hw arr, ceeGreen!80!black] (n2.east) -- (n3.west);
 
-      \hwNoteStrip[hw blue]{6.90, 0.34}{13.20cm}{\textbf{RADIUS Dynamic VLAN Trap:} Requires \cmd{Tunnel-Type=13}, \cmd{Tunnel-Medium-Type=6}, \cmd{Tunnel-Private-Group-ID} + pre-created VLAN/ACL!}
+      \hwNoteStrip[hw blue]{6.90, 0.34}{13.20cm}{\textbf{RADIUS Dynamic VLAN Trap:} Requires \cmd{Tunnel-Type=13}, \cmd{Tunnel-Medium-Type=6}, \cmd{Tunnel-Private-Group-ID} + pre-created VLAN/ACL}
     \end{tikzpicture}%
   }%
 }
@@ -94,7 +94,7 @@
       \draw[hw biarr, ceeViolet] (w1.east) -- (w2.west);
       \draw[hw biarr, wireOrange] (w2.east) -- (w3.west);
 
-      \hwNoteStrip[hw orange]{6.90, 0.34}{13.20cm}{\textbf{DSVPN Modes:} \textbf{Normal} (Spoke learns peer subnet) vs \textbf{Shortcut} (Hub summarizes $\to$ triggers \textbf{NHRP Redirect} for direct tunnel)!}
+      \hwNoteStrip[hw orange]{6.90, 0.34}{13.20cm}{\textbf{DSVPN Modes:} \textbf{Normal} (Spoke learns peer subnet) vs \textbf{Shortcut} (Hub summarizes $\to$ triggers \textbf{NHRP Redirect} for direct tunnel)}
     \end{tikzpicture}%
   }%
 }
@@ -108,7 +108,7 @@
       \node[hw box, hw blue, minimum width=5.45cm, minimum height=0.62cm] (nce) at (3.25, 2.26)
         {\textbf{iMaster NCE-WAN (Mgmt \& Orchestration)}\hwSub{Multi-Tenant (Sys/MSP/Tenant) $\vert$ ZTP $\vert$ NETCONF/TLS}};
       \node[hw box, hw violet, minimum width=5.45cm, minimum height=0.62cm] (rr) at (10.55, 2.26)
-        {\textbf{RR / vRR (Control Plane Only — Zero Data!)}\hwSub{BGP EVPN over \textbf{DTLS} $\vert$ TNP + Routes + IPsec Keys}};
+        {\textbf{RR / vRR (Control Plane Only — Zero Data)}\hwSub{BGP EVPN over \textbf{DTLS} $\vert$ TNP + Routes + IPsec Keys}};
 
       \node[hw dev, hw green, minimum width=2.85cm, minimum height=0.62cm] (c1) at (2.10, 1.08) {Branch CPE (CPU+NP)\hwSub{MPLS + Inet + 5G}};
       \node[hw dev, hw orange, minimum width=2.85cm, minimum height=0.62cm] (c2) at (6.90, 1.08) {HQ Hub / Multi-PoP\hwSub{Dual-CPE Interlink}};
@@ -121,7 +121,7 @@
       \draw[hw biarr, ceeGreen!80!black, line width=0.90pt] (c1.east) -- node[hw lbl, above=1pt, text=ceeGreen!80!black] {EVPN IPsec} (c2.west);
       \draw[hw biarr, wireOrange, line width=0.90pt] (c2.east) -- node[hw lbl, above=1pt, text=wireOrange] {Overlay} (c3.west);
 
-      \hwNoteStrip[hw orange]{6.90, 0.28}{13.20cm}{\textbf{ZTP Modes:} Email (static/PPPoE/LTE), USB (batch staging), DHCP Option 148 / RQC (zero onsite skill)!}
+      \hwNoteStrip[hw orange]{6.90, 0.28}{13.20cm}{\textbf{ZTP Modes:} Email (static/PPPoE/LTE), USB (batch staging), DHCP Option 148 / RQC (zero onsite skill)}
     \end{tikzpicture}%
   }%
 }
@@ -137,12 +137,12 @@
       \node[hw box, hw orange, minimum width=4.05cm, minimum height=1.24cm] (a2) at (6.90, 1.72)
         {\textbf{2. Intelligent Steering}\hwSub{SLA (Delay/Jitter/Loss)}\hwSub{BW Hysteresis (\textbf{$>$80\% / $<$50\%})}\hwSub{Priority \& Weighted LB}};
       \node[hw box, hw green, minimum width=3.95cm, minimum height=1.24cm] (a3) at (11.55, 1.72)
-        {\textbf{3. WAN Optimization}\hwSub{\textbf{A-FEC:} 20\% loss, 0 freeze!}\hwSub{Multi-Path Packet Dup.}\hwSub{SaaS Local Breakout}};
+        {\textbf{3. WAN Optimization}\hwSub{\textbf{A-FEC:} 20\% loss, 0 freeze}\hwSub{Multi-Path Packet Dup.}\hwSub{SaaS Local Breakout}};
 
       \draw[hw arr, ceeBlue] (a1.east) -- (a2.west);
       \draw[hw arr, wireOrange] (a2.east) -- (a3.west);
 
-      \hwNoteStrip[hw green]{6.90, 0.34}{13.20cm}{\textbf{Dual-CPE Interlink:} Merges two branch CPEs into 1 logical gateway so traffic on CPE-1 can steer across CPE-2's WAN link!}
+      \hwNoteStrip[hw green]{6.90, 0.34}{13.20cm}{\textbf{Dual-CPE Interlink:} Merges two branch CPEs into 1 logical gateway so traffic on CPE-1 can steer across CPE-2's WAN link}
     \end{tikzpicture}%
   }%
 }
@@ -156,17 +156,17 @@
       \node[hw dev, hw blue, minimum width=2.35cm, minimum height=0.66cm] (pe1) at (1.58, 1.66)
         {PE1 (Ingress)\hwSub{SRGB: 16000--17000}\hwSub{Node SID: \textbf{16001}}};
       \node[hw dev, hw violet, minimum width=2.55cm, minimum height=0.66cm] (p1) at (6.90, 1.66)
-        {P1 (Transit — Zero State!)\hwSub{Node SID: \textbf{16006}}\hwSub{Swap 16004 $\to$ PHP Pop (3)}};
+        {P1 (Transit — Zero State)\hwSub{Node SID: \textbf{16006}}\hwSub{Swap 16004 $\to$ PHP Pop (3)}};
       \node[hw dev, hw green, minimum width=2.35cm, minimum height=0.66cm] (pe4) at (12.22, 1.66)
         {PE4 (Egress)\hwSub{Index 4 $\to$ \textbf{16004}}\hwSub{VPNv4 Inner Label}};
 
       \draw[hw dasharr, ceeViolet] (pe4.north) -- (12.22, 2.46) -- (1.58, 2.46) -- (pe1.north);
-      \node[hw pill, draw=ceeViolet, text=ceeViolet] at (6.90, 2.46) {IS-IS (\cmd{cost-style wide}) Floods Prefix-SID Index + Adj-SIDs (NO LDP!)};
+      \node[hw pill, draw=ceeViolet, text=ceeViolet] at (6.90, 2.46) {IS-IS (\cmd{cost-style wide}) Floods Prefix-SID Index + Adj-SIDs (NO LDP)};
 
       \draw[hw arr, ceeBlue, line width=0.95pt] (pe1.east) -- node[hw lbl, above=1pt, text=ceeBlue] {[16004 $\vert$ VPN]} (p1.west);
       \draw[hw arr, ceeGreen!80!black, line width=0.95pt] (p1.east) -- node[hw lbl, above=1pt, text=ceeGreen!80!black] {PHP Pop $\to$ [VPN]} (pe4.west);
 
-      \hwNoteStrip[hw aqua]{6.90, 0.34}{13.20cm}{\textbf{SRGB vs SRLB:} \textbf{SRGB} = Global Prefix/Node SIDs ($\text{Label}=\text{Base}+\text{Index}$); \textbf{SRLB} = Local Static Adj-SIDs / Binding SIDs!}
+      \hwNoteStrip[hw aqua]{6.90, 0.34}{13.20cm}{\textbf{SRGB vs SRLB:} \textbf{SRGB} = Global Prefix/Node SIDs ($\text{Label}=\text{Base}+\text{Index}$); \textbf{SRLB} = Local Static Adj-SIDs / Binding SIDs}
     \end{tikzpicture}%
   }%
 }
@@ -195,7 +195,7 @@
       \draw[hw arr, wireOrange] (sl1.east) -- (st.west |- sl1.east);
       \draw[hw arr, wireOrange] (sl2.east) -- (st.west |- sl2.east);
 
-      \hwNoteStrip[hw blue]{6.90, 0.34}{13.20cm}{\textbf{WCMP + Backup:} Multiple Candidate Paths provide Primary/Backup (highest Preference wins); multiple SID-Lists do Weighted ECMP!}
+      \hwNoteStrip[hw blue]{6.90, 0.34}{13.20cm}{\textbf{WCMP + Backup:} Multiple Candidate Paths provide Primary/Backup (highest Preference wins); multiple SID-Lists do Weighted ECMP}
     \end{tikzpicture}%
   }%
 }
@@ -214,17 +214,17 @@
       \node[hw box, hw orange, minimum width=4.65cm, minimum height=1.52cm, align=left] (tb) at (11.15, 1.66)
         {\textbf{TI-LFA Repair List Cases:}\\
          1. \textbf{PQ Node Exists ($P \cap Q \ne \emptyset$):}\\
-         \quad Push 1 \textbf{Node SID(PQ)}!\\
+         \quad Push 1 \textbf{Node SID(PQ)}.\\
          2. \textbf{Disjoint P \& Q ($P \cap Q = \emptyset$):}\\
-         \quad Push \textbf{[Node SID(P), Adj SID(P$\to$Q)]}!\\
-         $\Rightarrow$ Follows exact post-convergence path!};
+         \quad Push \textbf{[Node SID(P), Adj SID(P$\to$Q)]}.\\
+         $\Rightarrow$ Follows exact post-convergence path};
 
       \draw[hw dasharr, withdrawnred, line width=0.90pt] (s.north east) -- node[hw lbl, above=1pt, sloped, text=withdrawnred] {Failed Link} (d.west);
       \draw[hw arr, ceeGreen!80!black, line width=0.90pt] (s.south east) -- (p.west);
       \draw[hw arr, wireOrange, line width=0.95pt] (p.east) -- node[hw lbl, below=1pt, text=wireOrange] {Adj SID} (q.west);
       \draw[hw arr, ceeViolet, line width=0.90pt] (q.north) -- (d.south east);
 
-      \hwNoteStrip[hw red]{6.90, 0.28}{13.20cm}{\textbf{Why TI-LFA Beats LFA/RLFA:} Classic LFA ($\sim$70\%) \& RLFA ($\sim$90\%) fail on asymmetric rings; \textbf{TI-LFA = 100\% coverage} + zero microloops!}
+      \hwNoteStrip[hw red]{6.90, 0.28}{13.20cm}{\textbf{Why TI-LFA Beats LFA/RLFA:} Classic LFA ($\sim$70\%) \& RLFA ($\sim$90\%) fail on asymmetric rings; \textbf{TI-LFA = 100\% coverage} + zero microloops}
     \end{tikzpicture}%
   }%
 }

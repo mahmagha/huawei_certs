@@ -8,11 +8,11 @@
 \pageheader[08 Microseg]{DCN Security I: EPG Microsegmentation \& Zero-Trust East-West Control}{Same-Subnet Lateral Attack Prevention, EPG Grouping Criteria (IP/MAC/VM Name), Hardware Enforcement \& NCE-Fabric Policy Push}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[withdrawnred]{EPG Microsegmentation: Zero-Trust Isolation Within One VXLAN Subnet}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzHcieDcnMicro}
+    \hwdiagram{\tikzHcieDcnMicro}
     \vspace{-4pt}
   \end{center}
 
@@ -22,22 +22,22 @@
     \begin{tabularx}{\linewidth}{M{2.10cm} M{3.30cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Dimension} & \hdrtext{Traditional VLAN / FW} & \hdrtext{EPG Microsegmentation} \\
-      \textbf{East-West Scope} & Blind to intra-subnet lateral movement & \textbf{Enforces policy inside SAME BD / VNI!} \\ \tabhline
-      \textbf{Grouping Basis} & Rigid IP/subnet ACLs & Flexible \textbf{IP, Scattered IPs, MAC, VM Name}! \\ \tabhline
-      \textbf{VM Mobility} & Static ACLs break on migration & \textbf{Auto-follows VM} via NCE-Fabric + EVPN! \\ \tabbottomrule
+      \textbf{East-West Scope} & Blind to intra-subnet lateral movement & \textbf{Enforces policy inside SAME BD / VNI} \\ \tabhline
+      \textbf{Grouping Basis} & Rigid IP/subnet ACLs & Flexible \textbf{IP, Scattered IPs, MAC, VM Name}. \\ \tabhline
+      \textbf{VM Mobility} & Static ACLs break on migration & \textbf{Auto-follows VM} via NCE-Fabric + EVPN. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeGreen]{Microsegmentation Enforcement \& Policy Rules}
   {%
     \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
     \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Design Aspect} & \hdrtext{CloudFabric Implementation} \\
-      \textbf{GBP / EPG Tag} & Server Leaf classifies ingress VM packets into a Source EPG and enforces EPG-to-EPG rules at line rate in hardware ASICs! \\ \tabhline
-      \textbf{Default Action} & Zero-Trust model: whitelist only required ports (e.g., Web$\to$App 443, App$\to$DB 3306) and deny all other lateral flows! \\ \tabbottomrule
+      \textbf{GBP / EPG Tag} & Server Leaf classifies ingress VM packets into a Source EPG and enforces EPG-to-EPG rules at line rate in hardware ASICs. \\ \tabhline
+      \textbf{Default Action} & Zero-Trust model: whitelist only required ports (e.g., Web$\to$App 443, App$\to$DB 3306) and deny all other lateral flows. \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -50,12 +50,12 @@
       \hdrstrut\hdrtext{Step / CLI} & \hdrtext{Huawei CloudEngine VRPv8 Config \& Verify} \\
       \textbf{1. EPG Group} & \cmd{ip address-set EPG\_WEB type object} $\to$ \cmd{address 10.1.10.10 0} (pushed via NCE-Fabric NETCONF) \\ \tabhline
       \textbf{2. GBP Policy} & \cmd{traffic classifier c1} $\to$ \cmd{if-match source-group WEB destination-group APP} $\to$ \cmd{traffic behavior b1} $\to$ \cmd{permit} \\ \tabhline
-      \textbf{3. Apply BD/VRF} & \cmd{bridge-domain 100} $\to$ \cmd{traffic-policy p\_micro inbound} (enforces intra-BD isolation at ASIC line rate!) \\ \tabhline
+      \textbf{3. Apply BD/VRF} & \cmd{bridge-domain 100} $\to$ \cmd{traffic-policy p\_micro inbound} (enforces intra-BD isolation at ASIC line rate) \\ \tabhline
       \textbf{4. Verify CLI} & \cmd{display traffic-policy applied-record} $\vert$ \cmd{display traffic-policy statistics bridge-domain 100 inbound} \\ \tabbottomrule
     \end{tabularx}\par
   }
-  \notebox[hybridbg]{withdrawnred}{\trap{VXLAN GBP Header Bit:} \normalfont Cross-Leaf microsegmentation carries the 16-bit Source EPG Group ID inside the VXLAN-GBP header so the egress Leaf enforces policy without duplicating source IP ACLs on every Leaf!}
-\end{minipage}
+  \notebox[hybridbg]{withdrawnred}{\trap{VXLAN GBP Header Bit:} \normalfont Cross-Leaf microsegmentation carries the 16-bit Source EPG Group ID inside the VXLAN-GBP header so the egress Leaf enforces policy without duplicating source IP ACLs on every Leaf}
+\end{hwcol}
 
 \clearpage
 
@@ -65,11 +65,11 @@
 \pageheader[09 SFC \& VAS]{DCN Security II: Service Function Chaining (PBR / NSH), USG \cmd{vsys} \& SLB}{Ordered L4--L7 VAS Steering on Service Leaf, PBR vs NSH SFC, Multi-Tenant USG \cmd{vsys} \& Intra/Inter-DC SLB/GSLB}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeViolet]{SFC Ordered VAS Steering (USG \cmd{vsys} + IPS + SLB) on Service Leaf}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzHcieDcnSfc}
+    \hwdiagram{\tikzHcieDcnSfc}
     \vspace{-4pt}
   \end{center}
 
@@ -84,17 +84,17 @@
       \textbf{Orchestration} & Automated by iMaster NCE-Fabric & Automated by SDN Controller \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[wireOrange]{SLB (Intra-DC) \& GSLB (Multi-DC) Integration}
   {%
     \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
     \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{VAS Component} & \hdrtext{CloudFabric Deployment Standard} \\
-      \textbf{One-Arm SLB} & Attached to Service Leaf via M-LAG; SFC redirects client VIP traffic to SLB (L4/L7: RR, Least-Conn, Hash, Weighted)! \\ \tabhline
-      \textbf{DNS GSLB} & Syncs health across DC1 \& DC2 SLBs; resolves user DNS queries to the closest healthy DC's SLB VIP! \\ \tabbottomrule
+      \textbf{One-Arm SLB} & Attached to Service Leaf via M-LAG; SFC redirects client VIP traffic to SLB (L4/L7: RR, Least-Conn, Hash, Weighted). \\ \tabhline
+      \textbf{DNS GSLB} & Syncs health across DC1 \& DC2 SLBs; resolves user DNS queries to the closest healthy DC's SLB VIP. \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -107,12 +107,12 @@
       \hdrstrut\hdrtext{Block} & \hdrtext{Huawei USG6000E \& CloudEngine VRPv8 CLI} \\
       \textbf{1. USG vsys} & \cmd{vsys enable} $\to$ \cmd{firewall forward cross-vsys extended} $\to$ \cmd{interface Virtual-if api transform} \\ \tabhline
       \textbf{2. Create vsys} & \cmd{vsys name vsys-A} $\to$ \cmd{assign interface Eth-Trunk1.10} $\to$ \cmd{switch vsys vsys-A} $\to$ \cmd{security-policy} \\ \tabhline
-      \textbf{3. Leaf PBR} & \cmd{traffic behavior to\_fw} $\to$ \cmd{redirect ip-nexthop 10.255.1.2 vpn-instance vpn1} (steers flow to USG!) \\ \tabhline
+      \textbf{3. Leaf PBR} & \cmd{traffic behavior to\_fw} $\to$ \cmd{redirect ip-nexthop 10.255.1.2 vpn-instance vpn1} (steers flow to USG) \\ \tabhline
       \textbf{4. Verify CLI} & \cmd{display vsys} $\vert$ \cmd{display firewall session table vsys vsys-A} $\vert$ \cmd{display nsh service-path} (NSH SPI/SI) \\ \tabbottomrule
     \end{tabularx}\par
   }
-  \notebox[hybridbg]{withdrawnred}{\trap{Asymmetric SFC Firewall Drop:} \normalfont Stateful USG firewalls DROP asymmetric TCP returns! Ensure BOTH forward and return traffic traverse the exact same USG \cmd{vsys} (or enable HRP active-active session sync)!}
-\end{minipage}
+  \notebox[hybridbg]{withdrawnred}{\trap{Asymmetric SFC Firewall Drop:} \normalfont Stateful USG firewalls DROP asymmetric TCP returns. Ensure BOTH forward and return traffic traverse the exact same USG \cmd{vsys} (or enable HRP active-active session sync)}
+\end{hwcol}
 
 \clearpage
 
@@ -122,11 +122,11 @@
 \pageheader[10 Lossless AI]{Intelligent Lossless AI / HPC Fabric: 5-Layer iLossless, PFC, AI ECN \& iNoF}{RoCEv2 Sensitivity, 5-Layer Lossless Stack, PFC Deadlock Prevention, AI ECN vs NPCC, DLB Flowlet Spraying \& iNoF}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[withdrawnred]{Huawei 5-Layer Intelligent Lossless Ethernet Architecture}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzHcieDcnLossless}
+    \hwdiagram{\tikzHcieDcnLossless}
     \vspace{-4pt}
   \end{center}
 
@@ -136,23 +136,23 @@
     \begin{tabularx}{\linewidth}{M{2.30cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Lossless Tech} & \hdrtext{Exact Function in Closed AI / Storage Clusters} \\
-      \textbf{PFC + Deadlock Prev} & 802.1Qbb pauses per-priority queue (0 loss); Deadlock Prevention \& Storm Control break cyclic PAUSE loops or faulty NIC floods! \\ \tabhline
-      \textbf{AI ECN \& NPCC} & \textbf{AI ECN}: switch AI chip dynamically tunes ECN marking thresholds for live traffic. \textbf{NPCC}: switch sends CNP directly to sender (cuts RTT)! \\ \tabhline
-      \textbf{DLB (Flowlets)} & Dynamic Load Balancing sprays AI gradient flowlets across Spine uplinks by real-time queue depth (beats static 5-tuple ECMP!). \\ \tabhline
-      \textbf{iNoF \& INC} & \textbf{iNoF}: auto-discovery \& sub-second failover for NVMe-oF storage. \textbf{INC}: switch ASIC accelerates AI AllReduce collective ops! \\ \tabbottomrule
+      \textbf{PFC + Deadlock Prev} & 802.1Qbb pauses per-priority queue (0 loss); Deadlock Prevention \& Storm Control break cyclic PAUSE loops or faulty NIC floods. \\ \tabhline
+      \textbf{AI ECN \& NPCC} & \textbf{AI ECN}: switch AI chip dynamically tunes ECN marking thresholds for live traffic. \textbf{NPCC}: switch sends CNP directly to sender (cuts RTT). \\ \tabhline
+      \textbf{DLB (Flowlets)} & Dynamic Load Balancing sprays AI gradient flowlets across Spine uplinks by real-time queue depth (beats static 5-tuple ECMP). \\ \tabhline
+      \textbf{iNoF \& INC} & \textbf{iNoF}: auto-discovery \& sub-second failover for NVMe-oF storage. \textbf{INC}: switch ASIC accelerates AI AllReduce collective ops. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeGreen]{Worked PFC Headroom \& ECN Threshold Math (100GE)}
   {%
     \hwTabStyle{6.8}{8.6}{1.25}{2.4pt}
     \begin{tabularx}{\linewidth}{M{2.05cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Formula} & \hdrtext{Worked RoCEv2 Calculation} \\
-      \textbf{Headroom Eq} & $\text{HR} \ge \text{Rate} \times \text{RTT}_{\text{pause}} + 2\times\text{MTU}$. At 100\,Gbit/s ($12.5$\,KB/$\mu$s) \& $2\,\mu$s RTT + $2\times 9$\,KB = \textbf{43\,KB} min headroom! \\ \tabhline
-      \textbf{ECN $<$ PFC} & Always set \cmd{ECN low/high} (e.g., 100/400\,KB) \textbf{strictly below} \cmd{PFC XOFF} (e.g., 600\,KB) so DCQCN slows senders before PAUSE fires! \\ \tabbottomrule
+      \textbf{Headroom Eq} & $\text{HR} \ge \text{Rate} \times \text{RTT}_{\text{pause}} + 2\times\text{MTU}$. At 100\,Gbit/s ($12.5$\,KB/$\mu$s) \& $2\,\mu$s RTT + $2\times 9$\,KB = \textbf{43\,KB} min headroom. \\ \tabhline
+      \textbf{ECN $<$ PFC} & Always set \cmd{ECN low/high} (e.g., 100/400\,KB) \textbf{strictly below} \cmd{PFC XOFF} (e.g., 600\,KB) so DCQCN slows senders before PAUSE fires. \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -165,9 +165,9 @@
       \hdrstrut\hdrtext{Lossless CLI} & \hdrtext{Huawei CloudEngine CE8850 / CE9860 Syntax} \\
       \textbf{1. PFC Q3} & \cmd{dcb pfc} $\to$ \cmd{priority 3} $\to$ \cmd{int 100GE1/0/1} $\to$ \cmd{dcb pfc enable mode manual} $\to$ \cmd{priority-flow-control deadlock-detect} \\ \tabhline
       \textbf{2. AI ECN} & \cmd{ai-service} $\to$ \cmd{ai-ecn} $\to$ \cmd{assign queue 3} $\to$ \cmd{ai-ecn enable} (or static \cmd{qos queue 3 wred ... ecn}) \\ \tabhline
-      \textbf{3. Verify PFC} & \cmd{display qos pfc interface 100GE1/0/1} (check Tx/Rx PAUSE frames \& zero deadlock triggers!) \\ \tabhline
-      \textbf{4. Verify ECN} & \cmd{display qos ecn statistics} $\vert$ \cmd{display ai-ecn status} (ECN marked pkts $>0$, queue \cmd{Discard = 0}!) \\ \tabbottomrule
+      \textbf{3. Verify PFC} & \cmd{display qos pfc interface 100GE1/0/1} (check Tx/Rx PAUSE frames \& zero deadlock triggers) \\ \tabhline
+      \textbf{4. Verify ECN} & \cmd{display qos ecn statistics} $\vert$ \cmd{display ai-ecn status} (ECN marked pkts $>0$, queue \cmd{Discard = 0}) \\ \tabbottomrule
     \end{tabularx}\par
   }
-  \notebox[hybridbg]{withdrawnred}{\trap{0.1\% Packet Loss Cliff:} \normalfont Even 0.1\% loss slashes RoCEv2 RDMA throughput by 50\% (Go-Back-N retransmit!). Never mix lossy TCP (Queue 0) and lossless RoCEv2 (Queue 3, DSCP 26) in the same PFC priority!}
-\end{minipage}
+  \notebox[hybridbg]{withdrawnred}{\trap{0.1\% Packet Loss Cliff:} \normalfont Even 0.1\% loss slashes RoCEv2 RDMA throughput by 50\% (Go-Back-N retransmit). Never mix lossy TCP (Queue 0) and lossless RoCEv2 (Queue 3, DSCP 26) in the same PFC priority}
+\end{hwcol}

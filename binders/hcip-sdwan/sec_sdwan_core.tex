@@ -8,11 +8,11 @@
 \pageheader[11 SD-WAN Arch]{SD-WAN Architecture: iMaster NCE-WAN, RR / vRR, CPE, IWG \& Planes}{Management/Control/Forwarding Plane Separation, Core SD-WAN Components, TNP Abstraction, BGP EVPN Control \& Overlay IPsec Data Plane}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[fiberAqua]{Huawei SD-WAN 3-Plane Architecture \& Core Components}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzSdwanPlanes}
+    \hwdiagram{\tikzSdwanPlanes}
     \vspace{-4pt}
   \end{center}
 
@@ -22,15 +22,15 @@
     \begin{tabularx}{\linewidth}{M{2.45cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Component} & \hdrtext{Role, Plane \& Deployment Flexibility} \\
-      \textbf{iMaster NCE-WAN} & \textbf{Management + Orchestration Plane}: centralized GUI, multi-tenant portal, ZTP engine, intent-to-config translator (NETCONF/YANG), and visualized O\&M! \\ \tabhline
-      \textbf{RR / vRR} & \textbf{Distributed Control Plane}: dedicated AR router or virtual \textbf{vRR} (co-deployed on Hub or standalone); exchanges \textbf{TNP}, VPN routes, and IPsec SA keys via \textbf{BGP EVPN + DTLS} (does NOT forward user data!). \\ \tabhline
-      \textbf{CPE / vCPE / uCPE} & \textbf{Forwarding Plane Edge}: physical AR6000/AR6120 (CPU+NP), cloud \textbf{vCPE} (NFV on AWS/Azure/Huawei Cloud), or \textbf{uCPE} (x86 hosting 3rd-party VNF firewalls/WOC!). \\ \tabhline
-      \textbf{SD-WAN GW (IWG)} & \textbf{Interworking Gateway}: bridges SD-WAN overlay sites seamlessly to traditional non-SD-WAN MPLS / legacy enterprise sites! \\ \tabbottomrule
+      \textbf{iMaster NCE-WAN} & \textbf{Management + Orchestration Plane}: centralized GUI, multi-tenant portal, ZTP engine, intent-to-config translator (NETCONF/YANG), and visualized O\&M. \\ \tabhline
+      \textbf{RR / vRR} & \textbf{Distributed Control Plane}: dedicated AR router or virtual \textbf{vRR} (co-deployed on Hub or standalone); exchanges \textbf{TNP}, VPN routes, and IPsec SA keys via \textbf{BGP EVPN + DTLS} (does NOT forward user data). \\ \tabhline
+      \textbf{CPE / vCPE / uCPE} & \textbf{Forwarding Plane Edge}: physical AR6000/AR6120 (CPU+NP), cloud \textbf{vCPE} (NFV on AWS/Azure/Huawei Cloud), or \textbf{uCPE} (x86 hosting 3rd-party VNF firewalls/WOC). \\ \tabhline
+      \textbf{SD-WAN GW (IWG)} & \textbf{Interworking Gateway}: bridges SD-WAN overlay sites seamlessly to traditional non-SD-WAN MPLS / legacy enterprise sites. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeViolet]{Control Plane vs Data Plane Protocols in Huawei SD-WAN}
   {%
     \hwTabStyle{7.2}{9.2}{1.36}{2.6pt}
@@ -38,13 +38,13 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Plane / Channel} & \hdrtext{Protocols \& Exact Security / Function} \\
       \textbf{Mgmt Channel} & \textbf{CPE $\leftrightarrow$ NCE-WAN}: \textbf{NETCONF over SSH / TLS} for config push, \textbf{HTTP/2 / Telemetry} for real-time KPIs \& alarms. \\ \tabhline
-      \textbf{Control Channel} & \textbf{CPE $\leftrightarrow$ RR}: \textbf{BGP EVPN} inside \textbf{DTLS-encrypted} channel! Distributes: (1) TNP underlay IPs/NAT ports, (2) IPsec encryption keys (zero per-pair IKE storms!), (3) tenant VPN routes! \\ \tabhline
-      \textbf{Data Channel} & \textbf{CPE $\leftrightarrow$ CPE}: \textbf{EVPN Overlay Tunnels} (GRE/UDP + \textbf{IPsec ESP} encryption) built automatically between matching Transport Networks (TNs: MPLS$\leftrightarrow$MPLS, Inet$\leftrightarrow$Inet)! \\ \tabhline
-      \textbf{TNP \& TN} & \textbf{TN} = Transport Network (e.g., \cmd{MPLS}, \cmd{Internet1}, \cmd{LTE}). \textbf{TNP} = WAN interface binding to a TN (auto-discovers public NAT IP via STUN/RR!). \\ \tabbottomrule
+      \textbf{Control Channel} & \textbf{CPE $\leftrightarrow$ RR}: \textbf{BGP EVPN} inside \textbf{DTLS-encrypted} channel. Distributes: (1) TNP underlay IPs/NAT ports, (2) IPsec encryption keys (zero per-pair IKE storms), (3) tenant VPN routes. \\ \tabhline
+      \textbf{Data Channel} & \textbf{CPE $\leftrightarrow$ CPE}: \textbf{EVPN Overlay Tunnels} (GRE/UDP + \textbf{IPsec ESP} encryption) built automatically between matching Transport Networks (TNs: MPLS$\leftrightarrow$MPLS, Inet$\leftrightarrow$Inet). \\ \tabhline
+      \textbf{TNP \& TN} & \textbf{TN} = Transport Network (e.g., \cmd{MPLS}, \cmd{Internet1}, \cmd{LTE}). \textbf{TNP} = WAN interface binding to a TN (auto-discovers public NAT IP via STUN/RR). \\ \tabbottomrule
     \end{tabularx}\par
   }
-  \notebox[hybridbg]{headerbg}{Control-Forwarding Separation Win: \normalfont Even if \textbf{iMaster NCE-WAN} goes completely offline, existing SD-WAN tunnels, RR route exchange, and branch data forwarding continue running uninterrupted!}
-\end{minipage}
+  \notebox[hybridbg]{headerbg}{Control-Forwarding Separation Win: \normalfont Even if \textbf{iMaster NCE-WAN} goes completely offline, existing SD-WAN tunnels, RR route exchange, and branch data forwarding continue running uninterrupted}
+\end{hwcol}
 
 \clearpage
 
@@ -54,11 +54,11 @@
 \pageheader[12 ZTP \& Tenancy]{SD-WAN Deployment: Multi-Tenancy, ZTP Onboarding \& HA (Labs 5.1--5.3)}{System/MSP/Tenant Hierarchy, Email/USB/DHCP/ESN ZTP Modes, Controller Cluster Redundancy \& Lab 5.1--5.3 Workflow}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeBlue]{iMaster NCE-WAN Zero-Touch Provisioning (ZTP) Pipeline (Lab 5.1--5.3)}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzSdwanZtp}
+    \hwdiagram{\tikzSdwanZtp}
     \vspace{-4pt}
   \end{center}
 
@@ -68,15 +68,15 @@
     \begin{tabularx}{\linewidth}{M{2.10cm} M{2.25cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{ZTP Mode} & \hdrtext{WAN Access Type} & \hdrtext{Operational Procedure \& Best Fit} \\
-      \textbf{Email-Based} & Static IP / PPPoE / DHCP / LTE & NCE emails a deployment URL to onsite staff $\to$ plug laptop into CPE mgmt port \& click URL $\to$ CPE downloads config \& registers! \\ \tabhline
-      \textbf{USB-Based} & Any WAN access & Export encrypted config files from NCE to USB flash drive (batch staging in warehouse!) $\to$ plug USB into CPE \& power on! \\ \tabhline
-      \textbf{DHCP / RQC} & DHCP-assigned WAN & Zero onsite interaction! CPE boots $\to$ gets IP + \textbf{Option 148} (or queries Huawei \textbf{RQC} by ESN) $\to$ auto-connects to NCE! \\ \tabhline
+      \textbf{Email-Based} & Static IP / PPPoE / DHCP / LTE & NCE emails a deployment URL to onsite staff $\to$ plug laptop into CPE mgmt port \& click URL $\to$ CPE downloads config \& registers. \\ \tabhline
+      \textbf{USB-Based} & Any WAN access & Export encrypted config files from NCE to USB flash drive (batch staging in warehouse) $\to$ plug USB into CPE \& power on. \\ \tabhline
+      \textbf{DHCP / RQC} & DHCP-assigned WAN & Zero onsite interaction. CPE boots $\to$ gets IP + \textbf{Option 148} (or queries Huawei \textbf{RQC} by ESN) $\to$ auto-connects to NCE. \\ \tabhline
       \textbf{CLI Bootstrap} & Lab / Manual fallback & Manually set WAN IP, default route, and NETCONF callhome NCE IP/port (used when ZTP channel is unavailable). \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeViolet]{3-Tier Multi-Tenancy Planning (Lab 5.1 — NCE-WAN)}
   {%
     \hwTabStyle{7.2}{9.2}{1.36}{2.6pt}
@@ -84,8 +84,8 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Admin Role} & \hdrtext{Permissions \& Responsibilities} \\
       \textbf{System Admin} & Platform install, license management, south/northbound certificates, DR cluster HA, and creating MSP accounts. \\ \tabhline
-      \textbf{MSP Admin} & Manages global resources (Transport Networks, shared RRs, PoP gateways, IWG pools) and creates isolated \textbf{Tenant} accounts! \\ \tabhline
-      \textbf{Tenant Admin} & Owns enterprise sites, CPE ESNs, overlay VNs/topologies, traffic steering/security policies, and branch O\&M dashboards! \\ \tabbottomrule
+      \textbf{MSP Admin} & Manages global resources (Transport Networks, shared RRs, PoP gateways, IWG pools) and creates isolated \textbf{Tenant} accounts. \\ \tabhline
+      \textbf{Tenant Admin} & Owns enterprise sites, CPE ESNs, overlay VNs/topologies, traffic steering/security policies, and branch O\&M dashboards. \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -97,11 +97,11 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{\#} & \hdrtext{Lab 5 Task} & \hdrtext{Key NCE-WAN GUI Operations} \\
       \textbf{5.1} & \textbf{Tenancy Plan} & Create MSP $\to$ allocate RR \& WAN resources $\to$ create Enterprise Tenant. \\ \tabhline
-      \textbf{5.2} & \textbf{Network Design} & Define global \textbf{Transport Networks (MPLS / Internet)}, Underlay/Overlay IP pools, and RR sites! \\ \tabhline
-      \textbf{5.3} & \textbf{Device Deploy} & Create sites (Hub + Spokes), bind AR6120 ESNs, configure WAN links/TNPs, trigger ZTP \& verify \textbf{Normal (Online)}! \\ \tabbottomrule
+      \textbf{5.2} & \textbf{Network Design} & Define global \textbf{Transport Networks (MPLS / Internet)}, Underlay/Overlay IP pools, and RR sites. \\ \tabhline
+      \textbf{5.3} & \textbf{Device Deploy} & Create sites (Hub + Spokes), bind AR6120 ESNs, configure WAN links/TNPs, trigger ZTP \& verify \textbf{Normal (Online)}. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -111,11 +111,11 @@
 \pageheader[13 Overlay Net]{SD-WAN Networking: Overlay Topologies, Routing \& Dual-CPE Interlink (Lab 5.4)}{Hub-Spoke / Full-Mesh / Partial-Mesh / Hierarchical / Multi-PoP Models, Per-VN Topologies, Underlay vs Overlay Routing \& Dual-CPE Interlink}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeViolet]{Per-VN Overlay Topologies \& Dual-CPE Interlink Gateway}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzSdwanOverlay}
+    \hwdiagram{\tikzSdwanOverlay}
     \vspace{-4pt}
   \end{center}
 
@@ -125,25 +125,25 @@
     \begin{tabularx}{\linewidth}{M{2.30cm} M{2.25cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Topology Model} & \hdrtext{Tunnel Scaling} & \hdrtext{Traffic Path \& Ideal Enterprise Fit} \\
-      \textbf{Hub-Spoke} & $O(N)$ (Minimal) & All spoke-to-spoke traffic traverses HQ/Hub (central firewall/audit; best for retail/banking POS!). \\ \tabhline
-      \textbf{Full-Mesh} & $O(N^2)$ (High) & Direct CPE-to-CPE tunnels between all sites; lowest latency (ideal for VoIP/video in small-to-mid networks!). \\ \tabhline
-      \textbf{Partial-Mesh} & Custom subset & Selected key sites form direct tunnels while small branches stay Hub-Spoke (balances latency \& CPE memory!). \\ \tabhline
-      \textbf{Hierarchical / Multi-PoP} & Regional tiers & Spokes connect to regional Hubs / nearest MSP PoPs; Hubs/PoPs interconnect in full-mesh (scales to \textbf{1,000+ sites!}). \\ \tabbottomrule
+      \textbf{Hub-Spoke} & $O(N)$ (Minimal) & All spoke-to-spoke traffic traverses HQ/Hub (central firewall/audit; best for retail/banking POS). \\ \tabhline
+      \textbf{Full-Mesh} & $O(N^2)$ (High) & Direct CPE-to-CPE tunnels between all sites; lowest latency (ideal for VoIP/video in small-to-mid networks). \\ \tabhline
+      \textbf{Partial-Mesh} & Custom subset & Selected key sites form direct tunnels while small branches stay Hub-Spoke (balances latency \& CPE memory). \\ \tabhline
+      \textbf{Hierarchical / Multi-PoP} & Regional tiers & Spokes connect to regional Hubs / nearest MSP PoPs; Hubs/PoPs interconnect in full-mesh (scales to \textbf{1,000+ sites}). \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeGreen]{Underlay vs Overlay Routing \& Dual-CPE Interlink Design}
   {%
     \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
     \begin{tabularx}{\linewidth}{M{2.30cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Routing Domain} & \hdrtext{Protocol Choices \& Lab 5.4 Rules} \\
-      \textbf{WAN Underlay} & Static default / DHCP / PPPoE / EBGP to ISP PE — goal is ONLY reachability to NCE-WAN, RR, and peer TNP IPs! \\ \tabhline
-      \textbf{LAN-Side (Site)} & Static, OSPF, or BGP between CPE and branch L3 switch (imported into tenant VN VRF!). \\ \tabhline
-      \textbf{Overlay (CPE--RR)} & \textbf{BGP EVPN} advertises LAN prefixes per VN + Site ID + Color/Link info; RR filters/reflects strictly according to VN topology (Hub-Spoke vs Mesh)! \\ \tabhline
-      \textbf{Dual-CPE Interlink} & Dedicated physical/logical link between CPE-1 \& CPE-2 at one site: merges them into \textbf{one logical CPE} so both share each other's WAN uplinks! \\ \tabbottomrule
+      \textbf{WAN Underlay} & Static default / DHCP / PPPoE / EBGP to ISP PE — goal is ONLY reachability to NCE-WAN, RR, and peer TNP IPs. \\ \tabhline
+      \textbf{LAN-Side (Site)} & Static, OSPF, or BGP between CPE and branch L3 switch (imported into tenant VN VRF). \\ \tabhline
+      \textbf{Overlay (CPE--RR)} & \textbf{BGP EVPN} advertises LAN prefixes per VN + Site ID + Color/Link info; RR filters/reflects strictly according to VN topology (Hub-Spoke vs Mesh). \\ \tabhline
+      \textbf{Dual-CPE Interlink} & Dedicated physical/logical link between CPE-1 \& CPE-2 at one site: merges them into \textbf{one logical CPE} so both share each other's WAN uplinks. \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -154,8 +154,8 @@
     \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Migration Mode} & \hdrtext{How SD-WAN Interworks with Legacy Sites} \\
-      \textbf{Hub as IWG} & Existing HQ Hub CPE peers with legacy MPLS CE/PE via OSPF/BGP and redistributes routes into SD-WAN overlay! \\ \tabhline
-      \textbf{Dedicated IWG} & Carrier/MSP deploys high-capacity \textbf{SD-WAN Gateways} bridging multi-tenant SD-WAN overlays to legacy carrier MPLS L3VPNs! \\ \tabbottomrule
+      \textbf{Hub as IWG} & Existing HQ Hub CPE peers with legacy MPLS CE/PE via OSPF/BGP and redistributes routes into SD-WAN overlay. \\ \tabhline
+      \textbf{Dedicated IWG} & Carrier/MSP deploys high-capacity \textbf{SD-WAN Gateways} bridging multi-tenant SD-WAN overlays to legacy carrier MPLS L3VPNs. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}

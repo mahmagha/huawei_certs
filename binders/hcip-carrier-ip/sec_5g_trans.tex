@@ -8,11 +8,11 @@
 \pageheader[11 5G Transport]{Ch 7: 5G Transport Technologies — L3-to-Edge \& FlexE Slicing}{AAU/DU/CU Split (Fronthaul/Midhaul/Backhaul), L3-to-Edge Xn Routing, FlexE 2.0/2.1 Hard TDM Slicing \& VRPv8 CLI}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[fiberAqua]{5G Transport Split (Fronthaul / Midhaul / Backhaul) \& FlexE Slicing}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzCipFiveGTrn}
+    \hwdiagram{\tikzCipFiveGTrn}
     \vspace{-4pt}
   \end{center}
 
@@ -28,9 +28,11 @@
       \textbf{L3-to-Edge (CSG)} & \multicolumn{2}{L}{Enables direct Xn handover routing \& dynamic N3 steering to local Edge UPFs.} \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+
+
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[wireOrange]{NE8000 / ATN FlexE Group \& Network Slice CLI}
   {%
     \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
@@ -60,7 +62,7 @@
     \end{tabularx}\par
   }
   \notebox[hybridbg]{withdrawnred}{\trap{FlexE Modes:} \normalfont FlexE supports \textbf{Bonding} (e.g., 2$\times$100GE = 200G), \textbf{Sub-Rating} (e.g., 50G over 100GE), and \textbf{Channelization} (multiple hard-isolated slices on 1 PHY).}
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -70,11 +72,11 @@
 \pageheader[12 Clock Sync]{Ch 7: Carrier Clock Synchronization — SyncE \& IEEE 1588v2 PTP}{5G TDD Phase Accuracy ($\le \pm 1.5\,\mu$s), SyncE Frequency vs 1588v2 Phase/Time, OC/BC/TC, BMCA \& VRPv8 CLI}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[wireOrange]{5G Carrier Clock Sync Pipeline (SyncE + IEEE 1588v2 PTP)}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzCipClock}
+    \hwdiagram{\tikzCipClock}
     \vspace{-4pt}
   \end{center}
 
@@ -90,9 +92,10 @@
       \textbf{Fiber Symmetry} & 1\,m Tx/Rx fiber length mismatch causes $\sim 5$\,ns one-way delay ($\sim 2.5$\,ns phase error) (compensate manually). \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[wireOrange]{NE8000 / ATN SyncE \& 1588v2 PTP VRPv8 CLI}
   {%
     \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
@@ -104,7 +107,7 @@
       \cmd{ptp enable} / \cmd{ptp device-type bc} & Activate 1588v2 Boundary Clock \\ \tabhline
       \cmd{ptp profile g-8275-1} & Apply ITU-T G.8275.1 L2 5G profile \\ \tabhline
       \cmd{ptp domain 24} & Set telecom PTP domain (24--43) \\ \tabhline
-      \cmd{ptp asymmetry-correction positive 25} (IF view) & Compensate +50\,ns fiber asymmetry \\ \tabbottomrule
+      \cmd{ptp asymmetry-correction positive 25} (IF view) & +25\,ns one-way correction (= 50\,ns fwd/rev path difference) \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -121,5 +124,5 @@
       \cmd{display ptp statistics} & Sync / Delay\_Req / Announce packet counts \\ \tabbottomrule
     \end{tabularx}\par
   }
-  \notebox[hybridbg]{withdrawnred}{\trap{Hybrid Sync Rule:} \normalfont \textbf{SyncE} stabilizes physical frequency (prevents oscillator drift); \textbf{1588v2 PTP} delivers phase/time ($\le \pm 1.5\,\mu$s TDD, $\pm 130$\,ns CoMP). Always run both together!}
-\end{minipage}
+  \notebox[hybridbg]{withdrawnred}{\trap{Hybrid Sync Rule:} \normalfont \textbf{SyncE} stabilizes physical frequency (prevents oscillator drift); \textbf{1588v2 PTP} delivers phase/time ($\le \pm 1.5\,\mu$s TDD, $\pm 130$\,ns CoMP). Always run both together}
+\end{hwcol}

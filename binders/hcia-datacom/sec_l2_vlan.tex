@@ -8,11 +8,11 @@
 \pageheader[09 Ethernet \& MAC]{Ethernet Switching Basics, Frame Formats \& MAC Operations}{Ethernet II vs.\ IEEE 802.3, Common EtherTypes, Collision/Broadcast Domains, MAC Structure \& VRP CLI}
 
 \noindent
-\begin{minipage}[t]{0.49\textwidth}
+\begin{hwcol}{0.49\textwidth}
   \sectitle[ceeBlue]{Ethernet II vs.\ IEEE 802.3 Frames \& 802.1Q Tag Anatomy}
   \begin{center}
     \vspace{-3pt}
-    \resizebox{\linewidth}{!}{\tikzEthFrame}
+    \hwdiagram{\tikzEthFrame}
     \vspace{-4pt}
   \end{center}
 
@@ -48,13 +48,13 @@
     \end{tabularx}\par
   }
   \notebox[hybridbg]{headerbg}{Frame Size Limits: \normalfont Minimum Ethernet frame = \textbf{64\,B} (padded if payload $< 46$\,B; shorter = runt). Max standard untagged = \textbf{1518\,B} (payload MTU 1500\,B); max 802.1Q tagged = \textbf{1522\,B}.}
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.49\textwidth}
+\begin{hwcol}{0.49\textwidth}
   \sectitle[ceeBlue]{L2 Switch MAC Learning, Flooding, Forwarding \& Filtering}
   \begin{center}
     \vspace{-3pt}
-    \resizebox{\linewidth}{!}{\tikzSwitchLearn}
+    \hwdiagram{\tikzSwitchLearn}
     \vspace{-4pt}
   \end{center}
 
@@ -93,7 +93,7 @@
       \cmd{undo mac-address dynamic [interface g0/0/1]} & Flush dynamic MAC entries manually during troubleshooting. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -103,11 +103,11 @@
 \pageheader[10 VLAN \& Inter-VLAN]{VLAN Tagging (802.1Q), Port Modes \& Inter-VLAN Routing}{Access/Trunk/Hybrid Ingress--Egress Matrix, 5 Assignment Methods, ROAS vs.\ \texttt{Vlanif} SVI \& CLI}
 
 \noindent
-\begin{minipage}[t]{0.49\textwidth}
+\begin{hwcol}{0.49\textwidth}
   \sectitle[ceeBlue]{IEEE 802.1Q Frame Flow Across Access, Trunk \& Hybrid Ports}
   \begin{center}
     \vspace{-3pt}
-    \resizebox{\linewidth}{!}{\tikzVLANPorts}
+    \hwdiagram{\tikzVLANPorts}
     \vspace{-4pt}
   \end{center}
 
@@ -122,7 +122,7 @@
       \hdrstrut\hdrtext{Port Type} & \hdrtext{Ingress (Frame Arrives at Port)} & \hdrtext{Egress (Frame Leaves Port)} \\
       \rpbadge{white}{ceeBlue}{Access} & \textbf{Untagged}: Tag with \textbf{PVID}, accept. \newline \textbf{Tagged}: Accept ONLY if $\text{VID} = \text{PVID}$; else \textbf{Drop}. & Only forwards if $\text{VID} = \text{PVID}$; \textbf{ALWAYS strips tag} (leaves untagged). \\ \tabhline
       \rpbadge{white}{ceeGreen}{Trunk} & \textbf{Untagged}: Tag with \textbf{PVID}; accept if PVID in \cmd{allow-pass}. \newline \textbf{Tagged}: Accept if VID in \cmd{allow-pass}; else \textbf{Drop}. & Forward if VID in \cmd{allow-pass}: \newline $\text{VID} = \text{PVID} \Rightarrow$ \textbf{Strip tag}; \newline $\text{VID} \ne \text{PVID} \Rightarrow$ \textbf{Keep tag}. \\ \tabhline
-      \rpbadge{white}{ceeViolet}{Hybrid} & \textbf{Untagged}: Tag with \textbf{PVID}; accept if PVID in \cmd{tagged} or \cmd{untagged} list. \newline \textbf{Tagged}: Accept if VID in either list; else \textbf{Drop}. & Check explicit lists: \newline In \cmd{untagged} $\Rightarrow$ \textbf{Strip tag}; \newline In \cmd{tagged} $\Rightarrow$ \textbf{Keep tag} (allows \textbf{multiple untagged VLANs}!). \\ \tabbottomrule
+      \rpbadge{white}{ceeViolet}{Hybrid} & \textbf{Untagged}: Tag with \textbf{PVID}; accept if PVID in \cmd{tagged} or \cmd{untagged} list. \newline \textbf{Tagged}: Accept if VID in either list; else \textbf{Drop}. & Check explicit lists: \newline In \cmd{untagged} $\Rightarrow$ \textbf{Strip tag}; \newline In \cmd{tagged} $\Rightarrow$ \textbf{Keep tag} (allows \textbf{multiple untagged VLANs}). \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -139,17 +139,17 @@
       \cmd{vlan batch 10 20 30 to 40} & Bulk-create VLANs (usable \textbf{1--4094}; \textbf{0/4095} reserved; \textbf{1} cannot be deleted). \\ \tabhline
       \cmd{port link-type access} $\to$ \cmd{port default vlan 10} & Assign Access port to VLAN 10 (sets PVID=10). \\ \tabhline
       \cmd{port link-type trunk} $\to$ \cmd{port trunk allow-pass vlan 10 20} & Permit VLANs on Trunk (\cmd{vlan 1} allowed by default; optionally \cmd{undo ... vlan 1}). \\ \tabhline
-      \cmd{port trunk pvid vlan 99} & Change Trunk native VLAN (must match both ends!). \\ \tabhline
-      \cmd{port link-type hybrid} (Huawei S-series default!) & \cmd{port hybrid pvid vlan 10} $\vert$ \cmd{port hybrid untagged vlan 10 100} $\vert$ \cmd{tagged vlan 20}. \\ \tabbottomrule
+      \cmd{port trunk pvid vlan 99} & Change Trunk native VLAN (must match both ends). \\ \tabhline
+      \cmd{port link-type hybrid} (Huawei S-series default) & \cmd{port hybrid pvid vlan 10} $\vert$ \cmd{port hybrid untagged vlan 10 100} $\vert$ \cmd{tagged vlan 20}. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.49\textwidth}
+\begin{hwcol}{0.49\textwidth}
   \sectitle[ceeGreen]{Inter-VLAN Routing: Router-on-a-Stick vs.\ Layer 3 \texttt{Vlanif} SVI}
   \begin{center}
     \vspace{-3pt}
-    \resizebox{\linewidth}{!}{\tikzInterVLAN}
+    \hwdiagram{\tikzInterVLAN}
     \vspace{-4pt}
   \end{center}
 
@@ -183,7 +183,7 @@
       \cmd{interface GigabitEthernet 0/0/1.10} & Create sub-IF for VLAN 10 (parent IF must be \cmd{undo shutdown}). \\ \tabhline
       \cmd{ dot1q termination vid 10} & Strip/add 802.1Q tag 10 on ingress/egress. \\ \tabhline
       \cmd{ ip address 10.1.10.1 24} & Default gateway IP for VLAN 10 hosts. \\ \tabhline
-      \cmd{ arp broadcast enable} & \textbf{\color{withdrawnred}MANDATORY!} Sub-IF drops broadcast ARP by default! \\ \grprule
+      \cmd{ arp broadcast enable} & \textbf{\color{withdrawnred}MANDATORY} Sub-IF drops broadcast ARP by default. \\ \grprule
       \multicolumn{2}{l}{\textbf{\color{ceeBlue}B. Layer 3 Switch (\texttt{Vlanif} SVI -- Recommended Campus Design)}} \\ \tabhline
       \cmd{vlan batch 10 20} $\to$ \cmd{interface Vlanif 10} & Create L3 logical gateway interface (\cmd{ip address 10.1.10.1 24}). \\ \tabhline
       \cmd{display vlan [summary]} / \cmd{display port vlan} & Verify VLAN membership, link-types (A/T/H), and PVIDs. \\ \tabbottomrule
@@ -193,5 +193,5 @@
   \notebox[hybridbg]{withdrawnred}{Classic HCIA VLAN Traps: \normalfont
     \textbf{1.} \trap{Forgetting \cmd{arp broadcast enable}} on a Huawei ROAS sub-interface breaks ARP completely (ping fails even with valid IPs).
     \textbf{2.} A \cmd{Vlanif \textit{N}} interface stays \textbf{Protocol DOWN} unless VLAN \textit{N} exists AND at least one physical port carrying VLAN \textit{N} is \textbf{Up}.
-    \textbf{3.} Changing a Trunk port's \cmd{pvid} on only one side causes cross-VLAN leakage!}
-\end{minipage}
+    \textbf{3.} Changing a Trunk port's \cmd{pvid} on only one side causes cross-VLAN leakage}
+\end{hwcol}

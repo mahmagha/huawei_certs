@@ -8,11 +8,11 @@
 \pageheader[19 CloudWAN O\&M]{CloudWAN O\&M \& Troubleshooting: SR-MPLS, SRv6, BGP-LS \& HA Toolkit}{4-Layer Fault Demarcation, SR-MPLS/SRv6/NCE-IP Fault Trees, NE8000 Diagnostic \& Packet-Capture CLI \& TI-LFA / VPN FRR}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[headerbg]{CloudWAN 4-Layer Fault Demarcation Stack (Bottom-Up Audit)}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzWanTshoot}
+    \hwdiagram{\tikzWanTshoot}
     \vspace{-4pt}
   \end{center}
 
@@ -22,15 +22,15 @@
     \begin{tabularx}{\linewidth}{M{2.30cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Fault Symptom} & \hdrtext{Top Root Causes \& Exact Fix} \\
-      \textbf{SR-MPLS BE Down} & Missing \cmd{cost-style wide} in IS-IS, missing \cmd{mpls lsr-id}, mismatched/missing SRGB, or missing \cmd{isis prefix-sid index}! \\ \tabhline
-      \textbf{SR-TE / Policy Down} & Wrong static Adj-SID / Node-SID in \cmd{segment-list}, missing \cmd{mpls te}, missing \cmd{tnl-policy p1 evpn} (for EVPN), or \cmd{Color} mismatch! \\ \tabhline
-      \textbf{SRv6 VPN No Route} & Missing \cmd{peer <RR> prefix-sid} on PE or RR, locator not advertised in IS-IS, or missing \cmd{auto-sid-disable} when using manual opcodes! \\ \tabhline
-      \textbf{NCE-IP / BGP-LS Fail} & Forgot \cmd{undo dcn} on NE8000, GE0/0/0 still bound to \cmd{\_\_LOCAL\_OAM\_VPN\_\_}, or missing \cmd{[isis-1] bgp-ls enable} on RR! \\ \tabbottomrule
+      \textbf{SR-MPLS BE Down} & Missing \cmd{cost-style wide} in IS-IS, missing \cmd{mpls lsr-id}, mismatched/missing SRGB, or missing \cmd{isis prefix-sid index}. \\ \tabhline
+      \textbf{SR-TE / Policy Down} & Wrong static Adj-SID / Node-SID in \cmd{segment-list}, missing \cmd{mpls te}, missing \cmd{tnl-policy p1 evpn} (for EVPN), or \cmd{Color} mismatch. \\ \tabhline
+      \textbf{SRv6 VPN No Route} & Missing \cmd{peer <RR> prefix-sid} on PE or RR, locator not advertised in IS-IS, or missing \cmd{auto-sid-disable} when using manual opcodes. \\ \tabhline
+      \textbf{NCE-IP / BGP-LS Fail} & Forgot \cmd{undo dcn} on NE8000, GE0/0/0 still bound to \cmd{\_\_LOCAL\_OAM\_VPN\_\_}, or missing \cmd{[isis-1] bgp-ls enable} on RR. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeBlue]{Essential NE8000 Verification \& Packet-Capture Commands}
   {%
     \hwTabStyle{7.0}{8.9}{1.32}{2.5pt}
@@ -41,7 +41,7 @@
       \cmd{display segment-routing ipv6 local-sid [end | end-dt4] forwarding} & Local SRv6 \cmd{End} (PSP) \& \cmd{End.DT4} VPN SIDs \\ \tabhline
       \cmd{display tunnel-info all} & All \cmd{srbe-lsp}, \cmd{sr-te}, \cmd{srtepolicygroup}, \cmd{srv6tepolicy} states \\ \tabhline
       \cmd{ping lsp segment-routing ip / te / sr-te policy} & Data-plane OAM reachability of SR-MPLS tunnels \\ \tabhline
-      \cmd{capture-packet forwarding interface GE0/3/0 inbound acl 10000 ... file X.cap} & Hardware wire capture of outer/inner MPLS labels or SRv6 SRH headers into \cmd{cfcard:/logfile/}! \\ \tabbottomrule
+      \cmd{capture-packet forwarding interface GE0/3/0 inbound acl 10000 ... file X.cap} & Hardware wire capture of outer/inner MPLS labels or SRv6 SRH headers into \cmd{cfcard:/logfile/}. \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -52,12 +52,12 @@
     \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{HA Mechanism} & \hdrtext{Protection Scope ($<50$\,ms Carrier Grade)} \\
-      \textbf{TI-LFA FRR} & Topology-Independent LFA uses SR-MPLS / SRv6 repair SIDs to provide \textbf{100\% topology coverage} ($<50$\,ms) even on asymmetric rings! \\ \tabhline
-      \textbf{VPN / EVPN FRR} & Pre-installs backup egress PE in FIB for dual-homed CE sites (instant switchover on PE node failure!). \\ \tabhline
-      \textbf{S-BFD for SR} & Seamless BFD (stateless responder) verifies SR-MPLS / SRv6 Policy candidate paths in milliseconds! \\ \tabbottomrule
+      \textbf{TI-LFA FRR} & Topology-Independent LFA uses SR-MPLS / SRv6 repair SIDs to provide \textbf{100\% topology coverage} ($<50$\,ms) even on asymmetric rings. \\ \tabhline
+      \textbf{VPN / EVPN FRR} & Pre-installs backup egress PE in FIB for dual-homed CE sites (instant switchover on PE node failure). \\ \tabhline
+      \textbf{S-BFD for SR} & Seamless BFD (stateless responder) verifies SR-MPLS / SRv6 Policy candidate paths in milliseconds. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -67,11 +67,11 @@
 \pageheader[20 Financial Design]{CloudWAN Design Practice: Financial Two-City 3-Center WAN \& Exam Traps}{Financial Dual-Plane Two-City Three-Center Architecture, Tunnel/Slicing/Security Design Matrix \& Top 10 H12-861 Exam Traps}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeBlue]{Financial Two-City Three-Center Dual-Plane CloudWAN Blueprint}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzFinWanDesign}
+    \hwdiagram{\tikzFinWanDesign}
     \vspace{-4pt}
   \end{center}
 
@@ -88,9 +88,9 @@
       \textbf{SLA \& O\&M} & FlexE + DiffServ + iFIT & FlexE hard slice for core banking/settlement; iFIT + 3-node NCE-IP for real-time SLA monitoring. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[withdrawnred]{Top 10 H12-861 V1.0 Exam Traps (Rapid Review)}
   {%
     \hwTabStyle{6.7}{8.3}{1.20}{2.4pt}
@@ -104,9 +104,9 @@
       \textbf{5} & \textbf{SRH SL Countdown:} SRv6 Policy uses NH=43, Routing Type=4. \cmd{Segment List[0]} is the \textbf{last} hop (\cmd{End.DT4}); \cmd{SL} decrements to 0 and PSP pops SRH on penultimate hop. \\ \tabhline
       \textbf{6} & \textbf{FlexE 5G Slots vs HQoS:} FlexE hard slicing allocates physical 5\,Gbps TDM slots for absolute BW isolation; HQoS/DiffServ is soft statistical sharing only. \\ \tabhline
       \textbf{7} & \textbf{BGP-LS vs PCEP:} BGP-LS exports IGP topology and TE/delay metrics northbound to NCE-IP; PCEP delegates and instantiates SR-TE / SRv6 Policies southbound. \\ \tabhline
-      \textbf{8} & \textbf{iFIT RFC 9341 L-bit / D-bit:} Alternate-Marking uses \textbf{L-bit} (color toggle per period) for $10^{-6}$ loss count and \textbf{D-bit} for delay sampling (one-way delay needs 1588v2 PTP; loss uses NTP). \\ \tabhline
+      \textbf{8} & \textbf{iFIT RFC 9341 L-bit / D-bit:} Alternate-Marking uses \textbf{L-bit} (color toggle per period) for $10^{-6}$ loss count and \textbf{D-bit} for delay sampling (loss only needs color periods aligned by NTP; one-way delay needs 1588v2 PTP). \\ \tabhline
       \textbf{9} & \textbf{EVPN Policy \& RR Rules:} EVPN over SR needs \cmd{tnl-policy p1 evpn} + \cmd{advertise l2vpn evpn} under VRF BGP; RRs need \cmd{undo policy vpn-target} + \cmd{peer <PE> prefix-sid}. \\ \tabhline
       \textbf{10} & \textbf{NE8000 Lab Gotchas:} Use \cmd{system-view immediately}, run \cmd{undo dcn} on mgmt \cmd{GE0/0/0}, bind \cmd{ip binding vpn-instance} before IP, and set IS-IS \cmd{cost-style wide}. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}

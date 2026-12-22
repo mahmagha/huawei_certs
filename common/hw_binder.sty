@@ -8,6 +8,8 @@
 \@ifundefined{ifdrafttabs}{\newif\ifdrafttabs\drafttabsfalse}{}
 \@ifundefined{ifextcache}{\newif\ifextcache\extcachefalse}{}
 \@ifundefined{ifduplexprint}{\newif\ifduplexprint\duplexprintfalse}{}
+\@ifundefined{ifportraitmode}{\newif\ifportraitmode\portraitmodefalse}{}
+\@ifundefined{ifslidesmode}{\newif\ifslidesmode\slidesmodefalse}{}
 
 % ---- Fallback Track Metadata (overridden in each binder's track_config.tex) --
 \@ifundefined{hwTrackTitle}{\newcommand{\hwTrackTitle}{Huawei Datacom Field \& Exam Reference Binder}}{}
@@ -24,6 +26,8 @@
 \RequirePackage[scaled=0.95]{helvet}
 \renewcommand{\familydefault}{\sfdefault}
 \RequirePackage{microtype}
+\DisableLigatures{family=tt*} % keep --abort, << and >> literal in code
+\RequirePackage{xfp} % \fpeval on TeX Live releases older than 2022
 
 % ---- Page Geometry (A4 Landscape, Duplex-Aware Outer Tab Margin) -------------
 \ifduplexprint
@@ -92,7 +96,10 @@
 
 \newcommand{\cachetikz}[2]{%
   \hc@ifext{%
-    \tikzsetnextfilename{fig-#1}#2%
+    % Each external figure re-runs the document: draw only the one it was started for
+    \ifnum\pdfstrcmp{\pgfactualjobname}{tikzcache/fig-#1}=0\relax
+      \tikzsetnextfilename{fig-#1}#2%
+    \fi
   }{%
     \@ifundefined{hc@tikzbox@#1}{%
       \expandafter\newsavebox\csname hc@tikzbox@#1\endcsname
@@ -130,8 +137,13 @@
   \def\hc@tabfsize{6.2}
   \def\hc@tabflead{6.6}
 \fi
-\pgfmathsetmacro{\hc@tabh}{(\hc@tabspan - (\the\hc@tabcount - 1)*\hc@tabgap)/\the\hc@tabcount}
-\pgfmathsetmacro{\hc@tabstep}{\hc@tabh + \hc@tabgap}
+% \hc@settabs{max tab height}: share the strip, cap the tab height, center the rest
+\newcommand{\hc@settabs}[1]{%
+  \pgfmathsetmacro{\hc@tabh}{min(#1,(\hc@tabspan - (\the\hc@tabcount - 1)*\hc@tabgap)/\the\hc@tabcount)}%
+  \pgfmathsetmacro{\hc@tabstep}{\hc@tabh + \hc@tabgap}%
+  \pgfmathsetmacro{\hc@tabtop}{8.0 + 0.5*(\hc@tabspan - \the\hc@tabcount*\hc@tabstep + \hc@tabgap)}%
+}
+\hc@settabs{13}
 \pgfmathsetmacro{\hc@tabw}{10.2}
 \pgfmathsetmacro{\hc@tabwact}{11.2}
 
@@ -205,6 +217,7 @@
 
 % ---- Two-Line Sheet Header (Auto-Targets, Auto-Bookmarks, Auto-Tabs) ---------
 \newcommand{\pageheader}[3][]{%
+  \hw@newsheet
   \noindent\hypertarget{tabpage:\the\value{page}}{}%
   \if\relax\detokenize{#1}\relax
     \pdfbookmark[1]{#2}{bm:p\the\value{page}}%
@@ -218,10 +231,12 @@
 }
 
 % ---- Section Bars, Inline Pills, Directory Badges & CLI Helpers --------------
+% Vertical gap that opens up together with the row stretch of a sparse column
+\newcommand{\hw@gap}[1]{\fpeval{#1+12*(\hwS-1)}pt}
 \newcommand{\sectitle}[2][headerbg]{%
-  \par\vspace{3pt}%
+  \par\vspace{\hw@gap{3}}%
   \noindent{\color{#1}\rule[-1.6pt]{2.6pt}{9.5pt}}\hspace{4.5pt}%
-  {\footnotesize\bfseries\color{headerbg}#2}\par\vspace{2pt}%
+  {\fontsize{\fpeval{8*min(1.12,\hwF)}}{\fpeval{9.5*min(1.12,\hwF)}}\selectfont\bfseries\color{headerbg}#2}\par\vspace{2pt}%
 }
 
 \newcommand{\rpbadge}[3]{%
@@ -252,10 +267,10 @@
 \newcommand{\trap}[1]{\rpbadge{white}{withdrawnred}{TRAP}\hspace{3pt}{\color{withdrawnred}\bfseries #1}}
 
 \newcommand{\notebox}[3][hybridbg]{%
-  \par\vspace{3pt}%
+  \par\vspace{\hw@gap{3}}%
   \noindent\colorbox{#1}{%
     \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
-      \scriptsize{\bfseries\color{#2}#3}%
+      \fontsize{\fpeval{7*\hwF}}{\fpeval{8*\hwF}}\selectfont{\bfseries\color{#2}#3}%
     }%
   }\par\vspace{2pt}%
 }
@@ -265,9 +280,12 @@
 \newcolumntype{L}{>{\raggedright\arraybackslash}X}
 \newcolumntype{C}{>{\centering\arraybackslash}X}
 \newcolumntype{R}{>{\raggedleft\arraybackslash}X}
-\newcolumntype{M}[1]{>{\raggedright\arraybackslash}m{#1}}
-\newcolumntype{N}[1]{>{\raggedleft\arraybackslash}m{#1}}
-\newcolumntype{K}[1]{>{\centering\arraybackslash}m{#1}}
+% Fixed columns follow the table font so cell text keeps the same line breaks
+\newcommand{\hw@colfac}{1} % plain decimal, set by hwcol: \fpeval breaks inside array preambles
+\newcommand{\hw@fixed}[1]{\hw@colfac\dimexpr#1\relax}
+\newcolumntype{M}[1]{>{\raggedright\arraybackslash}m{\hw@fixed{#1}}}
+\newcolumntype{N}[1]{>{\raggedleft\arraybackslash}m{\hw@fixed{#1}}}
+\newcolumntype{K}[1]{>{\centering\arraybackslash}m{\hw@fixed{#1}}}
 
 \newcommand{\hdrstrut}{\rule[-3.2pt]{0pt}{11.2pt}}
 \newcommand{\subhdrstrut}{\rule[-2.4pt]{0pt}{9.2pt}}
@@ -278,10 +296,19 @@
 
 % Compact helper to set uniform table typography before \begin{tabularx}
 % Usage: \hwTabStyle{7.3}{9.4}{1.34}{2.8pt}
+% \hwF / \hwS are the font and row-stretch factors chosen per column by hwcol;
+% the \hw@base... values are the per-mode baseline.
+\newcommand{\hwF}{1}
+\newcommand{\hwS}{1}
+\newcommand{\hw@basefont}{1}
+\newcommand{\hw@baselead}{1}
+\newcommand{\hw@basestretch}{1}
+\newcommand{\hw@basecol}{1}
+\newcommand{\hw@tabcolextra}{0pt}
 \newcommand{\hwTabStyle}[4]{%
-  \fontsize{#1}{#2}\selectfont
-  \setlength{\tabcolsep}{#4}%
-  \renewcommand{\arraystretch}{#3}%
+  \fontsize{\fpeval{\hw@basefont*\hwF*(#1)}}{\fpeval{\hw@baselead*\hwF*(#2)}}\selectfont
+  \setlength{\tabcolsep}{\dimexpr#4+\hw@tabcolextra\relax}%
+  \renewcommand{\arraystretch}{\fpeval{\hw@basestretch*\hwS*(#3)}}%
   \rowcolors{2}{rowalt}{white}%
 }
 
@@ -305,7 +332,6 @@
 
 
 % ---- Portrait Mode Support (full-width stacked + tab-safe margins) -----------
-\@ifundefined{ifportraitmode}{\newif\ifportraitmode\portraitmodefalse}{}
 \ifportraitmode
   \ifduplexprint
     \geometry{a4paper, portrait, inner=0.95cm, outer=1.45cm, top=0.72cm, bottom=0.72cm, includefoot=false}
@@ -314,42 +340,13 @@
   \fi
   % Scale edge tabs across full A4 portrait height (297mm)
   \pgfmathsetmacro{\hc@tabspan}{278.0}
-  \pgfmathsetmacro{\hc@tabh}{(\hc@tabspan - (\the\hc@tabcount - 1)*\hc@tabgap)/\the\hc@tabcount}
-  \pgfmathsetmacro{\hc@tabstep}{\hc@tabh + \hc@tabgap}
-  \renewcommand{\hwTabStyle}[4]{%
-    \fontsize{\fpeval{0.90*(#1)}}{\fpeval{0.88*(#2)}}\selectfont
-    \renewcommand{\arraystretch}{\fpeval{0.90*(#3)}}%
-    \setlength{\tabcolsep}{#4}%
-    \rowcolors{2}{rowalt}{white}%
-  }
-  % Stack landscape side-by-side minipages into full-width vertical blocks
-  \let\hw@orig@minipage\minipage
-  \let\hw@orig@endminipage\endminipage
-  \renewenvironment{minipage}[2][t]{%
-    \par\noindent\hw@orig@minipage[#1]{\linewidth}%
-  }{%
-    \hw@orig@endminipage\par\vspace{3pt}%
-  }
-  % Prevent full-width TikZ diagrams from inflating +24% taller in portrait
-  \let\hw@orig@resizebox\resizebox
-  \def\hw@bang{!}
-  \renewcommand{\resizebox}[3]{%
-    \def\hw@argtwo{#2}%
-    \ifx\hw@argtwo\hw@bang
-      \ifdim\dimexpr#1\relax>12cm
-        \hw@orig@resizebox{0.80\dimexpr#1\relax}{!}{#3}%
-      \else
-        \hw@orig@resizebox{#1}{#2}{#3}%
-      \fi
-    \else
-      \hw@orig@resizebox{#1}{#2}{#3}%
-    \fi
-  }
+  \hc@settabs{18}
+  \renewcommand{\hw@basefont}{0.90}
+  \renewcommand{\hw@baselead}{0.88}
+  \renewcommand{\hw@basestretch}{0.90}
 \fi
 
 % ---- 16:9 Widescreen Presentation Mode (Option A: Single-Column Slides) ------
-\@ifundefined{ifslidesmode}{\newif\ifslidesmode\slidesmodefalse}{}
-\newif\ifhw@isslidecol
 \ifslidesmode
   \geometry{landscape=false, paperwidth=288mm, paperheight=162mm, left=11mm, right=11mm, top=7.5mm, bottom=8.5mm, includefoot=false}
 
@@ -365,9 +362,6 @@
   }
 
   % Track original sheet numbers for accurate directory hyperlinks + slide headers
-  \newcounter{hw@sheet}
-  \newcount\hw@mpdepth
-  \newcount\hw@slidecol
   \def\hw@curtitle{}
   \def\hw@cursub{}
 
@@ -379,15 +373,14 @@
   }
 
   \renewcommand{\pageheader}[3][]{%
-    \stepcounter{hw@sheet}%
-    \global\hw@slidecol=0\relax
+    \hw@newsheet
     \gdef\hw@curtitle{#2}%
     \gdef\hw@cursub{#3}%
-    \noindent\hypertarget{tabpage:\the\value{hw@sheet}}{}%
+    \noindent\hypertarget{tabpage:\the\hw@sheet}{}%
     \if\relax\detokenize{#1}\relax
-      \pdfbookmark[1]{#2}{bm:s\the\value{hw@sheet}}%
+      \pdfbookmark[1]{#2}{bm:s\the\hw@sheet}%
     \else
-      \pdfbookmark[1]{#1}{bm:s\the\value{hw@sheet}}%
+      \pdfbookmark[1]{#1}{bm:s\the\hw@sheet}%
     \fi
     \drawpagetabs{\the\value{page}}%
     {\Large\bfseries\color{headerbg}#2}\par\vspace{1.5pt}%
@@ -397,104 +390,236 @@
 
   % Projector-friendly section titles & table typography
   \renewcommand{\sectitle}[2][headerbg]{%
-    \par\vspace{4pt}%
+    \par\vspace{\hw@gap{4}}%
     \noindent{\color{#1}\rule[-2pt]{3pt}{11pt}}\hspace{5pt}%
     {\normalsize\bfseries\color{headerbg}#2}\par\vspace{3pt}%
   }
-  \renewcommand{\hwTabStyle}[4]{%
-    \fontsize{\fpeval{1.15*(#1)}}{\fpeval{1.15*(#2)}}\selectfont
-    \setlength{\tabcolsep}{\dimexpr#4+1.5pt\relax}%
-    \renewcommand{\arraystretch}{\fpeval{1.05*(#3)}}%
-    \rowcolors{2}{rowalt}{white}%
-  }
-  % Scale fixed-width table columns to match the 1.15x slide font boost
-  \newcolumntype{M}[1]{>{\raggedright\arraybackslash}m{\dimexpr1.15\dimexpr#1\relax\relax}}
-  \newcolumntype{N}[1]{>{\raggedleft\arraybackslash}m{\dimexpr1.15\dimexpr#1\relax\relax}}
-  \newcolumntype{K}[1]{>{\centering\arraybackslash}m{\dimexpr1.15\dimexpr#1\relax\relax}}
-
-  % Smart Auto-Fit: box & fit both Col 1 and Col 2 so no slide clips or loses its header
-  \newsavebox\hw@colbox
-  \newdimen\hw@colh
-  \newdimen\hw@avail
-  \let\hw@orig@resizebox\resizebox
-  \newcommand{\hw@emitcolbox}{%
-    \hw@colh=\dimexpr\ht\hw@colbox+\dp\hw@colbox\relax
-    \hw@avail=\dimexpr\textheight-\pagetotal-14pt\relax
-    \ifdim\hw@avail<60pt \hw@avail=\dimexpr\textheight-54pt\relax \fi
-    \ifdim\hw@colh>\hw@avail
-      \edef\hw@colscale{\fpeval{\strip@pt\hw@avail/\strip@pt\hw@colh}}%
-      \noindent\scalebox{\hw@colscale}{\usebox{\hw@colbox}}\par\vspace{2pt}%
-    \else
-      \noindent\usebox{\hw@colbox}\par\vspace{4pt}%
-    \fi
-  }
-  \let\hw@orig@minipage\minipage
-  \let\hw@orig@endminipage\endminipage
-  \renewenvironment{minipage}[2][t]{%
-    \advance\hw@mpdepth by 1\relax
-    \hw@isslidecolfalse
-    \ifnum\hw@mpdepth=1\relax
-      \ifdim\dimexpr#2\relax<0.80\textwidth\relax
-        \hw@isslidecoltrue
-        \global\advance\hw@slidecol by 1\relax
-      \fi
-    \fi
-    \ifhw@isslidecol
-      \ifhmode\unskip\unskip\fi\par
-      \setbox\hw@colbox=\hbox\bgroup\hw@orig@minipage[#1]{\linewidth}%
-    \else
-      \hw@orig@minipage[#1]{#2}%
-    \fi
-  }{%
-    \hw@orig@endminipage
-    \ifhw@isslidecol
-      \egroup
-      \ifnum\hw@slidecol>1\relax
-        \hw@colh=\dimexpr\ht\hw@colbox+\dp\hw@colbox\relax
-        \ifdim\dimexpr\hw@colh+16pt\relax>\dimexpr\textheight-\pagetotal\relax
-          \clearpage
-          \hw@slidecontheader
-          \hw@emitcolbox
-        \else
-          \vspace{4pt}\noindent\usebox{\hw@colbox}\par\vspace{4pt}%
-        \fi
-      \else
-        \hw@emitcolbox
-      \fi
-    \fi
-    \advance\hw@mpdepth by -1\relax
-  }
-
-  % Fit wide TikZ diagrams within 86% width AND 72mm height (preserving aspect ratio)
-  \newsavebox\hw@sbox
-  \newdimen\hw@swd
-  \newdimen\hw@sht
-  \newdimen\hw@stgt
-  \def\hw@bang{!}
-  \renewcommand{\resizebox}[3]{%
-    \def\hw@argtwo{#2}%
-    \ifx\hw@argtwo\hw@bang
-      \ifdim\dimexpr#1\relax>8cm
-        \sbox\hw@sbox{#3}%
-        \hw@swd=\wd\hw@sbox
-        \hw@sht=\dimexpr\ht\hw@sbox+\dp\hw@sbox\relax
-        \hw@stgt=\dimexpr#1\relax
-        \ifdim\hw@swd>0pt
-          \ifdim\hw@sht>0pt
-            \edef\hw@sw{\fpeval{min(0.86*\strip@pt\hw@stgt/\strip@pt\hw@swd, 204/\strip@pt\hw@sht)}}%
-            \scalebox{\hw@sw}{\usebox\hw@sbox}%
-          \else
-            \hw@orig@resizebox{#1}{#2}{#3}%
-          \fi
-        \else
-          \hw@orig@resizebox{#1}{#2}{#3}%
-        \fi
-      \else
-        \hw@orig@resizebox{#1}{#2}{#3}%
-      \fi
-    \else
-      \hw@orig@resizebox{#1}{#2}{#3}%
-    \fi
-  }
+  \renewcommand{\hw@basefont}{1.15}
+  \renewcommand{\hw@baselead}{1.15}
+  \renewcommand{\hw@basestretch}{1.05}
+  \renewcommand{\hw@basecol}{1.15}
+  \renewcommand{\hw@tabcolextra}{1.5pt}
 \fi
 
+% ==============================================================================
+% Layout Engine — sheets are written with two mode-aware primitives:
+%
+%   \begin{hwcol}{0.55\textwidth} ... \end{hwcol}   one column of a sheet
+%   \begin{hwcol}[1.1]{...}                         same, table font growth capped
+%                                                   (long commands in narrow cells)
+%   \hwdiagram{\tikzFoo}                            one full-column TikZ diagram
+%
+%   landscape : columns sit side by side, each fitted to the sheet height
+%   portrait  : columns are stacked full width and share the sheet height
+%   slides    : one column per slide (two when both fit), "(Cont.)" on overflow
+%
+% Fitting: a column shorter than its share of the sheet is re-typeset with a
+% larger table font (\hwF, up to \hwMaxFont) and then taller rows and section
+% gaps (\hwS, up to \hwMaxStretch). Columns that are already full are untouched.
+% The draft pass measures every column three times (natural, max font, max font +
+% 1.25 stretch) and hands the heights over in the .aux file, tagged by mode; the
+% final pass solves for font and stretch and typesets each column once.
+% ==============================================================================
+\newcommand{\hwFillTarget}{0.93}
+\newcommand{\hwMaxStretch}{1.70}
+\def\hw@mode{landscape}
+\ifportraitmode\def\hw@mode{portrait}\fi
+\ifslidesmode\def\hw@mode{slides}\fi
+
+% A track may lower the font limit in track_config.tex with \newcommand{\hwMaxFont}{..}
+\@ifundefined{hwMaxFont}{%
+  \newcommand{\hwMaxFont}{1.30}%
+  \ifportraitmode\renewcommand{\hwMaxFont}{1.40}\fi
+  \ifslidesmode\renewcommand{\hwMaxFont}{1.20}\fi
+}{}
+
+\newsavebox\hw@colbox
+\newdimen\hw@colwd
+\newdimen\hw@colh
+\newdimen\hw@avail
+\newdimen\hw@target
+\newdimen\hw@hone
+\newdimen\hw@htwo
+\newdimen\hw@hthree
+\newdimen\hw@hsum
+\newcount\hw@sheet
+\newcount\hw@col
+\newcount\hw@scan
+
+% \hwcolheights{mode}{sheet}{col}{natural}{max font}{max font, 1.25 stretch}
+\newcommand{\hwcolheights}[6]{%
+  \expandafter\gdef\csname hw@h@#1@#2@#3\endcsname{#4}%
+  \expandafter\gdef\csname hw@hs@#1@#2@#3\endcsname{{#4}{#5}{#6}}%
+}
+\newcommand{\hw@setheights}[3]{\hw@hone=#1\relax\hw@htwo=#2\relax\hw@hthree=#3\relax}
+\newcommand{\hw@newsheet}{\global\advance\hw@sheet by 1\relax\global\hw@col=0\relax}
+
+% \hw@typeset{font}{stretch}{body} -> \hw@colbox, \hw@colh
+\newcommand{\hw@typeset}[3]{%
+  \edef\hwF{#1}\edef\hwS{#2}%
+  \edef\hw@colfac{\fpeval{\hw@basecol*\hwF}}%
+  \setbox\hw@colbox=\hbox{\begin{minipage}[t]{\hw@colwd}#3\end{minipage}}%
+  \hw@colh=\dimexpr\ht\hw@colbox+\dp\hw@colbox\relax
+}
+% Discarded measuring run: same as above but silent about overfull boxes
+\newcommand{\hw@measure}[3]{%
+  \begingroup
+    \hfuzz=\maxdimen \hbadness=10000\relax
+    \hw@typeset{#1}{#2}{#3}%
+    \global\hw@colh=\hw@colh
+  \endgroup
+}
+\newif\ifhw@fresh
+\newcommand{\hw@heights}[1]{%
+  \edef\hw@key{\hw@mode @\the\hw@sheet @\the\hw@col}%
+  \hw@freshfalse
+  \ifnum\pdfdraftmode>0\relax \hw@freshtrue \fi
+  \ifcsname hw@hs@\hw@key\endcsname\else \hw@freshtrue \fi
+  \ifhw@fresh
+    \hw@measure{\hwMaxFont}{1.25}{#1}\hw@hthree=\hw@colh
+    \hw@measure{\hwMaxFont}{1}{#1}\hw@htwo=\hw@colh
+    \hw@measure{1}{1}{#1}\hw@hone=\hw@colh
+  \else
+    \expandafter\expandafter\expandafter\hw@setheights\csname hw@hs@\hw@key\endcsname
+  \fi
+  \if@filesw
+    \immediate\write\@auxout{\string\hwcolheights{\hw@mode}{\the\hw@sheet}{\the\hw@col}{\the\hw@hone}{\the\hw@htwo}{\the\hw@hthree}}%
+  \fi
+}
+% Sum of natural heights of columns #1, #1+1, ... on this sheet (0pt on first pass)
+\newcommand{\hw@sumfrom}[1]{%
+  \hw@hsum=0pt
+  \hw@scan=#1\relax
+  \loop\ifcsname hw@h@\hw@mode @\the\hw@sheet @\the\hw@scan\endcsname
+    \advance\hw@hsum by \csname hw@h@\hw@mode @\the\hw@sheet @\the\hw@scan\endcsname\relax
+    \advance\hw@scan by 1\relax
+  \repeat
+}
+% Typeset #1 to fill \hw@target without ever exceeding \hw@avail
+\newcommand{\hw@fit}[1]{%
+  \def\hw@f{1}\def\hw@s{1}%
+  \ifdim\hw@hone<\hw@target
+    \ifdim\hw@htwo>\hw@target
+      \edef\hw@f{\fpeval{trunc(1+(\hwMaxFont-1)*(\hw@target-\hw@hone)/(\hw@htwo-\hw@hone),2)}}%
+    \else
+      \edef\hw@f{\hwMaxFont}%
+      \ifdim\hw@hthree>\hw@htwo
+        \edef\hw@s{\fpeval{min(\hwMaxStretch,trunc(1+0.25*(\hw@target-\hw@htwo)/(\hw@hthree-\hw@htwo),3))}}%
+      \fi
+    \fi
+  \fi
+  % The draft pass only needs the page structure, which natural size preserves
+  \ifnum\pdfdraftmode>0\relax \def\hw@f{1}\def\hw@s{1}\fi
+  \hw@typeset{\hw@f}{\hw@s}{#1}%
+  \ifdim\hw@colh>\hw@avail
+    \ifdim\hw@hone<\hw@colh \hw@typeset{1}{1}{#1}\fi
+  \fi
+}
+
+% Tables never hold figures, so figure runs drop them as well
+\ifhc@ext
+  \RenewDocumentEnvironment{tabularx}{m m +b}{}{}
+\fi
+
+\NewDocumentEnvironment{hwcol}{o m +b}{%
+  \IfValueT{#1}{\edef\hwMaxFont{\fpeval{min(\hwMaxFont,#1)}}}%
+  \global\advance\hw@col by 1\relax
+  \ifhc@ext
+    % TikZ externalization run: only the diagram itself is shipped out
+    \hw@colwd=\dimexpr#2\relax
+    \hw@typeset{1}{1}{#3}\usebox\hw@colbox
+  \else
+    \ifslidesmode
+      \hw@slideparts{#2}#3\hwbreak\hw@stop
+    \else
+      \csname hw@col@\hw@mode\endcsname{#2}{#3}%
+    \fi
+  \fi
+}{}
+
+% \hwbreak between two blocks of a column starts a new slide in 16:9 mode, so a long
+% column continues at full size instead of being scaled down. No effect elsewhere.
+\newcommand{\hwbreak}{}
+\newcommand{\hwMaxFontCont}{1.35}% font cap on continuation slides, which hold less text
+\long\def\hw@slideparts#1#2\hwbreak#3\hw@stop{%
+  \hw@col@slides{#1}{#2}%
+  \if\relax\detokenize{#3}\relax\else
+    \global\advance\hw@col by 1\relax
+    \hw@slideparts{\hwMaxFontCont}#3\hw@stop
+  \fi
+}
+
+\newcommand{\hw@col@landscape}[2]{%
+  \hw@colwd=\dimexpr#1\relax
+  \hw@avail=\dimexpr\textheight-\pagetotal-3pt\relax
+  \hw@target=\hwFillTarget\hw@avail
+  % A full-width block is followed by more columns, so it keeps its natural size
+  \ifdim\hw@colwd>0.8\textwidth \hw@target=0pt \fi
+  \hw@heights{#2}%
+  \hw@fit{#2}%
+  \usebox\hw@colbox
+}
+
+\newcommand{\hw@col@portrait}[2]{%
+  \par\noindent
+  \hw@colwd=\linewidth
+  \hw@heights{#2}%
+  \hw@sumfrom{\hw@col}%
+  \hw@avail=\dimexpr\textheight-\pagetotal-6pt\relax
+  \hw@target=0pt
+  \ifdim\hw@hsum>0pt
+    % Reserve the 3pt gap and one blank line between stacked columns
+    \hw@target=\dimexpr\hw@avail-16pt*(\hw@scan-\hw@col-1)\relax
+    \edef\hw@share{\fpeval{\hwFillTarget*\hw@hone/\hw@hsum}}%
+    \hw@target=\hw@share\hw@target
+  \fi
+  \hw@fit{#2}%
+  \usebox\hw@colbox\par\vspace{3pt}%
+}
+
+\newcommand{\hw@col@slides}[2]{%
+  \ifhmode\unskip\unskip\fi\par
+  \hw@colwd=\linewidth
+  \hw@heights{#2}%
+  \ifnum\hw@col>1\relax
+    \ifdim\dimexpr\hw@hone+16pt\relax>\dimexpr\textheight-\pagetotal\relax
+      \clearpage
+      \hw@slidecontheader
+    \fi
+  \fi
+  \hw@avail=\dimexpr\textheight-\pagetotal-14pt\relax
+  \ifdim\hw@avail<60pt \hw@avail=\dimexpr\textheight-54pt\relax \fi
+  \hw@target=\hwFillTarget\hw@avail
+  \ifnum\hw@col=1\relax
+    \hw@sumfrom{1}%
+    \ifdim\hw@hsum=0pt
+      \hw@target=0pt % first pass: later columns not measured yet
+    \else
+      \ifdim\dimexpr\hw@hsum+24pt\relax<\hw@avail % whole sheet fits on one slide
+        \edef\hw@share{\fpeval{0.97*\hw@hone/\hw@hsum}}%
+        \hw@target=\hw@share\dimexpr\hw@avail-24pt\relax
+      \fi
+    \fi
+  \fi
+  \hw@fit{#2}%
+  \ifdim\hw@colh>\hw@avail
+    \edef\hw@colscale{\fpeval{\strip@pt\hw@avail/\strip@pt\hw@colh}}%
+    \noindent\scalebox{\hw@colscale}{\usebox\hw@colbox}\par\vspace{2pt}%
+  \else
+    \noindent\usebox\hw@colbox\par\vspace{4pt}%
+  \fi
+}
+
+% ---- Diagrams ----------------------------------------------------------------
+\newsavebox\hw@sbox
+\newcommand{\hwdiagram}[1]{\csname hw@diagram@\hw@mode\endcsname{#1}}
+% Figure runs ship the picture itself (and skip the others, leaving nothing to scale)
+\ifhc@ext\renewcommand{\hwdiagram}[1]{#1}\fi
+\newcommand{\hw@diagram@landscape}[1]{\resizebox{\linewidth}{!}{#1}}
+% Full-width diagrams would grow far taller than in landscape, so hold them back
+\newcommand{\hw@diagram@portrait}[1]{\resizebox{\fpeval{min(0.96,0.80*\hwF)}\linewidth}{!}{#1}}
+% At most 86% of the slide width and 204pt (72mm) high at the base font
+\newcommand{\hw@diagram@slides}[1]{%
+  \sbox\hw@sbox{#1}%
+  \scalebox{\fpeval{min(0.86*\linewidth/\wd\hw@sbox,204*\hwF/\strip@pt\dimexpr\ht\hw@sbox+\dp\hw@sbox\relax)}}{\usebox\hw@sbox}%
+}

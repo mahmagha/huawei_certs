@@ -8,11 +8,11 @@
 \pageheader[12 Design Method]{Enterprise Network Solution Design Methodology (Survey to Delivery)}{5-Step Design Lifecycle, HLD vs LLD Deliverables, Capacity/Oversubscription Sizing \& Migration Risk Control}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[wireBrown]{Huawei 5-Step Enterprise Solution Design Methodology}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzEnsdMethod}
+    \hwdiagram{\tikzEnsdMethod}
     \vspace{-4pt}
   \end{center}
 
@@ -27,9 +27,9 @@
       \textbf{Security / QoS} & Zone boundaries, NAC/FW strategy, SLA tiers & Exact ACLs, DSCP/EXP queues, WRED thresholds, firewall rules. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeGreen]{Device Sizing \& BoQ Checklist (Avoid Under-Sizing)}
   {%
     \hwTabStyle{7.0}{8.8}{1.26}{2.5pt}
@@ -55,7 +55,7 @@
       \textbf{4. Rollback Gate} & Trigger pre-staged rollback if core SLA fails, routing loops occur, or packet loss $>1\%$ past T+30\,min cutover checkpoint. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -65,11 +65,11 @@
 \pageheader[13 Finance Case]{Industry Case I: Financial Two-City Three-Center Enterprise Network}{Multi-Zone Financial DCN (Prod/Test/DMZ/Extranet), Dual-Plane WAN (Prod vs OA), Branch Resilience \& Zero-Loss Compliance}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeGreen]{Financial Two-City Three-Center Multi-Zone Architecture}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzCaseFinance}
+    \hwdiagram{\tikzCaseFinance}
     \vspace{-4pt}
   \end{center}
 
@@ -84,9 +84,9 @@
       \textbf{Branch Connectivity} & L1/L2 branches use \textbf{MSTP / MPLS (Primary)} + \textbf{Internet IPsec / SD-WAN (Backup)} with dual-homed BR-PEs. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[wireOrange]{Financial DCN Zone Security Checklist}
   {%
     \hwTabStyle{7.0}{8.8}{1.26}{2.5pt}
@@ -112,7 +112,7 @@
       \textbf{Split-Brain} & Mandatory 3rd-site quorum witness & Manual or orchestrated DR switchover \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -122,11 +122,11 @@
 \pageheader[14 Education Case]{Industry Case II: Higher-Education Smart Campus \& Education MAN}{Multi-Service Virtualized University Campus, High-Density Wi-Fi 6 \& Dorm Agile RUs, CERNET Multi-Egress PBR \& K-12 MAN}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeBlue]{Higher-Education Smart Campus \& Regional Education MAN Blueprint}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzCaseEdu}
+    \hwdiagram{\tikzCaseEdu}
     \vspace{-4pt}
   \end{center}
 
@@ -142,9 +142,9 @@
       \textbf{K-12 Schools} & Managed centrally via \textbf{Education MAN} + Cloud APs (zero onsite IT staff per school). \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeViolet]{University Access Auth \& AI O\&M Strategy}
   {%
     \hwTabStyle{7.0}{8.8}{1.26}{2.5pt}
@@ -169,4 +169,4 @@
       \textbf{Egress BW} & $4{,}000 \times 4\,\text{Mbps} \times 0.5\text{ burst} / 0.70 = \mathbf{11.4\,\text{Gbps}}$ $\to$ 10\,G CERNET + $2\times 10$\,G ISP with PBR \& CGNAT pool. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}

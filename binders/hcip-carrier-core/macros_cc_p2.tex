@@ -11,22 +11,22 @@
       \node[hw box, hw aqua, minimum width=1.88cm, minimum height=1.24cm] (o3) at (1.16, 1.72)
         {\textbf{OSPFv3 (5340)}\hwSub{Link-Local NH}\hwSub{LSA 0x2001--2009}\hwSub{0x0008 Link-LSA}};
       \node[hw box, hw blue, minimum width=1.88cm, minimum height=1.24cm] (im) at (3.28, 1.72)
-        {\textbf{IS-IS IPv6 MT}\hwSub{Separate SPF!}\hwSub{TLV 222/235/237}\hwSub{\cmd{cost-style wide}}};
+        {\textbf{IS-IS IPv6 MT}\hwSub{Separate SPF}\hwSub{TLV 222/235/237}\hwSub{\cmd{cost-style wide}}};
       \node[hw box, hw violet, minimum width=1.88cm, minimum height=1.24cm] (b4) at (5.40, 1.72)
         {\textbf{BGP4+ (4760)}\hwSub{\cmd{MP\_REACH\_NLRI}}\hwSub{Global + LL NH}\hwSub{\cmd{ipv6-family}}};
 
-      \hwNoteStrip[hw aqua]{3.28, 0.36}{6.05cm}{OSPFv3 separates topology (0x2001/2002) from prefixes (0x2009)!}
+      \hwNoteStrip[hw aqua]{3.28, 0.36}{6.05cm}{OSPFv3 separates topology (0x2001/2002) from prefixes (0x2009)}
 
       \hwPane{6.85, 0.00}{13.80, 3.05}{ceeBlue}{IPv6 Over IPv4 MPLS Core: 6PE vs 6VPE (2-Label Stack)}
 
       \node[hw dev, hw green, minimum width=1.42cm, minimum height=0.62cm] (pe1) at (7.78, 1.66) {Ingress 6PE\hwSub{IPv6 Dual-Stack}};
-      \node[hw dev, hw orange, minimum width=1.64cm, minimum height=0.64cm] (p) at (10.32, 1.66) {IPv4 MPLS Core\hwSub{Pure IPv4 LDP/SR}\hwSub{Zero IPv6 State!}};
+      \node[hw dev, hw orange, minimum width=1.64cm, minimum height=0.64cm] (p) at (10.32, 1.66) {IPv4 MPLS Core\hwSub{Pure IPv4 LDP/SR}\hwSub{Zero IPv6 State}};
       \node[hw dev, hw violet, minimum width=1.42cm, minimum height=0.62cm] (pe2) at (12.86, 1.66) {Egress 6PE\hwSub{NH ::FFFF:PE2}};
 
       \draw[hw arr, ceeBlue, line width=0.85pt] (pe1.east) -- node[hw lbl, above=1pt, text=ceeBlue] {LDP\\+L2/VPN} (p.west);
       \draw[hw arr, ceeViolet, line width=0.85pt] (p.east) -- node[hw lbl, above=1pt, text=ceeViolet] {PHP\\+L2/VPN} (pe2.west);
 
-      \hwNoteStrip[hw blue]{10.32, 0.36}{6.45cm}{\textbf{6PE:} Public IPv6 (Label 2 / dynamic) $\vert$ \textbf{6VPE:} Isolated IPv6 VRF (VPNv6 + RD/RT)!}
+      \hwNoteStrip[hw blue]{10.32, 0.36}{6.45cm}{\textbf{6PE:} Public IPv6 (Label 2 / dynamic) $\vert$ \textbf{6VPE:} Isolated IPv6 VRF (VPNv6 + RD/RT)}
     \end{tikzpicture}%
   }%
 }
@@ -42,7 +42,7 @@
       \node[hw box, hw orange, minimum width=3.40cm, minimum height=1.24cm] (te) at (5.42, 1.72)
         {\textbf{2. MPLS RSVP-TE}\hwSub{TEDB + CSPF Path Calc}\hwSub{Path / Resv Soft-State}\hwSub{BW Resv + TE FRR}};
       \node[hw box, hw blue, minimum width=3.45cm, minimum height=1.24cm] (sr) at (9.18, 1.72)
-        {\textbf{3. SR-MPLS BE / TE}\hwSub{SRGB + Node/Adj SID}\hwSub{\textbf{ZERO} Transit State!}\hwSub{Policy \cmd{<H,Color,E>}}};
+        {\textbf{3. SR-MPLS BE / TE}\hwSub{SRGB + Node/Adj SID}\hwSub{\textbf{ZERO} Transit State}\hwSub{Policy \cmd{<H,Color,E>}}};
       \node[hw box, hw green, minimum width=2.45cm, minimum height=1.24cm] (tp) at (12.40, 1.72)
         {\textbf{Tunnel Policy}\hwSub{\cmd{select-seq} or}\hwSub{\cmd{tunnel binding}}\hwSub{VRF Recursion}};
 
@@ -50,7 +50,7 @@
       \draw[hw arr, wireOrange] (te.east) -- (sr.west);
       \draw[hw arr, ceeBlue] (sr.east) -- (tp.west);
 
-      \hwNoteStrip[hw aqua]{6.90, 0.36}{13.20cm}{\textbf{Priority Control:} Default VRF uses LDP LSP; apply \cmd{tnl-policy} to prefer \cmd{sr-te} $\to$ \cmd{cr-lsp} $\to$ \cmd{ldp} or pin a VIP VPN to a TE tunnel!}
+      \hwNoteStrip[hw aqua]{6.90, 0.36}{13.20cm}{\textbf{Priority Control:} Default VRF uses LDP LSP; apply \cmd{tnl-policy} to prefer \cmd{sr-te} $\to$ \cmd{cr-lsp} $\to$ \cmd{lsp} or pin a VIP VPN to a TE tunnel}
     \end{tikzpicture}%
   }%
 }
@@ -65,7 +65,7 @@
       \node[hw dev, hw green, minimum width=1.65cm, minimum height=0.68cm] (r2) at (5.90, 1.84) {NE8000-B\hwSub{Local Disc 20}};
 
       \draw[hw biarr, wireOrange, line width=0.90pt] (r1.east) -- node[hw lbl, above=1pt, text=wireOrange] {Async Control (1-Hop / Multi-Hop)\\UDP 3784 / UDP 4784} (r2.west);
-      \draw[hw dasharr, ceeViolet, line width=0.80pt] (r1.south east) to[bend right=20] node[hw lbl, below=1pt, text=ceeViolet] {Echo Mode (UDP 3785): Looped Back in Data Plane!} (r2.south west);
+      \draw[hw dasharr, ceeViolet, line width=0.80pt] (r1.south east) to[bend right=20] node[hw lbl, below=1pt, text=ceeViolet] {Echo Mode (UDP 3785): Looped Back in Data Plane} (r2.south west);
 
       \hwNoteStrip[hw orange]{3.52, 0.36}{6.55cm}{\textbf{Detect Time} $= \text{DM}_{\text{remote}} \times \max(\text{Min\_Rx}_{\text{local}}, \text{Min\_Tx}_{\text{remote}})$ (e.g., $3 \times 10\text{\,ms} = 30\text{\,ms}$)}
 
@@ -82,7 +82,7 @@
       \draw[hw link, rulegray] (u1.east) -- (u2.west);
       \draw[hw link, rulegray] (u3.east) -- (u4.west);
 
-      \hwNoteStrip[hw blue]{10.58, 0.36}{5.95cm}{Static BFD uses manual Discriminators; Dynamic BFD auto-negotiates!}
+      \hwNoteStrip[hw blue]{10.58, 0.36}{5.95cm}{Static BFD uses manual Discriminators; Dynamic BFD auto-negotiates}
     \end{tikzpicture}%
   }%
 }
@@ -104,17 +104,17 @@
       \draw[hw arr, ceeBlue] (pe1.east) -- (rr.west);
       \draw[hw dasharr, ceeBlue] (pe2.east) -- (rr.west);
 
-      \hwNoteStrip[hw orange]{3.48, 0.36}{6.45cm}{\textbf{TI-LFA:} Uses SR P-Space/Q-Space for 100\% topology-independent backup!}
+      \hwNoteStrip[hw orange]{3.48, 0.36}{6.45cm}{\textbf{TI-LFA:} Uses SR P-Space/Q-Space for 100\% topology-independent backup}
 
       \hwPane{7.25, 0.00}{13.80, 3.05}{ceeGreen!85!black}{Control-Plane HA: NSF / GR vs NSR Hitless Switchover}
 
       \node[hw box, hw orange, minimum width=2.55cm, minimum height=1.22cm] (gr) at (8.76, 1.72)
-        {\textbf{GR / NSF}\hwSub{Restarter + \textbf{Helper}}\hwSub{Grace-LSA / TLV 211}\hwSub{Peers MUST Support!}};
+        {\textbf{GR / NSF}\hwSub{Restarter + \textbf{Helper}}\hwSub{Grace-LSA / TLV 211}\hwSub{Peers MUST Support}};
       \node[hw box, hw green, minimum width=2.55cm, minimum height=1.22cm] (nsr) at (12.28, 1.72)
-        {\textbf{NSR (NetEngine)}\hwSub{AMB $\to$ SMB Real-Time}\hwSub{Zero Peer Awareness!}\hwSub{Seamless Switchover}};
+        {\textbf{NSR (NetEngine)}\hwSub{AMB $\to$ SMB Real-Time}\hwSub{Zero Peer Awareness}\hwSub{Seamless Switchover}};
 
       \draw[hw arr, headerbg] (gr.east) -- node[hw lbl, above=1pt] {Upgrade} (nsr.west);
-      \hwNoteStrip[hw green]{10.52, 0.36}{6.05cm}{\textbf{Rule:} Both GR \& NSR keep data plane (FIB/LFIB) forwarding nonstop!}
+      \hwNoteStrip[hw green]{10.52, 0.36}{6.05cm}{\textbf{Rule:} Both GR \& NSR keep data plane (FIB/LFIB) forwarding nonstop}
     \end{tikzpicture}%
   }%
 }
@@ -136,10 +136,10 @@
       \draw[hw dasharr, withdrawnred, line width=0.80pt] (fhr.north east) -- node[hw lbl, above=1pt, sloped, text=withdrawnred] {1. Register} (rp1.west);
       \draw[hw biarr, ceeViolet, line width=0.85pt] (rp1.east) -- node[hw lbl, above=1pt, text=ceeViolet] {MSDP TCP 639 (SA)} (rp2.west);
       \draw[hw dasharr, ceeBlue] (lhr.north west) -- node[hw lbl, left=1pt, text=ceeBlue] {2. (*,G) Join} (rp1.south);
-      \draw[hw arr, ceeGreen!80!black, line width=0.95pt] (fhr.south east) -- node[hw lbl, below=1pt, text=ceeGreen!80!black] {3. Direct (S,G) SPT Path!} (lhr.west);
+      \draw[hw arr, ceeGreen!80!black, line width=0.95pt] (fhr.south east) -- node[hw lbl, below=1pt, text=ceeGreen!80!black] {3. Direct (S,G) SPT Path} (lhr.west);
       \draw[hw arr, fiberAqua!80!black] (lhr.east) -- node[hw lbl, above=1pt, text=fiberAqua!80!black] {IGMP Report} (rcv.west);
 
-      \hwNoteStrip[hw red]{6.90, 0.34}{13.20cm}{\textbf{RPF Check:} Every PIM router accepts multicast ONLY on the interface pointing back toward Source $S$ (or RP) in unicast RIB!}
+      \hwNoteStrip[hw red]{6.90, 0.34}{13.20cm}{\textbf{RPF Check:} Every PIM router accepts multicast ONLY on the interface pointing back toward Source $S$ (or RP) in unicast RIB}
     \end{tikzpicture}%
   }%
 }
@@ -159,7 +159,7 @@
       \draw[hw arr] (q2.east) -- (q3.west);
       \draw[hw arr] (q3.east) -- (q4.west);
 
-      \hwNoteStrip[hw red]{3.72, 0.36}{6.95cm}{\textbf{CAR vs GTS:} CAR drops/remarks burst immediately (low delay); GTS buffers bursts to smooth rate!}
+      \hwNoteStrip[hw red]{3.72, 0.36}{6.95cm}{\textbf{CAR vs GTS:} CAR drops/remarks burst immediately (low delay); GTS buffers bursts to smooth rate}
 
       \hwPane{7.75, 0.00}{13.80, 3.05}{ceeBlue}{NE8000 3-Level HQoS Scheduling Hierarchy}
 
@@ -170,7 +170,7 @@
       \draw[hw arr, fiberAqua!80!black] (fq.east) -- (sq.west);
       \draw[hw arr, ceeGreen!80!black] (sq.east) -- (gq.west);
 
-      \hwNoteStrip[hw blue]{10.78, 0.36}{5.55cm}{Enforces SLA per service AND per subscriber simultaneously!}
+      \hwNoteStrip[hw blue]{10.78, 0.36}{5.55cm}{Enforces SLA per service AND per subscriber simultaneously}
     \end{tikzpicture}%
   }%
 }
@@ -188,7 +188,7 @@
       \draw[hw biarr, fiberAqua!80!black] (acc.east) -- (agg.west);
       \draw[hw biarr, ceeGreen!80!black] (agg.east) -- (cor.west);
 
-      \hwNoteStrip[hw blue]{3.78, 0.36}{7.05cm}{\textbf{E2E Carrier Goal:} $<$50\,ms data recovery (BFD+FRR) + hitless control plane (NSR/GR) + HQoS SLA!}
+      \hwNoteStrip[hw blue]{3.78, 0.36}{7.05cm}{\textbf{E2E Carrier Goal:} $<$50\,ms data recovery (BFD+FRR) + hitless control plane (NSR/GR) + HQoS SLA}
 
       \hwPane{7.85, 0.00}{13.80, 3.05}{wireOrange}{NetEngine NE40E/NE8000 VRPv8 Two-Phase \cmd{commit}}
 
@@ -200,7 +200,7 @@
       \draw[hw arr, ceeGreen!80!black] (c2.east) -- (c3.west);
       \draw[hw dasharr, withdrawnred] (c3.south) -- (12.82, 1.06) -- node[hw lbl, below=0pt, text=withdrawnred] {\cmd{rollback configuration to commit-id}} (8.82, 1.06) -- (c1.south);
 
-      \hwNoteStrip[hw orange]{10.82, 0.36}{5.45cm}{Auto-rollback protects remote NE8000 cutovers from lockout!}
+      \hwNoteStrip[hw orange]{10.82, 0.36}{5.45cm}{Auto-rollback protects remote NE8000 cutovers from lockout}
     \end{tikzpicture}%
   }%
 }
@@ -250,7 +250,7 @@
 
       \hwNoteStrip[hw green]{3.32, 0.34}{6.15cm}{\textbf{Martini (LDP)} / \textbf{Kompella (BGP)}: P2P L2 wire, zero MAC learning on PE.}
 
-      \hwPane{6.95, 0.00}{13.80, 3.05}{ceeViolet}{P2MP VPLS Full-Mesh VSI \& Split-Horizon}
+      \hwPane{6.95, 0.00}{13.80, 3.05}{ceeViolet}{MP2MP VPLS Full-Mesh VSI \& Split-Horizon}
 
       \node[hw dev, hw violet, minimum width=1.60cm, minimum height=0.56cm] (v1) at (8.35, 2.20) {PE1 (VSI)\hwSub{MAC Learn}};
       \node[hw dev, hw violet, minimum width=1.60cm, minimum height=0.56cm] (v2) at (12.40, 2.20) {PE2 (VSI)\hwSub{MAC Learn}};

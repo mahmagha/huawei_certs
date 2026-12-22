@@ -18,19 +18,19 @@
       \draw[hw arr, ceeGreen!80!black] (m2.south) -- (4.98, 1.74) -- (1.72, 1.74) -- (m3.north);
       \draw[hw arr, ceeViolet] (m3.east) -- (m4.west);
 
-      \hwNoteStrip[hw orange]{3.35, 0.36}{6.20cm}{\textbf{Hold-Max-Cost 300s:} 240\,s M-LAG Up delay + 60\,s entry sync!}
+      \hwNoteStrip[hw orange]{3.35, 0.36}{6.20cm}{\textbf{Hold-Max-Cost 300s:} 240\,s M-LAG Up delay + 60\,s entry sync}
 
       % Right Pane: Lab 3.2 Automatic Underlay (Easy Mode ZTP)
       \hwPane{7.00, 0.00}{13.80, 3.05}{ceeGreen!85!black}{Lab 3.2: Automatic Underlay Deployment (Easy Mode ZTP)}
 
       \node[hw step, hw aqua, minimum width=1.95cm, minimum height=1.18cm] (a1) at (8.18, 1.72) {\textbf{1. DHCP ZTP}\hwSub{Factory SW}\hwSub{Pulls Image}\hwSub{+ NCE IP}};
       \node[hw step, hw blue, minimum width=2.05cm, minimum height=1.18cm] (a2) at (10.42, 1.72) {\textbf{2. LLDP Disc.}\hwSub{Auto Spine/Leaf}\hwSub{Auto M-LAG}\hwSub{Auto P2P IPs}};
-      \node[hw step, hw green, minimum width=1.95cm, minimum height=1.18cm] (a3) at (12.66, 1.72) {\textbf{3. Auto Fabric}\hwSub{Push OSPF/BGP}\hwSub{Push VXLAN}\hwSub{Ready in Mins!}};
+      \node[hw step, hw green, minimum width=1.95cm, minimum height=1.18cm] (a3) at (12.66, 1.72) {\textbf{3. Auto Fabric}\hwSub{Push OSPF/BGP}\hwSub{Push VXLAN}\hwSub{Ready in Mins}};
 
       \draw[hw arr, fiberAqua!85!black] (a1.east) -- (a2.west);
       \draw[hw arr, ceeBlue] (a2.east) -- (a3.west);
 
-      \hwNoteStrip[hw green]{10.40, 0.36}{6.28cm}{Eliminates manual P2P /30 IP, Loop0/1, OSPF \& M-LAG CLI errors!}
+      \hwNoteStrip[hw green]{10.40, 0.36}{6.28cm}{Eliminates manual P2P /30 IP, Loop0/1, OSPF \& M-LAG CLI errors}
     \end{tikzpicture}%
   }%
 }
@@ -54,7 +54,7 @@
       \draw[hw biarr, ceeGreen!80!black] (t2.east) -- node[hw lbl, above=1pt, text=ceeGreen!80!black] {VXLAN} (bl.west);
       \draw[hw biarr, withdrawnred] (bl.east) -- node[hw lbl, above=1pt, text=withdrawnred] {M-LAG 2/3} (fw.west);
 
-      \hwNoteStrip[hw orange]{6.90, 0.34}{13.20cm}{\textbf{Rack Leasing Model:} Physical/bare-metal servers bind to Logical Ports on NCE-Fabric; each tenant gets isolated VPC + dedicated virtual FW!}
+      \hwNoteStrip[hw orange]{6.90, 0.34}{13.20cm}{\textbf{Rack Leasing Model:} Physical/bare-metal servers bind to Logical Ports on NCE-Fabric; each tenant gets isolated VPC + dedicated virtual FW}
     \end{tikzpicture}%
   }%
 }
@@ -69,7 +69,7 @@
       \node[hw box, hw violet, minimum width=4.45cm, minimum height=0.62cm] (fc) at (2.85, 2.26)
         {\textbf{FusionCompute VRM / OpenStack}\hwSub{Creates VM + Port Group (DVS) $\to$ Notifies NCE}};
       \node[hw box, hw blue, minimum width=4.65cm, minimum height=0.62cm] (nc) at (10.75, 2.26)
-        {\textbf{iMaster NCE-Fabric (SDN Controller)}\hwSub{Auto-Creates BD/VNI + Pushes Sub-IF to Leaf!}};
+        {\textbf{iMaster NCE-Fabric (SDN Controller)}\hwSub{Auto-Creates BD/VNI + Pushes Sub-IF to Leaf}};
 
       % Bottom: Physical Server + Leaf Fabric
       \node[hw dev, hw green, minimum width=3.85cm, minimum height=0.62cm] (srv) at (2.85, 1.08)
@@ -82,7 +82,7 @@
       \draw[hw dasharr, wireOrange] (nc.south) -- node[hw lbl, right=2pt, text=wireOrange] {2. NETCONF Auto-Push} (lf.north);
       \draw[hw biarr, ceeGreen!80!black, line width=0.90pt] (srv.east) -- node[hw lbl, above=1pt, text=ceeGreen!80!black] {LLDP Host Discovery + LACP M-LAG} (lf.west);
 
-      \hwNoteStrip[hw blue]{6.90, 0.28}{13.20cm}{\textbf{Zero-Touch VM Move:} When VRM live-migrates a VM from Host 1 to Host 2, NCE-Fabric auto-provisions the target Leaf port \& cleans up the old one!}
+      \hwNoteStrip[hw blue]{6.90, 0.28}{13.20cm}{\textbf{Zero-Touch VM Move:} When VRM live-migrates a VM from Host 1 to Host 2, NCE-Fabric auto-provisions the target Leaf port \& cleans up the old one}
     \end{tikzpicture}%
   }%
 }
@@ -109,7 +109,7 @@
       \draw[hw biarr, ceeViolet, line width=0.95pt] (ba.east) -- (dci.west);
       \draw[hw biarr, ceeViolet, line width=0.95pt] (dci.east) -- (bb.west);
 
-      \hwNoteStrip[hw aqua]{6.90, 0.28}{13.20cm}{\textbf{DCI Best Practice:} Terminate intra-DC VXLAN on \textbf{Border Leafs (DCI GWs)} to isolate BUM domains \& translate VNI/MPLS/SRv6 across WAN!}
+      \hwNoteStrip[hw aqua]{6.90, 0.28}{13.20cm}{\textbf{DCI Best Practice:} Terminate intra-DC VXLAN on \textbf{Border Leafs (DCI GWs)} to isolate BUM domains \& translate VNI/MPLS/SRv6 across WAN}
     \end{tikzpicture}%
   }%
 }
@@ -133,7 +133,7 @@
       \draw[hw arr, ceeViolet] (c2.east) -- (c3.west);
       \draw[hw arr, ceeGreen!80!black] (c3.east) -- (c4.west);
 
-      \hwNoteStrip[hw yellow]{6.90, 0.34}{13.20cm}{\textbf{Overlay-Underlay Correlation:} Instantly maps a slow VM flow in Overlay VPC to the exact congested Spine-Leaf optical port in Underlay!}
+      \hwNoteStrip[hw yellow]{6.90, 0.34}{13.20cm}{\textbf{Overlay-Underlay Correlation:} Instantly maps a slow VM flow in Overlay VPC to the exact congested Spine-Leaf optical port in Underlay}
     \end{tikzpicture}%
   }%
 }
@@ -157,7 +157,7 @@
       \draw[hw arr, ceeGreen!80!black] (f2.east) -- (f3.west);
       \draw[hw arr, ceeViolet] (f3.east) -- (f4.west);
 
-      \hwNoteStrip[hw muted]{6.90, 0.36}{13.20cm}{\textbf{Digital Twin (Pre-Change Verify):} Simulates forwarding tables \& security policies BEFORE pushing config to live switches — zero human-error outages!}
+      \hwNoteStrip[hw muted]{6.90, 0.36}{13.20cm}{\textbf{Digital Twin (Pre-Change Verify):} Simulates forwarding tables \& security policies BEFORE pushing config to live switches — zero human-error outages}
     \end{tikzpicture}%
   }%
 }
@@ -186,7 +186,7 @@
       \draw[hw arr, ceeGreen!80!black] (d2.east) -- (d4.west |- d2.east);
       \draw[hw arr, ceeGreen!80!black] (d3.east) -- (d4.west |- d3.east);
 
-      \hwNoteStrip[hw blue]{6.90, 0.28}{13.20cm}{\textbf{Golden DCN Rule:} Always separate \textbf{Out-of-Band Management (BMC / MEth0/0/0)} from the in-band VXLAN service fabric!}
+      \hwNoteStrip[hw blue]{6.90, 0.28}{13.20cm}{\textbf{Golden DCN Rule:} Always separate \textbf{Out-of-Band Management (BMC / MEth0/0/0)} from the in-band VXLAN service fabric}
     \end{tikzpicture}%
   }%
 }

@@ -8,11 +8,11 @@
 \pageheader[17 NCE-Campus O\&M]{iMaster NCE-Campus O\&M: Protocols, Batch Upgrades, Alarms \& Config Audit}{Southbound/Northbound Architecture, Device Lifecycle O\&M, Config Consistency Reconciliation, Alarm Correlation \& Controller HA}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[wireBrown]{iMaster NCE-Campus O\&M Architecture \& Protocol Bus}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzNceOmArch}
+    \hwdiagram{\tikzNceOmArch}
     \vspace{-4pt}
   \end{center}
 
@@ -29,9 +29,9 @@
       \textbf{RESTful API} & Northbound (HTTPS) & Open integration with enterprise ITSM, AD/LDAP, IoT, and LBS applications. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeGreen]{Core Day-N O\&M Functions on iMaster NCE-Campus}
   {%
     \hwTabStyle{7.3}{9.4}{1.38}{2.8pt}
@@ -39,9 +39,9 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{O\&M Function} & \hdrtext{Operational Workflow \& Best Practice} \\
       \textbf{Config Consistency} & Compares live device config against NCE database: flags \textbf{Inconsistent} if someone edits via CLI $\to$ choose \textbf{Reconcile} (push NCE intent) or \textbf{Sync} (import CLI change). \\ \tabhline
-      \textbf{Batch Upgrade} & Upload \cmd{.cc} images/patches to NCE repo $\to$ schedule off-peak batch upgrades per site/model with automatic pre-check \& active/standby switchover! \\ \tabhline
+      \textbf{Batch Upgrade} & Upload \cmd{.cc} images/patches to NCE repo $\to$ schedule off-peak batch upgrades per site/model with automatic pre-check \& active/standby switchover. \\ \tabhline
       \textbf{Config Backup} & Automated scheduled backups of device configs + NCE database; supports 1-click config diff and rollback to historical snapshot. \\ \tabhline
-      \textbf{Faulty NE Replace} & \textbf{ESN Replacement}: enter new spare switch's ESN in NCE $\to$ NCE auto-pushes old device's full config on boot (zero manual CLI!). \\ \tabbottomrule
+      \textbf{Faulty NE Replace} & \textbf{ESN Replacement}: enter new spare switch's ESN in NCE $\to$ NCE auto-pushes old device's full config on boot (zero manual CLI). \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -52,11 +52,11 @@
     \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Deployment Mode} & \hdrtext{Resilience \& Target Size} \\
-      \textbf{Single Node} & Labs / small campuses (no controller HA; used in V1.5 Lab Guide!). \\ \tabhline
-      \textbf{3-Node Cluster} & Production standard: active-active HA across 3 servers (survives 1 node failure) + optional geo-redundant DR cluster! \\ \tabbottomrule
+      \textbf{Single Node} & Labs / small campuses (no controller HA; used in V1.5 Lab Guide). \\ \tabhline
+      \textbf{3-Node Cluster} & Production standard: active-active HA across 3 servers (survives 1 node failure) + optional geo-redundant DR cluster. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -66,11 +66,11 @@
 \pageheader[18 CampusInsight]{CampusInsight Intelligent O\&M: Telemetry, AI Baseline \& 7-Dim Scoring}{Shift from Device-Centric to User-Centric O\&M, Telemetry + eMDI Collection, 7-Dimension Experience Model \& Protocol Playback}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeViolet]{CampusInsight Telemetry Pipeline \& 7-Dimension AI Experience Model}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzCampusInsightAi}
+    \hwdiagram{\tikzCampusInsightAi}
     \vspace{-4pt}
   \end{center}
 
@@ -81,7 +81,7 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{\#} & \hdrtext{Experience Dimension} & \hdrtext{Measured KPIs \& User Impact} \\
       \textbf{1} & \textbf{Connection Success} & Ratio of successful Wi-Fi/wired associations, 802.1X/Portal auths, and DHCP grants. \\ \tabhline
-      \textbf{2} & \textbf{Time to Connect} & Total onboarding latency (Association + Auth + DHCP); flags slow RADIUS/DHCP servers! \\ \tabhline
+      \textbf{2} & \textbf{Time to Connect} & Total onboarding latency (Association + Auth + DHCP); flags slow RADIUS/DHCP servers. \\ \tabhline
       \textbf{3} & \textbf{Coverage} & Client RSSI distribution ($<-65$\,dBm weak-signal ratio) and coverage holes. \\ \tabhline
       \textbf{4} & \textbf{Capacity} & Air-interface channel utilization, co-channel interference, and per-AP STA load. \\ \tabhline
       \textbf{5} & \textbf{Throughput} & Actual negotiated PHY rates, packet retry rates, and uplink saturation. \\ \tabhline
@@ -89,9 +89,9 @@
       \textbf{7} & \textbf{Availability} & Device/port uptime, CPU/memory health, optical power, and PoE stability. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[wireOrange]{Traditional SNMP O\&M vs CampusInsight AI O\&M}
   {%
     \hwTabStyle{7.2}{9.2}{1.36}{2.6pt}
@@ -99,9 +99,9 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Dimension} & \hdrtext{Traditional SNMP} & \hdrtext{CampusInsight (AI)} \\
       \textbf{Perspective} & Device-centric (Port Up/Down) & \textbf{User \& Application-centric} \\ \tabhline
-      \textbf{Collection} & Pull polling (5--15 min lag) & \textbf{Telemetry push} (sec / sub-sec!) \\ \tabhline
-      \textbf{Thresholds} & Static manual alarms (floods) & \textbf{AI Dynamic Baseline} (learns daily peaks!) \\ \tabhline
-      \textbf{Fault Action} & Reactive (after user complains) & \textbf{Proactive} (flags anomalies first!) \\ \tabbottomrule
+      \textbf{Collection} & Pull polling (5--15 min lag) & \textbf{Telemetry push} (sec / sub-sec) \\ \tabhline
+      \textbf{Thresholds} & Static manual alarms (floods) & \textbf{AI Dynamic Baseline} (learns daily peaks) \\ \tabhline
+      \textbf{Fault Action} & Reactive (after user complains) & \textbf{Proactive} (flags anomalies first) \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -112,12 +112,12 @@
     \begin{tabularx}{\linewidth}{M{2.25cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Feature} & \hdrtext{Diagnostic Value for Campus O\&M} \\
-      \textbf{User Journey Replay} & Reconstructs a specific user's full timeline (every AP roamed, RSSI, auth/DHCP packet trace) up to days in the past—no need to reproduce intermittent bugs! \\ \tabhline
-      \textbf{eMDI (App Quality)} & \textbf{Enhanced Media Delivery Index}: monitors real-time voice/video (Teams/Zoom/SIP) jitter, packet loss, and MOS score hop-by-hop across switches \& APs! \\ \tabhline
-      \textbf{Dynamic Baseline} & Uses machine learning on 7+ days of history to model normal hourly curves; alerts ONLY when live KPIs deviate outside the learned envelope! \\ \tabbottomrule
+      \textbf{User Journey Replay} & Reconstructs a specific user's full timeline (every AP roamed, RSSI, auth/DHCP packet trace) up to days in the past—no need to reproduce intermittent bugs. \\ \tabhline
+      \textbf{eMDI (App Quality)} & \textbf{Enhanced Media Delivery Index}: monitors real-time voice/video (Teams/Zoom/SIP) jitter, packet loss, and MOS score hop-by-hop across switches \& APs. \\ \tabhline
+      \textbf{Dynamic Baseline} & Uses machine learning on 7+ days of history to model normal hourly curves; alerts ONLY when live KPIs deviate outside the learned envelope. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -127,11 +127,11 @@
 \pageheader[19 AI Fault Locating]{CampusInsight Fault Demarcation Trees \& Predictive RF Optimization}{1-3-5 Fault Locating Framework, Protocol Trace Playback Across 4 Onboarding Stages, Root-Cause Trees \& AI Predictive RF Calibration}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[withdrawnred]{Protocol Trace Playback: Root-Cause Demarcation Across 4 Stages}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzAiFaultTree}
+    \hwdiagram{\tikzAiFaultTree}
     \vspace{-4pt}
   \end{center}
 
@@ -141,25 +141,25 @@
     \begin{tabularx}{\linewidth}{M{2.25cm} M{2.55cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Fault Category} & \hdrtext{Typical Root Causes} & \hdrtext{CampusInsight Evidence \& Remediation} \\
-      \textbf{Auth Failures} & Wrong password, expired cert, RADIUS timeout, key mismatch & Inspect EAP/RADIUS packet sequence in User Journey; distinguishes client error vs server timeout! \\ \tabhline
-      \textbf{DHCP Failures} & Pool exhaustion, missing VLAN/relay, Snooping drop & Tracks DORA exact stop point (e.g., Discover sent, no Offer $\to$ check Relay / Trusted port!). \\ \tabhline
-      \textbf{Weak / Co-Ch RF} & Overlapping 2.4/5 GHz channels, excessive Tx power, physical block & Heatmaps + channel utilization metrics $\to$ triggers \textbf{Predictive RF Calibration}! \\ \tabhline
-      \textbf{Roaming / Sticky} & High Tx power mismatch, missing 11k/v/r, AP edge gap & Flags ping-pong / sticky STAs; recommends Tx power balance \& Smart Roaming! \\ \tabhline
-      \textbf{Wired / Fabric} & CRC/optical degradation, STP loop, VXLAN/EVPN drop & Correlates interface telemetry + alarms to isolate exact faulty port/SFP/link! \\ \tabbottomrule
+      \textbf{Auth Failures} & Wrong password, expired cert, RADIUS timeout, key mismatch & Inspect EAP/RADIUS packet sequence in User Journey; distinguishes client error vs server timeout. \\ \tabhline
+      \textbf{DHCP Failures} & Pool exhaustion, missing VLAN/relay, Snooping drop & Tracks DORA exact stop point (e.g., Discover sent, no Offer $\to$ check Relay / Trusted port). \\ \tabhline
+      \textbf{Weak / Co-Ch RF} & Overlapping 2.4/5 GHz channels, excessive Tx power, physical block & Heatmaps + channel utilization metrics $\to$ triggers \textbf{Predictive RF Calibration}. \\ \tabhline
+      \textbf{Roaming / Sticky} & High Tx power mismatch, missing 11k/v/r, AP edge gap & Flags ping-pong / sticky STAs; recommends Tx power balance \& Smart Roaming. \\ \tabhline
+      \textbf{Wired / Fabric} & CRC/optical degradation, STP loop, VXLAN/EVPN drop & Correlates interface telemetry + alarms to isolate exact faulty port/SFP/link. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeGreen]{Predictive RF Calibration vs Traditional RF Calibration}
   {%
     \hwTabStyle{7.3}{9.4}{1.38}{2.6pt}
     \begin{tabularx}{\linewidth}{M{2.10cm} M{2.80cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Aspect} & \hdrtext{Traditional Calibration} & \hdrtext{AI Predictive Calibration} \\
-      \textbf{Data Basis} & Instant snapshot at calibration time only & \textbf{7-day historical load \& interference trends!} \\ \tabhline
-      \textbf{Network Impact} & Local greedy tweaks; may cause ping-pong shifts & \textbf{Global simulated optimization} (verifies gain BEFORE pushing!) \\ \tabhline
-      \textbf{Performance Gain} & Basic conflict avoidance & Boosts whole-network throughput by \textbf{20\%--50\%+} in dense offices! \\ \tabbottomrule
+      \textbf{Data Basis} & Instant snapshot at calibration time only & \textbf{7-day historical load \& interference trends} \\ \tabhline
+      \textbf{Network Impact} & Local greedy tweaks; may cause ping-pong shifts & \textbf{Global simulated optimization} (verifies gain BEFORE pushing) \\ \tabhline
+      \textbf{Performance Gain} & Basic conflict avoidance & Boosts whole-network throughput by \textbf{20\%--50\%+} in dense offices. \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -170,13 +170,13 @@
     \begin{tabularx}{\linewidth}{M{2.05cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Symptom} & \hdrtext{Direct VRP Verification Commands} \\
-      \textbf{Device Offline} & \cmd{display netconf callhome status} $\vert$ \cmd{display dhcp client} (check Opt 148!) \\ \tabhline
+      \textbf{Device Offline} & \cmd{display netconf callhome status} $\vert$ \cmd{display dhcp client} (check Opt 148) \\ \tabhline
       \textbf{NAC / User Fail} & \cmd{display access-user} $\vert$ \cmd{display aaa offline-record all} $\vert$ \cmd{test-aaa} \\ \tabhline
       \textbf{VXLAN / EVPN} & \cmd{display vxlan tunnel} $\vert$ \cmd{display bgp evpn all routing-table} $\vert$ \cmd{display arp all} \\ \tabhline
       \textbf{AP / STA Fail} & \cmd{display ap all} $\vert$ \cmd{display station all} $\vert$ \cmd{display station online-fail-record} \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -186,11 +186,11 @@
 \pageheader[20 Campus Design]{End-to-End Campus Network Design Matrix \& H12-841 Exam Playbook}{Day-0 Solution Selection Blueprint, Gateway/Auth/PEP Placement Rules, High-Availability Design \& Top H12-841 Exam Traps}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[headerbg]{Huawei CloudCampus Solution Selection Blueprint (Day-0 Planning)}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzCampusDesignMatrix}
+    \hwdiagram{\tikzCampusDesignMatrix}
     \vspace{-4pt}
   \end{center}
 
@@ -207,9 +207,9 @@
       \textbf{Security / NAC} & Cloud Portal / MAC & 802.1X + MAC Bypass & \textbf{NAC + Free Mobility + FW} \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[withdrawnred]{Top 8 H12-841 V1.5 Exam Traps (Rapid Review)}
   {%
     \hwTabStyle{7.2}{9.2}{1.35}{2.6pt}
@@ -217,13 +217,13 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{\#} & \hdrtext{Critical Exam Rule / Distinction} \\
       \textbf{1} & \textbf{CloudCampus 3 Pillars:} Full Scenarios, Full Lifecycle, Full Convergence (NOT "Full Services"). \\ \tabhline
-      \textbf{2} & \textbf{RADIUS Dynamic VLAN} requires ALL 3 attrs (\cmd{Tunnel-Type=13}, \cmd{Medium=6}, \cmd{Private-Group-ID}) AND pre-created VLAN/ACL on NAS! \\ \tabhline
-      \textbf{3} & \textbf{Portal 2.0 vs HACA:} Portal 2.0 uses \textbf{UDP 2000} (needs NAT server map behind NAT); HACA uses device-initiated HTTPS! \\ \tabhline
-      \textbf{4} & \textbf{VXLAN L2 Sub-IFs:} Require \cmd{vcmp role silent} (fails if switch is VCMP Client!). Underlay MTU must allow +50B overhead! \\ \tabhline
-      \textbf{5} & \textbf{EVPN IRB RT Match:} L2 EVPN \cmd{export-extcommunity} MUST match L3 IP VPN \cmd{import-extcommunity evpn}! \\ \tabhline
-      \textbf{6} & \textbf{Distributed GW Mobility:} Manual identical \cmd{mac-address} on \cmd{Vbdif} + \cmd{arp collect host enable} + \cmd{advertise irb}! \\ \tabhline
-      \textbf{7} & \textbf{PnP Option 148 vs 43:} Option 148 onboards switches/ARs/APs to \textbf{iMaster NCE-Campus}; Option 43 points Fit APs to an AC! \\ \tabhline
-      \textbf{8} & \textbf{Inter-VN Security:} VNs are isolated by default; route inter-VN traffic through an external \textbf{Firewall} for L4--L7 inspection! \\ \tabbottomrule
+      \textbf{2} & \textbf{RADIUS Dynamic VLAN} requires ALL 3 attrs (\cmd{Tunnel-Type=13}, \cmd{Medium=6}, \cmd{Private-Group-ID}) AND pre-created VLAN/ACL on NAS. \\ \tabhline
+      \textbf{3} & \textbf{Portal 2.0 vs HACA:} Portal 2.0 uses \textbf{UDP 2000} (needs NAT server map behind NAT); HACA uses device-initiated HTTPS. \\ \tabhline
+      \textbf{4} & \textbf{VXLAN L2 Sub-IFs:} Require \cmd{vcmp role silent} (fails if switch is VCMP Client). Underlay MTU must allow +50B overhead. \\ \tabhline
+      \textbf{5} & \textbf{EVPN IRB RT Match:} L2 EVPN \cmd{export-extcommunity} MUST match L3 IP VPN \cmd{import-extcommunity evpn}. \\ \tabhline
+      \textbf{6} & \textbf{Distributed GW Mobility:} Manual identical \cmd{mac-address} on \cmd{Vbdif} + \cmd{arp collect host enable} + \cmd{advertise irb}. \\ \tabhline
+      \textbf{7} & \textbf{PnP Option 148 vs 43:} Option 148 onboards switches/ARs/APs to \textbf{iMaster NCE-Campus}; Option 43 points Fit APs to an AC. \\ \tabhline
+      \textbf{8} & \textbf{Inter-VN Security:} VNs are isolated by default; route inter-VN traffic through an external \textbf{Firewall} for L4--L7 inspection. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}

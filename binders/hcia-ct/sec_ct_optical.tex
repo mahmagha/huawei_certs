@@ -8,11 +8,11 @@
 \pageheader[08 Fiber \& SDH]{Optical Fiber Fundamentals, Impairments, SDH (G.707) \& MSTP}{SMF vs MMF Wavelengths, Attenuation/Dispersion, UPC vs APC Connectors, SDH STM-N Hierarchy \& MSTP (GFP / VCAT / LCAS)}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeGreen]{Optical Fiber Propagation, Connectors \& SDH / MSTP Frame Structure}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzCtFiberSdh}
+    \hwdiagram{\tikzCtFiberSdh}
     \vspace{-4pt}
   \end{center}
 
@@ -28,9 +28,9 @@
       \textbf{Dispersion \& NL} & \textbf{CD} (chromatic, pulse broadening vs $\lambda$); \textbf{PMD} (critical at $\ge 10$\,G); nonlinear \textbf{SPM/XPM/FWM} at high launch power. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeViolet]{SDH (ITU-T G.707) Bitrates, Multiplexing \& Protection}
   {%
     \hwTabStyle{6.9}{8.7}{1.27}{2.5pt}
@@ -57,7 +57,7 @@
     \end{tabularx}\par
   }
   \notebox[hybridbg]{withdrawnred}{\trap{UPC vs APC \& Optical Connector Types:} \normalfont \textbf{LC} (compact SFP/QSFP), \textbf{SC} (square PON/OLT), \textbf{FC} (threaded test/SDH), \textbf{MPO} (12/24-fiber 40G/100G/400G). Never mate flat blue \textbf{UPC} to $8^\circ$ green \textbf{APC}.}
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -67,11 +67,11 @@
 \pageheader[09 Optical Access]{Optical Access Network: GPON / 10G PON / 50G PON \& Campus POL}{Passive Optical Network (OLT / ODN / ONU), Wavelengths, Optical Power Budget Formula, TDMA/DBA \& POL Advantages}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeGreen]{Passive Optical Network (PON / POL) Architecture (OLT $\to$ ODN $\to$ ONU)}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzCtOptAccess}
+    \hwdiagram{\tikzCtOptAccess}
     \vspace{-4pt}
   \end{center}
 
@@ -86,9 +86,10 @@
       \textbf{50G PON} & \textbf{50 / 25--50\,Gbps} & 1342 / 1286 & F5G-A 10G-everywhere campus \& industrial \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeViolet]{Optical Power Budget \& Splitter Loss Engineering}
   {%
     \hwTabStyle{6.9}{8.7}{1.28}{2.5pt}
@@ -116,7 +117,7 @@
     \end{tabularx}\par
   }
   \notebox[hybridbg]{withdrawnred}{\trap{PON Multiplexing \& Protection:} \normalfont Downstream = \textbf{Broadcast} (AES-128 encrypted); Upstream = \textbf{TDMA} (ranging + DBA). Type B protects OLT port/backbone fiber; Type C protects end-to-end.}
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -126,11 +127,11 @@
 \pageheader[10 Optical Trans]{Optical Transport Network: DWDM, OTN, fgOTN \& ASON Protection}{DWDM C/C+L Band Wavelength Spacing (G.694.1), OTN ODU Hierarchy (G.709), fgOTN 10\,Mbps Hard Pipes \& ASON $<$50\,ms}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeGreen]{Optical Transport Evolution: DWDM + OTN + Fine-Grain fgOTN}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzCtOptTrans}
+    \hwdiagram{\tikzCtOptTrans}
     \vspace{-4pt}
   \end{center}
 
@@ -146,9 +147,10 @@
       \textbf{Protection} & Ring MSP ($<$50\,ms) & \textbf{ASON Mesh} (survives multi-fiber cuts) \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeViolet]{DWDM Spectral Grid \& OTN ODU Hierarchy}
   {%
     \hwTabStyle{6.9}{8.7}{1.28}{2.5pt}
@@ -174,7 +176,7 @@
     \end{tabularx}\par
   }
   \notebox[hybridbg]{withdrawnred}{\trap{OTN vs IP \& ASON:} \normalfont OTN provides \textbf{L1 hard TDM isolation} (100\% physical bandwidth guarantee), whereas IP/MPLS shares packet queues. ASON combines $<$50\,ms protection with dynamic mesh rerouting.}
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -184,11 +186,11 @@
 \pageheader[11 F5G-A \& Sense]{F5G-Advanced (F5G-A): All-Optical Evolution \& Optical Sensing}{ETSI F5G-A 6 Dimensions, FTTR/FTTO All-Optical Access, Backscattering Physics (Rayleigh/Brillouin/Raman) \& Green Savings}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeGreen]{F5G-Advanced Pillars: FTTR/FTTO, Green Determinism \& Optical Sensing}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzCtFfiveG}
+    \hwdiagram{\tikzCtFfiveG}
     \vspace{-4pt}
   \end{center}
 
@@ -203,9 +205,10 @@
       \textbf{Smart Railways} & Monitors track rockfalls, ballast anomalies \& intrusion continuously along trackside optical cables. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeViolet]{ETSI F5G-A 6 Dimensions \& Sensing Physics}
   {%
     \hwTabStyle{6.9}{8.7}{1.28}{2.5pt}
@@ -231,4 +234,5 @@
     \end{tabularx}\par
   }
   \notebox[hybridbg]{withdrawnred}{\trap{Optical Sensing Range:} \normalfont Backscattered light distance is computed by time-of-flight: $d = \frac{c \cdot \Delta t}{2n}$ ($n \approx 1.47$ in silica fiber $\Rightarrow$ $\sim$10\,ns round-trip per meter).}
-\end{minipage}
+
+\end{hwcol}

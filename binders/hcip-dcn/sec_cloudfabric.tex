@@ -8,15 +8,15 @@
 \pageheader[13 CloudFabric Arch]{Huawei CloudFabric Solution: iMaster NCE-Fabric, Logical VPC \& NETCONF}{Autonomous Driving DCN Architecture, Logical-to-Physical VPC Mapping, NETCONF XML/YANG vs SNMP/CLI \& Solution Scenarios}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[wireOrange]{Huawei CloudFabric: Logical Tenant VPC $\to$ Physical VXLAN Fabric}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzCloudFabricArch}
+    \hwdiagram{\tikzCloudFabricArch}
     \vspace{-4pt}
   \end{center}
 
-  \sectitle[ceeBlue]{NETCONF vs SNMP vs CLI in Data Center Automation (Exam Table!)}
+  \sectitle[ceeBlue]{NETCONF vs SNMP vs CLI in Data Center Automation (Exam Table)}
   {%
     \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
     \begin{tabularx}{\linewidth}{M{2.10cm} M{3.65cm} M{1.90cm} L}
@@ -24,13 +24,13 @@
       \hdrstrut\hdrtext{Capability} & \hdrtext{NETCONF (CloudFabric Std)} & \hdrtext{SNMP} & \hdrtext{CLI} \\
       \textbf{Interface / Enc.} & Machine-to-Machine (\textbf{XML / YANG}) & Machine (MIB) & Man-Machine \\ \tabhline
       \textbf{Efficiency} & \textbf{High} (object batch / filter) & Medium & Low \\ \tabhline
-      \textbf{Transactions} & \textbf{Full} (trial-run, atomic rollback!) & \textbf{None} & Partial \\ \tabhline
+      \textbf{Transactions} & \textbf{Full} (trial-run, atomic rollback) & \textbf{None} & Partial \\ \tabhline
       \textbf{Transport Sec.} & SSH, TLS, BEEP/TLS, SOAP/HTTPS & SNMPv3 only & SSH \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeGreen]{CloudFabric Logical-to-Physical Object Mapping}
   {%
     \hwTabStyle{7.2}{9.2}{1.36}{2.6pt}
@@ -38,10 +38,10 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{NCE-Fabric Object} & \hdrtext{Physical CloudEngine / USG Realization} \\
       \textbf{Fabric} & Managed physical Spine-Leaf switch group + global VXLAN/VLAN/IP resource pools. \\ \tabhline
-      \textbf{Tenant / VPC} & Isolated logical security domain; maps 1:1 to an \textbf{IP VPN-Instance (VRF)} + \textbf{L3 VNI} across Leafs! \\ \tabhline
-      \textbf{Logical Switch} & Maps to a \textbf{Bridge Domain (BD)} + \textbf{L2 VNI} + L2 sub-interfaces on Server Leafs! \\ \tabhline
-      \textbf{Logical Router} & Maps to Distributed \textbf{VBDIF} gateways + EVPN IRB/Type 5 routes! \\ \tabhline
-      \textbf{Logical FW / VAS} & Maps to a dedicated \textbf{USG6650E Virtual System (vsys)} + SFC redirection policies on Border/Service Leaf! \\ \tabbottomrule
+      \textbf{Tenant / VPC} & Isolated logical security domain; maps 1:1 to an \textbf{IP VPN-Instance (VRF)} + \textbf{L3 VNI} across Leafs. \\ \tabhline
+      \textbf{Logical Switch} & Maps to a \textbf{Bridge Domain (BD)} + \textbf{L2 VNI} + L2 sub-interfaces on Server Leafs. \\ \tabhline
+      \textbf{Logical Router} & Maps to Distributed \textbf{VBDIF} gateways + EVPN IRB/Type 5 routes. \\ \tabhline
+      \textbf{Logical FW / VAS} & Maps to a dedicated \textbf{USG6650E Virtual System (vsys)} + SFC redirection policies on Border/Service Leaf. \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -53,10 +53,10 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Scenario} & \hdrtext{Orchestration Source} \\
       \textbf{1. Rack Leasing (3.3)} & Pure network virtualization via NCE-Fabric GUI (bare-metal / colocation / manual VM ports). \\ \tabhline
-      \textbf{2. Compute Interwk (3.4)} & Integrates NCE-Fabric with \textbf{FusionCompute VRM} or \textbf{OpenStack} for zero-touch VM-to-network sync! \\ \tabbottomrule
+      \textbf{2. Compute Interwk (3.4)} & Integrates NCE-Fabric with \textbf{FusionCompute VRM} or \textbf{OpenStack} for zero-touch VM-to-network sync. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -66,11 +66,11 @@
 \pageheader[14 Underlay Labs]{CloudFabric Underlay: Manual Prep (Lab 3.1) vs Auto Easy Mode (Lab 3.2)}{Manual Underlay Pre-Configuration (OSPF Hold-Max-Cost, FW vsys, Best-Effort Route, SNMP/NETCONF) vs Easy Mode ZTP Automation}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[wireOrange]{Lab 3.1 Manual Underlay Pre-Config vs Lab 3.2 Auto Easy Mode ZTP}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzDcnUnderlay}
+    \hwdiagram{\tikzDcnUnderlay}
     \vspace{-4pt}
   \end{center}
 
@@ -80,25 +80,25 @@
     \begin{tabularx}{\linewidth}{M{2.45cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Lab 3.1 Mechanism} & \hdrtext{Exact Purpose \& Command} \\
-      \textbf{OSPF Hold-Max-Cost} & \cmd{[25GE1/1/1] ospf network-type p2p} + \cmd{ospf peer hold-max-cost timer 300000} (300\,s = 240\,s M-LAG Up delay + 60\,s table sync $\to$ prevents recovery blackholes!). \\ \tabhline
-      \textbf{Fast OSPF LSA} & \cmd{[ospf-1] lsa-arrival-interval intelligent-timer 50 50 50} accelerates Spine-Leaf underlay convergence! \\ \tabhline
-      \textbf{Border Best-Effort} & Dedicated \cmd{Vlanif1000} (\cmd{20.1.1.1/30} $\leftrightarrow$ \cmd{.2/30}) between Leaf3A \& Leaf3B with floating \cmd{ip route-static 0.0.0.0 0 20.1.1.2 preference 150} for M-LAG uplink failover! \\ \tabhline
-      \textbf{USG6650E vsys Prep} & \cmd{vsys enable} $\vert$ \cmd{firewall forward cross-vsys extended} $\vert$ \cmd{interface Virtual-if api transform} (required for multi-tenant VPC FW!). \\ \tabbottomrule
+      \textbf{OSPF Hold-Max-Cost} & \cmd{[25GE1/1/1] ospf network-type p2p} + \cmd{ospf peer hold-max-cost timer 300000} (300\,s = 240\,s M-LAG Up delay + 60\,s table sync $\to$ prevents recovery blackholes). \\ \tabhline
+      \textbf{Fast OSPF LSA} & \cmd{[ospf-1] lsa-arrival-interval intelligent-timer 50 50 50} accelerates Spine-Leaf underlay convergence. \\ \tabhline
+      \textbf{Border Best-Effort} & Dedicated \cmd{Vlanif1000} (\cmd{20.1.1.1/30} $\leftrightarrow$ \cmd{.2/30}) between Leaf3A \& Leaf3B with floating \cmd{ip route-static 0.0.0.0 0 20.1.1.2 preference 150} for M-LAG uplink failover. \\ \tabhline
+      \textbf{USG6650E vsys Prep} & \cmd{vsys enable} $\vert$ \cmd{firewall forward cross-vsys extended} $\vert$ \cmd{interface Virtual-if api transform} (required for multi-tenant VPC FW). \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeGreen]{Manual Underlay (Lab 3.1) vs Easy Mode Auto ZTP (Lab 3.2)}
   {%
     \hwTabStyle{7.2}{9.2}{1.36}{2.5pt}
     \begin{tabularx}{\linewidth}{M{2.05cm} M{2.65cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Dimension} & \hdrtext{Manual (Lab 3.1)} & \hdrtext{Easy Mode ZTP (Lab 3.2)} \\
-      \textbf{Best Scenario} & Brownfield / custom legacy DCs & \textbf{Greenfield CloudFabric DCs!} \\ \tabhline
-      \textbf{Underlay IPs} & Manual \cmd{/30} + Loop0/1 CLI & \textbf{Auto-allocated} from NCE IP pools! \\ \tabhline
-      \textbf{M-LAG \& OSPF} & Manual DFS, Peer-Link, OSPF & \textbf{Auto-discovered via LLDP} \& pushed! \\ \tabhline
-      \textbf{Deployment Time} & Hours / error-prone & \textbf{Minutes} with zero manual CLI! \\ \tabbottomrule
+      \textbf{Best Scenario} & Brownfield / custom legacy DCs & \textbf{Greenfield CloudFabric DCs} \\ \tabhline
+      \textbf{Underlay IPs} & Manual \cmd{/30} + Loop0/1 CLI & \textbf{Auto-allocated} from NCE IP pools. \\ \tabhline
+      \textbf{M-LAG \& OSPF} & Manual DFS, Peer-Link, OSPF & \textbf{Auto-discovered via LLDP} \& pushed. \\ \tabhline
+      \textbf{Deployment Time} & Hours / error-prone & \textbf{Minutes} with zero manual CLI. \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -109,11 +109,11 @@
     \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Requirement} & \hdrtext{Lab 3.1 Verification Checklist} \\
-      \textbf{MEth0/0/0 + LLDP} & All 8 switches + 2 FWs connect to OOB BMC switch (\cmd{172.18.110.x/24}) with \cmd{lldp enable} for topology discovery! \\ \tabhline
-      \textbf{SNMP + NETCONF} & Enable SNMPv3 (monitoring/discovery) + NETCONF callhome (config push) on every managed switch \& firewall! \\ \tabbottomrule
+      \textbf{MEth0/0/0 + LLDP} & All 8 switches + 2 FWs connect to OOB BMC switch (\cmd{172.18.110.x/24}) with \cmd{lldp enable} for topology discovery. \\ \tabhline
+      \textbf{SNMP + NETCONF} & Enable SNMPv3 (monitoring/discovery) + NETCONF callhome (config push) on every managed switch \& firewall. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -123,11 +123,11 @@
 \pageheader[15 Rack Leasing]{CloudFabric Rack Leasing Solution: Multi-Tenant VPC \& FW vsys (Lab 3.3)}{Bare-Metal / Colocation Rack Leasing Workflow, Tenant VPC Isolation, Logical Port Binding, Virtual Firewall Orchestration \& Verification}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[wireOrange]{Lab 3.3 Rack Leasing Solution: Multi-Tenant VPC + Border FW vsys}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzRackLeasing}
+    \hwdiagram{\tikzRackLeasing}
     \vspace{-4pt}
   \end{center}
 
@@ -137,15 +137,15 @@
     \begin{tabularx}{\linewidth}{K{0.70cm} M{2.25cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{\#} & \hdrtext{NCE-Fabric Stage} & \hdrtext{Automated Configuration Delivered} \\
-      \textbf{1} & \textbf{Create Tenant / VPC} & Defines Tenant A \& Tenant B; allocates isolated L3 VNI, VRF, and RD/RT pools automatically! \\ \tabhline
-      \textbf{2} & \textbf{Logical Network} & Creates \textbf{Logical Switch} (BD + L2 VNI), \textbf{Logical Router} (Anycast \cmd{Vbdif}), and \textbf{Logical Ports} bound to Server Leaf M-LAG ports! \\ \tabhline
-      \textbf{3} & \textbf{External Network} & Creates external gateway on Border Leaf3 connected to \cmd{ISP\_AR} (\cmd{Vlanif1499}) for North-South traffic! \\ \tabhline
-      \textbf{4} & \textbf{VAS / FW Orchest.} & Attaches \textbf{USG6650E} Service Resource Pool; NCE auto-creates per-tenant \cmd{vsys} + security zones + NAT + SFC steering! \\ \tabbottomrule
+      \textbf{1} & \textbf{Create Tenant / VPC} & Defines Tenant A \& Tenant B; allocates isolated L3 VNI, VRF, and RD/RT pools automatically. \\ \tabhline
+      \textbf{2} & \textbf{Logical Network} & Creates \textbf{Logical Switch} (BD + L2 VNI), \textbf{Logical Router} (Anycast \cmd{Vbdif}), and \textbf{Logical Ports} bound to Server Leaf M-LAG ports. \\ \tabhline
+      \textbf{3} & \textbf{External Network} & Creates external gateway on Border Leaf3 connected to \cmd{ISP\_AR} (\cmd{Vlanif1499}) for North-South traffic. \\ \tabhline
+      \textbf{4} & \textbf{VAS / FW Orchest.} & Attaches \textbf{USG6650E} Service Resource Pool; NCE auto-creates per-tenant \cmd{vsys} + security zones + NAT + SFC steering. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeGreen]{Rack Leasing vs Computing Interworking (When to Use Each)}
   {%
     \hwTabStyle{7.2}{9.2}{1.36}{2.5pt}
@@ -153,8 +153,8 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Aspect} & \hdrtext{Rack Leasing (3.3)} & \hdrtext{Compute Interwk (3.4)} \\
       \textbf{Server Type} & Bare-metal / Colocation / Static VMs & Dynamic Virtualized / Cloud VMs \\ \tabhline
-      \textbf{Cloud Platform} & \textbf{None required} (NCE-Fabric only!) & \textbf{FusionCompute / OpenStack / K8s} \\ \tabhline
-      \textbf{Port Binding} & Admin binds physical Leaf ports manually in NCE & \textbf{Automatic} via VRM / Neutron API! \\ \tabbottomrule
+      \textbf{Cloud Platform} & \textbf{None required} (NCE-Fabric only) & \textbf{FusionCompute / OpenStack / K8s} \\ \tabhline
+      \textbf{Port Binding} & Admin binds physical Leaf ports manually in NCE & \textbf{Automatic} via VRM / Neutron API. \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -166,10 +166,10 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Check} & \hdrtext{Expected Result} \\
       \textbf{Intra-VPC} & VM1 \& VM2 communicate at L2/L3 across Leaf1/Leaf2 via VXLAN Distributed GW. \\ \tabhline
-      \textbf{Inter-VPC / Ext} & Tenant A $\leftrightarrow$ Tenant B blocked by default; allowed ONLY through USG6650E \cmd{vsys} security policy! \\ \tabbottomrule
+      \textbf{Inter-VPC / Ext} & Tenant A $\leftrightarrow$ Tenant B blocked by default; allowed ONLY through USG6650E \cmd{vsys} security policy. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -179,11 +179,11 @@
 \pageheader[16 Compute Interwk]{CloudFabric Computing Interworking: FusionCompute VRM \& OpenStack (Lab 3.4)}{Cloud-Network Synergy, VMM / OpenStack Integration, LLDP Host Discovery, Auto-Provisioning on VM Creation/Migration \& Verification}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeBlue]{Lab 3.4 Computing Interworking: VRM / OpenStack $\leftrightarrow$ NCE-Fabric}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzComputeInterwk}
+    \hwdiagram{\tikzComputeInterwk}
     \vspace{-4pt}
   \end{center}
 
@@ -193,15 +193,15 @@
     \begin{tabularx}{\linewidth}{K{0.70cm} M{2.25cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{\#} & \hdrtext{Interworking Step} & \hdrtext{Exact Cloud-Network Automation Event} \\
-      \textbf{1} & \textbf{VMM Integration} & Add \textbf{FusionCompute 8.3 VRM} IP/credentials into NCE-Fabric $\to$ NCE syncs Clusters, CNA Hosts, and DVS Port Groups! \\ \tabhline
-      \textbf{2} & \textbf{Host Discovery} & Server Leafs detect CNA physical NICs via \textbf{LLDP} and report exact Host-to-Leaf port topology to NCE-Fabric! \\ \tabhline
-      \textbf{3} & \textbf{VM Online Trigger} & Admin creates VM in VRM $\to$ VRM notifies NCE $\to$ NCE auto-pushes VLAN + BD + VNI sub-interface config to the connected Leaf M-LAG! \\ \tabhline
-      \textbf{4} & \textbf{Live Migration} & When VM moves from CNA-1 (Leaf1) to CNA-2 (Leaf2), NCE pre-provisions Leaf2 and withdraws stale config from Leaf1 (zero outage)! \\ \tabbottomrule
+      \textbf{1} & \textbf{VMM Integration} & Add \textbf{FusionCompute 8.3 VRM} IP/credentials into NCE-Fabric $\to$ NCE syncs Clusters, CNA Hosts, and DVS Port Groups. \\ \tabhline
+      \textbf{2} & \textbf{Host Discovery} & Server Leafs detect CNA physical NICs via \textbf{LLDP} and report exact Host-to-Leaf port topology to NCE-Fabric. \\ \tabhline
+      \textbf{3} & \textbf{VM Online Trigger} & Admin creates VM in VRM $\to$ VRM notifies NCE $\to$ NCE auto-pushes VLAN + BD + VNI sub-interface config to the connected Leaf M-LAG. \\ \tabhline
+      \textbf{4} & \textbf{Live Migration} & When VM moves from CNA-1 (Leaf1) to CNA-2 (Leaf2), NCE pre-provisions Leaf2 and withdraws stale config from Leaf1 (zero outage). \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeViolet]{OpenStack Neutron Integration Architecture (ML2 Plugin)}
   {%
     \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
@@ -209,8 +209,8 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Integration Layer} & \hdrtext{Role in OpenStack + CloudFabric} \\
       \textbf{Neutron Server} & Receives tenant API calls (Create Network / Subnet / Router / Security Group) from CMP or Horizon UI. \\ \tabhline
-      \textbf{Huawei ML2 Driver} & Translates Neutron REST calls into northbound RESTful APIs sent to \textbf{iMaster NCE-Fabric}! \\ \tabhline
-      \textbf{Hardware vs Software} & \textbf{Hardware Overlay}: NCE configures VXLAN on physical CE Leafs (highest line-rate perf!). \textbf{Hybrid/Software}: OVS on host handles VXLAN! \\ \tabbottomrule
+      \textbf{Huawei ML2 Driver} & Translates Neutron REST calls into northbound RESTful APIs sent to \textbf{iMaster NCE-Fabric}. \\ \tabhline
+      \textbf{Hardware vs Software} & \textbf{Hardware Overlay}: NCE configures VXLAN on physical CE Leafs (highest line-rate perf). \textbf{Hybrid/Software}: OVS on host handles VXLAN. \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -221,11 +221,11 @@
     \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Pre-Check} & \hdrtext{Why It Fails Without It} \\
-      \textbf{LLDP on Both Ends} & Must enable LLDP on BOTH CloudEngine Leafs AND FusionCompute DVS/NICs so NCE maps server ports automatically! \\ \tabhline
-      \textbf{VLAN Pool Sync} & DVS Port Group VLAN range on VRM MUST match the dynamic VLAN pool configured in NCE-Fabric! \\ \tabbottomrule
+      \textbf{LLDP on Both Ends} & Must enable LLDP on BOTH CloudEngine Leafs AND FusionCompute DVS/NICs so NCE maps server ports automatically. \\ \tabhline
+      \textbf{VLAN Pool Sync} & DVS Port Group VLAN range on VRM MUST match the dynamic VLAN pool configured in NCE-Fabric. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -235,11 +235,11 @@
 \pageheader[17 Multi-DC DCI]{Multi-DC Interconnection (DCI): Active-Active DC \& EVPN DCI Architecture}{Multi-DC Business Drivers, L2 vs L3 DCI Models, Border Leaf DCI Gateways, EBGP EVPN Option B/C \& Traffic Tromboning Prevention}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[fiberAqua]{Multi-DC EVPN DCI Architecture Across Active-Active Data Centers}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzMultiDcDci}
+    \hwdiagram{\tikzMultiDcDci}
     \vspace{-4pt}
   \end{center}
 
@@ -249,23 +249,38 @@
     \begin{tabularx}{\linewidth}{M{2.25cm} M{2.55cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{DCI Model} & \hdrtext{Scope / Control} & \hdrtext{Pros, Cons \& Best Fit} \\
-      \textbf{End-to-End VXLAN} & Single VXLAN domain across DCs & Simple, but stretches BUM/fault domains across WAN (small metro DCs only!). \\ \tabhline
-      \textbf{Multi-Site EVPN (Border GW)} & \textbf{Segmented VXLAN} (Option B/C) & \textbf{Recommended!} Border Leafs terminate intra-DC VXLAN, re-originate EVPN routes across DCI WAN (VXLAN/MPLS/SRv6), isolating fault domains! \\ \tabhline
-      \textbf{L3-Only DCI} & EVPN Type 5 / L3VPN only & Cleanest isolation (zero L2 stretch); used when cross-DC live VM migration is NOT needed! \\ \tabbottomrule
+      \textbf{End-to-End VXLAN} & Single VXLAN domain across DCs & Simple, but stretches BUM/fault domains across WAN (small metro DCs only). \\ \tabhline
+      \textbf{Multi-Site EVPN (Border GW)} & \textbf{Segmented VXLAN} (Option B/C) & \textbf{Recommended} Border Leafs terminate intra-DC VXLAN, re-originate EVPN routes across DCI WAN (VXLAN/MPLS/SRv6), isolating fault domains. \\ \tabhline
+      \textbf{L3-Only DCI} & EVPN Type 5 / L3VPN only & Cleanest isolation (zero L2 stretch); used when cross-DC live VM migration is NOT needed. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeGreen]{Active-Active DC Challenges \& CloudFabric Solutions}
   {%
     \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
     \begin{tabularx}{\linewidth}{M{2.30cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Multi-DC Challenge} & \hdrtext{Huawei CloudFabric Engineering Fix} \\
-      \textbf{North-South Tromboning} & When VM1 migrates from DC-A to DC-B, external traffic still enters DC-A $\to$ advertise \textbf{EVPN /32 Host Routes} out local Border Leaf + \textbf{GSLB} so ingress hits DC-B directly! \\ \tabhline
-      \textbf{East-West Optimal GW} & Distributed Anycast \cmd{Vbdif} gateways in BOTH DC-A and DC-B ensure VMs always route locally without crossing the DCI link! \\ \tabhline
-      \textbf{BUM Storm Isolation} & Enable \textbf{ARP Broadcast Suppression} + Border Leaf BUM rate-limiting so unknown unicast/ARP floods never saturate DCI WAN bandwidth! \\ \tabbottomrule
+      \textbf{North-South Tromboning} & When VM1 migrates from DC-A to DC-B, external traffic still enters DC-A $\to$ advertise \textbf{EVPN /32 Host Routes} out local Border Leaf + \textbf{GSLB} so ingress hits DC-B directly. \\ \tabhline
+      \textbf{East-West Optimal GW} & Distributed Anycast \cmd{Vbdif} gateways in BOTH DC-A and DC-B ensure VMs always route locally without crossing the DCI link. \\ \tabhline
+      \textbf{BUM Storm Isolation} & Enable \textbf{ARP Broadcast Suppression} + Border Leaf BUM rate-limiting so unknown unicast/ARP floods never saturate DCI WAN bandwidth. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+
+  \vspace{4pt}
+  \sectitle[wireOrange]{DCI Design Checkpoints}
+  {%
+    \hwTabStyle{7.0}{8.9}{1.32}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.3cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Checkpoint} & \hdrtext{Rule} \\
+      \textbf{Latency} & Fiber adds about 5\,$\mu$s per km one way: 100\,km costs roughly 1\,ms RTT before equipment delay. \\ \tabhline
+      \textbf{MTU} & VXLAN over IPv4 adds 50\,B; carry 1500\,B tenant frames on an underlay MTU of at least 1550, commonly 1600 or 9000+. \\ \tabhline
+      \textbf{RPO vs RTO} & RPO = data you may lose; RTO = time to restore. RPO 0 requires synchronous replication. \\ \tabhline
+      \textbf{Split-brain} & Place the cluster arbitration (quorum) node at a third site. \\ \tabhline
+      \textbf{Failure domain} & Prefer L3 DCI; stretch only the VLANs that need live migration. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{hwcol}

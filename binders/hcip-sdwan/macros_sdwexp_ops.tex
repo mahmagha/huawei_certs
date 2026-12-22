@@ -12,11 +12,11 @@
       \node[hw box, hw blue, minimum width=1.92cm, minimum height=1.28cm] (a1) at (1.16, 1.72)
         {\textbf{1. SA Engine}\hwSub{6,000+ Signatures}\hwSub{VoIP, Video, ERP}\hwSub{Deep Packet Insp.}};
       \node[hw box, hw green, minimum width=1.92cm, minimum height=1.28cm] (a2) at (3.32, 1.72)
-        {\textbf{2. FPI (1st-Pkt)}\hwSub{DNS / TLS SNI}\hwSub{Office 365 / SaaS}\hwSub{Steer on 1st Pkt!}};
+        {\textbf{2. FPI (1st-Pkt)}\hwSub{DNS / TLS SNI}\hwSub{Office 365 / SaaS}\hwSub{Steer on 1st Pkt}};
       \node[hw box, hw orange, minimum width=1.92cm, minimum height=1.28cm] (a3) at (5.48, 1.72)
         {\textbf{3. Custom Rules}\hwSub{5-Tuple / IP / Port}\hwSub{URL / DSCP Match}\hwSub{Private Apps}};
 
-      \hwNoteStrip[hw yellow]{3.32, 0.36}{6.15cm}{Doubles L3--L7 identification accuracy; zero misrouted 1st SaaS flows!}
+      \hwNoteStrip[hw yellow]{3.32, 0.36}{6.15cm}{Doubles L3--L7 identification accuracy; zero misrouted 1st SaaS flows}
 
       % Right Pane: Bandwidth & SLA Threshold Steering (80% / 50%)
       \hwPane{6.95, 0.00}{13.80, 3.05}{ceeBlue}{Application-Aware Steering: SLA + BW Hysteresis (80\% / 50\%)}
@@ -26,12 +26,12 @@
       \node[hw box, hw green, minimum width=3.15cm, minimum height=0.56cm] (mp) at (11.88, 2.20)
         {\textbf{Primary: MPLS (20M)}\hwSub{VIP Voice/Video (Always Primary)}};
       \node[hw box, hw orange, minimum width=3.15cm, minimum height=0.56cm] (in) at (11.88, 1.12)
-        {\textbf{Backup: Internet (100M)}\hwSub{Overflow Bulk if MPLS $>$ 80\%!}};
+        {\textbf{Backup: Internet (100M)}\hwSub{Overflow Bulk if MPLS $>$ 80\%}};
 
       \draw[hw arr, ceeGreen!80!black, line width=0.90pt] (br.east) -- node[hw lbl, above=1pt, sloped, text=ceeGreen!80!black] {VIP + $<$50\% Back} (mp.west);
       \draw[hw dasharr, wireOrange, line width=0.85pt] (br.east) -- node[hw lbl, below=1pt, sloped, text=wireOrange] {BW $>$80\% / SLA Fail} (in.west);
 
-      \hwNoteStrip[hw blue]{10.38, 0.34}{6.35cm}{\textbf{Hysteresis Anti-Flap:} Offloads low-pri at \textbf{$>80\%$}, switches back at \textbf{$<50\%$}!}
+      \hwNoteStrip[hw blue]{10.38, 0.34}{6.35cm}{\textbf{Hysteresis Anti-Flap:} Offloads low-pri at \textbf{$>80\%$}, switches back at \textbf{$<50\%$}}
     \end{tikzpicture}%
   }%
 }
@@ -47,7 +47,7 @@
       \node[hw box, hw red, minimum width=3.65cm, minimum height=0.72cm] (net) at (6.90, 1.72)
         {\textbf{Lossy Internet WAN}\hwSub{Up to \textbf{20\% Packet Loss} ($\times$)}\hwSub{Real-Time Loss Feedback $\to$ Tunes Window}};
       \node[hw dev, hw green, minimum width=2.45cm, minimum height=0.68cm] (rx) at (12.15, 1.72)
-        {Branch 2 / HQ CPE (Rx)\hwSub{A-FEC Decoder}\hwSub{Reconstructs Lost Frames!}};
+        {Branch 2 / HQ CPE (Rx)\hwSub{A-FEC Decoder}\hwSub{Reconstructs Lost Frames}};
 
       \draw[hw arr, ceeBlue, line width=0.90pt] (tx.east) -- node[hw lbl, above=1pt, text=ceeBlue] {Data + Parity} (net.west);
       \draw[hw arr, ceeGreen!80!black, line width=0.90pt] (net.east) -- node[hw lbl, above=1pt, text=ceeGreen!80!black] {0\% App Freeze} (rx.west);
@@ -55,9 +55,9 @@
       % Bottom overhead strip
       \node[hw seg, hw aqua, minimum width=3.95cm] (b1) at (2.40, 0.86) {5\% Loss $\to$ 7\% Overhead\hwSub{HD Video, Zero Freeze}};
       \node[hw seg, hw orange, minimum width=4.25cm] (b2) at (6.90, 0.86) {10\% Loss $\to$ 11\% Overhead\hwSub{Zero Artifact / Freeze}};
-      \node[hw seg, hw green, minimum width=4.05cm] (b3) at (11.40, 0.86) {20\% Loss $\to$ 22\% Overhead\hwSub{Zero Artifact / Freeze!}};
+      \node[hw seg, hw green, minimum width=4.05cm] (b3) at (11.40, 0.86) {20\% Loss $\to$ 22\% Overhead\hwSub{Zero Artifact / Freeze}};
 
-      \hwNoteStrip[hw green]{6.90, 0.26}{13.20cm}{\textbf{A-FEC vs Static FEC vs Duplication:} A-FEC scales overhead dynamically; \textbf{Multi-Path Packet Duplication} sends copies on 2 links for ultra-critical VoIP!}
+      \hwNoteStrip[hw green]{6.90, 0.26}{13.20cm}{\textbf{A-FEC vs Static FEC vs Duplication:} A-FEC scales overhead dynamically; \textbf{Multi-Path Packet Duplication} sends copies on 2 links for ultra-critical VoIP}
     \end{tikzpicture}%
   }%
 }
@@ -78,7 +78,7 @@
       \draw[hw biarr, ceeViolet] (vc.east) -- (vpc.west);
       \draw[hw dasharr, fiberAqua!85!black] (nc.south) -- (vc.north);
 
-      \hwNoteStrip[hw blue]{3.35, 0.34}{6.20cm}{Treats Public Cloud VPC as a native SD-WAN site (zero manual vCPE CLI!).}
+      \hwNoteStrip[hw blue]{3.35, 0.34}{6.20cm}{Treats Public Cloud VPC as a native SD-WAN site (zero manual vCPE CLI).}
 
       % Right Pane: SaaS Access Optimization (3 Paths)
       \hwPane{7.00, 0.00}{13.80, 3.05}{wireOrange}{SaaS Cloud Access Optimization (Direct Local vs Pop/HQ)}
@@ -92,7 +92,7 @@
       \draw[hw arr, fiberAqua!85!black] (br2.east) -- (p2.west);
       \draw[hw dasharr, shellline] (br2.east) -- (p3.west);
 
-      \hwNoteStrip[hw orange]{10.40, 0.28}{6.28cm}{Probes real-time HTTP/DNS latency to SaaS (e.g., O365) \& picks best exit!}
+      \hwNoteStrip[hw orange]{10.40, 0.28}{6.28cm}{Probes real-time HTTP/DNS latency to SaaS (e.g., O365) \& picks best exit}
     \end{tikzpicture}%
   }%
 }
@@ -113,7 +113,7 @@
       \draw[hw biarr, ceeBlue] (s1.east) -- (s2.west);
       \draw[hw biarr, withdrawnred] (s2.east) -- (s3.west);
 
-      \hwNoteStrip[hw red]{6.90, 0.36}{13.20cm}{\textbf{VAS Orchestration:} Drag-and-drop service chaining on NCE-WAN steers local-breakout Internet traffic through Firewall/IPS VNFs in minutes!}
+      \hwNoteStrip[hw red]{6.90, 0.36}{13.20cm}{\textbf{VAS Orchestration:} Drag-and-drop service chaining on NCE-WAN steers local-breakout Internet traffic through Firewall/IPS VNFs in minutes}
     \end{tikzpicture}%
   }%
 }
@@ -137,7 +137,7 @@
       \draw[hw arr, ceeGreen!80!black] (o2.east) -- (o3.west);
       \draw[hw arr, wireOrange] (o3.east) -- (o4.west);
 
-      \hwNoteStrip[hw violet]{6.90, 0.36}{13.20cm}{\textbf{45+ Customizable Views:} Filter by \textbf{Site}, \textbf{Link}, \textbf{Application}, \textbf{Device}, or \textbf{User} for rapid root-cause isolation!}
+      \hwNoteStrip[hw violet]{6.90, 0.36}{13.20cm}{\textbf{45+ Customizable Views:} Filter by \textbf{Site}, \textbf{Link}, \textbf{Application}, \textbf{Device}, or \textbf{User} for rapid root-cause isolation}
     \end{tikzpicture}%
   }%
 }
@@ -161,7 +161,7 @@
       \draw[hw arr, fiberAqua!85!black] (p2.east) -- (p3.west);
       \draw[hw arr, ceeGreen!80!black] (p3.east) -- (p4.west);
 
-      \hwNoteStrip[hw muted]{6.90, 0.36}{13.20cm}{\textbf{Sizing Rule:} Always size CPEs for \textbf{IPsec + App-ID + Security (FW/IPS)} throughput — never raw L3 routing throughput!}
+      \hwNoteStrip[hw muted]{6.90, 0.36}{13.20cm}{\textbf{Sizing Rule:} Always size CPEs for \textbf{IPsec + App-ID + Security (FW/IPS)} throughput — never raw L3 routing throughput}
     \end{tikzpicture}%
   }%
 }
@@ -192,7 +192,7 @@
       \draw[hw dasharr, ceeViolet] ([xshift=0.50cm]ctl.south) -- (leg.north);
       \draw[hw dasharr, ceeViolet] ([xshift=1.60cm]ctl.south) -- (cld.north);
 
-      \hwNoteStrip[hw blue]{6.90, 0.28}{13.20cm}{\textbf{Result:} Minutes-level branch rollout, 50\%+ WAN OPEX savings via Internet+MPLS hybrid steering, and deterministic VIP app SLA!}
+      \hwNoteStrip[hw blue]{6.90, 0.28}{13.20cm}{\textbf{Result:} Minutes-level branch rollout, 50\%+ WAN OPEX savings via Internet+MPLS hybrid steering, and deterministic VIP app SLA}
     \end{tikzpicture}%
   }%
 }

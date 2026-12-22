@@ -8,11 +8,11 @@
 \pageheader[06 IP WAN Design]{Enterprise Intelligent IP WAN Solution Design (iMaster NCE-IP)}{5G+Cloud WAN Challenges, Automated EVPN/L3VPN Provisioning, Centralized Path Navigation, FlexE Slicing \& iFIT Closed-Loop}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[wireOrange]{Huawei Intelligent IP WAN 4-Pillar Solution Architecture}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzEnsdIpWan}
+    \hwdiagram{\tikzEnsdIpWan}
     \vspace{-4pt}
   \end{center}
 
@@ -28,9 +28,9 @@
       \textbf{iFIT + Telemetry} & In-band flow coloring measures real packet loss ($10^{-6}$) \& delay per hop; triggers automatic path self-healing on SLA breach. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeGreen]{WAN Tunnel Decision Tree (MPLS-TE vs SR-MPLS vs SRv6)}
   {%
     \hwTabStyle{6.9}{8.6}{1.26}{2.4pt}
@@ -55,7 +55,7 @@
       \textbf{SLA Targets} & Legacy 10\,s failover $\to$ \textbf{$<50$\,ms} (TI-LFA/FRR); availability \textbf{$>99.99\%$}; NCE-IP RESTful/YANG API automation. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -65,11 +65,11 @@
 \pageheader[07 SD-WAN Design]{Enterprise SD-WAN Multi-Branch Interconnection Design (iMaster NCE-WAN)}{Cloud Traffic Shift (80\% Egress), Hybrid Link Overlay, L3--L7 App-ID Steering, A-FEC Video Optimization \& Unified LAN-WAN}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[wireOrange]{Enterprise SD-WAN Multi-Branch Design Blueprint}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzEnsdSdwan}
+    \hwdiagram{\tikzEnsdSdwan}
     \vspace{-4pt}
   \end{center}
 
@@ -86,9 +86,9 @@
       \textbf{5. Siloed LAN/WAN} & Unified controller (NCE-Campus / NCE-WAN) manages both branch LAN/Wi-Fi and WAN overlays together. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeGreen]{SD-WAN Key Architecture Choices (ENSD)}
   {%
     \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
@@ -115,7 +115,7 @@
     \end{tabularx}\par
   }
   \notebox[hybridbg]{headerbg}{Overlay MTU Rule: \normalfont SD-WAN IPsec ESP + GRE + UDP adds 84--100\,B overhead; set tunnel MTU to 1400\,B and clamp TCP MSS to 1360\,B to eliminate fragmentation.}
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -125,11 +125,11 @@
 \pageheader[08 DCN Design]{Enterprise Data Center Network Design: CloudFabric \& Full-Ethernet AI}{3 IT Transformations (Distributed/RoCEv2/NVMe), 3 Full-Ethernet Challenges, CloudFabric Lifecycle \& AI Knowledge-Graph O\&M}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[fiberAqua]{3 IT Transformations $\to$ CloudFabric Full-Ethernet Lossless Fabric + AI O\&M}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzEnsdDcn}
+    \hwdiagram{\tikzEnsdDcn}
     \vspace{-4pt}
   \end{center}
 
@@ -144,9 +144,9 @@
       \textbf{3. Million-Line O\&M} & 1,000+ nodes overwhelm manual CLI $\to$ \textbf{iMaster NCE-Fabric} (ZTP, Digital Twin change simulation, AI knowledge-graph O\&M). \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeGreen]{Centralized vs Distributed VXLAN Gateway Decision Tree}
   {%
     \hwTabStyle{6.9}{8.6}{1.26}{2.4pt}
@@ -171,4 +171,4 @@
       \textbf{Analyze \& Heal} & AI anomaly baseline + 30+ yr Huawei knowledge graph drives \textbf{Port Isolation}, \textbf{1-Click Rollback}, or \textbf{Capacity Expansion}. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}

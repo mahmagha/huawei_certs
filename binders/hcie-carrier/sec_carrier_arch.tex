@@ -8,11 +8,11 @@
 \pageheader[02 Carrier Arch]{End-to-End Carrier IP Network Architecture \& FMC Convergence}{4-Tier Carrier Hierarchy (Access/Metro/Backbone/DC), Fixed-Mobile Convergence (FMC), Hardware Portfolio \& IPv6+ Evolution}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeBlue]{End-to-End Carrier IP Network Panorama (MBB + FBB + B2B)}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzCarArch}
+    \hwdiagram{\tikzCarArch}
     \vspace{-4pt}
   \end{center}
 
@@ -28,9 +28,9 @@
       \textbf{Control \& AI} & \textbf{iMaster NCE-IP} & Unified SDN control, BGP-LS/PCE path optimization, iFIT \& ADN autonomy. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeViolet]{Key Carrier Transformation Drivers (5G + Cloud Era)}
   {%
     \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
@@ -58,7 +58,7 @@
   }
 
   \vspace{4pt}
-  \sectitle[ceeGreen]{Underlay Health Verification (\cmd{display} Expected Outputs)}
+  \sectitle[ceeGreen]{Underlay Health Verification (Key \cmd{display} Fields)}
   {%
     \hwTabStyle{6.8}{8.6}{1.25}{2.4pt}
     \begin{tabularx}{\linewidth}{M{3.55cm} L}
@@ -71,7 +71,7 @@
     \end{tabularx}\par
   }
   \notebox[hybridbg]{withdrawnred}{\trap{NE8000 Two-Stage Commit:} \normalfont VRPv8 defaults to two-stage commit—uncommitted CLI stays in candidate DB and NEVER takes effect. Always enter \cmd{system-view immediately} or verify with \cmd{commit} before testing.}
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -81,11 +81,11 @@
 \pageheader[03 5G Transport]{5G Transport \& Mobile Backhaul Architecture (eMBB / uRLLC / mMTC)}{Fronthaul/Midhaul/Backhaul Split (AAU/DU/CU/5GC), L3-to-Edge Evolution, Xn East-West Traffic \& 5G Transport Slicing}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeBlue]{5G Transport Architecture: Fronthaul, Midhaul \& Backhaul}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzFiveGBackhaul}
+    \hwdiagram{\tikzFiveGBackhaul}
     \vspace{-4pt}
   \end{center}
 
@@ -101,9 +101,9 @@
       \textbf{Clock Sync} & $\pm 1.5\,\mu$s (TDD) & $\pm 1.5\,\mu$s basic; \textbf{$\pm 130$\,ns} for CoMP / CA. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[wireOrange]{5G Interfaces \& Bearer VPN Mapping}
   {%
     \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
@@ -136,14 +136,14 @@
     \hwTabStyle{6.8}{8.6}{1.25}{2.4pt}
     \begin{tabularx}{\linewidth}{M{3.55cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{VRPv8 Command} & \hdrtext{Expected Healthy Output} \\
+      \hdrstrut\hdrtext{VRPv8 Command} & \hdrtext{Key Fields to Verify} \\
       \cmd{display ip routing-table vpn-instance 5G\_N3} & UPF subnets + adjacent gNodeB Xn routes via SRv6/EVPN \\ \tabhline
       \cmd{display bgp evpn all routing-table prefix-route} & Type 5 routes carry Color \cmd{0:100} + valid \cmd{End.DT4} SID \\ \tabhline
       \cmd{display tunnel-info all} & \cmd{SRv6-TE Policy} or \cmd{SRv6-BE} tunnel state = \cmd{Up} \\ \tabbottomrule
     \end{tabularx}\par
   }
   \notebox[hybridbg]{withdrawnred}{\trap{4G vs 5G L3 Boundary:} \normalfont In 4G, CSG terminated L2 PW to ASG (causing X2 hairpins); 5G moves \textbf{L3VPN/EVPN all the way to CSG} so Xn traffic routes directly via lowest-cost ring hop.}
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -153,11 +153,11 @@
 \pageheader[04 BNG \& vBRAS]{Carrier Broadband Access: BNG / BRAS \& vBRAS CUPS Architecture}{PPPoE vs IPoE Subscriber Access, QinQ VLAN Identification, RADIUS/CoA Integration \& vBRAS Control/User Plane Separation}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeViolet]{vBRAS CUPS (Control Plane / User Plane Separation) Architecture}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzBngCups}
+    \hwdiagram{\tikzBngCups}
     \vspace{-4pt}
   \end{center}
 
@@ -167,14 +167,14 @@
     \begin{tabularx}{\linewidth}{M{2.10cm} M{3.30cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Criterion} & \hdrtext{PPPoE (Legacy Broadband)} & \hdrtext{IPoE (Modern FTTH / IPTV)} \\
-      \textbf{Encapsulation} & PPP over Ethernet (+8B overhead, MTU 1492) & Native Ethernet/IP (zero PPP overhead, MTU 1500.) \\ \tabhline
+      \textbf{Encapsulation} & PPP over Ethernet (+8B overhead, MTU 1492) & Native Ethernet/IP (zero PPP overhead, MTU 1500) \\ \tabhline
       \textbf{Auth Trigger} & PADI/PADO/PADR/PADS + CHAP/PAP & \textbf{DHCP Option 82} (Port/VLAN ID) or Web Portal. \\ \tabhline
-      \textbf{Multicast / IPTV} & Poor (point-to-point session) & \textbf{Native IGMP / Multicast} (ideal for 4K IPTV.) \\ \tabbottomrule
+      \textbf{Multicast / IPTV} & Poor (point-to-point session) & \textbf{Native IGMP / Multicast} (ideal for 4K IPTV) \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeGreen]{vBRAS CUPS Three Standardized Interfaces}
   {%
     \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
@@ -207,11 +207,11 @@
     \hwTabStyle{6.8}{8.6}{1.25}{2.4pt}
     \begin{tabularx}{\linewidth}{M{3.55cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{VRPv8 Diagnostic CLI} & \hdrtext{Expected Healthy Output} \\
+      \hdrstrut\hdrtext{VRPv8 Diagnostic CLI} & \hdrtext{Key Fields to Verify} \\
       \cmd{display cusp agent session} & State = \cmd{Registered / Up}, heartbeat echo OK \\ \tabhline
       \cmd{display access-user summary} & Normal PPPoE/IPoE online count; zero auth-fail spike \\ \tabhline
       \cmd{display ip pool name pool1} & Free/Used ratio balanced; UP pool block allocated by CP \\ \tabbottomrule
     \end{tabularx}\par
   }
   \notebox[hybridbg]{withdrawnred}{\trap{vBRAS CUPS Warm/Hot Backup:} \normalfont CP manages \textbf{1:N} or \textbf{N:1} UP pools; IP address pools are dynamically leased in small CIDR blocks from CP to each UP, saving 40--60\% public IPv4 space.}
-\end{minipage}
+\end{hwcol}

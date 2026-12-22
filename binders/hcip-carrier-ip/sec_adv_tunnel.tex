@@ -8,11 +8,11 @@
 \pageheader[04 Adv Tunnel]{Ch 2: Advanced Tunneling — MPLS RSVP-TE vs SR-MPLS \& TI-LFA}{RSVP-TE CSPF/FRR Soft-State Limitations, SR-MPLS Source Routing, Uniform SRGB, SR Policy, TI-LFA \& VRPv8 CLI}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeViolet]{Carrier Tunneling Evolution: MPLS RSVP-TE $\to$ SR-MPLS + TI-LFA}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzCipTunnel}
+    \hwdiagram{\tikzCipTunnel}
     \vspace{-4pt}
   \end{center}
 
@@ -28,9 +28,10 @@
       \textbf{SRGB / SRLB} & N/A (dynamic LDP/RSVP labels) & SRGB = Global Prefix-SID; SRLB = Adj/BSID \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[wireOrange]{NE8000 RSVP-TE \& SR-MPLS VRPv8 CLI}
   {%
     \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
@@ -57,11 +58,11 @@
       \cmd{display mpls te tunnel-interface} & RSVP-TE LSP state, bandwidth, FRR \\ \tabhline
       \cmd{display segment-routing prefix mpls forwarding} & Prefix-SID labels \& primary/backup NHLFE \\ \tabhline
       \cmd{display isis segment-routing prefix-sid} & Flooded Node-SIDs \& SRGB consistency \\ \tabhline
-      \cmd{display srv6-te policy} & Active SR-MPLS Policy, Color, BSID \\ \tabbottomrule
+      \cmd{display sr-te policy} & Active SR-MPLS Policy, Color, BSID \\ \tabbottomrule
     \end{tabularx}\par
   }
   \notebox[hybridbg]{withdrawnred}{\trap{SRGB \& Flex-Algo:} \normalfont Keep \textbf{SRGB identical} across all routers in an SR-MPLS domain to simplify troubleshooting. \textbf{Flex-Algo (128--255)} computes delay/affinity slices using a single Prefix-SID.}
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -71,11 +72,11 @@
 \pageheader[05 SRv6 Tunnel]{Ch 2: SRv6 Network Programming, G-SRv6 \& Tunnel Policy}{128-Bit SRv6 SIDs, SRH Header (NH 43 / Type 4), SRv6 BE vs Policy, G-SRv6 32-Bit Compression \& NE8000 CLI}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeViolet]{SRv6 Network Programming \& G-SRv6 32-Bit Compression}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzCipSrvSix}
+    \hwdiagram{\tikzCipSrvSix}
     \vspace{-4pt}
   \end{center}
 
@@ -91,9 +92,10 @@
       \textbf{G-SRv6 (C-SID)} & Packs 4 $\times$ 32-bit C-SIDs per 128-bit slot, cutting SRH header overhead by up to 75\%. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[wireOrange]{NE8000 SRv6 Locator \& SRv6 TE Policy CLI}
   {%
     \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
@@ -124,4 +126,4 @@
     \end{tabularx}\par
   }
   \notebox[hybridbg]{withdrawnred}{\trap{Zero MPLS Core:} \normalfont Standard IPv6 P routers forward SRv6 packets natively via IPv6 LPM (Locator prefix), enabling incremental deployment without MPLS LDP/RSVP.}
-\end{minipage}
+\end{hwcol}

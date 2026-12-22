@@ -8,11 +8,11 @@
 \pageheader[12 E2E Cloud I]{Ch 6: E2E Cloud Bearer I — OpenStack / FusionSphere + NCE-Fabric}{Automated VIM-to-SDN Orchestration, Neutron ML2 Driver, LLDP Host Discovery, Auto BD/VNI Provisioning \& CLI}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[wireOrange]{E2E Telco Cloud Orchestration: OpenStack VIM $\leftrightarrow$ NCE-Fabric}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzCcbEtoEOne}
+    \hwdiagram{\tikzCcbEtoEOne}
     \vspace{-4pt}
   \end{center}
 
@@ -28,9 +28,10 @@
       \textbf{VNF Port} & Logical Port & Leaf M-LAG L2 Sub-IF (\cmd{dot1q}) \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[wireOrange]{Auto-Provisioned Leaf Sub-IF \& VIM Pre-Check CLI}
   {%
     \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
@@ -49,7 +50,22 @@
 
   \vspace{4pt}
   \notebox[hybridbg]{withdrawnred}{\trap{Top 2 VIM-SDN Failures:} \normalfont (1) \textbf{LLDP disabled} on compute host NICs breaks NCE-Fabric automatic Server Leaf port binding; (2) \textbf{VLAN pool mismatch} between OpenStack Neutron and NCE-Fabric drops all VNF traffic.}
-\end{minipage}
+
+  \vspace{4pt}
+  \sectitle[ceeGreen]{OpenStack Checks When a VNF Has No Network}
+  {%
+    \hwTabStyle{7.0}{8.9}{1.32}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{4.95cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Command} & \hdrtext{What It Rules Out} \\
+      \textbf{\cmd{openstack compute service list}} & \cmd{nova-compute} down on the host \\ \tabhline
+      \textbf{\cmd{openstack server show <vm>}} & VM not \cmd{ACTIVE}, wrong host or address \\ \tabhline
+      \textbf{\cmd{openstack network show <net>}} & Wrong network type or segmentation ID \\ \tabhline
+      \textbf{\cmd{openstack subnet list}} & Missing subnet, gateway or DHCP setting \\ \tabhline
+      \textbf{\cmd{openstack security group rule list}} & Traffic dropped by the security group \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{hwcol}
 
 \clearpage
 
@@ -59,11 +75,11 @@
 \pageheader[13 E2E Cloud II]{Ch 6: E2E Cloud Bearer II — North-South DCGW Egress \& Multi-DC DCI}{Border Leaf to DCGW Peering (EBGP / BFD), VXLAN-to-SRv6 / MPLS Bridging, Segmented EVPN DCI \& VRPv8 CLI}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[wireOrange]{North-South DCGW External Egress \& Multi-DC Telco Cloud DCI}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzCcbEtoETwo}
+    \hwdiagram{\tikzCcbEtoETwo}
     \vspace{-4pt}
   \end{center}
 
@@ -79,9 +95,10 @@
       \textbf{Sep vs Integrated} & Separated (CE Border + NE8000 DCGW) for high WAN scale; Integrated for compact Edge MEC. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[wireOrange]{Border Leaf $\leftrightarrow$ DCGW Peering \& DCI CLI}
   {%
     \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
@@ -110,7 +127,7 @@
     \end{tabularx}\par
   }
   \notebox[hybridbg]{withdrawnred}{\trap{Anti-Tromboning:} \normalfont Without \textbf{/32 host-route injection} at the Border Leaf/DCGW, external traffic for a migrated VNF enters the wrong DC and hairpins across the DCI link.}
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -120,11 +137,11 @@
 \pageheader[14 E2E Cloud III]{Ch 6: E2E Cloud Bearer III — VNF Onboarding, SR-IOV / DPDK \& Verify}{Comparing Kernel OVS, OVS-DPDK \& SR-IOV Hardware Passthrough, NUMA Pinning \& Linux/VRPv8 Verification CLI}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeBlue]{VNF High-Speed Packet Forwarding: Kernel OVS vs OVS-DPDK vs SR-IOV}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzCcbEtoEThree}
+    \hwdiagram{\tikzCcbEtoEThree}
     \vspace{-4pt}
   \end{center}
 
@@ -139,9 +156,10 @@
       \textbf{Best VNF Fit} & Control-plane VNFs (AMF/SMF/vIMS) & \textbf{User-plane VNFs (vUPF / vBRAS-UP)} \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[wireOrange]{Compute Host SR-IOV / DPDK Verification CLI}
   {%
     \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
@@ -169,4 +187,5 @@
     \end{tabularx}\par
   }
   \notebox[hybridbg]{withdrawnred}{\trap{NUMA \& Bonding Rule:} \normalfont Pin VNF vCPUs, 1\,GB Hugepages, and SR-IOV/DPDK NICs to the \textbf{same NUMA node} to avoid QPI/UPI cross-socket latency spikes. Use active-backup bonding inside SR-IOV VNFs.}
-\end{minipage}
+
+\end{hwcol}

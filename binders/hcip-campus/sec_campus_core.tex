@@ -8,11 +8,11 @@
 \pageheader[02 Campus Arch]{Campus Network Architecture, Classification \& Huawei CloudCampus Solution}{Small/Mid/Large Scale Tiers, Closed vs Open Campuses, 5-Layer Physical Design \& CloudCampus 3-Pillar Architecture}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeBlue]{Physical 5-Layer Campus vs CloudCampus Autonomous Architecture}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzCampusArch}
+    \hwdiagram{\tikzCampusArch}
     \vspace{-4pt}
   \end{center}
 
@@ -28,18 +28,18 @@
       \textbf{Access Mode} & \textbf{Wired} + \textbf{Wireless (Wi-Fi)} & Modern campuses converge wired + Wi-Fi 6/7 + IoT; RF interference demands continuous AI calibration. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeViolet]{Huawei CloudCampus Solution — 3 Core Characteristics}
   {%
     \hwTabStyle{7.3}{9.4}{1.38}{2.8pt}
     \begin{tabularx}{\linewidth}{M{2.30cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{CloudCampus Pillar} & \hdrtext{Key Capabilities (Exam Multiple-Choice Favorite!)} \\
+      \hdrstrut\hdrtext{CloudCampus Pillar} & \hdrtext{Key Capabilities (Exam Multiple-Choice Favorite)} \\
       \textbf{1. Full Scenarios} & Covers ALL 3 campus types on one platform: \textbf{Simple-Service} (chain stores, hotels, K-12), \textbf{Multi-Service} (higher ed, gov, large enterprise), and \textbf{Multi-Branch Interconnection} (hybrid WAN). \\ \tabhline
       \textbf{2. Full Lifecycle} & \textbf{Day 0 (Planning)}: WLAN Planner, site/resource planning; \textbf{Day 1--2 (Deploy)}: PnP physical + virtual network + policy automation; \textbf{Day N (O\&M \& Opt)}: experience visibility, fault demarcation, AI radio opt. \\ \tabhline
-      \textbf{3. Full Convergence} & \textbf{One Controller (iMaster NCE-Campus)} manages BOTH \textbf{LAN} (wired + wireless + EVPN) AND \textbf{WAN} (IPsec / SD-WAN / EVPN) with unified forwarding-control separation! \\ \tabbottomrule
+      \textbf{3. Full Convergence} & \textbf{One Controller (iMaster NCE-Campus)} manages BOTH \textbf{LAN} (wired + wireless + EVPN) AND \textbf{WAN} (IPsec / SD-WAN / EVPN) with unified forwarding-control separation. \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -54,7 +54,7 @@
       \textbf{4 Logical Layers} & \textbf{1. Access Terminals} $\to$ \textbf{2. Campus Data Network} $\to$ \textbf{3. NMS + Security Platform} (APT isolation) $\to$ \textbf{4. Service Application Platform} (LBS, IoT, Big Data). \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -64,11 +64,11 @@
 \pageheader[03 Traditional Tech]{Traditional Campus Technologies: Voice VLAN, WLAN Archs, HA, NQA \& Telemetry}{VLAN Assignment, OUI vs LLDP Voice VLAN, 6 WLAN Architectures, MSTP+VRRP, NQA Tracking, DHCP Opt 43/148 \& Telemetry}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[wireOrange]{Voice VLAN, MSTP+VRRP Convergence \& NQA/Telemetry Loops}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzTradCampusTech}
+    \hwdiagram{\tikzTradCampusTech}
     \vspace{-4pt}
   \end{center}
 
@@ -81,14 +81,14 @@
       \textbf{Fat AP} & Home / Mini-store & Standalone per-AP config; basic features, low cost. \\ \tabhline
       \textbf{AC + Fit AP} & Mid / Large Enterprise & Unified AC control via CAPWAP; requires skilled O\&M staff. \\ \tabhline
       \textbf{Cloud AP} & Small / Mid Enterprise & Managed by \textbf{iMaster NCE-Campus}; zero-touch PnP, low IT skill needed. \\ \tabhline
-      \textbf{Native AC} & Large CloudCampus & AC integrated inside Core/Agg switch (wired+wireless convergence!). \\ \tabhline
-      \textbf{Leader AP} & Small / Micro Office & One AP manages a small group of APs with basic roaming (no AC!). \\ \tabhline
-      \textbf{Agile Distributed} & Hotels / Dorms / Wards & \textbf{Central AP + Remote Units (RUs)}; dense room coverage, works in Fat/Fit/Cloud! \\ \tabbottomrule
+      \textbf{Native AC} & Large CloudCampus & AC integrated inside Core/Agg switch (wired+wireless convergence). \\ \tabhline
+      \textbf{Leader AP} & Small / Micro Office & One AP manages a small group of APs with basic roaming (no AC). \\ \tabhline
+      \textbf{Agile Distributed} & Hotels / Dorms / Wards & \textbf{Central AP + Remote Units (RUs)}; dense room coverage, works in Fat/Fit/Cloud. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeGreen]{VLAN Assignment (5 Methods) \& Voice VLAN Modes}
   {%
     \hwTabStyle{7.2}{9.2}{1.36}{2.6pt}
@@ -96,8 +96,8 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Technology} & \hdrtext{Selection Criteria \& Identification Logic} \\
       \textbf{5 VLAN Assignments} & \textbf{Interface} (fixed devices) $\vert$ \textbf{MAC} (small mobile NICs) $\vert$ \textbf{IP Subnet} (high mobility, low sec) $\vert$ \textbf{Protocol} (multi-suite) $\vert$ \textbf{Policy} (MAC+IP+IF combos). \\ \tabhline
-      \textbf{Voice VLAN (OUI)} & For \textbf{untagged / VLAN-0} IP phones: switch ANDs Src MAC with OUI mask (\cmd{voice-vlan mac-address}) $\to$ tags Voice VLAN + raises QoS priority! \\ \tabhline
-      \textbf{Voice VLAN (VID)} & For \textbf{tagged} IP phones: phone discovers Voice VLAN ID via \textbf{LLDP} $\to$ sends tagged frames; PC stays untagged on PVID! \\ \tabbottomrule
+      \textbf{Voice VLAN (OUI)} & For \textbf{untagged / VLAN-0} IP phones: switch ANDs Src MAC with OUI mask (\cmd{voice-vlan mac-address}) $\to$ tags Voice VLAN + raises QoS priority. \\ \tabhline
+      \textbf{Voice VLAN (VID)} & For \textbf{tagged} IP phones: phone discovers Voice VLAN ID via \textbf{LLDP} $\to$ sends tagged frames; PC stays untagged on PVID. \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -110,8 +110,8 @@
       \hdrstrut\hdrtext{Protocol / Tool} & \hdrtext{Role in Campus \& CloudCampus Integration} \\
       \textbf{HA Triad} & \textbf{MSTP + VRRP} (per-VLAN root/master load-balancing) + \textbf{Eth-Trunk} (link HA) + \textbf{iStack} (fixed) / \textbf{CSS} (modular chassis HA). \\ \tabhline
       \textbf{NQA + Track} & Built-in active probe (ICMP/TCP/UDP/HTTP/DNS/DHCP/LSP jitter, delay, loss) linked via \textbf{Track} to VRRP, Static Routes, PBR, IF Backup. \\ \tabhline
-      \textbf{DHCP Opt 43 / 148} & \textbf{Option 43}: tells Fit APs AC IP. \textbf{Option 148}: tells switches/ARs/APs \textbf{iMaster NCE-Campus IP/port \& NETCONF status} for PnP! \\ \tabhline
-      \textbf{LLDP / NETCONF / Telemetry} & \textbf{LLDP (802.1ab)}: reports L2 neighbors to NCE for topology restore. \textbf{NETCONF}: config delivery. \textbf{Telemetry}: sub-second streaming push! \\ \tabbottomrule
+      \textbf{DHCP Opt 43 / 148} & \textbf{Option 43}: tells Fit APs AC IP. \textbf{Option 148}: tells switches/ARs/APs \textbf{iMaster NCE-Campus IP/port \& NETCONF status} for PnP. \\ \tabhline
+      \textbf{LLDP / NETCONF / Telemetry} & \textbf{LLDP (802.1ab)}: reports L2 neighbors to NCE for topology restore. \textbf{NETCONF}: config delivery. \textbf{Telemetry}: sub-second streaming push. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}

@@ -8,11 +8,11 @@
 \pageheader[08 DCN VXLAN Core]{DCN VXLAN I: Spine-Leaf NVO Fabric, VNI Architecture \& Live VM Migration}{NVO Control/Data Decoupling, 16.7M Tenant VNIs, Live VM Mobility Without IP/MAC Change \& CloudEngine BD/NVE Model}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeViolet]{Spine-Leaf NVO (EVPN + VXLAN) Fabric \& Live VM Migration}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzDcnVxlanNvo}
+    \hwdiagram{\tikzDcnVxlanNvo}
     \vspace{-4pt}
   \end{center}
 
@@ -22,15 +22,15 @@
     \begin{tabularx}{\linewidth}{M{2.40cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Cloud DC Challenge} & \hdrtext{How VXLAN + EVPN (NVO) Solves It} \\
-      \textbf{1. Live VM Migration} & VMs migrate across server racks/Leafs inside a cluster without changing IP or MAC! VXLAN stretches L2 across an L3 Spine-Leaf fabric seamlessly! \\ \tabhline
-      \textbf{2. Multi-Tenant Scale} & Traditional 12-bit VLAN (4,094 max) exhausts fast in cloud DCs $\to$ 24-bit \textbf{VNI (16.7M)} scales effortlessly across thousands of tenants! \\ \tabhline
-      \textbf{3. MAC Table Explosion} & Core Spines forward purely on \textbf{Underlay VTEP IPs} (zero tenant VM MACs on Spines!); Leaf ToRs store only active local + remote peer MACs! \\ \tabhline
-      \textbf{4. Non-Blocking ECMP} & Eliminates L2 STP link blocking: all Spine-Leaf uplinks forward active-active via VXLAN UDP Src-Port entropy hashing! \\ \tabbottomrule
+      \textbf{1. Live VM Migration} & VMs migrate across server racks/Leafs inside a cluster without changing IP or MAC. VXLAN stretches L2 across an L3 Spine-Leaf fabric seamlessly. \\ \tabhline
+      \textbf{2. Multi-Tenant Scale} & Traditional 12-bit VLAN (4,094 max) exhausts fast in cloud DCs $\to$ 24-bit \textbf{VNI (16.7M)} scales effortlessly across thousands of tenants. \\ \tabhline
+      \textbf{3. MAC Table Explosion} & Core Spines forward purely on \textbf{Underlay VTEP IPs} (zero tenant VM MACs on Spines); Leaf ToRs store only active local + remote peer MACs. \\ \tabhline
+      \textbf{4. Non-Blocking ECMP} & Eliminates L2 STP link blocking: all Spine-Leaf uplinks forward active-active via VXLAN UDP Src-Port entropy hashing. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeGreen]{NVO Control/Data Plane Architecture (MPLS EVPN vs VXLAN EVPN)}
   {%
     \hwTabStyle{7.2}{9.2}{1.36}{2.5pt}
@@ -39,8 +39,8 @@
       \hdrstrut\hdrtext{Aspect} & \hdrtext{MPLS EVPN (WAN)} & \hdrtext{NVO VXLAN EVPN (DC)} \\
       \textbf{Control Plane} & MP-BGP EVPN & \textbf{MP-BGP EVPN} (RFC 7432) \\ \tabhline
       \textbf{Data Plane} & MPLS Labels & \textbf{VXLAN MAC-in-UDP (4789)} \\ \tabhline
-      \textbf{Tunnel Mapping} & 1 LSP per peer/FEC & \textbf{1 VXLAN Tunnel} per VTEP pair carries ALL VNIs! \\ \tabhline
-      \textbf{Underlay Req.} & MPLS / SR core & Pure \textbf{IPv4 OSPF / EBGP} (no MPLS needed!) \\ \tabbottomrule
+      \textbf{Tunnel Mapping} & 1 LSP per peer/FEC & \textbf{1 VXLAN Tunnel} per VTEP pair carries ALL VNIs. \\ \tabhline
+      \textbf{Underlay Req.} & MPLS / SR core & Pure \textbf{IPv4 OSPF / EBGP} (no MPLS needed) \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -52,11 +52,11 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{CE Switch Object} & \hdrtext{Exact Mapping in Lab 2 Distributed Fabric} \\
       \textbf{L2 Sub-IF $\to$ BD} & \cmd{Eth-Trunk1.1 mode l2} (\cmd{dot1q vid 1300}) $\to$ \cmd{bridge-domain 100} \\ \tabhline
-      \textbf{BD $\to$ L2 VNI + EVPN} & \cmd{[bd100] vxlan vni 100} + embedded \cmd{evpn} block (RD + RT!) \\ \tabhline
-      \textbf{VBDIF $\to$ VRF + L3 VNI} & \cmd{Vbdif100} binds \cmd{vpn-instance vpn1} (\cmd{vxlan vni 10000})! \\ \tabbottomrule
+      \textbf{BD $\to$ L2 VNI + EVPN} & \cmd{[bd100] vxlan vni 100} + embedded \cmd{evpn} block (RD + RT) \\ \tabhline
+      \textbf{VBDIF $\to$ VRF + L3 VNI} & \cmd{Vbdif100} binds \cmd{vpn-instance vpn1} (\cmd{vxlan vni 10000}). \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -66,29 +66,29 @@
 \pageheader[09 Dist GW + M-LAG]{DCN VXLAN II: M-LAG Anycast VTEP \& Distributed Gateway Mechanics}{Shared LoopBack0 Anycast VTEP vs Unique LoopBack1 RID, Identical NVE \& VBDIF MACs, ARP Host Collection \& Symmetric IRB}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeBlue]{M-LAG Anycast VTEP (\cmd{LoopBack0}) + Unique RID (\cmd{LoopBack1})}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzMlagAnycastVtep}
+    \hwdiagram{\tikzMlagAnycastVtep}
     \vspace{-4pt}
   \end{center}
 
-  \sectitle[ceeGreen]{Dual-Homed M-LAG + VXLAN Design Rules (Lab 2 Exam Favorite!)}
+  \sectitle[ceeGreen]{Dual-Homed M-LAG + VXLAN Design Rules (Lab 2 Exam Favorite)}
   {%
     \hwTabStyle{7.1}{9.0}{1.33}{2.6pt}
     \begin{tabularx}{\linewidth}{M{2.45cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Design Rule} & \hdrtext{Exact Requirement on CloudEngine M-LAG Leaf Pairs} \\
-      \textbf{1. Shared \cmd{LoopBack0}} & Both Leaf1A \& Leaf1B configure the \textbf{IDENTICAL \cmd{LoopBack0}} IP (\cmd{10.5.140.2/32}) as \cmd{[Nve1] source} $\Rightarrow$ remote Leafs see 1 logical Anycast VTEP with ECMP to both Leafs! \\ \tabhline
-      \textbf{2. Unique \cmd{LoopBack1}} & Each Leaf keeps a \textbf{UNIQUE \cmd{LoopBack1}} IP (\cmd{10.6.140.4} vs \cmd{.5}) for OSPF Router-ID, DFS Group source, and IBGP EVPN peering to Spine RRs! \\ \tabhline
-      \textbf{3. Shared \cmd{Nve1} MAC} & Configure \textbf{IDENTICAL \cmd{[Nve1] mac-address}} per M-LAG pair (Leaf1: \cmd{0000-5e00-0100}, Leaf2: \cmd{-0101}, Leaf3: \cmd{-0102}) for Symmetric IRB Router-MAC consistency! \\ \tabhline
-      \textbf{4. Shared \cmd{Vbdif} GW} & All Server Leafs share identical \cmd{Vbdif100} IP (\cmd{.10.254}) + MAC (\cmd{0000-5e00-0001}) + \cmd{arp collect host enable} + \cmd{arp distribute-gateway enable}! \\ \tabbottomrule
+      \textbf{1. Shared \cmd{LoopBack0}} & Both Leaf1A \& Leaf1B configure the \textbf{IDENTICAL \cmd{LoopBack0}} IP (\cmd{10.5.140.2/32}) as \cmd{[Nve1] source} $\Rightarrow$ remote Leafs see 1 logical Anycast VTEP with ECMP to both Leafs. \\ \tabhline
+      \textbf{2. Unique \cmd{LoopBack1}} & Each Leaf keeps a \textbf{UNIQUE \cmd{LoopBack1}} IP (\cmd{10.6.140.4} vs \cmd{.5}) for OSPF Router-ID, DFS Group source, and IBGP EVPN peering to Spine RRs. \\ \tabhline
+      \textbf{3. Shared \cmd{Nve1} MAC} & Configure \textbf{IDENTICAL \cmd{[Nve1] mac-address}} per M-LAG pair (Leaf1: \cmd{0000-5e00-0100}, Leaf2: \cmd{-0101}, Leaf3: \cmd{-0102}) for Symmetric IRB Router-MAC consistency. \\ \tabhline
+      \textbf{4. Shared \cmd{Vbdif} GW} & All Server Leafs share identical \cmd{Vbdif100} IP (\cmd{.10.254}) + MAC (\cmd{0000-5e00-0001}) + \cmd{arp collect host enable} + \cmd{arp distribute-gateway enable}. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeViolet]{Lab 2 Addressing, RD \& RT Planning Blueprint}
   {%
     \hwTabStyle{7.0}{8.9}{1.32}{2.4pt}
@@ -101,7 +101,7 @@
       \textbf{Leaf3A/B} & \cmd{10.5.140.6} & \cmd{.140.8 / .9} & Border / \cmd{1:1, 2:2} \\ \tabbottomrule
     \end{tabularx}\par
   }
-  \notebox[hybridbg]{headerbg}{Unique RD Rule: \normalfont Even inside the same M-LAG pair (Leaf1A vs Leaf1B), assign \textbf{UNIQUE RDs} (\cmd{3:100} vs \cmd{4:100}) so Spine RRs reflect BOTH Leafs' paths without hiding one!}
+  \notebox[hybridbg]{headerbg}{Unique RD Rule: \normalfont Even inside the same M-LAG pair (Leaf1A vs Leaf1B), assign \textbf{UNIQUE RDs} (\cmd{3:100} vs \cmd{4:100}) so Spine RRs reflect BOTH Leafs' paths without hiding one}
 
   \vspace{6pt}
   \sectitle[wireOrange]{Symmetric IRB Packet Flow Summary (VM2 $\to$ VM3)}
@@ -111,11 +111,11 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{\#} & \hdrtext{Inter-Subnet Distributed Forwarding Steps (Lab 2)} \\
       \textbf{1} & VM2 (\cmd{.20.1}) sends to GW \cmd{Vbdif200} (\cmd{0000-5e00-0002}) on Leaf1A/B. \\ \tabhline
-      \textbf{2} & Leaf1 routes in \cmd{vpn1} $\to$ hits \cmd{192.168.10.2/32} (NH \cmd{10.5.140.4}, L3VNI \cmd{10000}, DMAC = Leaf2 Nve1 MAC \cmd{0000-5e00-0101})! \\ \tabhline
-      \textbf{3} & Leaf2 decaps L3VNI \cmd{10000}, routes in \cmd{vpn1}, resolves local ARP for VM3 (\cmd{.10.2}) \& delivers via \cmd{Eth-Trunk1.1} (VLAN 1300)! \\ \tabbottomrule
+      \textbf{2} & Leaf1 routes in \cmd{vpn1} $\to$ hits \cmd{192.168.10.2/32} (NH \cmd{10.5.140.4}, L3VNI \cmd{10000}, DMAC = Leaf2 Nve1 MAC \cmd{0000-5e00-0101}). \\ \tabhline
+      \textbf{3} & Leaf2 decaps L3VNI \cmd{10000}, routes in \cmd{vpn1}, resolves local ARP for VM3 (\cmd{.10.2}) \& delivers via \cmd{Eth-Trunk1.1} (VLAN 1300). \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -125,11 +125,11 @@
 \pageheader[10 EVPN Lab 2 CLI]{DCN VXLAN III: BGP EVPN Control Plane \& Border Leaf Egress (Lab 2)}{CloudEngine \cmd{evpn-overlay enable}, Spine RR Reflection, Embedded BD EVPN CLI, Border Leaf Inter-VPN Leak \& \cmd{service type tunnel}}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeViolet]{Lab 2 BGP EVPN Distributed Gateway \& Border Leaf Egress Flow}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzDcnEvpnBorder}
+    \hwdiagram{\tikzDcnEvpnBorder}
     \vspace{-4pt}
   \end{center}
 
@@ -139,12 +139,12 @@
     \begin{tabularx}{\linewidth}{M{2.00cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Block} & \hdrtext{Exact CloudEngine FM6857 Commands} \\
-      \textbf{1. EVPN + BGP} & \cmd{evpn-overlay enable} (\textbf{Mandatory on ALL Spines \& Leafs!})\newline
+      \textbf{1. EVPN + BGP} & \cmd{evpn-overlay enable} (\textbf{Mandatory on ALL Spines \& Leafs})\newline
         \cmd{bgp 100} $\to$ \cmd{router-id 10.6.140.4} $\vert$ \cmd{peer 10.6.140.2 connect-interface LoopBack1}\newline
         \cmd{l2vpn-family evpn} $\to$ \cmd{peer 10.6.140.2 enable} $\vert$ \cmd{peer 10.6.140.2 advertise irb} \\ \tabhline
       \textbf{2. BD + EVPN} & \cmd{bridge-domain 100} $\to$ \cmd{vxlan vni 100} $\to$ \cmd{evpn}\newline
         \cmd{route-distinguisher 3:100} $\vert$ \cmd{vpn-target 100:1}\newline
-        \cmd{vpn-target 1000:1 export-extcommunity} (exports IRB into \cmd{vpn1}!) \\ \tabhline
+        \cmd{vpn-target 1000:1 export-extcommunity} (exports IRB into \cmd{vpn1}) \\ \tabhline
       \textbf{3. NVE + VRF} & \cmd{int Nve1} $\to$ \cmd{source 10.5.140.2} $\vert$ \cmd{mac-address 0000-5e00-0100}\newline
         \cmd{vni 100 head-end peer-list protocol bgp}\newline
         \cmd{ip vpn-instance vpn1} $\to$ \cmd{vxlan vni 10000} $\vert$ \cmd{vpn-target 1000:1 evpn} \\ \tabhline
@@ -153,9 +153,9 @@
         \cmd{int Eth-Trunk1.1 mode l2} $\to$ \cmd{encapsulation dot1q vid 1300} $\vert$ \cmd{bridge-domain 100} \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[wireOrange]{Border Leaf Egress \& Inter-VPN Leak CLI (Lab 2 — Leaf3A)}
   {%
     \hwTabStyle{7.0}{8.9}{1.32}{2.5pt}
@@ -175,5 +175,5 @@
       \textbf{5. Verify} & \cmd{display vxlan tunnel} (\cmd{dynamic}) $\vert$ \cmd{display bgp evpn all routing-table mac-route} $\vert$ \cmd{display ip routing-table vpn-instance vpn1} \\ \tabbottomrule
     \end{tabularx}\par
   }
-  \notebox[hybridbg]{headerbg}{CE Syntax Difference: \normalfont Unlike Campus S5731 (\cmd{evpn vpn-instance} + \cmd{evpn binding}), CloudEngine DCN embeds \cmd{evpn} directly inside \cmd{bridge-domain} and requires \cmd{evpn-overlay enable}!}
-\end{minipage}
+  \notebox[hybridbg]{headerbg}{CE Syntax Difference: \normalfont Unlike Campus S5731 (\cmd{evpn vpn-instance} + \cmd{evpn binding}), CloudEngine DCN embeds \cmd{evpn} directly inside \cmd{bridge-domain} and requires \cmd{evpn-overlay enable}}
+\end{hwcol}

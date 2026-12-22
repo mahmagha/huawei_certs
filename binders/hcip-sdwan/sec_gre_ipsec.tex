@@ -8,11 +8,11 @@
 \pageheader[04 GRE Technology]{GRE Technology: Encapsulation, Keepalive, Key \& Checksum (Lab 1)}{Layer 3 IP Protocol 47 Tunneling, Passenger/Encap/Transport Layers, Keepalive Detection, Key/Checksum Security \& Lab 1 VRP CLI}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeViolet]{GRE Frame Anatomy (Protocol 47) \& Lab 1 Spoke--Hub Tunnel}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzGreEncap}
+    \hwdiagram{\tikzGreEncap}
     \vspace{-4pt}
   \end{center}
 
@@ -22,15 +22,15 @@
     \begin{tabularx}{\linewidth}{M{2.35cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{GRE Feature} & \hdrtext{Exact Behavior \& Huawei AR6120 Rules} \\
-      \textbf{Encapsulation (+24B)} & Adds 20\,B Delivery IP Header (\textbf{Protocol 47}) + 4\,B Base GRE Header (up to 12\,B with Checksum + Key). Supports IPv4, IPv6, OSPF/RIP multicast! \\ \tabhline
-      \textbf{GRE Keepalive} & By default, a GRE \cmd{Tunnel} stays \textbf{Up} even if the remote peer dies (stateless!) $\to$ enable \cmd{keepalive [period 5] [retry-times 3]} to tear down Tunnel after 3 missed replies ($15$\,s)! \\ \tabhline
-      \textbf{GRE Key (Lab 1.2)} & \cmd{gre key <digits>} inserts a 32-bit key in GRE header (\cmd{K=1}); both ends \textbf{MUST match identically} or packets are silently dropped! \\ \tabhline
-      \textbf{GRE Checksum} & \cmd{gre checksum} (\cmd{C=1}) computes end-to-end integrity checksum over GRE header + payload (must match on both ends!). \\ \tabbottomrule
+      \textbf{Encapsulation (+24B)} & Adds 20\,B Delivery IP Header (\textbf{Protocol 47}) + 4\,B Base GRE Header (up to 12\,B with Checksum + Key). Supports IPv4, IPv6, OSPF/RIP multicast. \\ \tabhline
+      \textbf{GRE Keepalive} & By default, a GRE \cmd{Tunnel} stays \textbf{Up} even if the remote peer dies (stateless) $\to$ enable \cmd{keepalive [period 5] [retry-times 3]} to tear down Tunnel after 3 missed replies ($15$\,s). \\ \tabhline
+      \textbf{GRE Key (Lab 1.2)} & \cmd{gre key <digits>} inserts a 32-bit key in GRE header (\cmd{K=1}); both ends \textbf{MUST match identically} or packets are silently dropped. \\ \tabhline
+      \textbf{GRE Checksum} & \cmd{gre checksum} (\cmd{C=1}) computes end-to-end integrity checksum over GRE header + payload (must match on both ends). \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeGreen]{GRE Tunnel Configuration \& Verification Playbook (Lab 1)}
   {%
     \hwTabStyle{7.1}{9.1}{1.35}{2.6pt}
@@ -42,7 +42,7 @@
         \cmd{source 20.1.1.1} $\vert$ \cmd{destination 20.1.1.2} \\ \tabhline
       \textbf{2. Keepalive / Sec} & \cmd{keepalive} (def: \cmd{period 5 retry-times 3})\newline
         \cmd{gre checksum} $\vert$ \cmd{gre key 123} \\ \tabhline
-      \textbf{3. Static Route} & \cmd{ip route-static 10.2.1.0 24 Tunnel 0/0/1} (routes branch traffic into GRE tunnel!) \\ \tabhline
+      \textbf{3. Static Route} & \cmd{ip route-static 10.2.1.0 24 Tunnel 0/0/1} (routes branch traffic into GRE tunnel) \\ \tabhline
       \textbf{4. Verify} & \cmd{display interface Tunnel 0/0/1} (check \cmd{UP/UP}, \cmd{key 123}, \cmd{keepalive enable}) $\vert$ \cmd{ping 40.1.1.1} \\ \tabbottomrule
     \end{tabularx}\par
   }
@@ -54,13 +54,13 @@
     \begin{tabularx}{\linewidth}{K{0.65cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{\#} & \hdrtext{Common Root Cause When GRE Tunnel Fails} \\
-      \textbf{1} & \textbf{No Underlay Route:} Tunnel source/destination public IPs are not mutually reachable across intermediate routers! \\ \tabhline
-      \textbf{2} & \textbf{Recursive Routing Loop:} Static/IGP route to the Tunnel \textbf{destination IP} accidentally points INTO \cmd{Tunnel0/0/1} itself! \\ \tabhline
-      \textbf{3} & \textbf{GRE Key / Checksum Mismatch:} One end has \cmd{gre key 123} while the other has no key or a different key (tunnel stays Up, data drops!). \\ \tabhline
+      \textbf{1} & \textbf{No Underlay Route:} Tunnel source/destination public IPs are not mutually reachable across intermediate routers. \\ \tabhline
+      \textbf{2} & \textbf{Recursive Routing Loop:} Static/IGP route to the Tunnel \textbf{destination IP} accidentally points INTO \cmd{Tunnel0/0/1} itself. \\ \tabhline
+      \textbf{3} & \textbf{GRE Key / Checksum Mismatch:} One end has \cmd{gre key 123} while the other has no key or a different key (tunnel stays Up, data drops). \\ \tabhline
       \textbf{4} & \textbf{ACL / FW Block:} Intermediate firewall blocks IP Protocol \textbf{47} (GRE). \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -70,11 +70,11 @@
 \pageheader[05 IPsec VPN Core]{IPsec VPN I: AH vs ESP, Tunnel vs Transport, IKEv1 / IKEv2 \& ACL Policy (Lab 2.1)}{IPsec Security Framework, SA 3-Tuple, IKEv1 Main vs Aggressive Mode, IKEv2, NAT-T (UDP 4500) \& Lab 2.1 VRP CLI}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeBlue]{IKE Two-Phase SA Setup \& ESP Tunnel vs Transport Encapsulation}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzIpsecMode}
+    \hwdiagram{\tikzIpsecMode}
     \vspace{-4pt}
   \end{center}
 
@@ -84,15 +84,15 @@
     \begin{tabularx}{\linewidth}{M{2.30cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{IPsec Element} & \hdrtext{Exact Specification \& Exam Distinctions} \\
-      \textbf{AH (51) vs ESP (50)} & \textbf{AH}: Integrity + Auth + Anti-Replay (NO encryption; authenticates outer IP $\to$ \textbf{breaks behind NAT!}). \textbf{ESP}: Encryption (AES/3DES/DES) + Auth (SHA1/SHA2) + Anti-Replay (\textbf{NAT-T compatible!}). \\ \tabhline
-      \textbf{SA 3-Tuple} & Uniquely identified by \textbf{\cmd{<SPI, Dest IP, Security Protocol (AH/ESP)>}}. IPsec SAs are \textbf{unidirectional} (need 1 pair for bidirectional traffic!). \\ \tabhline
-      \textbf{IKEv1 Modes} & \textbf{Main Mode (6 msgs)}: encrypts peer identity (msgs 5--6), requires static peer IP for PSK. \textbf{Aggressive Mode (3 msgs)}: faster, supports dynamic peer IP (NAT/FQDN), sends ID in cleartext! \\ \tabhline
-      \textbf{NAT Traversal} & Wraps ESP inside \textbf{UDP 4500} when NAT is detected in Phase 1 (allows IPsec through PAT gateways!). \\ \tabbottomrule
+      \textbf{AH (51) vs ESP (50)} & \textbf{AH}: Integrity + Auth + Anti-Replay (NO encryption; authenticates outer IP $\to$ \textbf{breaks behind NAT}). \textbf{ESP}: Encryption (AES/3DES/DES) + Auth (SHA1/SHA2) + Anti-Replay (\textbf{NAT-T compatible}). \\ \tabhline
+      \textbf{SA 3-Tuple} & Uniquely identified by \textbf{\cmd{<SPI, Dest IP, Security Protocol (AH/ESP)>}}. IPsec SAs are \textbf{unidirectional} (need 1 pair for bidirectional traffic). \\ \tabhline
+      \textbf{IKEv1 Modes} & \textbf{Main Mode (6 msgs)}: encrypts peer identity (msgs 5--6), requires static peer IP for PSK. \textbf{Aggressive Mode (3 msgs)}: faster, supports dynamic peer IP (NAT/FQDN), sends ID in cleartext. \\ \tabhline
+      \textbf{NAT Traversal} & Wraps ESP inside \textbf{UDP 4500} when NAT is detected in Phase 1 (allows IPsec through PAT gateways). \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeGreen]{ACL-Based IPsec Policy Configuration Playbook (Lab 2.1 — RouterA)}
   {%
     \hwTabStyle{7.0}{8.9}{1.31}{2.5pt}
@@ -100,20 +100,20 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Step} & \hdrtext{Exact Huawei VRP Commands} \\
       \textbf{1. IKE Proposal} & \cmd{ike proposal 1} $\to$ \cmd{encryption-algorithm aes-cbc-128}\newline
-        \cmd{authentication-algorithm md5} (must match both ends!) \\ \tabhline
+        \cmd{authentication-algorithm md5} (must match both ends) \\ \tabhline
       \textbf{2. IKE Peer} & \cmd{ike local-name huawei} $\vert$ \cmd{ike peer a v1}\newline
         \cmd{exchange-mode main} $\vert$ \cmd{ike-proposal 1} $\vert$ \cmd{local-id-type name}\newline
         \cmd{remote-name huawei2} $\vert$ \cmd{remote-address 202.38.163.2}\newline
         \cmd{pre-shared-key simple hello} $\vert$ \cmd{local-address 202.38.163.1} \\ \tabhline
-      \textbf{3. Traffic ACL} & \cmd{acl 3000} $\to$ \cmd{rule permit ip source 10.1.1.0 0.0.0.255 destination 10.1.2.0 0.0.0.255} (mirror on RouterB!) \\ \tabhline
+      \textbf{3. Traffic ACL} & \cmd{acl 3000} $\to$ \cmd{rule permit ip source 10.1.1.0 0.0.0.255 destination 10.1.2.0 0.0.0.255} (mirror on RouterB) \\ \tabhline
       \textbf{4. IPsec Prop} & \cmd{ipsec proposal xy} $\to$ \cmd{encapsulation-mode tunnel}\newline
         \cmd{transform esp} $\vert$ \cmd{esp authentication-algorithm sha1} $\vert$ \cmd{esp encryption-algorithm des} \\ \tabhline
       \textbf{5. Policy \& IF} & \cmd{ipsec policy test 1 isakmp} $\to$ \cmd{security acl 3000} $\vert$ \cmd{proposal xy} $\vert$ \cmd{ike-peer a}\newline
-        \cmd{[GE0/0/1] ipsec policy test} (1 policy group per IF!) \\ \tabhline
+        \cmd{[GE0/0/1] ipsec policy test} (1 policy group per IF) \\ \tabhline
       \textbf{6. Verify} & \cmd{display ike sa} (\cmd{RD|ST} Phase 1 \& 2) $\vert$ \cmd{display ipsec sa} \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -123,11 +123,11 @@
 \pageheader[06 GRE over IPsec]{IPsec VPN II: GRE over IPsec, IPsec Profiles \& ACL vs Tunnel Comparison (Lab 2.2)}{Combining GRE Multicast with IPsec Encryption, \cmd{ipsec profile} on Tunnel Interfaces, ACL vs Tunnel Trade-Offs \& Lab 2.2 CLI}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeViolet]{GRE over IPsec Encapsulation Flow \& Wire Frame (Lab 2.2)}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzGreOverIpsec}
+    \hwdiagram{\tikzGreOverIpsec}
     \vspace{-4pt}
   \end{center}
 
@@ -137,24 +137,24 @@
     \begin{tabularx}{\linewidth}{M{2.05cm} M{3.35cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Dimension} & \hdrtext{ACL-Based (\cmd{ipsec policy})} & \hdrtext{Tunnel IF (\cmd{ipsec profile})} \\
-      \textbf{Traffic Scope} & Unicast IPv4 matching ACL only (NO multicast / OSPF!) & \textbf{All routed traffic} via Tunnel IF (GRE carries OSPF/multicast/IPv6!) \\ \tabhline
-      \textbf{Routing Support} & Static policy matching; hard to run dynamic routing & \textbf{Native dynamic routing} (OSPF / IS-IS / BGP over GRE/IPsec!) \\ \tabhline
-      \textbf{Config Scaling} & Must maintain symmetric mirror ACLs on both gateways & \textbf{Simple routing}: just point routes to \cmd{Tunnel0/0/1} (no mirror ACLs!) \\ \tabhline
-      \textbf{Bind Target} & Physical egress interface (\cmd{[GE0/0/1] ipsec policy}) & \textbf{Tunnel IF ONLY} (\cmd{gre}, \cmd{mgre}, or \cmd{ipsec}; 1 profile per Tunnel!) \\ \tabbottomrule
+      \textbf{Traffic Scope} & Unicast IPv4 matching ACL only (NO multicast / OSPF) & \textbf{All routed traffic} via Tunnel IF (GRE carries OSPF/multicast/IPv6) \\ \tabhline
+      \textbf{Routing Support} & Static policy matching; hard to run dynamic routing & \textbf{Native dynamic routing} (OSPF / IS-IS / BGP over GRE/IPsec) \\ \tabhline
+      \textbf{Config Scaling} & Must maintain symmetric mirror ACLs on both gateways & \textbf{Simple routing}: just point routes to \cmd{Tunnel0/0/1} (no mirror ACLs) \\ \tabhline
+      \textbf{Bind Target} & Physical egress interface (\cmd{[GE0/0/1] ipsec policy}) & \textbf{Tunnel IF ONLY} (\cmd{gre}, \cmd{mgre}, or \cmd{ipsec}; 1 profile per Tunnel) \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeGreen]{GRE over IPsec Configuration Playbook (Lab 2.2 — RouterA)}
   {%
     \hwTabStyle{7.1}{9.1}{1.35}{2.6pt}
     \begin{tabularx}{\linewidth}{M{1.95cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Step} & \hdrtext{Exact Huawei VRP Commands} \\
-      \textbf{1. IKE + Prop} & Reuse \cmd{ike proposal 1}, \cmd{ike peer a v1} (note: \cmd{remote-address} optional when bound via GRE!), and \cmd{ipsec proposal xy}. \\ \tabhline
+      \textbf{1. IKE + Prop} & Reuse \cmd{ike proposal 1}, \cmd{ike peer a v1} (note: \cmd{remote-address} optional when bound via GRE), and \cmd{ipsec proposal xy}. \\ \tabhline
       \textbf{2. IPsec Profile} & \cmd{ipsec profile test1}\newline
-        \cmd{ike-peer a} $\vert$ \cmd{proposal xy} (no security ACL needed!) \\ \tabhline
+        \cmd{ike-peer a} $\vert$ \cmd{proposal xy} (no security ACL needed) \\ \tabhline
       \textbf{3. GRE Tunnel} & \cmd{interface Tunnel 0/0/1} $\to$ \cmd{ip address 192.168.1.1 24}\newline
         \cmd{tunnel-protocol gre} $\vert$ \cmd{source 202.38.163.1} $\vert$ \cmd{destination 202.38.163.2}\newline
         \cmd{ipsec profile test1} \\ \tabhline
@@ -170,8 +170,8 @@
     \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Field Best Practice} & \hdrtext{Why It Matters on Live WANs} \\
-      \textbf{TCP MSS Clamp} & GRE (+24B) + ESP Tunnel (+50--60B) shrinks effective MTU $\to$ set \cmd{[Tun] tcp adjust-mss 1360} to avoid fragmentation! \\ \tabhline
-      \textbf{Transport Mode} & Using \cmd{encapsulation-mode transport} for GRE-over-IPsec saves 20\,B by reusing GRE's outer IP header! \\ \tabbottomrule
+      \textbf{TCP MSS Clamp} & GRE (+24B) + ESP Tunnel (+50--60B) shrinks effective MTU $\to$ set \cmd{[Tun] tcp adjust-mss 1360} to avoid fragmentation. \\ \tabhline
+      \textbf{Transport Mode} & Using \cmd{encapsulation-mode transport} for GRE-over-IPsec saves 20\,B by reusing GRE's outer IP header. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}

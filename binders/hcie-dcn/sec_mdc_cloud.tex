@@ -8,11 +8,11 @@
 \pageheader[14 MDC Arch]{Multi-DC Solution I: iMaster NCE-Fabric MDC Architecture (Lab 3)}{Hierarchical Multi-DC Orchestration (MDC $\to$ DC1/DC2 NCE-Fabric), Global Tenant VPCs, Cross-DC Policy Sync \& Fault Isolation}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[fiberAqua]{iMaster NCE-Fabric MDC (Multi-DC Controller) Architecture (Lab 3)}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzHcieDcnMdcArch}
+    \hwdiagram{\tikzHcieDcnMdcArch}
     \vspace{-4pt}
   \end{center}
 
@@ -22,15 +22,15 @@
     \begin{tabularx}{\linewidth}{M{2.10cm} M{3.30cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Dimension} & \hdrtext{Local NCE-Fabric (DC1/DC2)} & \hdrtext{iMaster NCE-Fabric MDC} \\
-      \textbf{Control Scope} & Single physical DC fabric & \textbf{Multiple geo-distributed DCs + Clouds!} \\ \tabhline
-      \textbf{Tenant VPCs} & Local DC VPCs only & \textbf{Global cross-DC VPCs} (1-click stretch!) \\ \tabhline
-      \textbf{DCI Stitching} & Manual Border Leaf config & \textbf{Automated EVPN DCI} tunnel \& route sync! \\ \tabhline
-      \textbf{Fault Domain} & Local DC autonomy & MDC outage does NOT disrupt local DC controllers! \\ \tabbottomrule
+      \textbf{Control Scope} & Single physical DC fabric & \textbf{Multiple geo-distributed DCs + Clouds} \\ \tabhline
+      \textbf{Tenant VPCs} & Local DC VPCs only & \textbf{Global cross-DC VPCs} (1-click stretch) \\ \tabhline
+      \textbf{DCI Stitching} & Manual Border Leaf config & \textbf{Automated EVPN DCI} tunnel \& route sync. \\ \tabhline
+      \textbf{Fault Domain} & Local DC autonomy & MDC outage does NOT disrupt local DC controllers. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeGreen]{Lab 3 MDC Deployment Sequence (V100R023)}
   {%
     \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
@@ -39,7 +39,7 @@
       \hdrstrut\hdrtext{\#} & \hdrtext{MDC Multi-DC Onboarding Steps} \\
       \textbf{1} & Deploy independent \textbf{NCE-Fabric DC1} \& \textbf{NCE-Fabric DC2} managing local Spine-Leaf fabrics. \\ \tabhline
       \textbf{2} & Register DC1 \& DC2 controllers as managed regions inside \textbf{iMaster NCE-Fabric MDC}. \\ \tabhline
-      \textbf{3} & Configure DCI Border Leaf links (EBGP EVPN) and orchestrate stretched L2/L3 VPCs from MDC GUI! \\ \tabbottomrule
+      \textbf{3} & Configure DCI Border Leaf links (EBGP EVPN) and orchestrate stretched L2/L3 VPCs from MDC GUI. \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -52,12 +52,12 @@
       \hdrstrut\hdrtext{DCI Step} & \hdrtext{Huawei CloudEngine Border Leaf Syntax} \\
       \textbf{1. EBGP EVPN} & \cmd{bgp 65001} $\to$ \cmd{peer 10.2.0.1 as-number 65002} $\to$ \cmd{peer 10.2.0.1 ebgp-max-hop 2} $\to$ \cmd{connect-interface LoopBack1} \\ \tabhline
       \textbf{2. EVPN Family} & \cmd{l2vpn-family evpn} $\to$ \cmd{undo policy vpn-target} $\to$ \cmd{peer 10.2.0.1 enable} $\to$ \cmd{peer 10.2.0.1 advertise encap-type vxlan} \\ \tabhline
-      \textbf{3. Global VNI} & Match L2/L3 VNIs \& RT pools across DC1/DC2 (or remap via Border Leaf \cmd{vxlan vni} translation!) \\ \tabhline
-      \textbf{4. Verify CLI} & \cmd{display bgp evpn all peer} (\cmd{Established}) $\vert$ \cmd{display vxlan tunnel} (DCI VXLAN tunnel \cmd{up}!) \\ \tabbottomrule
+      \textbf{3. Global VNI} & Match L2/L3 VNIs \& RT pools across DC1/DC2 (or remap via Border Leaf \cmd{vxlan vni} translation) \\ \tabhline
+      \textbf{4. Verify CLI} & \cmd{display bgp evpn all peer} (\cmd{Established}) $\vert$ \cmd{display vxlan tunnel} (DCI VXLAN tunnel \cmd{up}) \\ \tabbottomrule
     \end{tabularx}\par
   }
-  \notebox[hybridbg]{withdrawnred}{\trap{MDC Southbound Sync:} \normalfont Always deploy local underlay \& Border Leaf IP reachability BEFORE creating Global VPCs in MDC—if DC1/DC2 local controllers lose NTP sync, MDC REST tokens reject!}
-\end{minipage}
+  \notebox[hybridbg]{withdrawnred}{\trap{MDC Southbound Sync:} \normalfont Always deploy local underlay \& Border Leaf IP reachability BEFORE creating Global VPCs in MDC—if DC1/DC2 local controllers lose NTP sync, MDC REST tokens reject}
+\end{hwcol}
 
 \clearpage
 
@@ -67,37 +67,37 @@
 \pageheader[15 Active-Active]{Multi-DC Solution II: Active-Active Dual-DC DCI \& Anti-Tromboning (Lab 1.2 DCI / Lab 3 MDC)}{Segmented EVPN DCI (Option B/C), VXLAN-to-VXLAN vs SRv6 DCI, North-South /32 Host Route Injection \& East-West Local GW}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeViolet]{Active-Active Dual-DC Segmented EVPN DCI \& Anti-Tromboning}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzHcieDcnDci}
+    \hwdiagram{\tikzHcieDcnDci}
     \vspace{-4pt}
   \end{center}
 
-  \sectitle[ceeBlue]{DCI Interconnection Models Comparison (HCIE-DCN Core!)}
+  \sectitle[ceeBlue]{DCI Interconnection Models Comparison (HCIE-DCN Core)}
   {%
     \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
     \begin{tabularx}{\linewidth}{M{2.25cm} M{2.55cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{DCI Architecture} & \hdrtext{Encapsulation} & \hdrtext{Fault Isolation \& Best Fit} \\
-      \textbf{E2E VXLAN} & Single VXLAN domain & Poor isolation (BUM/ARP stretches across WAN); small metro DCs only! \\ \tabhline
-      \textbf{Segmented EVPN} & \textbf{VXLAN $\leftrightarrow$ VXLAN / SRv6} & \textbf{Best Practice!} Border Leafs terminate local VXLAN \& re-originate EVPN across DCI! \\ \tabhline
-      \textbf{L3-Only DCI} & EVPN Type 5 / L3VPN & Cleanest isolation (no L2 stretch); used when cross-DC live VM move is not required! \\ \tabbottomrule
+      \textbf{E2E VXLAN} & Single VXLAN domain & Poor isolation (BUM/ARP stretches across WAN); small metro DCs only. \\ \tabhline
+      \textbf{Segmented EVPN} & \textbf{VXLAN $\leftrightarrow$ VXLAN / SRv6} & \textbf{Best Practice} Border Leafs terminate local VXLAN \& re-originate EVPN across DCI. \\ \tabhline
+      \textbf{L3-Only DCI} & EVPN Type 5 / L3VPN & Cleanest isolation (no L2 stretch); used when cross-DC live VM move is not required. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[wireOrange]{Solving Active-Active Dual-DC Traffic Traps}
   {%
     \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
     \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Active-Active Trap} & \hdrtext{Huawei CloudFabric Solution} \\
-      \textbf{North-South Hairpin} & Border Leaf advertises \textbf{EVPN /32 Host Routes} (converted from Type 2) + \textbf{GSLB} so external traffic enters the VM's exact active DC! \\ \tabhline
-      \textbf{East-West Hairpin} & Deploy Distributed Anycast \cmd{Vbdif} gateways in BOTH DC1 \& DC2 so local VMs route locally! \\ \tabhline
-      \textbf{DCI BUM Flood} & Enable \textbf{ARP Broadcast Suppression} + Border Leaf BUM rate-limiting on DCI uplinks! \\ \tabbottomrule
+      \textbf{North-South Hairpin} & Border Leaf advertises \textbf{EVPN /32 Host Routes} (converted from Type 2) + \textbf{GSLB} so external traffic enters the VM's exact active DC. \\ \tabhline
+      \textbf{East-West Hairpin} & Deploy Distributed Anycast \cmd{Vbdif} gateways in BOTH DC1 \& DC2 so local VMs route locally. \\ \tabhline
+      \textbf{DCI BUM Flood} & Enable \textbf{ARP Broadcast Suppression} + Border Leaf BUM rate-limiting on DCI uplinks. \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -108,14 +108,14 @@
     \begin{tabularx}{\linewidth}{M{2.00cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{DCI Option} & \hdrtext{Huawei CloudEngine / NE8000 VRPv8 Config} \\
-      \textbf{Opt B (VXLAN)} & \cmd{l2vpn-family evpn} $\to$ \cmd{peer 10.2.0.1 next-hop-local} $\to$ \cmd{peer 10.2.0.1 advertise irb} (re-originates VTEP!) \\ \tabhline
-      \textbf{Opt C (WAN)} & \cmd{peer <asbr> label-route-capability} + \cmd{peer <dc2-rr> next-hop-invariable} (zero EVPN on transit ASBRs!) \\ \tabhline
+      \textbf{Opt B (VXLAN)} & \cmd{l2vpn-family evpn} $\to$ \cmd{peer 10.2.0.1 next-hop-local} $\to$ \cmd{peer 10.2.0.1 advertise irb} (re-originates VTEP) \\ \tabhline
+      \textbf{Opt C (WAN)} & \cmd{peer <asbr> label-route-capability} + \cmd{peer <dc2-rr> next-hop-invariable} (zero EVPN on transit ASBRs) \\ \tabhline
       \textbf{Host Export} & \cmd{ipv4-family vpn-instance vpn1} $\to$ \cmd{import-route direct} $\vert$ \cmd{peer <wan-pe> route-policy HOST32 export} \\ \tabhline
       \textbf{Verify CLI} & \cmd{display bgp evpn all routing-table mac-route} (verify remote DC Border NextHop) $\vert$ \cmd{display ip routing-table vpn-instance vpn1} \\ \tabbottomrule
     \end{tabularx}\par
   }
-  \notebox[hybridbg]{withdrawnred}{\trap{Split-Horizon DCI Loop:} \normalfont In Segmented EVPN Option B with dual Border Leafs per DC, configure matching \cmd{dci-esi} (or \cmd{split-horizon}) on the Border pair so BUM never loops back into DC1!}
-\end{minipage}
+  \notebox[hybridbg]{withdrawnred}{\trap{Split-Horizon DCI Loop:} \normalfont In Segmented EVPN Option B with dual Border Leafs per DC, configure matching \cmd{dci-esi} (or \cmd{split-horizon}) on the Border pair so BUM never loops back into DC1}
+\end{hwcol}
 
 \clearpage
 
@@ -125,11 +125,11 @@
 \pageheader[16 Multi-Cloud]{Multi-Cloud Solution: Hybrid Public Cloud VPC Interworking (Lab 3)}{Connecting On-Prem CloudFabric to Public Cloud VPCs (Huawei Cloud / AWS / Azure), Unified Policy \& Direct Connect / IPsec}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeBlue]{Hybrid Multi-Cloud Architecture (On-Prem CloudFabric $\leftrightarrow$ Public VPCs)}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzHcieDcnMCloud}
+    \hwdiagram{\tikzHcieDcnMCloud}
     \vspace{-4pt}
   \end{center}
 
@@ -139,22 +139,22 @@
     \begin{tabularx}{\linewidth}{M{2.30cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Connectivity Mode} & \hdrtext{Performance, Security \& Use Case} \\
-      \textbf{Direct Connect} & Dedicated carrier private line (MSTP/WDM/MPLS) into cloud PoP: deterministic low latency, high BW (core production workloads!). \\ \tabhline
-      \textbf{IPsec VPN / vGW} & Encrypted overlay over Internet to cloud virtual gateway: fast low-cost rollout for dev/test or backup links! \\ \tabhline
-      \textbf{Unified MDC Policy} & NCE-Fabric MDC syncs security groups, NAT, and BGP routes consistently across on-prem \& public cloud VPCs! \\ \tabbottomrule
+      \textbf{Direct Connect} & Dedicated carrier private line (MSTP/WDM/MPLS) into cloud PoP: deterministic low latency, high BW (core production workloads). \\ \tabhline
+      \textbf{IPsec VPN / vGW} & Encrypted overlay over Internet to cloud virtual gateway: fast low-cost rollout for dev/test or backup links. \\ \tabhline
+      \textbf{Unified MDC Policy} & NCE-Fabric MDC syncs security groups, NAT, and BGP routes consistently across on-prem \& public cloud VPCs. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeViolet]{Multi-Cloud Design Considerations}
   {%
     \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
     \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Factor} & \hdrtext{Engineering Requirement} \\
-      \textbf{IP Address Plan} & Enforce strictly non-overlapping CIDR blocks across DC1, DC2, and all Public Cloud VPCs! \\ \tabhline
-      \textbf{Dual Cloud Links} & Terminate redundant Direct Connect circuits on dual Border Leafs (M-LAG) with BFD + EBGP! \\ \tabbottomrule
+      \textbf{IP Address Plan} & Enforce strictly non-overlapping CIDR blocks across DC1, DC2, and all Public Cloud VPCs. \\ \tabhline
+      \textbf{Dual Cloud Links} & Terminate redundant Direct Connect circuits on dual Border Leafs (M-LAG) with BFD + EBGP. \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -166,10 +166,10 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Cloud Link} & \hdrtext{Huawei CloudEngine / USG VRPv8 Config} \\
       \textbf{1. EBGP + BFD} & \cmd{bgp 65001} $\to$ \cmd{ipv4-family vpn-instance vpn1} $\to$ \cmd{peer 169.254.1.1 as-number 64512} $\to$ \cmd{peer 169.254.1.1 bfd enable} \\ \tabhline
-      \textbf{2. Backup Path} & Prefer Direct Connect via \cmd{preferred-value} / \cmd{local-preference 200}; IPsec VPN stays active standby (\cmd{as-path prepend})! \\ \tabhline
-      \textbf{3. MSS Clamp} & \cmd{int Tunnel0/0/1} $\to$ \cmd{tcp adjust-mss 1360} (prevents IPsec + VXLAN MTU blackhole drops!) \\ \tabhline
+      \textbf{2. Backup Path} & Prefer Direct Connect via \cmd{preferred-value} / \cmd{local-preference 200}; IPsec VPN stays active standby (\cmd{as-path prepend}). \\ \tabhline
+      \textbf{3. MSS Clamp} & \cmd{int Tunnel0/0/1} $\to$ \cmd{tcp adjust-mss 1360} (prevents IPsec + VXLAN MTU blackhole drops) \\ \tabhline
       \textbf{4. Verify CLI} & \cmd{display bfd session all} (\cmd{Up}) $\vert$ \cmd{display ike sa} $\vert$ \cmd{display ipsec sa} $\vert$ \cmd{display bgp vpnv4 all peer} \\ \tabbottomrule
     \end{tabularx}\par
   }
-  \notebox[hybridbg]{withdrawnred}{\trap{Asymmetric Cloud Return:} \normalfont If Direct Connect is active outbound while IPsec carries return packets, stateful USG firewalls drop the flow—use matching \cmd{MED} + \cmd{AS\_Path Prepend} on BOTH directions!}
-\end{minipage}
+  \notebox[hybridbg]{withdrawnred}{\trap{Asymmetric Cloud Return:} \normalfont If Direct Connect is active outbound while IPsec carries return packets, stateful USG firewalls drop the flow—use matching \cmd{MED} + \cmd{AS\_Path Prepend} on BOTH directions}
+\end{hwcol}

@@ -8,11 +8,11 @@
 \pageheader[02 WAN Access]{Ch 1: Carrier WAN Access — BNG / BRAS, PPPoE / IPoE \& QinQ}{FTTH Access Chain (ONT $\to$ OLT $\to$ BNG), PPPoE vs IPoE (Option 82), Double-Tag QinQ Identification \& ME60/NE8000 CLI}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeBlue]{Carrier Broadband Access Chain: ONT $\to$ OLT (QinQ) $\to$ BNG $\to$ RADIUS}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzCipBngAccess}
+    \hwdiagram{\tikzCipBngAccess}
     \vspace{-4pt}
   \end{center}
 
@@ -28,9 +28,10 @@
       \textbf{RADIUS / CoA} & UDP 1812 Auth, 1813 Acct & UDP \textbf{3799 CoA}: dynamic QoS/disconnect \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[wireOrange]{ME60 / NE8000 BNG PPPoE \& IPoE BAS CLI}
   {%
     \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
@@ -61,7 +62,7 @@
     \end{tabularx}\par
   }
   \notebox[hybridbg]{withdrawnred}{\trap{QinQ Line ID:} \normalfont Outer \textbf{S-VLAN} identifies the OLT/area; inner \textbf{C-VLAN} identifies the subscriber port/service (HSI vs IPTV vs VoIP) for deterministic BNG accounting.}
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -71,11 +72,11 @@
 \pageheader[03 CGNAT \& CUPS]{Ch 1: CGNAT (NAT444 / DS-Lite) \& vBRAS CUPS Architecture}{Solving Carrier IPv4 Exhaustion, RFC 6598 Shared Space, Port-Block Logging, DS-Lite (B4/AFTR) \& vBRAS CUPS CLI}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeBlue]{CGNAT (NAT444 vs DS-Lite) \& vBRAS CUPS Architecture}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzCipCgnat}
+    \hwdiagram{\tikzCipCgnat}
     \vspace{-4pt}
   \end{center}
 
@@ -90,9 +91,10 @@
       \textbf{CUPS CP$\leftrightarrow$UP} & \textbf{NETCONF} + \textbf{CUSP} + \textbf{VXLAN} & Static cfg (NETCONF), session sync (CUSP), auth punt (VXLAN). \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[wireOrange]{NE8000 / ME60 CGNAT \& DS-Lite VRPv8 CLI}
   {%
     \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
@@ -123,4 +125,4 @@
     \end{tabularx}\par
   }
   \notebox[hybridbg]{withdrawnred}{\trap{RFC 6598 \& Logging:} \normalfont Always assign \cmd{100.64.0.0/10} between CPE and CGNAT to avoid RFC 1918 overlap. Pre-allocated \textbf{port-range} blocks cut legal Syslog volume by $>$95\%.}
-\end{minipage}
+\end{hwcol}

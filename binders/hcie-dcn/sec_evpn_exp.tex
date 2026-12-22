@@ -8,11 +8,11 @@
 \pageheader[05 EVPN Multi-H]{EVPN Expert I: Route Types 1--5, ESI Multi-Homing \& DF Election (Lab 1)}{RFC 7432 Control Plane, 10-Byte ESI, Type 1 Aliasing \& Mass-Withdraw, Type 4 DF Election \& EVPN Multi-Homing vs M-LAG}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeViolet]{EVPN Active-Active Multi-Homing (ESI, Type 1 \& Type 4)}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzHcieDcnEvpnMh}
+    \hwdiagram{\tikzHcieDcnEvpnMh}
     \vspace{-4pt}
   \end{center}
 
@@ -22,24 +22,24 @@
     \begin{tabularx}{\linewidth}{K{0.95cm} M{2.45cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Type} & \hdrtext{Route Name} & \hdrtext{Exact DCN Control-Plane Function} \\
-      \textbf{Type 1} & \textbf{Ethernet A-D} & Per-ES: Split-Horizon + \textbf{Mass-Withdraw}; Per-EVI: \textbf{Aliasing} (ECMP)! \\ \tabhline
-      \textbf{Type 2} & \textbf{MAC / IP Adv} & Host MAC (L2) + Host IP /32 (IRB L3) + ARP Suppression + Mobility Seq! \\ \tabhline
-      \textbf{Type 3} & \textbf{IMET} & Auto-discovers VTEPs \& builds Ingress Replication BUM lists! \\ \tabhline
-      \textbf{Type 4} & \textbf{Ethernet Segment} & Auto-discovers Leafs sharing 10-byte ESI $\to$ runs \textbf{DF Election}! \\ \tabhline
-      \textbf{Type 5} & \textbf{IP Prefix Route} & External / WAN subnets (\cmd{0/0}) advertised by Border Leafs! \\ \tabbottomrule
+      \textbf{Type 1} & \textbf{Ethernet A-D} & Per-ES: Split-Horizon + \textbf{Mass-Withdraw}; Per-EVI: \textbf{Aliasing} (ECMP). \\ \tabhline
+      \textbf{Type 2} & \textbf{MAC / IP Adv} & Host MAC (L2) + Host IP /32 (IRB L3) + ARP Suppression + Mobility Seq. \\ \tabhline
+      \textbf{Type 3} & \textbf{IMET} & Auto-discovers VTEPs \& builds Ingress Replication BUM lists. \\ \tabhline
+      \textbf{Type 4} & \textbf{Ethernet Segment} & Auto-discovers Leafs sharing 10-byte ESI $\to$ runs \textbf{DF Election}. \\ \tabhline
+      \textbf{Type 5} & \textbf{IP Prefix Route} & External / WAN subnets (\cmd{0/0}) advertised by Border Leafs. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeGreen]{EVPN Multi-Homing vs M-LAG Selection Matrix}
   {%
     \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
     \begin{tabularx}{\linewidth}{M{2.00cm} M{2.55cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Criterion} & \hdrtext{M-LAG (Peer-Link)} & \hdrtext{EVPN Multi-Homing (ESI)} \\
-      \textbf{Leaf Count} & Strictly 2 Leafs & \textbf{2, 3, or 4+ Leafs (N-way)!} \\ \tabhline
-      \textbf{Peer-Link} & Mandatory dedicated trunk & \textbf{Not required!} (Saves ports) \\ \tabhline
+      \textbf{Leaf Count} & Strictly 2 Leafs & \textbf{2, 3, or 4+ Leafs (N-way)} \\ \tabhline
+      \textbf{Peer-Link} & Mandatory dedicated trunk & \textbf{Not required} (Saves ports) \\ \tabhline
       \textbf{Interoperability} & Single vendor (Huawei DFS) & \textbf{Standard RFC 7432} (multi-vendor) \\ \tabbottomrule
     \end{tabularx}\par
   }
@@ -51,14 +51,14 @@
     \begin{tabularx}{\linewidth}{M{2.00cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{ESI Step} & \hdrtext{Huawei CloudEngine VRPv8 Syntax} \\
-      \textbf{1. EVPN Src} & \cmd{evpn source-address 10.1.1.3} (originator IP for Type 4 ES routes!) \\ \tabhline
+      \textbf{1. EVPN Src} & \cmd{evpn source-address 10.1.1.3} (originator IP for Type 4 ES routes) \\ \tabhline
       \textbf{2. Bind ESI} & \cmd{int Eth-Trunk10} $\to$ \cmd{mode lacp-static} $\to$ \cmd{esi 0000.0000.0001.0000.0001} (All-Active default on VRPv8) \\ \tabhline
-      \textbf{3. Local Pref} & \cmd{evpn} $\to$ \cmd{local-remote-frr enable} (fast reroute to peer Leaf if access link fails!) \\ \tabhline
+      \textbf{3. Local Pref} & \cmd{evpn} $\to$ \cmd{local-remote-frr enable} (fast reroute to peer Leaf if access link fails) \\ \tabhline
       \textbf{4. Verify CLI} & \cmd{display bgp evpn all routing-table ad-route} $\vert$ \cmd{display bgp evpn all routing-table es-route} $\vert$ \cmd{display evpn df} \\ \tabbottomrule
     \end{tabularx}\par
   }
-  \notebox[hybridbg]{withdrawnred}{\trap{ESI LACP System-ID:} \normalfont All Leafs sharing an All-Active ESI MUST configure the same \cmd{lacp system-id} on the server-facing \cmd{Eth-Trunk}, otherwise the server sees two switches and puts one uplink into Standby!}
-\end{minipage}
+  \notebox[hybridbg]{withdrawnred}{\trap{ESI LACP System-ID:} \normalfont All Leafs sharing an All-Active ESI MUST configure the same \cmd{lacp system-id} on the server-facing \cmd{Eth-Trunk}, otherwise the server sees two switches and puts one uplink into Standby}
+\end{hwcol}
 
 \clearpage
 
@@ -68,11 +68,11 @@
 \pageheader[06 VM Mobility]{EVPN Expert II: Live VM Migration, ARP Suppression \& ND Proxy (Lab 1)}{MAC Mobility Extended Community Sequence Numbers, Duplicate MAC Detection, ARP Broadcast Suppression \& IPv6 ND Proxy}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeGreen]{Live VM Migration (EVPN MAC Mobility Seq) \& ARP Suppression}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzHcieDcnVmMob}
+    \hwdiagram{\tikzHcieDcnVmMob}
     \vspace{-4pt}
   \end{center}
 
@@ -82,14 +82,14 @@
     \begin{tabularx}{\linewidth}{M{2.35cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Optimization} & \hdrtext{How It Eliminates Broadcast Storms Across VXLAN} \\
-      \textbf{ARP Suppression} & Local Leaf caches remote IP$\leftrightarrow$MAC from EVPN Type 2 routes and replies directly to local ARP Requests (zero VXLAN BUM flood!). \\ \tabhline
-      \textbf{IPv6 ND Proxy} & Same concept for IPv6 Neighbor Solicitation (NS): Leaf intercepts NS and replies with NA from EVPN Type 2 IPv6 cache! \\ \tabhline
-      \textbf{Duplicate MAC Detect} & If a MAC bounces between Leafs $>5$ times in 180\,s (L2 loop or spoof!), EVPN freezes the MAC and raises an alarm to protect the control plane! \\ \tabbottomrule
+      \textbf{ARP Suppression} & Local Leaf caches remote IP$\leftrightarrow$MAC from EVPN Type 2 routes and replies directly to local ARP Requests (zero VXLAN BUM flood). \\ \tabhline
+      \textbf{IPv6 ND Proxy} & Same concept for IPv6 Neighbor Solicitation (NS): Leaf intercepts NS and replies with NA from EVPN Type 2 IPv6 cache. \\ \tabhline
+      \textbf{Duplicate MAC Detect} & If a MAC bounces between Leafs $>5$ times in 180\,s (L2 loop or spoof), EVPN freezes the MAC and raises an alarm to protect the control plane. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeViolet]{VM Migration Verification Commands (CloudEngine)}
   {%
     \hwTabStyle{6.9}{8.7}{1.28}{2.5pt}
@@ -109,14 +109,14 @@
     \begin{tabularx}{\linewidth}{M{2.00cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Feature} & \hdrtext{Huawei CloudEngine VRPv8 Config} \\
-      \textbf{1. ARP Supp} & \cmd{bridge-domain 100} $\to$ \cmd{arp broadcast-suppress enable} (requires \cmd{arp collect host enable} on \cmd{Vbdif100}!) \\ \tabhline
+      \textbf{1. ARP Supp} & \cmd{bridge-domain 100} $\to$ \cmd{arp broadcast-suppress enable} (requires \cmd{arp collect host enable} on \cmd{Vbdif100}) \\ \tabhline
       \textbf{2. ND Proxy} & \cmd{bridge-domain 100} $\to$ \cmd{nd broadcast-suppress enable}; \cmd{int Vbdif100} $\to$ \cmd{ipv6 nd collect host enable} \\ \tabhline
-      \textbf{3. Dup MAC} & \cmd{evpn} $\to$ \cmd{mac-duplication} $\to$ \cmd{period 180} $\to$ \cmd{detect-threshold 5} (auto-freezes flapping MAC!) \\ \tabhline
-      \textbf{4. Host Ping} & \cmd{display arp all} + \cmd{display bgp evpn all routing-table mac-route <mac>} (verify \cmd{Seq} incremented $+1$!) \\ \tabbottomrule
+      \textbf{3. Dup MAC} & \cmd{evpn} $\to$ \cmd{mac-duplication} $\to$ \cmd{period 180} $\to$ \cmd{detect-threshold 5} (auto-freezes flapping MAC) \\ \tabhline
+      \textbf{4. Host Ping} & \cmd{display arp all} + \cmd{display bgp evpn all routing-table mac-route <mac>} (verify \cmd{Seq} incremented $+1$) \\ \tabbottomrule
     \end{tabularx}\par
   }
-  \notebox[hybridbg]{withdrawnred}{\trap{Silent Host Migration:} \normalfont If a migrated VM sends no GARP/traffic immediately, its old Leaf holds the stale /32 host route until ARP aging expires—enable \cmd{arp direct-route probe} so the old Leaf probes \& withdraws fast!}
-\end{minipage}
+  \notebox[hybridbg]{withdrawnred}{\trap{Silent Host Migration:} \normalfont If a migrated VM sends no GARP/traffic immediately, its old Leaf holds the stale /32 host route until ARP aging expires—enable \cmd{arp direct-route probe} so the old Leaf probes \& withdraws fast}
+\end{hwcol}
 
 \clearpage
 
@@ -126,11 +126,11 @@
 \pageheader[07 Border Egress]{EVPN Expert III: Border Leaf Egress, Inter-VPN Leak \& Best-Effort HA (Lab 1)}{Border Leaf External Connectivity (Static/OSPF/EBGP), EVPN Type 5 Default Route, \cmd{service type tunnel} \& Best-Effort Backup}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[wireOrange]{Border Leaf Egress: EVPN Type 5, Inter-VPN Leak \& Best-Effort HA}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzHcieDcnBorder}
+    \hwdiagram{\tikzHcieDcnBorder}
     \vspace{-4pt}
   \end{center}
 
@@ -140,14 +140,14 @@
     \begin{tabularx}{\linewidth}{M{2.30cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Egress Model} & \hdrtext{Routing Architecture \& Trade-Offs} \\
-      \textbf{VRF-Lite (Per-VPC)} & Dedicated sub-IF / VLANIF per tenant VRF between Border Leaf and WAN PE / FW (strictest isolation!). \\ \tabhline
-      \textbf{Inter-VPN Leak (Lab 1)} & Leaks tenant VRF \cmd{0/0} $\leftrightarrow$ Public GRT on Border Leaf; requires internal loopback trunk (\cmd{Eth-Trunk10 service type tunnel})! \\ \tabhline
-      \textbf{Best-Effort Backup} & Dedicated \cmd{Vlanif1000} between Border Leaf3A \& 3B with floating \cmd{preference 150} route so traffic detours if one Border uplink fails! \\ \tabbottomrule
+      \textbf{VRF-Lite (Per-VPC)} & Dedicated sub-IF / VLANIF per tenant VRF between Border Leaf and WAN PE / FW (strictest isolation). \\ \tabhline
+      \textbf{Inter-VPN Leak (Lab 1)} & Leaks tenant VRF \cmd{0/0} $\leftrightarrow$ Public GRT on Border Leaf; requires internal loopback trunk (\cmd{Eth-Trunk10 service type tunnel}). \\ \tabhline
+      \textbf{Best-Effort Backup} & Dedicated \cmd{Vlanif1000} between Border Leaf3A \& 3B with floating \cmd{preference 150} route so traffic detours if one Border uplink fails. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeGreen]{Border Leaf Core Egress CLI (Lab 1 — Leaf3A)}
   {%
     \hwTabStyle{6.8}{8.6}{1.25}{2.4pt}
@@ -159,12 +159,12 @@
         \cmd{ip route-static 192.168.20.0 24 vpn-instance vpn1 pref 120} \\ \tabhline
       \textbf{3. EVPN T5 Adv} & \cmd{bgp 100} $\to$ \cmd{ipv4-family vpn-instance vpn1}\newline
         \cmd{default-route imported} $\vert$ \cmd{import-route static} $\vert$ \cmd{advertise l2vpn evpn} \\ \tabhline
-      \textbf{4. Backup Link} & \cmd{int Vlanif1000} (between 3A/3B) $\to$ \cmd{ip route-static 0.0.0.0 0 10.99.0.2 pref 150} (Best-Effort detour!) \\ \tabbottomrule
+      \textbf{4. Backup Link} & \cmd{int Vlanif1000} (between 3A/3B) $\to$ \cmd{ip route-static 0.0.0.0 0 10.99.0.2 pref 150} (Best-Effort detour) \\ \tabbottomrule
     \end{tabularx}\par
   }
 
   \vspace{4pt}
-  \sectitle[ceeBlue]{Border Egress Verification (\cmd{display} Expected Outputs)}
+  \sectitle[ceeBlue]{Border Egress Verification (Key \cmd{display} Fields)}
   {%
     \hwTabStyle{6.8}{8.6}{1.25}{2.4pt}
     \begin{tabularx}{\linewidth}{M{3.55cm} L}
@@ -172,8 +172,8 @@
       \hdrstrut\hdrtext{CloudEngine Command} & \hdrtext{Healthy Lab 1 State} \\
       \cmd{display bgp evpn all routing-table prefix-route} & Type 5 \cmd{0.0.0.0/0} with Border L3 VNI \cmd{10000} \\ \tabhline
       \cmd{display ip routing-table vpn-instance vpn1} & On Server Leaf: \cmd{0.0.0.0/0} recurses to Border VTEP \\ \tabhline
-      \cmd{display eth-trunk 10} & \cmd{Service Type: Tunnel}, member port \cmd{Up} (required for leak!) \\ \tabbottomrule
+      \cmd{display eth-trunk 10} & \cmd{Service Type: Tunnel}, member port \cmd{Up} (required for leak) \\ \tabbottomrule
     \end{tabularx}\par
   }
-  \notebox[hybridbg]{withdrawnred}{\trap{Missing \cmd{default-route imported}:} \normalfont BGP \cmd{import-route static} IGNORES \cmd{0.0.0.0/0} by default on Huawei VRP—without \cmd{default-route imported}, Server Leafs never receive the EVPN Type 5 default route!}
-\end{minipage}
+  \notebox[hybridbg]{withdrawnred}{\trap{Missing \cmd{default-route imported}:} \normalfont BGP \cmd{import-route static} IGNORES \cmd{0.0.0.0/0} by default on Huawei VRP—without \cmd{default-route imported}, Server Leafs never receive the EVPN Type 5 default route}
+\end{hwcol}

@@ -5,7 +5,7 @@
 \pageheader[01 Index \& Directory]{Huawei HCIP-Datacom-SD-WAN V1.0 (H12-871) Field \& Exam Reference Binder}{Clickable 20-Sheet Directory, 5-Lab Hardware Stack (AR6120 / S5731), SD-WAN Defaults \& Monorepo Controls}
 
 \noindent
-\begin{minipage}[t]{0.565\textwidth}
+\begin{hwcol}{0.565\textwidth}
   \sectitle[ceeBlue]{Clickable 20-Sheet Directory (Tap Any Row to Jump)}
   {%
     \hwTabStyle{6.8}{8.5}{1.44}{3.0pt}
@@ -34,9 +34,9 @@
       \dirlink{20}{Practice \& Traps} & End-to-End Multi-Branch SD-WAN Practice \& Top H12-871 Exam Traps & \dombadge{headerbg}{EXAM} & \cmd{sec\_sdwan\_ops} \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.420\textwidth}
+\begin{hwcol}{0.420\textwidth}
   \sectitle[ceeGreen]{H12-871 V1.0 5-Lab Curriculum \& Hardware Stack}
   {%
     \hwTabStyle{7.2}{9.2}{1.38}{2.8pt}
@@ -59,11 +59,11 @@
     \begin{tabularx}{\linewidth}{M{3.10cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Protocol / Feature} & \hdrtext{Default Value / Key Benchmark} \\
-      \textbf{GRE Keepalive} & Period = \textbf{5\,s}, Retry = \textbf{3} (IP Proto \textbf{47}; Key = digits only!) \\ \tabhline
+      \textbf{GRE Keepalive} & Period = \textbf{5\,s}, Retry = \textbf{3} (IP Proto \textbf{47}; Key = digits only) \\ \tabhline
       \textbf{IPsec / IKE Ports} & IKE = \textbf{UDP 500}; NAT-T = \textbf{UDP 4500}; ESP = \textbf{50}; AH = \textbf{51} \\ \tabhline
       \textbf{App Identification} & \textbf{6,000+} apps (SA + FPI + Custom 5-tuple/URL/DSCP) \\ \tabhline
-      \textbf{BW Steering Gate} & Switchover at \textbf{$>80\%$} primary BW $\vert$ Switchback at \textbf{$<50\%$}! \\ \tabhline
-      \textbf{Huawei A-FEC} & Recovers up to \textbf{20\% video packet loss} (no frame freezing!) \\ \tabhline
+      \textbf{BW Steering Gate} & Switchover at \textbf{$>80\%$} primary BW $\vert$ Switchback at \textbf{$<50\%$}. \\ \tabhline
+      \textbf{Huawei A-FEC} & Recovers up to \textbf{20\% video packet loss} (no frame freezing) \\ \tabhline
       \textbf{5G CPE Uplink} & Up to \textbf{230\,Mbps UL / 2\,Gbps DL}; NSA/SA dual-mode \\ \tabbottomrule
     \end{tabularx}\par
   }
@@ -80,4 +80,4 @@
       \cmd{make png-audit} & Render 150\,DPI PNGs into \cmd{audit\_png/} for visual inspection \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}

@@ -5,7 +5,7 @@
 \pageheader[01 Index \& Directory]{Huawei HCIP-Datacom-ARST V1.0 (H12-831) Field \& Exam Reference Binder}{Clickable 20-Sheet Directory, Exam Domain Weights, VRP Advanced Defaults \& Shared Monorepo Controls}
 
 \noindent
-\begin{minipage}[t]{0.565\textwidth}
+\begin{hwcol}{0.565\textwidth}
   \sectitle[ceeBlue]{Clickable 20-Sheet Directory (Tap Any Row to Jump)}
   {%
     \hwTabStyle{6.8}{8.5}{1.44}{3.2pt}
@@ -34,9 +34,9 @@
       \dirlink{20}{Network Cutover} & Cutover concepts, Pre-Cutover prep/risk, Execution/Verify, Rollback \& Close & \dombadge{withdrawnred}{CUT 7\%} & \cmd{sec\_ops\_mig} \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.420\textwidth}
+\begin{hwcol}{0.420\textwidth}
   \sectitle[ceeGreen]{H12-831 Exam Blueprint \& Companion Path}
   {%
     \hwTabStyle{7.2}{9.2}{1.38}{2.8pt}
@@ -64,7 +64,7 @@
       \textbf{OSPF Int-Timer} & Orig: \cmd{500/1000/5000\,ms}; Arr: \cmd{500/500/1000\,ms}; SPF: \cmd{500/1000/10000\,ms} \\ \tabhline
       \textbf{OSPF Overflow / Stub} & Overflow exit timer = \textbf{5\,s}; \cmd{stub-router on-startup} = \textbf{500\,s} (metric 65535) \\ \tabhline
       \textbf{IS-IS Flash / Ext} & \cmd{flash-flood}: \textbf{5} LSPs / \textbf{10\,ms}; Max \textbf{50} virtual sys = \textbf{13,056} LSPs \\ \tabhline
-      \textbf{BGP GTSM} & Valid TTL range: $[255 - \text{hops} + 1,\; 255]$ (e.g., \cmd{hops 1} $\to$ TTL 255 only!) \\ \tabhline
+      \textbf{BGP GTSM} & Valid TTL range: $[255 - \text{hops} + 1,\; 255]$ (e.g., \cmd{hops 1} $\to$ TTL 255 only) \\ \tabhline
       \textbf{MPLS / LDP} & Reserved labels \textbf{0--15} (Impl-Null = \textbf{3}); LDP UDP/TCP \textbf{646}; DU+Ordered+Liberal \\ \tabhline
       \textbf{OSPFv3 / IS-IS v6} & OSPFv3 Proto \textbf{89} (\cmd{FF02::5/.6}); IS-IS NLPID \textbf{0x8E}, MT requires \cmd{wide} \\ \tabbottomrule
     \end{tabularx}\par
@@ -82,4 +82,4 @@
       \cmd{make png-audit} & Render 150\,DPI PNGs into \cmd{audit\_png/} for visual inspection \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}

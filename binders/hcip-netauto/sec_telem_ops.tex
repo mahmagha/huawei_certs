@@ -8,11 +8,11 @@
 \pageheader[14 gRPC Telemetry]{Streaming O\&M: gRPC Telemetry, HTTP/2, Protobuf (GPB) \& Subscriptions}{Push vs Pull Architecture, gRPC + HTTP/2 + GPB Stack, Dial-Out vs Dial-In Modes, Sensor Paths \& Huawei VRP Telemetry CLI}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[wireBrown]{Model-Driven gRPC Telemetry Pipeline (Dial-Out vs Dial-In)}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzGrpcTelem}
+    \hwdiagram{\tikzGrpcTelem}
     \vspace{-4pt}
   \end{center}
 
@@ -27,9 +27,10 @@
       \textbf{Best Use Case} & Continuous 24/7 monitoring (NCE/Insight) & On-demand troubleshooting / short tests \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeGreen]{Huawei VRP Static Dial-Out Telemetry CLI (3 Core Objects)}
   {%
     \hwTabStyle{7.0}{8.9}{1.32}{2.5pt}
@@ -45,7 +46,22 @@
       \textbf{4. Verify} & \cmd{display telemetry subscription} $\vert$ \cmd{display telemetry sensor-path} \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+
+  \vspace{4pt}
+  \sectitle[wireOrange]{Telemetry Design Choices \& Fault Isolation}
+  {%
+    \hwTabStyle{7.0}{8.9}{1.32}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.0cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Question} & \hdrtext{Answer} \\
+      \textbf{GPB or JSON?} & GPB is binary and compact but needs the matching \cmd{.proto} file; JSON is self-describing and larger. \\ \tabhline
+      \textbf{Periodic or on-change?} & Periodic sampling for counters; on-change for state such as link or peer status. \\ \tabhline
+      \textbf{No data arrives} & Check the route to the collector, the TCP port on firewalls, then the subscription state. \\ \tabhline
+      \textbf{Data is unreadable} & The collector was compiled with a different \cmd{.proto} version than the device software. \\ \tabhline
+      \textbf{Wrong timestamps} & Synchronize devices and collector with NTP before correlating events. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{hwcol}
 
 \clearpage
 
@@ -55,11 +71,11 @@
 \pageheader[15 Huawei OPS]{Device Open Programmability: Huawei CloudEngine OPS Architecture}{On-Box Python Execution, Event/Timer/CLI Assistants, \cmd{ops.OPSConnection} API, RESTful Access \& VRP OPS Configuration}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeGreen]{Huawei CloudEngine OPS On-Box Event-Driven Automation}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzHuaweiOps}
+    \hwdiagram{\tikzHuaweiOps}
     \vspace{-4pt}
   \end{center}
 
@@ -69,14 +85,15 @@
     \begin{tabularx}{\linewidth}{M{2.30cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{OPS Component} & \hdrtext{Exact Capability on CloudEngine Switches} \\
-      \textbf{Event Triggers} & \textbf{Syslog/Trap} (match specific log/alarm), \textbf{Timer/Cron} (periodic health check), \textbf{CLI} (intercept/block dangerous commands like \cmd{reboot}!), \textbf{Route/Interface} state changes! \\ \tabhline
-      \textbf{Python OPS API} & Scripts import \cmd{ops} module: \cmd{o = ops.OPSConnection()} $\to$ \cmd{o.get/post/put/delete(uri, body)} to query/edit local VRP state via RESTful URI! \\ \tabhline
-      \textbf{2 Assistant Modes} & \textbf{CLI Assistant} (runs VRP commands directly) vs \textbf{Python Assistant} (executes full \cmd{.py} script stored in Flash)! \\ \tabbottomrule
+      \textbf{Event Triggers} & \textbf{Syslog/Trap} (match specific log/alarm), \textbf{Timer/Cron} (periodic health check), \textbf{CLI} (intercept/block dangerous commands like \cmd{reboot}), \textbf{Route/Interface} state changes. \\ \tabhline
+      \textbf{Python OPS API} & Scripts import \cmd{ops} module: \cmd{o = ops.OPSConnection()} $\to$ \cmd{o.get/post/put/delete(uri, body)} to query/edit local VRP state via RESTful URI. \\ \tabhline
+      \textbf{2 Assistant Modes} & \textbf{CLI Assistant} (runs VRP commands directly) vs \textbf{Python Assistant} (executes full \cmd{.py} script stored in Flash). \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[wireOrange]{Huawei VRP OPS Configuration Playbook (CloudEngine)}
   {%
     \hwTabStyle{7.0}{8.9}{1.32}{2.5pt}
@@ -90,5 +107,20 @@
       \textbf{3. Verify} & \cmd{display ops assistant [verbose]} $\vert$ \cmd{display ops event} \\ \tabbottomrule
     \end{tabularx}\par
   }
-  \notebox[hybridbg]{headerbg}{OPS vs External Script: \normalfont External \cmd{paramiko}/\cmd{ncclient} scripts need controller reachability; \textbf{OPS} runs locally on the switch CPU for instant autonomous recovery!}
-\end{minipage}
+  \notebox[hybridbg]{headerbg}{OPS vs External Script: \normalfont External \cmd{paramiko}/\cmd{ncclient} scripts need controller reachability; \textbf{OPS} runs locally on the switch CPU for instant autonomous recovery}
+
+  \vspace{4pt}
+  \sectitle[ceeBlue]{On-Box Script Safety Checklist}
+  {%
+    \hwTabStyle{7.0}{8.9}{1.32}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.0cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Control} & \hdrtext{Why It Matters on a Production Switch} \\
+      \textbf{Idempotence} & Read the current state first and change it only when it differs from the target. \\ \tabhline
+      \textbf{Loop guard} & A script that triggers its own event can run forever; add a hold-down timer or a counter. \\ \tabhline
+      \textbf{Error handling} & Wrap each call in \cmd{try/except/finally} and always close the session. \\ \tabhline
+      \textbf{Logging} & Write one syslog line per action so the change can be audited later. \\ \tabhline
+      \textbf{Resource limits} & Keep polling loops short; the script shares the CPU with the control plane. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{hwcol}

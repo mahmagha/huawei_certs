@@ -8,11 +8,11 @@
 \pageheader[05 Git Core \& CLI]{Version Control I: Git 4-Area Architecture, CLI Commands \& Conflicts}{Distributed VCS Advantages, 4 Git Areas, Init/Add/Commit/Log/Branch/Merge CLI, Merge Conflict Resolution \& TortoiseGit}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[wireOrange]{Git 4-Area Version Control Architecture (Local \& Remote)}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzGitFourAreas}
+    \hwdiagram{\tikzGitFourAreas}
     \vspace{-4pt}
   \end{center}
 
@@ -31,9 +31,10 @@
       \cmd{git merge <br>} & Merge target branch into current branch (Fast-Forward or 3-way) \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[withdrawnred]{Resolving Git Merge Conflicts (4-Step Procedure — Lab 1.3.6)}
   {%
     \hwTabStyle{7.2}{9.2}{1.36}{2.6pt}
@@ -42,8 +43,8 @@
       \hdrstrut\hdrtext{\#} & \hdrtext{Exact Conflict Resolution Sequence} \\
       \textbf{1} & \cmd{git merge feature} stops with \cmd{CONFLICT (content)} when both branches edited the same lines. \\ \tabhline
       \textbf{2} & Run \cmd{git status} to list unmerged files; open file to inspect conflict markers: \cmd{<<<<<<< HEAD} (current) \cmd{=======} (divider) \cmd{>>>>>>> feature} (incoming). \\ \tabhline
-      \textbf{3} & Manually edit to keep desired content and \textbf{remove all marker lines}! \\ \tabhline
-      \textbf{4} & Run \cmd{git add <file>} (marks resolved) $\to$ \cmd{git commit} (completes merge commit; or \cmd{git merge --abort} to cancel!). \\ \tabbottomrule
+      \textbf{3} & Manually edit to keep desired content and \textbf{remove all marker lines}. \\ \tabhline
+      \textbf{4} & Run \cmd{git add <file>} (marks resolved) $\to$ \cmd{git commit} (completes merge commit; or \cmd{git merge --abort} to cancel). \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -54,11 +55,11 @@
     \begin{tabularx}{\linewidth}{M{2.25cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Concept} & \hdrtext{Key Advantage} \\
-      \textbf{Distributed (Git)} & Every developer holds a full local repository (offline commits, fast branching, zero SPOF vs SVN!). \\ \tabhline
-      \textbf{TortoiseGit (GUI)} & Windows shell icons show status live; Commit combines \cmd{add+commit}; uses Git's \cmd{ssh.exe} for key auth! \\ \tabbottomrule
+      \textbf{Distributed (Git)} & Every developer holds a full local repository (offline commits, fast branching, zero SPOF vs SVN). \\ \tabhline
+      \textbf{TortoiseGit (GUI)} & Windows shell icons show status live; Commit combines \cmd{add+commit}; uses Git's \cmd{ssh.exe} for key auth. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -68,40 +69,41 @@
 \pageheader[06 CodeHub/Gitflow]{Version Control II: Huawei Cloud CodeHub \& Gitflow Workflow}{Remote Repository Auth (SSH vs HTTPS), Clone/Push/Pull Collaboration, CodeHub Scrum Projects \& 5-Branch Gitflow Lifecycle}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeBlue]{Gitflow 5-Branch Collaborative Development Workflow}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzGitflowBranch}
+    \hwdiagram{\tikzGitflowBranch}
     \vspace{-4pt}
   \end{center}
 
-  \sectitle[ceeGreen]{Gitflow Five Branch Roles (Exam Classification Table!)}
+  \sectitle[ceeGreen]{Gitflow Five Branch Roles (Exam Classification Table)}
   {%
     \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
     \begin{tabularx}{\linewidth}{M{2.05cm} M{1.90cm} M{2.05cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Branch} & \hdrtext{Lifespan} & \hdrtext{Branched From} & \hdrtext{Merged Back Into \& Purpose} \\
-      \textbf{\cmd{master}} & \textbf{Permanent} & Initial repo & Production-ready tagged releases ONLY (\cmd{v1.0}, \cmd{v1.1})! \\ \tabhline
+      \textbf{\cmd{master}} & \textbf{Permanent} & Initial repo & Production-ready tagged releases ONLY (\cmd{v1.0}, \cmd{v1.1}). \\ \tabhline
       \textbf{\cmd{develop}} & \textbf{Permanent} & \cmd{master} & Main integration branch holding latest completed features. \\ \tabhline
       \textbf{\cmd{feature/*}} & Temporary & \cmd{develop} & \textbf{\cmd{develop} ONLY}: new feature development (deleted after merge). \\ \tabhline
       \textbf{\cmd{release/*}} & Temporary & \cmd{develop} & \textbf{\cmd{master} \& \cmd{develop}}: QA testing, bugfixes, version bump before launch. \\ \tabhline
-      \textbf{\cmd{hotfix/*}} & Temporary & \textbf{\cmd{master}} & \textbf{\cmd{master} \& \cmd{develop}}: urgent production bugfixes! \\ \tabbottomrule
+      \textbf{\cmd{hotfix/*}} & Temporary & \textbf{\cmd{master}} & \textbf{\cmd{master} \& \cmd{develop}}: urgent production bugfixes. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[wireOrange]{Huawei Cloud CodeHub Remote Workflow (Git Lab 2)}
   {%
     \hwTabStyle{7.2}{9.2}{1.36}{2.6pt}
     \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Stage} & \hdrtext{Exact CodeHub \& Git CLI Steps} \\
-      \textbf{1. Auth Setup} & Upload \cmd{\~/.ssh/id\_rsa.pub} to CodeHub (\textbf{SSH Key}) OR set dedicated \textbf{HTTPS Password} (requires bound email!). \\ \tabhline
+      \textbf{1. Auth Setup} & Upload \cmd{\~/.ssh/id\_rsa.pub} to CodeHub (\textbf{SSH Key}) OR set dedicated \textbf{HTTPS Password} (requires bound email). \\ \tabhline
       \textbf{2. Project \& Repo} & Create \textbf{Scrum Project} on DevCloud $\to$ Code $\to$ Create Repository (starts with \cmd{README.md}). \\ \tabhline
       \textbf{3. Clone} & \cmd{git clone git@codehub...:<proj>/<repo>.git [MyDir]} \\ \tabhline
-      \textbf{4. Push \& Pull} & \cmd{git add .} $\to$ \cmd{git commit -m "..."} $\to$ \cmd{git push} (upload local commits); \cmd{git pull} (sync remote team changes!). \\ \tabbottomrule
+      \textbf{4. Push \& Pull} & \cmd{git add .} $\to$ \cmd{git commit -m "..."} $\to$ \cmd{git push} (upload local commits); \cmd{git pull} (sync remote team changes). \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -112,8 +114,9 @@
     \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Practice} & \hdrtext{Why It Prevents Production Breakage} \\
-      \textbf{Branch Protection} & Lock \cmd{master} against direct pushes; require Merge Requests (MRs) + peer code review! \\ \tabhline
-      \textbf{Pull Before Push} & Always \cmd{git pull} latest remote changes before pushing to catch conflicts locally! \\ \tabbottomrule
+      \textbf{Branch Protection} & Lock \cmd{master} against direct pushes; require Merge Requests (MRs) + peer code review. \\ \tabhline
+      \textbf{Pull Before Push} & Always \cmd{git pull} latest remote changes before pushing to catch conflicts locally. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+
+\end{hwcol}

@@ -8,11 +8,11 @@
 \pageheader[12 5G Private]{Enterprise 5G / 5.5G Private Networks \& Local UPF Sinking}{Three 5G Private Deployment Models, 3GPP SBA Interfaces (N1--N6), TDD UL/DL Slot Ratios, RedCap \& Wi-Fi 7 Comparison}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[wireOrange]{Enterprise 5G / 5.5G Private Network with Local Edge UPF Sinking}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzCtFiveGPriv}
+    \hwdiagram{\tikzCtFiveGPriv}
     \vspace{-4pt}
   \end{center}
 
@@ -27,9 +27,10 @@
       \textbf{3. Standalone} & Dedicated 5GC + gNodeB & Air-gapped isolation (mines, ports, energy, defense). \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeViolet]{5G Core Interfaces, TDD Slot Ratios \& 5G-A Specs}
   {%
     \hwTabStyle{6.9}{8.7}{1.28}{2.5pt}
@@ -54,7 +55,8 @@
     \end{tabularx}\par
   }
   \notebox[hybridbg]{withdrawnred}{\trap{Local UPF Sinking:} \normalfont Control plane (AMF/SMF) can remain in the carrier core while the \textbf{UPF} sinks to the factory MEC — keeping production traffic 100\% on-premise via \textbf{N6} breakout.}
-\end{minipage}
+
+\end{hwcol}
 
 \clearpage
 
@@ -64,11 +66,11 @@
 \pageheader[13 Micro \& eLTE]{Enterprise Microwave Backhaul (OptiX RTN) \& eLTE Private Wireless}{Fresnel Zone Clearance Formula, E-Band vs Traditional Band Rain Fade, Super Dual-Band/AMC/XPIC \& eLTE Trunking}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[wireOrange]{Enterprise Microwave Backhaul (OptiX RTN) \& eLTE Private Wireless}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzCtMicroElte}
+    \hwdiagram{\tikzCtMicroElte}
     \vspace{-4pt}
   \end{center}
 
@@ -82,9 +84,10 @@
       \textbf{eLTE Private} & 400M / 1.4G / 1.8G / 2.3G & Dedicated broadband trunking: PTT voice ($<$300\,ms call setup) + HD video + SCADA IoT. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeViolet]{Microwave RF Link Engineering \& Formulas}
   {%
     \hwTabStyle{6.9}{8.7}{1.28}{2.5pt}
@@ -101,7 +104,21 @@
 
   \vspace{4pt}
   \notebox[hybridbg]{withdrawnred}{\trap{Microwave vs eLTE Trap:} \normalfont Use \textbf{OptiX RTN Microwave} for fixed point-to-point high-capacity backhaul; use \textbf{eLTE} for mobile point-to-multipoint voice dispatch, video \& telemetry in ports, grids, and metros.}
-\end{minipage}
+
+  \vspace{4pt}
+  \sectitle[wireOrange]{Worked Example: 18\,GHz, 10\,km Hop}
+  {%
+    \hwTabStyle{7.0}{8.9}{1.32}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.35cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Step} & \hdrtext{Calculation} \\
+      \textbf{Fresnel radius} & Midpoint $d_1=d_2=5$: $R_1 = 17.32\sqrt{25/(18 \cdot 10)} = 6.5$\,m; keep $0.6R_1 = 3.9$\,m clear. \\ \tabhline
+      \textbf{Path loss} & $92.45 + 20\log_{10}10 + 20\log_{10}18 = 92.45 + 20 + 25.1 = 137.6$\,dB. \\ \tabhline
+      \textbf{Received level} & Tx 20\,dBm + two 38\,dBi antennas $-$ 137.6\,dB = $-41.6$\,dBm. \\ \tabhline
+      \textbf{Fade margin} & With $-65$\,dBm receiver sensitivity: $-41.6 - (-65) = 23.4$\,dB for rain and multipath. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{hwcol}
 
 \clearpage
 
@@ -111,11 +128,11 @@
 \pageheader[14 Indoor DIS]{Digital Indoor System (Huawei LampSite DIS) for 5G Indoor Coverage}{Why 80\%+ Mobile Traffic Is Indoor, BBU $\to$ RHUB $\to$ pRRU Cabling/PoE, Cell Merging/Splitting \& DIS vs Legacy DAS}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[wireOrange]{Huawei LampSite Digital Indoor System (BBU $\to$ RHUB $\to$ pRRU)}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzCtDis}
+    \hwdiagram{\tikzCtDis}
     \vspace{-4pt}
   \end{center}
 
@@ -131,9 +148,10 @@
       \textbf{Capacity Scale} & Fixed cell; manual RF re-split & \textbf{Software cell splitting} \& distributed MIMO \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeViolet]{LampSite DIS Hardware \& Transmission Specs}
   {%
     \hwTabStyle{6.9}{8.7}{1.28}{2.5pt}
@@ -159,4 +177,5 @@
     \end{tabularx}\par
   }
   \notebox[hybridbg]{withdrawnred}{\trap{Why Legacy DAS Fails at 5G C-Band:} \normalfont 3.5\,GHz suffers far higher coaxial attenuation than 800/1800\,MHz and requires 4T4R MIMO (4 parallel coax feeds), making fiber/Cat6A \textbf{DIS} mandatory.}
-\end{minipage}
+
+\end{hwcol}

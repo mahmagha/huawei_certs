@@ -32,7 +32,7 @@
       \draw[hw arr, ceeBlue, line width=0.85pt] (ing.east) -- node[hw lbl, above=1pt, text=ceeBlue] {L=100} (trn.west);
       \draw[hw arr, ceeViolet, line width=0.85pt] (trn.east) -- node[hw lbl, above=1pt, text=ceeViolet] {L=200} (egr.west);
 
-      \hwNoteStrip[hw blue]{10.42, 0.56}{6.25cm}{\textbf{Unidirectional LSP:} Return traffic needs a separate reverse LSP!\\Upstream \cmd{out-label} MUST match downstream \cmd{in-label}.}
+      \hwNoteStrip[hw blue]{10.42, 0.56}{6.25cm}{\textbf{Unidirectional LSP:} Return traffic needs a separate reverse LSP\\Upstream \cmd{out-label} MUST match downstream \cmd{in-label}.}
     \end{tikzpicture}%
   }%
 }
@@ -45,7 +45,7 @@
 
       \node[hw dev, hw blue, minimum width=1.72cm, minimum height=0.62cm] (r1) at (1.18, 1.56) {R1 (Ingress)\hwSub{Push 1024}};
       \node[hw dev, hw violet, minimum width=1.72cm, minimum height=0.62cm] (r2) at (5.00, 1.56) {R2 (Transit)\hwSub{1024 $\to$ 1025}};
-      \node[hw dev, hw orange, minimum width=1.82cm, minimum height=0.62cm] (r3) at (8.82, 1.56) {R3 (Penult.)\hwSub{1025 $\to$ \textbf{PHP Pop!}}};
+      \node[hw dev, hw orange, minimum width=1.82cm, minimum height=0.62cm] (r3) at (8.82, 1.56) {R3 (Penult.)\hwSub{1025 $\to$ \textbf{PHP Pop}}};
       \node[hw dev, hw green, minimum width=1.78cm, minimum height=0.62cm] (r4) at (12.60, 1.56) {R4 (Egress)\hwSub{4.4.4.4/32 (IP)}};
 
       % Top: Control Plane LDP Label Mapping (Right -> Left)
@@ -62,9 +62,9 @@
       \draw[hw arr, ceeGreen!80!black, line width=0.95pt] ([yshift=-0.18cm]r2.east) --
         node[hw lbl, below=1.5pt, text=ceeGreen!80!black] {[1025 $\vert$ IP]} ([yshift=-0.18cm]r3.west);
       \draw[hw arr, wireOrange, line width=0.95pt] ([yshift=-0.18cm]r3.east) --
-        node[hw lbl, below=1.5pt, text=wireOrange] {Pure IP (Popped!)} ([yshift=-0.18cm]r4.west);
+        node[hw lbl, below=1.5pt, text=wireOrange] {Pure IP (Popped)} ([yshift=-0.18cm]r4.west);
 
-      \hwNoteStrip[hw yellow]{6.90, 0.34}{13.20cm}{\textbf{PHP Benefit:} Egress R4 performs only \textbf{1 IP FIB lookup} (instead of LFIB + FIB). Use \textbf{Label 0 (Explicit Null)} to preserve QoS EXP bits!}
+      \hwNoteStrip[hw yellow]{6.90, 0.34}{13.20cm}{\textbf{PHP Benefit:} Egress R4 performs only \textbf{1 IP FIB lookup} (instead of LFIB + FIB). Use \textbf{Label 0 (Explicit Null)} to preserve QoS EXP bits}
     \end{tikzpicture}%
   }%
 }
@@ -91,7 +91,7 @@
       \draw[hw arr, ceeGreen!80!black, line width=0.95pt] (p1.east) -- node[hw lbl, above=1pt, text=wireOrange] {PHP Pop} node[hw lbl, below=1pt, text=ceeViolet] {VPN 1027} (pe2.west);
       \draw[hw arr, wireOrange, line width=0.85pt] (pe2.east) -- node[hw lbl, above=1pt, text=wireOrange] {IPv4} (ce2.west);
 
-      \hwNoteStrip[hw violet]{6.90, 0.24}{13.20cm}{\textbf{Two-Label Stack:} \textbf{Outer Label (LDP)} tunnels across BGP-free P core $\vert$ \textbf{Inner Label (MP-BGP)} identifies egress VRF on PE2!}
+      \hwNoteStrip[hw violet]{6.90, 0.24}{13.20cm}{\textbf{Two-Label Stack:} \textbf{Outer Label (LDP)} tunnels across BGP-free P core $\vert$ \textbf{Inner Label (MP-BGP)} identifies egress VRF on PE2}
     \end{tikzpicture}%
   }%
 }
@@ -115,7 +115,7 @@
       \draw[hw arr, ceeGreen!80!black] (hce.south west) -- (hout.east);
       \draw[hw arr, ceeGreen!80!black] (hout.west) -- (sp2.east);
 
-      \hwNoteStrip[hw violet]{3.38, 0.34}{6.25cm}{Spokes NEVER import \cmd{1:1} $\Rightarrow$ all inter-spoke traffic hits Hub-CE!}
+      \hwNoteStrip[hw violet]{3.38, 0.34}{6.25cm}{Spokes NEVER import \cmd{1:1} $\Rightarrow$ all inter-spoke traffic hits Hub-CE}
 
       % Right Pane: OSPF Sham-Link Over MPLS Backbone
       \hwPane{7.05, 0.00}{13.80, 3.05}{ceeGreen!85!black}{OSPF Sham-Link (Prefers MPLS Backbone Over CE Backdoor)}
@@ -125,12 +125,12 @@
       \node[hw dev, hw orange, minimum width=1.36cm, minimum height=0.56cm] (oce1) at (8.25, 1.08) {CE1\hwSub{Area 0}};
       \node[hw dev, hw orange, minimum width=1.36cm, minimum height=0.56cm] (oce2) at (12.60, 1.08) {CE2\hwSub{Area 0}};
 
-      \draw[hw biarr, ceeGreen!80!black, line width=1.0pt] (ope1.east) -- node[hw lbl, above=1pt, text=ceeGreen!80!black] {OSPF Sham-Link (Intra-Area!)} (ope2.west);
+      \draw[hw biarr, ceeGreen!80!black, line width=1.0pt] (ope1.east) -- node[hw lbl, above=1pt, text=ceeGreen!80!black] {OSPF Sham-Link (Intra-Area)} (ope2.west);
       \draw[hw link, ceeBlue] (ope1.south) -- (oce1.north);
       \draw[hw link, ceeBlue] (ope2.south) -- (oce2.north);
       \draw[hw dasharr, withdrawnred] (oce1.east) -- node[hw lbl, below=1pt, text=withdrawnred] {Slow Backdoor (Backup Only)} (oce2.west);
 
-      \hwNoteStrip[hw green]{10.42, 0.34}{6.25cm}{Without Sham-Link, OSPF T1 (Backdoor) beats T3 (MPLS)! Sham-Link creates T1 across MPLS.}
+      \hwNoteStrip[hw green]{10.42, 0.34}{6.25cm}{Without Sham-Link, OSPF T1 (Backdoor) beats T3 (MPLS). Sham-Link creates T1 across MPLS.}
     \end{tikzpicture}%
   }%
 }
@@ -154,7 +154,7 @@
       \draw[hw arr, wireOrange] (sev.east) -- (ch.west);
       \draw[hw arr, ceeViolet] (ch.east) -- (dst.west);
 
-      \hwNoteStrip[hw blue]{6.90, 0.38}{13.20cm}{\textbf{Exam Rule:} Lower severity number = HIGHER urgency (0 = Emergencies, 7 = Debugging). Setting level \cmd{warning (4)} outputs levels \textbf{0--4}!}
+      \hwNoteStrip[hw blue]{6.90, 0.38}{13.20cm}{\textbf{Exam Rule:} Lower severity number = HIGHER urgency (0 = Emergencies, 7 = Debugging). Setting level \cmd{warning (4)} outputs levels \textbf{0--4}}
     \end{tikzpicture}%
   }%
 }
@@ -181,9 +181,9 @@
       \draw[hw arr] (s6.east) -- (s7.west);
 
       \draw[hw dasharr, withdrawnred, line width=0.75pt] (s6.south) -- (10.76, 0.96) -- (6.88, 0.96) -- (s4.south);
-      \node[hw lbl, text=withdrawnred] at (8.82, 0.80) {Not Resolved? Roll back test \& try next cause!};
+      \node[hw lbl, text=withdrawnred] at (8.82, 0.80) {Not Resolved? Roll back test \& try next cause};
 
-      \hwNoteStrip[hw red]{6.90, 0.30}{13.20cm}{\textbf{Golden Rule:} Always save \cmd{display diagnostic-information} BEFORE rebooting or clearing sessions!}
+      \hwNoteStrip[hw red]{6.90, 0.30}{13.20cm}{\textbf{Golden Rule:} Always save \cmd{display diagnostic-information} BEFORE rebooting or clearing sessions}
     \end{tikzpicture}%
   }%
 }
@@ -208,9 +208,9 @@
       \draw[hw arr, ceeGreen!80!black] (gate.east) -- node[hw lbl, above=1pt, text=ceeGreen!80!black] {Pass} (post.west);
 
       \draw[hw dasharr, withdrawnred, line width=0.85pt] (gate.south) -- (8.60, 0.80) -- (5.58, 0.80) -- (mid.south);
-      \node[hw lbl, text=withdrawnred] at (7.09, 0.64) {Fail / Time Overrun $\to$ Execute Rollback Plan!};
+      \node[hw lbl, text=withdrawnred] at (7.09, 0.64) {Fail / Time Overrun $\to$ Execute Rollback Plan};
 
-      \hwNoteStrip[hw green]{6.90, 0.24}{13.20cm}{\textbf{Mandatory Cutover Discipline:} NEVER cut over without a pre-tested \textbf{Rollback Plan}, pre-cutover config backups, and rollback deadline!}
+      \hwNoteStrip[hw green]{6.90, 0.24}{13.20cm}{\textbf{Mandatory Cutover Discipline:} NEVER cut over without a pre-tested \textbf{Rollback Plan}, pre-cutover config backups, and rollback deadline}
     \end{tikzpicture}%
   }%
 }

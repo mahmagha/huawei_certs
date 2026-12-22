@@ -8,11 +8,11 @@
 \pageheader[13 BFD Engine]{Carrier High Availability I: BFD Architecture, Modes \& Protocol Linkage}{Single-Hop vs Multi-Hop BFD, Echo Mode, 4-State FSM, Detection Math \& Linkage with OSPF, IS-IS, BGP, Static \& VRRP}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[wireOrange]{BFD Detection Modes (UDP 3784/4784/3785) \& Protocol Linkage}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzCcBfd}
+    \hwdiagram{\tikzCcBfd}
     \vspace{-4pt}
   \end{center}
 
@@ -22,16 +22,16 @@
     \begin{tabularx}{\linewidth}{M{2.30cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{BFD Mechanism} & \hdrtext{Exact RFC 5880 / Huawei VRPv8 Behavior} \\
-      \textbf{UDP Ports} & \textbf{UDP 3784}: Single-hop control (TTL=255) $\vert$ \textbf{UDP 4784}: Multi-hop control $\vert$ \textbf{UDP 3785}: Single-hop \textbf{Echo} mode (dest IP = local IP, looped back in peer data plane.). \\ \tabhline
+      \textbf{UDP Ports} & \textbf{UDP 3784}: Single-hop control (TTL=255) $\vert$ \textbf{UDP 4784}: Multi-hop control $\vert$ \textbf{UDP 3785}: Single-hop \textbf{Echo} mode (dest IP = local IP, looped back in peer data plane). \\ \tabhline
       \textbf{Async vs Echo} & \textbf{Async (Default)}: both ends periodically send BFD control packets. \textbf{Echo}: only ONE end needs BFD; remote peer simply forwards Echo packet back. \\ \tabhline
-      \textbf{4-State FSM} & \textbf{AdminDown} $\leftrightarrow$ \textbf{Down} $\to$ \textbf{Init} $\to$ \textbf{Up} (3-way handshake prevents false session Up on unidirectional fiber cuts.). \\ \tabhline
+      \textbf{4-State FSM} & \textbf{AdminDown} $\leftrightarrow$ \textbf{Down} $\to$ \textbf{Init} $\to$ \textbf{Up} (3-way handshake prevents false session Up on unidirectional fiber cuts). \\ \tabhline
       \textbf{Static vs Dynamic} & \textbf{Static BFD}: manual \cmd{discriminator local/remote} (required for Static Routes, VRRP, One-Arm Echo). \textbf{Dynamic BFD}: auto-negotiated by OSPF/IS-IS/BGP/LDP. \\ \tabhline
       \textbf{Timer Math} & $\text{Actual\_Tx} = \max(\text{Local\_Min\_Tx}, \text{Remote\_Min\_Rx})$; $\text{Detect} = \text{DM}_{\text{remote}} \times \max(\text{Local\_Min\_Rx}, \text{Remote\_Min\_Tx})$. Def Huawei = 10\,ms $\times 3 = \mathbf{30\,\text{ms}}$. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeGreen]{BFD Linkage Matrix Across Carrier Control Protocols}
   {%
     \hwTabStyle{7.0}{8.9}{1.31}{2.5pt}
@@ -51,7 +51,7 @@
     \hwTabStyle{7.0}{8.9}{1.31}{2.5pt}
     \begin{tabularx}{\linewidth}{M{1.90cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{Scenario} & \hdrtext{Huawei VRPv8 Commands (\cmd{commit} required.)} \\
+      \hdrstrut\hdrtext{Scenario} & \hdrtext{Huawei VRPv8 Commands (\cmd{commit} required)} \\
       \textbf{1. Global/Static} & \cmd{bfd} $\to$ \cmd{bfd S1 bind peer-ip 10.1.12.2 interface GE0/1/0}\\
       & \cmd{discriminator local 10} $\to$ \cmd{discriminator remote 20} $\to$ \cmd{min-tx-interval 10} $\to$ \cmd{min-rx-interval 10} $\to$ \cmd{detect-multiplier 3} \\ \tabhline
       \textbf{2. Linkage} & \cmd{[ospf-1] bfd all-interfaces enable} $\vert$ \cmd{[isis-1] bfd all-interfaces enable}\\
@@ -61,7 +61,7 @@
       & \cmd{display bfd session all verbose} (verify \cmd{Actual Tx/Rx} \& \cmd{Detect Time}) \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -71,11 +71,11 @@
 \pageheader[14 FRR, E-Trunk, GR]{Carrier High Availability II: IP/LDP/VPN FRR, TI-LFA, VRRP/E-Trunk \& GR/NSR}{Sub-50\,ms FRR Hierarchy (LFA/RLFA/TI-LFA/LDP/VPN), VRRP, Eth-Trunk/E-Trunk Multi-Chassis HA \& NSF/GR vs NSR}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[wireOrange]{Multi-Layer $<$50\,ms FRR, Dual-Homed E-Trunk \& GR vs NSR HA}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzCcFrrGr}
+    \hwdiagram{\tikzCcFrrGr}
     \vspace{-4pt}
   \end{center}
 
@@ -92,9 +92,9 @@
       \textbf{VPN FRR} & Dual-Homed PE & Pre-installs primary + backup PE VPN NH/Inner-Label in VRF FIB (\cmd{[vpn-v4] auto-frr}). \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeViolet]{VRRP, Eth-Trunk (LACP) \& Cross-Chassis E-Trunk Protection}
   {%
     \hwTabStyle{7.0}{8.9}{1.31}{2.5pt}
@@ -120,4 +120,4 @@
       & \cmd{display isis route verbose} (TI-LFA backup) $\vert$ \cmd{display bgp peer verbose} (GR/NSR) \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}

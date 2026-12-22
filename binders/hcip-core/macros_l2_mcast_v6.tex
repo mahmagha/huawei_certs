@@ -24,7 +24,7 @@
 
       % Bounded 2-line Sync callout strictly inside left pane (x = 0.24 .. 6.36)
       \node[box, fill=ceeGreen!10, draw=ceeGreen!70!black, text width=5.95cm, align=center] at (3.30, 0.52)
-        {\textbf{2. Sync:} Downstream blocks all non-edge DPs first, then sends \textbf{Agreement}\\$\to$ Both DP \& RP jump straight to \textbf{Forwarding} ($<1$\,s)!};
+        {\textbf{2. Sync:} Downstream blocks all non-edge DPs first, then sends \textbf{Agreement}\\$\to$ Both DP \& RP jump straight to \textbf{Forwarding} ($<1$\,s)};
 
       % Right pane: iStack / CSS Split-Brain & MAD (y = 0.00 .. 2.75)
       \draw[fill=rowalt, draw=rulegray, rounded corners=2pt] (6.90, 0.00) rectangle (13.90, 2.75);
@@ -57,7 +57,7 @@
       % Top row: 32-bit IPv4 Multicast Address
       \node[anchor=west, font=\sffamily\bfseries\fontsize{5.4}{5.9}\selectfont, text=headerbg] at (0.0, 2.08) {IPv4 Multicast (32b):};
       \node[seg, fill=headerbg, text=white, minimum width=1.65cm] (ip1) at (3.65, 2.08) {1110 (4b)};
-      \node[seg, fill=withdrawnred!20, draw=withdrawnred, text=withdrawnred, minimum width=2.25cm] (ip2) at (5.60, 2.08) {5 Bits Lost! (2$^5$=32:1)};
+      \node[seg, fill=withdrawnred!20, draw=withdrawnred, text=withdrawnred, minimum width=2.25cm] (ip2) at (5.60, 2.08) {5 Bits Lost. (2$^5$=32:1)};
       \node[seg, fill=ceeGreen!18, draw=ceeGreen!80!black, text=ceeGreen!80!black, minimum width=6.15cm] (ip3) at (9.80, 2.08) {Lower 23 Bits of IPv4 Address (Copied Directly)};
 
       % Bottom row: 48-bit Ethernet Multicast MAC
@@ -67,7 +67,7 @@
 
       % Mapping arrows
       \draw[->, ceeGreen!80!black, line width=0.85pt] (ip3.south) -- node[right, font=\sffamily\bfseries\fontsize{5.0}{5.5}\selectfont, text=ceeGreen!80!black] {1:1 Copy (23 bits)} (m2.north);
-      \draw[->, withdrawnred, dashed, line width=0.7pt] (ip2.south) -- ++(0,-0.28) node[below, font=\sffamily\bfseries\fontsize{4.9}{5.4}\selectfont, text=withdrawnred, fill=white, inner sep=1pt] {Not mapped $\to$ 32 IPs share 1 MAC!};
+      \draw[->, withdrawnred, dashed, line width=0.7pt] (ip2.south) -- ++(0,-0.28) node[below, font=\sffamily\bfseries\fontsize{4.9}{5.4}\selectfont, text=withdrawnred, fill=white, inner sep=1pt] {Not mapped $\to$ 32 IPs share 1 MAC};
 
       % Example strip at bottom
       \node[fill=hybridbg, draw=rulegray, rounded corners=1.5pt, inner sep=2.2pt, minimum width=12.85cm, font=\sffamily\fontsize{5.1}{5.7}\selectfont, align=center] at (6.45, 0.12)
@@ -115,7 +115,7 @@
 
       % Bottom summary banner cleanly separated below Step 4 box
       \node[fill=hybridbg, draw=rulegray, rounded corners=1.5pt, inner sep=2.2pt, minimum width=13.5cm, font=\sffamily\fontsize{5.0}{5.5}\selectfont, align=center] at (7.30, 0.18)
-        {\textbf{PIM-SM Summary:} (*,G) RPT connects Receivers to RP $\vert$ (S,G) SPT connects Source to RP, then Rcv DR switches to direct \textbf{(S,G) SPT} and prunes RP!};
+        {\textbf{PIM-SM Summary:} (*,G) RPT connects Receivers to RP $\vert$ (S,G) SPT connects Source to RP, then Rcv DR switches to direct \textbf{(S,G) SPT} and prunes RP};
     \end{tikzpicture}%
   }%
 }
@@ -131,7 +131,7 @@
     ]
       % IPv6 40-Byte Fixed Header (left half: x = 0.00 .. 6.36, 4 exact rows of 0.48 cm)
       \node[anchor=west, font=\sffamily\bfseries\fontsize{5.4}{5.9}\selectfont, text=ceeBlue]
-        at (0.00, 2.46) {IPv6 Fixed 40-Byte Header (No Checksum, No IHL, No Frag!)};
+        at (0.00, 2.46) {IPv6 Fixed 40-Byte Header (No Checksum, No IHL, No Frag)};
 
       % Row 1 (y = 1.96): exact widths 1.26 + 1.80 + 3.30 = 6.36 cm
       \node[fld, fill=ceeBlue!14, minimum width=1.26cm] at (0.63, 1.96) {\textbf{Ver: 6} (4b)};

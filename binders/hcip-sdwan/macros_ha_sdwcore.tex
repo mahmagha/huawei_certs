@@ -23,7 +23,7 @@
       \node[hw lbl, text=ceeBlue, anchor=west, fill=white, inner sep=1pt] at (4.94, 1.56) {AF43 (60--80\%)};
       \node[hw lbl, text=headerbg] at (4.90, 2.50) {100\% Tail Drop};
 
-      \hwNoteStrip[hw orange]{3.32, 0.30}{6.15cm}{Below \cmd{low-limit}: 0\% drop $\vert$ Between: linear WRED $\vert$ Above \cmd{high-limit}: 100\%!}
+      \hwNoteStrip[hw orange]{3.32, 0.30}{6.15cm}{Below \cmd{low-limit}: 0\% drop $\vert$ Between: linear WRED $\vert$ Above \cmd{high-limit}: 100\%}
 
       % Right Pane: 3-Level Nested HQoS Tree (Lab 3.5)
       \hwPane{6.95, 0.00}{13.80, 3.05}{ceeViolet}{3-Level Nested HQoS Scheduling Tree (Lab 3.5)}
@@ -44,7 +44,7 @@
       \draw[hw arr, wireOrange] (l3a.north) -- (l2a.south);
       \draw[hw arr, fiberAqua!85!black] (l3b.north) -- (l2b.south);
 
-      \hwNoteStrip[hw violet]{10.38, 0.26}{6.35cm}{Parent policy shapes per VLAN; child policy (\cmd{groupa-sub}) schedules flows!}
+      \hwNoteStrip[hw violet]{10.38, 0.26}{6.35cm}{Parent policy shapes per VLAN; child policy (\cmd{groupa-sub}) schedules flows}
     \end{tikzpicture}%
   }%
 }
@@ -72,7 +72,7 @@
       \draw[hw arr, wireOrange] (h4.north) -- (r2.south);
       \draw[hw arr, fiberAqua!85!black] (h5.north) -- (r3.south);
 
-      \hwNoteStrip[hw green]{6.90, 0.22}{13.20cm}{\textbf{Preempt Delay Trap:} Set \cmd{preempt-mode timer delay 10} on R2 so OSPF reconverges BEFORE R2 takes back Master!}
+      \hwNoteStrip[hw green]{6.90, 0.22}{13.20cm}{\textbf{Preempt Delay Trap:} Set \cmd{preempt-mode timer delay 10} on R2 so OSPF reconverges BEFORE R2 takes back Master}
     \end{tikzpicture}%
   }%
 }
@@ -94,7 +94,7 @@
       \draw[hw arr, withdrawnred] (bfd.east) -- (act.west |- bfd.east);
       \draw[hw arr, fiberAqua!85!black] (nqa.east) -- (act.west |- nqa.east);
 
-      \hwNoteStrip[hw blue]{3.32, 0.34}{6.15cm}{BFD detects physical/L2 blackholes in ms; NQA probes L3--L7 quality!}
+      \hwNoteStrip[hw blue]{3.32, 0.34}{6.15cm}{BFD detects physical/L2 blackholes in ms; NQA probes L3--L7 quality}
 
       % Right Pane: Smart Policy Routing (SPR — Lab 4.5)
       \hwPane{6.95, 0.00}{13.80, 3.05}{ceeViolet}{SPR (Smart Policy Routing): SLA-Driven Dynamic Link Switching}
@@ -109,7 +109,7 @@
       \draw[hw arr, ceeGreen!80!black, line width=0.90pt] (spr.east) -- node[hw lbl, above=1pt, sloped, text=ceeGreen!80!black] {Meets SLA} (l1.west);
       \draw[hw dasharr, wireOrange, line width=0.85pt] (spr.east) -- node[hw lbl, below=1pt, sloped, text=wireOrange] {Delay/Loss $>$ Thr} (l2.west);
 
-      \hwNoteStrip[hw violet]{10.38, 0.34}{6.35cm}{\textbf{SPR = Precursor to SD-WAN Steering:} Picks best link by Delay, Jitter, Loss, CMI!}
+      \hwNoteStrip[hw violet]{10.38, 0.34}{6.35cm}{\textbf{SPR = Precursor to SD-WAN Steering:} Picks best link by Delay, Jitter, Loss, CMI}
     \end{tikzpicture}%
   }%
 }
@@ -125,7 +125,7 @@
         {\textbf{Management Plane: iMaster NCE-WAN}\hwSub{Orchestration, ZTP, Policy, Visual O\&M (NETCONF/YANG)}};
       % Control Plane
       \node[hw box, hw violet, minimum width=5.45cm, minimum height=0.62cm] (rr) at (10.55, 2.26)
-        {\textbf{Control Plane: RR / vRR (BGP EVPN + DTLS)}\hwSub{Reflects Overlay Routes, TNP Info \& IPsec Keys (Zero Data!)}};
+        {\textbf{Control Plane: RR / vRR (BGP EVPN + DTLS)}\hwSub{Reflects Overlay Routes, TNP Info \& IPsec Keys (Zero Data)}};
 
       % Forwarding Plane Devices
       \node[hw dev, hw green, minimum width=2.35cm, minimum height=0.64cm] (cpe1) at (1.65, 1.08)
@@ -146,7 +146,7 @@
       \draw[hw biarr, wireOrange, line width=0.90pt] (pop.east) -- (iwg.west);
       \draw[hw biarr, withdrawnred, line width=0.90pt] (iwg.east) -- (vcpe.west);
 
-      \hwNoteStrip[hw aqua]{6.90, 0.28}{13.20cm}{\textbf{TNP (Transport Network Port):} Logical WAN uplink ID exchanged via BGP EVPN + DTLS to build full-mesh/hub-spoke IPsec tunnels automatically!}
+      \hwNoteStrip[hw aqua]{6.90, 0.28}{13.20cm}{\textbf{TNP (Transport Network Port):} Logical WAN uplink ID exchanged via BGP EVPN + DTLS to build full-mesh/hub-spoke IPsec tunnels automatically}
     \end{tikzpicture}%
   }%
 }
@@ -166,14 +166,14 @@
       \node[hw step, hw aqua, minimum width=2.35cm, minimum height=0.96cm] (z4) at (9.72, 1.76)
         {\textbf{4. Auth \& Cert}\hwSub{ESN Verify + TLS}\hwSub{NETCONF Callhome}\hwSub{DTLS to RR}};
       \node[hw step, hw green, minimum width=2.30cm, minimum height=0.96cm] (z5) at (12.40, 1.76)
-        {\textbf{5. Auto Service}\hwSub{Push Underlay/VPN}\hwSub{Auto IPsec Tunnels}\hwSub{Site Online!}};
+        {\textbf{5. Auto Service}\hwSub{Push Underlay/VPN}\hwSub{Auto IPsec Tunnels}\hwSub{Site Online}};
 
       \draw[hw arr, ceeViolet] (z1.east) -- (z2.west);
       \draw[hw arr, ceeBlue] (z2.east) -- (z3.west);
       \draw[hw arr, wireOrange] (z3.east) -- (z4.west);
       \draw[hw arr, fiberAqua!85!black] (z4.east) -- (z5.west);
 
-      \hwNoteStrip[hw blue]{6.90, 0.40}{13.20cm}{\textbf{ZTP Mode Selection:} \textbf{DHCP/RQC} = zero onsite skill (DHCP WAN); \textbf{Email} = static IP / PPPoE / LTE; \textbf{USB} = batch warehouse pre-staging!}
+      \hwNoteStrip[hw blue]{6.90, 0.40}{13.20cm}{\textbf{ZTP Mode Selection:} \textbf{DHCP/RQC} = zero onsite skill (DHCP WAN); \textbf{Email} = static IP / PPPoE / LTE; \textbf{USB} = batch warehouse pre-staging}
     \end{tikzpicture}%
   }%
 }
@@ -183,16 +183,16 @@
   \cachetikz{sdw-overlay-topo}{%
     \begin{tikzpicture}[hw pic]
       % Left Pane: Overlay Topologies (Hub-Spoke / Full-Mesh / Hierarchical)
-      \hwPane{0.00, 0.00}{6.75, 3.05}{ceeViolet}{On-Demand Overlay Topologies (Per-VN Independent!)}
+      \hwPane{0.00, 0.00}{6.75, 3.05}{ceeViolet}{On-Demand Overlay Topologies (Per-VN Independent)}
 
       \node[hw box, hw blue, minimum width=1.95cm, minimum height=1.28cm] (t1) at (1.18, 1.72)
         {\textbf{Hub-Spoke}\hwSub{Spokes $\to$ Hub}\hwSub{Central FW}\hwSub{Low Tunnel \#}};
       \node[hw box, hw green, minimum width=1.95cm, minimum height=1.28cm] (t2) at (3.38, 1.72)
         {\textbf{Full / Partial}\hwSub{Direct Spoke}\hwSub{Lowest Delay}\hwSub{Voice / Video}};
       \node[hw box, hw orange, minimum width=1.95cm, minimum height=1.28cm] (t3) at (5.58, 1.72)
-        {\textbf{Hierarchical}\hwSub{Region Hubs}\hwSub{Multi-PoP}\hwSub{1000+ Sites!}};
+        {\textbf{Hierarchical}\hwSub{Region Hubs}\hwSub{Multi-PoP}\hwSub{1000+ Sites}};
 
-      \hwNoteStrip[hw violet]{3.38, 0.36}{6.25cm}{VN1 (Voice) can be \textbf{Full-Mesh} while VN2 (POS) is \textbf{Hub-Spoke} on the same CPEs!}
+      \hwNoteStrip[hw violet]{3.38, 0.36}{6.25cm}{VN1 (Voice) can be \textbf{Full-Mesh} while VN2 (POS) is \textbf{Hub-Spoke} on the same CPEs}
 
       % Right Pane: Dual-CPE Site with Interlink (One Logical CPE)
       \hwPane{7.05, 0.00}{13.80, 3.05}{ceeGreen!85!black}{Dual-CPE Site Redundancy \& Interlink (One Logical Gateway)}
@@ -207,7 +207,7 @@
       \draw[hw link, ceeBlue] (c1.south) -- (lan.north west);
       \draw[hw link, ceeGreen!80!black] (c2.south) -- (lan.north east);
 
-      \hwNoteStrip[hw green]{10.42, 0.34}{6.25cm}{\textbf{Interlink Benefit:} Traffic arriving at CPE-1 can steer across Interlink onto CPE-2's Internet uplink (zero wasted links)!}
+      \hwNoteStrip[hw green]{10.42, 0.34}{6.25cm}{\textbf{Interlink Benefit:} Traffic arriving at CPE-1 can steer across Interlink onto CPE-2's Internet uplink (zero wasted links)}
     \end{tikzpicture}%
   }%
 }

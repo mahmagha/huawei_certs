@@ -8,11 +8,11 @@
 \pageheader[17 SD-WAN Security]{SD-WAN Security: Control/Data Protection, Branch UTM \& VAS Service Chains}{System/Control Security (Cert/DTLS/RBAC), Overlay IPsec Key Rotation, Built-in CPE Security (FW/IPS/URL/AV) \& uCPE VNF Chaining}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[withdrawnred]{End-to-End SD-WAN Security \& Branch VAS Service Chaining}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzSdwanSec}
+    \hwdiagram{\tikzSdwanSec}
     \vspace{-4pt}
   \end{center}
 
@@ -22,24 +22,24 @@
     \begin{tabularx}{\linewidth}{M{2.40cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Security Layer} & \hdrtext{Protection Mechanisms \& Standards} \\
-      \textbf{1. Device \& Control} & Digital certificates + ESN whitelist authenticate CPEs during ZTP; \textbf{NETCONF/TLS} secures NCE-WAN channel; \textbf{DTLS} secures CPE--RR BGP EVPN channel! \\ \tabhline
-      \textbf{2. Data Plane IPsec} & Every overlay tunnel uses \textbf{IPsec ESP (AES-128/256-GCM)}; \textbf{RR distributes \& rotates keys centrally} (scales to thousands of sites without $O(N^2)$ IKE storms!). \\ \tabhline
-      \textbf{3. Multi-Tenant / VN} & Separate VRFs per VN keep Production, POS, OA, and Guest traffic strictly isolated end-to-end across shared physical WAN links! \\ \tabhline
-      \textbf{4. Branch Edge UTM} & Built-in AR6000 security (Stateful Firewall, IPS, Antivirus, URL Filtering) protects local Internet breakout without buying a second box! \\ \tabbottomrule
+      \textbf{1. Device \& Control} & Digital certificates + ESN whitelist authenticate CPEs during ZTP; \textbf{NETCONF/TLS} secures NCE-WAN channel; \textbf{DTLS} secures CPE--RR BGP EVPN channel. \\ \tabhline
+      \textbf{2. Data Plane IPsec} & Every overlay tunnel uses \textbf{IPsec ESP (AES-128/256-GCM)}; \textbf{RR distributes \& rotates keys centrally} (scales to thousands of sites without $O(N^2)$ IKE storms). \\ \tabhline
+      \textbf{3. Multi-Tenant / VN} & Separate VRFs per VN keep Production, POS, OA, and Guest traffic strictly isolated end-to-end across shared physical WAN links. \\ \tabhline
+      \textbf{4. Branch Edge UTM} & Built-in AR6000 security (Stateful Firewall, IPS, Antivirus, URL Filtering) protects local Internet breakout without buying a second box. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[wireOrange]{VAS (Value-Added Service) Chaining on uCPE \& Cloud}
   {%
     \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
     \begin{tabularx}{\linewidth}{M{2.25cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{VAS Capability} & \hdrtext{Operational Architecture} \\
-      \textbf{uCPE (Universal CPE)} & Open x86 branch hardware hosting virtualized \textbf{VNFs} (3rd-party NGFW, WOC, IDS) managed centrally by NCE-WAN! \\ \tabhline
-      \textbf{Service Chain} & Drag-and-drop policy on NCE-WAN steers specific flows (e.g., Guest HTTP) through \cmd{CPE $\to$ vFW $\to$ vWOC $\to$ Internet} without manual VLAN/PBR cabling! \\ \tabhline
-      \textbf{Cloud Sec (SASE)} & Redirects branch Internet breakout to cloud security gateways (Zscaler / Huawei Qiankun) over IPsec/GRE for unified threat defense! \\ \tabbottomrule
+      \textbf{uCPE (Universal CPE)} & Open x86 branch hardware hosting virtualized \textbf{VNFs} (3rd-party NGFW, WOC, IDS) managed centrally by NCE-WAN. \\ \tabhline
+      \textbf{Service Chain} & Drag-and-drop policy on NCE-WAN steers specific flows (e.g., Guest HTTP) through \cmd{CPE $\to$ vFW $\to$ vWOC $\to$ Internet} without manual VLAN/PBR cabling. \\ \tabhline
+      \textbf{Cloud Sec (SASE)} & Redirects branch Internet breakout to cloud security gateways (Zscaler / Huawei Qiankun) over IPsec/GRE for unified threat defense. \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -50,11 +50,11 @@
     \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Control} & \hdrtext{Mandatory Safeguards for Direct Internet Access} \\
-      \textbf{NAT + Zone FW} & Apply Source NAT (Easy-IP) + Stateful Trust$\to$Untrust policy + block inbound Untrust$\to$Local attacks! \\ \tabhline
-      \textbf{URL \& IPS} & Whitelist trusted SaaS (O365/ERP) via FPI; block malicious URLs, C\&C callbacks, and exploits via IPS/AV! \\ \tabbottomrule
+      \textbf{NAT + Zone FW} & Apply Source NAT (Easy-IP) + Stateful Trust$\to$Untrust policy + block inbound Untrust$\to$Local attacks. \\ \tabhline
+      \textbf{URL \& IPS} & Whitelist trusted SaaS (O365/ERP) via FPI; block malicious URLs, C\&C callbacks, and exploits via IPS/AV. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -64,11 +64,11 @@
 \pageheader[18 Intelligent O\&M]{SD-WAN Intelligent O\&M: Visualized Dashboards, Diagnostics \& Lab 5.6}{45+ Custom Monitoring Views, GIS Topology, Application/Link Quality Dashboards, Remote Diagnostic Tools \& Fault Locating}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeViolet]{iMaster NCE-WAN Visualized O\&M \& Diagnostic Pipeline (Lab 5.6)}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzSdwanOm}
+    \hwdiagram{\tikzSdwanOm}
     \vspace{-4pt}
   \end{center}
 
@@ -78,25 +78,25 @@
     \begin{tabularx}{\linewidth}{M{2.30cm} M{2.55cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{View Dimension} & \hdrtext{Primary Metrics} & \hdrtext{O\&M Decision Enabled} \\
-      \textbf{Site Health View} & Site Up/Down, BW usage, CPU/Mem, Alarms & Instantly spots overloaded or offline branches on GIS map! \\ \tabhline
-      \textbf{WAN Link View} & Real-time Delay, Jitter, Loss, Throughput trend & Validates carrier MPLS / Internet SLA compliance \& guides upgrades! \\ \tabhline
-      \textbf{Application View} & Top-N apps, App Quality Score, Steering logs & Proves VIP app quality \& confirms why/when flows switched links! \\ \tabhline
-      \textbf{Device / User View} & CPE hardware health, tunnel count, top users & Pinpoints noisy bandwidth hogs or failing branch hardware! \\ \tabbottomrule
+      \textbf{Site Health View} & Site Up/Down, BW usage, CPU/Mem, Alarms & Instantly spots overloaded or offline branches on GIS map. \\ \tabhline
+      \textbf{WAN Link View} & Real-time Delay, Jitter, Loss, Throughput trend & Validates carrier MPLS / Internet SLA compliance \& guides upgrades. \\ \tabhline
+      \textbf{Application View} & Top-N apps, App Quality Score, Steering logs & Proves VIP app quality \& confirms why/when flows switched links. \\ \tabhline
+      \textbf{Device / User View} & CPE hardware health, tunnel count, top users & Pinpoints noisy bandwidth hogs or failing branch hardware. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeGreen]{Lab 5.6 Routine O\&M \& Fault-Locating Toolkit}
   {%
     \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
     \begin{tabularx}{\linewidth}{M{2.25cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{O\&M Operation} & \hdrtext{Zero-Onsite-Visit Workflow on NCE-WAN} \\
-      \textbf{Remote Diagnostics} & Run GUI-driven \textbf{Ping, Tracert, Packet Capture, Flow Path Diagnosis}, and \textbf{Remote CLI} directly on any branch CPE! \\ \tabhline
-      \textbf{Faulty CPE Swap} & \textbf{ESN Replacement}: input replacement CPE's ESN in NCE $\to$ courier ships box $\to$ onsite plug-in auto-restores full site config! \\ \tabhline
-      \textbf{Batch Upgrade} & Push verified AR firmware/signature DB upgrades to hundreds of branches during scheduled maintenance windows with auto-rollback! \\ \tabhline
-      \textbf{Log \& Audit} & Tracks every admin change, config delivery status, and northbound RESTful API call for compliance! \\ \tabbottomrule
+      \textbf{Remote Diagnostics} & Run GUI-driven \textbf{Ping, Tracert, Packet Capture, Flow Path Diagnosis}, and \textbf{Remote CLI} directly on any branch CPE. \\ \tabhline
+      \textbf{Faulty CPE Swap} & \textbf{ESN Replacement}: input replacement CPE's ESN in NCE $\to$ courier ships box $\to$ onsite plug-in auto-restores full site config. \\ \tabhline
+      \textbf{Batch Upgrade} & Push verified AR firmware/signature DB upgrades to hundreds of branches during scheduled maintenance windows with auto-rollback. \\ \tabhline
+      \textbf{Log \& Audit} & Tracks every admin change, config delivery status, and northbound RESTful API call for compliance. \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -108,10 +108,10 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Symptom} & \hdrtext{Top Root Causes to Verify} \\
       \textbf{ZTP Online Fail} & Wrong ESN, missing WAN default route/DNS, firewall blocking NETCONF/TLS port, or wrong Option 148 string. \\ \tabhline
-      \textbf{Overlay Tunnel Down} & Mismatched Transport Network (TN) binding, asymmetric NAT blocking UDP 4500, or RR DTLS session down! \\ \tabbottomrule
+      \textbf{Overlay Tunnel Down} & Mismatched Transport Network (TN) binding, asymmetric NAT blocking UDP 4500, or RR DTLS session down. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -121,11 +121,11 @@
 \pageheader[19 SD-WAN Planning]{SD-WAN Planning \& Design: Site Sizing, Addressing \& 4-Layer Reliability}{CPE Hardware Sizing (IPsec + L7), Underlay/Overlay/TNP Resource Planning, RR/Hub/IWG Placement \& End-to-End HA Design}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[headerbg]{SD-WAN Engineering Planning Workflow (Day-0 Design)}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzSdwanPlan}
+    \hwdiagram{\tikzSdwanPlan}
     \vspace{-4pt}
   \end{center}
 
@@ -135,25 +135,25 @@
     \begin{tabularx}{\linewidth}{M{2.40cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Planning Item} & \hdrtext{Engineering Rules \& Sizing Guidelines} \\
-      \textbf{1. CPE Selection} & Match \textbf{SD-WAN IPsec + App-ID + Security (FW/IPS)} throughput (NOT raw L3 routing!), max overlay tunnels, and uplink types (5G/LTE/GE/10GE). \\ \tabhline
-      \textbf{2. Transport Nets} & Classify every WAN link cleanly into TNs (\cmd{MPLS}, \cmd{Internet1}, \cmd{Internet2}, \cmd{LTE}); only matching TNs build direct tunnels by default! \\ \tabhline
-      \textbf{3. Overlay Pools} & Reserve non-overlapping subnets for: (a) CPE loopback / system IPs, (b) Dual-CPE Interlink \cmd{/30}s, (c) per-VN LAN subnets, and (d) RR management! \\ \tabhline
-      \textbf{4. RR Placement} & Deploy \textbf{at least 2 RRs} (active-active) in separate DCs/zones; small networks co-deploy RR on Hub CPE; large networks ($>100$ sites) use standalone vRRs! \\ \tabbottomrule
+      \textbf{1. CPE Selection} & Match \textbf{SD-WAN IPsec + App-ID + Security (FW/IPS)} throughput (NOT raw L3 routing), max overlay tunnels, and uplink types (5G/LTE/GE/10GE). \\ \tabhline
+      \textbf{2. Transport Nets} & Classify every WAN link cleanly into TNs (\cmd{MPLS}, \cmd{Internet1}, \cmd{Internet2}, \cmd{LTE}); only matching TNs build direct tunnels by default. \\ \tabhline
+      \textbf{3. Overlay Pools} & Reserve non-overlapping subnets for: (a) CPE loopback / system IPs, (b) Dual-CPE Interlink \cmd{/30}s, (c) per-VN LAN subnets, and (d) RR management. \\ \tabhline
+      \textbf{4. RR Placement} & Deploy \textbf{at least 2 RRs} (active-active) in separate DCs/zones; small networks co-deploy RR on Hub CPE; large networks ($>100$ sites) use standalone vRRs. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeGreen]{4-Layer SD-WAN Reliability Design Matrix}
   {%
     \hwTabStyle{7.2}{9.2}{1.36}{2.6pt}
     \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Failure Domain} & \hdrtext{Redundancy Design \& Failover Behavior} \\
-      \textbf{1. WAN Link Fail} & Dual heterogeneous uplinks (MPLS + Internet / 5G): sub-second SLA/BFD detection shifts traffic onto surviving tunnel! \\ \tabhline
-      \textbf{2. Branch CPE Fail} & \textbf{Dual-CPE + Interlink}: LAN runs VRRP or OSPF/BGP to both CPEs; if CPE-1 fails, CPE-2 takes over immediately; if CPE-1's WAN fails, Interlink uses CPE-2's WAN! \\ \tabhline
-      \textbf{3. Hub Site Fail} & Deploy \textbf{Dual-Hub} (Active/Active or Active/Standby) across two cities; spokes auto-reroute to backup Hub upon primary Hub loss! \\ \tabhline
-      \textbf{4. Controller / RR} & \textbf{3-Node NCE-WAN Cluster} (+ geo DR) + \textbf{Dual RRs}: even total NCE outage leaves live data plane untouched! \\ \tabbottomrule
+      \textbf{1. WAN Link Fail} & Dual heterogeneous uplinks (MPLS + Internet / 5G): sub-second SLA/BFD detection shifts traffic onto surviving tunnel. \\ \tabhline
+      \textbf{2. Branch CPE Fail} & \textbf{Dual-CPE + Interlink}: LAN runs VRRP or OSPF/BGP to both CPEs; if CPE-1 fails, CPE-2 takes over immediately; if CPE-1's WAN fails, Interlink uses CPE-2's WAN. \\ \tabhline
+      \textbf{3. Hub Site Fail} & Deploy \textbf{Dual-Hub} (Active/Active or Active/Standby) across two cities; spokes auto-reroute to backup Hub upon primary Hub loss. \\ \tabhline
+      \textbf{4. Controller / RR} & \textbf{3-Node NCE-WAN Cluster} (+ geo DR) + \textbf{Dual RRs}: even total NCE outage leaves live data plane untouched. \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -164,11 +164,11 @@
     \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Field Trap} & \hdrtext{Mitigation in SD-WAN Design} \\
-      \textbf{Symmetric NAT} & Full-Cone / Restricted NAT works CPE-to-CPE via STUN; if BOTH spokes sit behind Symmetric NAT, traffic relays via Hub/PoP! \\ \tabhline
-      \textbf{Overlay MTU} & Auto TCP MSS clamping ($\sim 1350$--$1380$\,B) prevents IPsec + GRE fragmentation across PPPoE Internet links! \\ \tabbottomrule
+      \textbf{Symmetric NAT} & Full-Cone / Restricted NAT works CPE-to-CPE via STUN; if BOTH spokes sit behind Symmetric NAT, traffic relays via Hub/PoP. \\ \tabhline
+      \textbf{Overlay MTU} & Auto TCP MSS clamping ($\sim 1350$--$1380$\,B) prevents IPsec + GRE fragmentation across PPPoE Internet links. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -178,11 +178,11 @@
 \pageheader[20 Practice \& Traps]{Enterprise SD-WAN Practice Blueprint \& Top H12-871 Exam Traps}{End-to-End Multi-Branch SD-WAN Architecture Summary, Technology Selection Guide \& Top 8 High-Frequency H12-871 Exam Traps}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeBlue]{End-to-End Enterprise Multi-Branch SD-WAN Practice Blueprint}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzSdwanPractice}
+    \hwdiagram{\tikzSdwanPractice}
     \vspace{-4pt}
   \end{center}
 
@@ -192,30 +192,30 @@
     \begin{tabularx}{\linewidth}{M{2.65cm} M{2.45cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Enterprise Requirement} & \hdrtext{Best Technology} & \hdrtext{Why It Wins} \\
-      \textbf{Multicast/OSPF over Inet} & \textbf{GRE over IPsec} & GRE carries multicast; \cmd{ipsec profile} encrypts it! \\ \tabhline
+      \textbf{Multicast/OSPF over Inet} & \textbf{GRE over IPsec} & GRE carries multicast; \cmd{ipsec profile} encrypts it. \\ \tabhline
       \textbf{Remote Traveling Staff} & \textbf{SSL VPN / L2TP} & SSL VPN = browser clientless (443); L2TP/IPsec = OS native. \\ \tabhline
-      \textbf{Per-Tenant + Per-App QoS} & \textbf{3-Level HQoS} & Parent shapes per VLAN; child schedules LLQ/EF/AF + WRED! \\ \tabhline
-      \textbf{100+ Branches + Cloud} & \textbf{Huawei SD-WAN} & ZTP rollout, FPI/SA steering, A-FEC (20\% loss), auto vCPE! \\ \tabhline
-      \textbf{Legacy MPLS Migration} & \textbf{SD-WAN GW (IWG)} & Seamless interworking between SD-WAN \& legacy MPLS sites! \\ \tabbottomrule
+      \textbf{Per-Tenant + Per-App QoS} & \textbf{3-Level HQoS} & Parent shapes per VLAN; child schedules LLQ/EF/AF + WRED. \\ \tabhline
+      \textbf{100+ Branches + Cloud} & \textbf{Huawei SD-WAN} & ZTP rollout, FPI/SA steering, A-FEC (20\% loss), auto vCPE. \\ \tabhline
+      \textbf{Legacy MPLS Migration} & \textbf{SD-WAN GW (IWG)} & Seamless interworking between SD-WAN \& legacy MPLS sites. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[withdrawnred]{Top 8 H12-871 V1.0 Exam Traps (Rapid Review)}
   {%
     \hwTabStyle{7.2}{9.2}{1.35}{2.6pt}
     \begin{tabularx}{\linewidth}{K{0.65cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{\#} & \hdrtext{Critical Exam Rule / Distinction} \\
-      \textbf{1} & \textbf{Private Lines vs VPN:} Private lines = Bare Fiber, SDH/MSTP/WDM, MPLS VPN (NOT IPsec or L2TP!). \\ \tabhline
-      \textbf{2} & \textbf{GRE Security Trap:} \cmd{gre key} (digits only!) does \textbf{NOT} encrypt traffic — use \cmd{ipsec profile} on the Tunnel IF for encryption! \\ \tabhline
-      \textbf{3} & \textbf{IPsec Policy vs Profile:} \cmd{ipsec policy} binds to a \textbf{physical IF} (needs ACL); \cmd{ipsec profile} binds ONLY to a \textbf{Tunnel IF} (GRE/mGRE/IPsec)! \\ \tabhline
-      \textbf{4} & \textbf{HQoS Nesting Rule:} Each parent traffic behavior binds to \textbf{ONLY ONE} child policy; GTS shaping works \textbf{outbound ONLY}! \\ \tabhline
-      \textbf{5} & \textbf{VRRP Preempt Delay:} Always add \cmd{preempt-mode timer delay} greater than OSPF convergence time to avoid recovery blackholes! \\ \tabhline
-      \textbf{6} & \textbf{BW Steering Hysteresis:} Offloads low-priority traffic at \textbf{$>80\%$} primary BW and switches back at \textbf{$<50\%$}! \\ \tabhline
-      \textbf{7} & \textbf{Huawei A-FEC Benchmark:} Dynamically adjusts redundancy window to guarantee zero video freezing at up to \textbf{20\% packet loss}! \\ \tabhline
-      \textbf{8} & \textbf{RR Role in SD-WAN:} RR / vRR handles ONLY \textbf{control plane} (BGP EVPN + DTLS + IPsec keys) — NEVER forwards user data! \\ \tabbottomrule
+      \textbf{1} & \textbf{Private Lines vs VPN:} Private lines = Bare Fiber, SDH/MSTP/WDM, MPLS VPN (NOT IPsec or L2TP). \\ \tabhline
+      \textbf{2} & \textbf{GRE Security Trap:} \cmd{gre key} (digits only) does \textbf{NOT} encrypt traffic — use \cmd{ipsec profile} on the Tunnel IF for encryption. \\ \tabhline
+      \textbf{3} & \textbf{IPsec Policy vs Profile:} \cmd{ipsec policy} binds to a \textbf{physical IF} (needs ACL); \cmd{ipsec profile} binds ONLY to a \textbf{Tunnel IF} (GRE/mGRE/IPsec). \\ \tabhline
+      \textbf{4} & \textbf{HQoS Nesting Rule:} Each parent traffic behavior binds to \textbf{ONLY ONE} child policy; GTS shaping works \textbf{outbound ONLY}. \\ \tabhline
+      \textbf{5} & \textbf{VRRP Preempt Delay:} Always add \cmd{preempt-mode timer delay} greater than OSPF convergence time to avoid recovery blackholes. \\ \tabhline
+      \textbf{6} & \textbf{BW Steering Hysteresis:} Offloads low-priority traffic at \textbf{$>80\%$} primary BW and switches back at \textbf{$<50\%$}. \\ \tabhline
+      \textbf{7} & \textbf{Huawei A-FEC Benchmark:} Dynamically adjusts redundancy window to guarantee zero video freezing at up to \textbf{20\% packet loss}. \\ \tabhline
+      \textbf{8} & \textbf{RR Role in SD-WAN:} RR / vRR handles ONLY \textbf{control plane} (BGP EVPN + DTLS + IPsec keys) — NEVER forwards user data. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}

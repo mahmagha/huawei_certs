@@ -8,11 +8,11 @@
 \pageheader[09 HA I: VRRP]{HA Technology I: VRRP Election, Uplink Tracking \& Multi-Group LB (Lab 4.1)}{VRRP Virtual MAC/IP, Priority \& Preemption Delay, Uplink Interface Tracking, Dual-Group Load Balancing \& AR6120 VRP CLI}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeGreen]{VRRP Dual-Group Load Balancing \& Uplink Tracking (Lab 4.1)}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzVrrpHa}
+    \hwdiagram{\tikzVrrpHa}
     \vspace{-4pt}
   \end{center}
 
@@ -23,14 +23,14 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{VRRP Parameter} & \hdrtext{Default Value \& Exact Behavior (IP Proto 112)} \\
       \textbf{Multicast \& VMAC} & Sends VRRP Advertisements to \cmd{224.0.0.18} (TTL=255). Virtual MAC = \cmd{0000-5e00-01XX} (\cmd{XX} = hex VRID 1--255). \\ \tabhline
-      \textbf{Priority (0--255)} & Default = \textbf{100}. Highest priority wins Master (tie-break: highest interface IP!). \textbf{255} = IP Address Owner; \textbf{0} = Master voluntarily resigning! \\ \tabhline
-      \textbf{Failover Timers} & \cmd{Adver\_Interval} = \textbf{1\,s}. Master Down Timer $= 3 \times \text{Adver} + \text{Skew}$ ($\approx 3.6$\,s; reduce to milliseconds via BFD tracking!). \\ \tabhline
-      \textbf{Preemption Delay} & Preemption is \textbf{ON by default (0\,s delay)}. Always configure \cmd{preempt-mode timer delay 10} (greater than IGP convergence!) to avoid blackholing traffic on uplink recovery! \\ \tabbottomrule
+      \textbf{Priority (0--255)} & Default = \textbf{100}. Highest priority wins Master (tie-break: highest interface IP). \textbf{255} = IP Address Owner; \textbf{0} = Master voluntarily resigning. \\ \tabhline
+      \textbf{Failover Timers} & \cmd{Adver\_Interval} = \textbf{1\,s}. Master Down Timer $= 3 \times \text{Adver} + \text{Skew}$ ($\approx 3.6$\,s; reduce to milliseconds via BFD tracking). \\ \tabhline
+      \textbf{Preemption Delay} & Preemption is \textbf{ON by default (0\,s delay)}. Always configure \cmd{preempt-mode timer delay 10} (greater than IGP convergence) to avoid blackholing traffic on uplink recovery. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[wireOrange]{VRRP Uplink Tracking \& Dual-Group Load Balancing CLI (Lab 4.1)}
   {%
     \hwTabStyle{7.0}{8.9}{1.32}{2.5pt}
@@ -51,17 +51,17 @@
   }
 
   \vspace{7pt}
-  \sectitle[ceeViolet]{VRRP Tracking Penalty Math (Exam Favorite!)}
+  \sectitle[ceeViolet]{VRRP Tracking Penalty Math (Exam Favorite)}
   {%
     \hwTabStyle{7.1}{9.1}{1.35}{2.6pt}
     \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Rule} & \hdrtext{Calculation Requirement} \\
-      \textbf{Ensure Switchover} & $\text{Master Pri} - \text{Reduced Value} < \text{Backup Pri}$! E.g., $120 - 30 = 90 < 110$ $\Rightarrow$ R3 preempts immediately when R2's GE0/0/0 fails! \\ \tabhline
-      \textbf{OSPF Silent-IF} & Set \cmd{silent-interface GE0/0/1} on LAN facing hosts so OSPF advertises \cmd{192.168.1.0/24} without sending Hellos to PCs! \\ \tabbottomrule
+      \textbf{Ensure Switchover} & $\text{Master Pri} - \text{Reduced Value} < \text{Backup Pri}$. E.g., $120 - 30 = 90 < 110$ $\Rightarrow$ R3 preempts immediately when R2's GE0/0/0 fails. \\ \tabhline
+      \textbf{OSPF Silent-IF} & Set \cmd{silent-interface GE0/0/1} on LAN facing hosts so OSPF advertises \cmd{192.168.1.0/24} without sending Hellos to PCs. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -71,11 +71,11 @@
 \pageheader[10 HA II: BFD/NQA/SPR]{HA Technology II: BFD, NQA, Interface Backup, Floating Routes \& SPR (Labs 4.2--4.5)}{Static/Dynamic BFD Linkage, NQA SLA Probing, Active/Standby Interface Backup, Floating Static Routes \& Smart Policy Routing (SPR)}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeBlue]{Link Detection (BFD / NQA) Failover Triad \& SPR Dynamic Steering}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzHaSprFlow}
+    \hwdiagram{\tikzHaSprFlow}
     \vspace{-4pt}
   \end{center}
 
@@ -85,16 +85,16 @@
     \begin{tabularx}{\linewidth}{M{2.30cm} M{2.20cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{HA Mechanism} & \hdrtext{Trigger Signal} & \hdrtext{Strengths \& Typical WAN Branch Role} \\
-      \textbf{BFD (Lab 4.2)} & UDP 3784/4784 (ms) & Fastest fault detection (10--50\,ms); binds to Static Routes, VRRP, OSPF, BGP! Requires BFD on peer (except One-Arm Echo). \\ \tabhline
-      \textbf{NQA (Lab 4.3)} & ICMP / TCP / HTTP & Works against \textbf{ANY IP / server} (no peer config needed!); measures Delay, Jitter \& Loss; binds to Static Routes / VRRP / SPR! \\ \tabhline
-      \textbf{IF Backup (Lab 4.4)} & Primary IF Down & Simple physical active/standby failover (\cmd{standby interface}); backup IF stays Down until primary fails (e.g., LTE backup!). \\ \tabhline
-      \textbf{Floating Route (4.4)} & Tracked Primary Down & Backup static route with worse \cmd{preference} (e.g., \cmd{80} vs def \cmd{60}); activates automatically when primary BFD/NQA fails! \\ \tabhline
-      \textbf{SPR (Lab 4.5)} & NQA SLA Thresholds & \textbf{Smart Policy Routing}: dynamically switches app flows between multiple live WAN links based on Delay, Jitter, Loss \& CMI! \\ \tabbottomrule
+      \textbf{BFD (Lab 4.2)} & UDP 3784/4784 (ms) & Fastest fault detection (10--50\,ms); binds to Static Routes, VRRP, OSPF, BGP. Requires BFD on peer (except One-Arm Echo). \\ \tabhline
+      \textbf{NQA (Lab 4.3)} & ICMP / TCP / HTTP & Works against \textbf{ANY IP / server} (no peer config needed); measures Delay, Jitter \& Loss; binds to Static Routes / VRRP / SPR. \\ \tabhline
+      \textbf{IF Backup (Lab 4.4)} & Primary IF Down & Simple physical active/standby failover (\cmd{standby interface}); backup IF stays Down until primary fails (e.g., LTE backup). \\ \tabhline
+      \textbf{Floating Route (4.4)} & Tracked Primary Down & Backup static route with worse \cmd{preference} (e.g., \cmd{80} vs def \cmd{60}); activates automatically when primary BFD/NQA fails. \\ \tabhline
+      \textbf{SPR (Lab 4.5)} & NQA SLA Thresholds & \textbf{Smart Policy Routing}: dynamically switches app flows between multiple live WAN links based on Delay, Jitter, Loss \& CMI. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeViolet]{BFD, NQA, Floating Route \& IF Backup VRP CLI (Labs 4.2--4.4)}
   {%
     \hwTabStyle{7.0}{8.9}{1.32}{2.5pt}
@@ -120,10 +120,10 @@
     \begin{tabularx}{\linewidth}{M{1.95cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{SPR Block} & \hdrtext{Exact Huawei AR6120 Commands} \\
-      \textbf{1. Link Group} & \cmd{link-group lg1} $\to$ \cmd{link-interface GE0/0/0} (binds NQA probe!) \\ \tabhline
+      \textbf{1. Link Group} & \cmd{link-group lg1} $\to$ \cmd{link-interface GE0/0/0} (binds NQA probe) \\ \tabhline
       \textbf{2. Policy Node} & \cmd{smart-policy-route} $\to$ \cmd{service-map sm1} (ACL match)\newline
         \cmd{threshold delay 100 loss 5} $\vert$ \cmd{link-group lg1 master} $\vert$ \cmd{lg2 backup} \\ \tabhline
       \textbf{3. Verify} & \cmd{display smart-policy-route link-group} $\vert$ \cmd{display nqa results} \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}

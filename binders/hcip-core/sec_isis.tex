@@ -8,11 +8,11 @@
 \pageheader[06 IS-IS Fundamentals]{IS-IS Addressing, Hierarchy, Router Levels \& DIS Election}{NSAP / NET Format, Level-1 / Level-2 / Level-1-2 Design, ATT Bit, Adjacency Rules \& DIS vs OSPF DR Comparison}
 
 \noindent
-\begin{minipage}[t]{0.54\textwidth}
+\begin{hwcol}{0.54\textwidth}
   \sectitle[fiberAqua]{IS-IS Two-Level Domain Hierarchy \& Link-Based Area Borders}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzIsisAreas}
+    \hwdiagram{\tikzIsisAreas}
     \vspace{-4pt}
   \end{center}
 
@@ -46,9 +46,9 @@
       \textbf{Level-1-2} (\textbf{Default}) & \textbf{Both} L1 \& L2 LSDBs & Acts like OSPF ABR. Automatically advertises L1 prefixes into L2 LSPs, sets \textbf{ATT=1} in L1 LSPs (if L2 adj to another area exists). Does NOT leak L2$\to$L1 by default. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.445\textwidth}
+\begin{hwcol}{0.445\textwidth}
   \sectitle[withdrawnred]{DIS (IS-IS) vs DR (OSPF) — Exam-Favorite Comparison}
   {%
     \fontsize{7.4}{9.5}\selectfont
@@ -59,8 +59,8 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Criterion} & \hdrtext{IS-IS DIS (Pseudonode)} & \hdrtext{OSPF DR / BDR} \\
       \textbf{Election Order} & Highest \textbf{Priority} (0--127, def \textbf{64}) $\to$ Highest \textbf{MAC} & Highest \textbf{Priority} (0--255, def \textbf{1}) $\to$ Highest \textbf{Router ID} \\ \tabhline
-      \textbf{Priority = 0} & \textbf{STILL participates!} & Excluded from DR/BDR election \\ \tabhline
-      \textbf{Preemption} & \textbf{Preemptive!} (Higher pri/MAC takes over) & \textbf{Non-preemptive} (keeps existing DR/BDR) \\ \tabhline
+      \textbf{Priority = 0} & \textbf{STILL participates} & Excluded from DR/BDR election \\ \tabhline
+      \textbf{Preemption} & \textbf{Preemptive} (Higher pri/MAC takes over) & \textbf{Non-preemptive} (keeps existing DR/BDR) \\ \tabhline
       \textbf{Backup Role} & \textbf{No Backup DIS} (fast re-election) & Elects \textbf{BDR} for failover \\ \tabhline
       \textbf{Adjacencies} & \textbf{Full-mesh} among all routers on LAN & Only with DR/BDR (DRothers stay 2-Way) \\ \tabhline
       \textbf{Hello Interval} & DIS sends IIH at \textbf{1/3} normal (\textbf{3.3\,s}, Hold 10\,s); non-DIS 10\,s/30\,s & All routers send Hello every \textbf{10\,s} (Dead 40\,s) \\ \tabhline
@@ -81,11 +81,11 @@
       \textbf{L2 Encapsulation} & Encapsulated directly in \textbf{Data Link (LLC)} frames (NO IP header). L1 Multicast MAC: \cmd{01-80-C2-00-00-14}; L2 MAC: \cmd{01-80-C2-00-00-15}. \\ \tabhline
       \textbf{2 Network Types} & Only \textbf{Broadcast} (Ethernet) and \textbf{P2P} (PPP/HDLC). For NBMA, configure P2P sub-interfaces. On P2P Ethernet links, set \cmd{isis circuit-type p2p} to avoid DIS/pseudonode overhead. \\ \tabhline
       \textbf{Handshake} & Broadcast uses \textbf{3-way} (Down$\to$Init$\to$Up; waits 2 IIHs to elect DIS). P2P uses \textbf{3-way by default on Huawei} (RFC 5303; legacy 2-way optional). \\ \tabhline
-      \textbf{Must Match for Adjacency} & (1) Overlapping \textbf{Level}; (2) Same \textbf{Area ID} (L1 only); (3) Matching \textbf{Circuit-Type} (Bcast vs P2P); (4) Same \textbf{IP subnet} (primary or secondary; bypass on P2P via \cmd{isis peer-ip-ignore}); (5) Same \textbf{Auth} \& \textbf{MTU} (IIH padded to MTU by default!). \\ \tabbottomrule
+      \textbf{Must Match for Adjacency} & (1) Overlapping \textbf{Level}; (2) Same \textbf{Area ID} (L1 only); (3) Matching \textbf{Circuit-Type} (Bcast vs P2P); (4) Same \textbf{IP subnet} (primary or secondary; bypass on P2P via \cmd{isis peer-ip-ignore}); (5) Same \textbf{Auth} \& \textbf{MTU} (IIH padded to MTU by default). \\ \tabbottomrule
     \end{tabularx}\par
   }
-  \notebox{withdrawnred}{\trap{IS-IS vs OSPF Area Boundaries:} In OSPF, a router's \textbf{interfaces} belong to different areas (ABR straddles border). In IS-IS, an entire \textbf{router} belongs to one area — the area boundary sits \textbf{on the link} between two L2/L1-2 routers!}
-\end{minipage}
+  \notebox{withdrawnred}{\trap{IS-IS vs OSPF Area Boundaries:} In OSPF, a router's \textbf{interfaces} belong to different areas (ABR straddles border). In IS-IS, an entire \textbf{router} belongs to one area — the area boundary sits \textbf{on the link} between two L2/L1-2 routers}
+\end{hwcol}
 
 \clearpage
 
@@ -95,11 +95,11 @@
 \pageheader[07 IS-IS Sync \& CLI]{IS-IS PDUs, LSDB Synchronization, Metrics, Route Leaking \& VRP CLI}{PDU Types (15--27), Key TLVs, Broadcast vs P2P Sync, Narrow vs Wide Cost, L2$\to$L1 Route Leaking \& Authentication}
 
 \noindent
-\begin{minipage}[t]{0.545\textwidth}
+\begin{hwcol}{0.545\textwidth}
   \sectitle[fiberAqua]{LSDB Synchronization: Broadcast (DIS) vs Point-to-Point}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzIsisSync}
+    \hwdiagram{\tikzIsisSync}
     \vspace{-4pt}
   \end{center}
 
@@ -131,14 +131,14 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Field / TLV} & \hdrtext{Protocol Meaning \& Exam Traps} \\
       \textbf{LSP Flags} & \textbf{ATT} (4b, L1-2 attached to other area $\to$ L1 default); \textbf{OL} (Overload bit: router excluded from transit SPF, direct subnets still reachable); \textbf{P} (Partition); \textbf{IS Type} (\cmd{01}=L1, \cmd{11}=L2). \\ \tabhline
-      \textbf{LSP Lifetime} & Counts \textbf{DOWN} from \textbf{1200\,s} (20\,m) to 0 (opposite of OSPF Age counting UP to 3600\,s!). Refreshed every \textbf{900\,s} (15\,m). \\ \tabhline
+      \textbf{LSP Lifetime} & Counts \textbf{DOWN} from \textbf{1200\,s} (20\,m) to 0 (opposite of OSPF Age counting UP to 3600\,s). Refreshed every \textbf{900\,s} (15\,m). \\ \tabhline
       \textbf{LSP Freshness} & (1) Higher \textbf{Sequence Number} (starts at 1); (2) \textbf{Holdtime = 0\,s} (purge wins); (3) Higher \textbf{Checksum}. \\ \tabhline
       \textbf{Key TLVs} & \textbf{TLV 1} Area Addr; \textbf{TLV 2/22} IS Neighbors (Narrow/Wide); \textbf{TLV 8} Padding; \textbf{TLV 9} LSP Entries; \textbf{TLV 10} Auth; \textbf{TLV 128/130} IP Int/Ext (Narrow); \textbf{TLV 135} Ext IP Reachability (Wide + sub-TLVs). \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.44\textwidth}
+\begin{hwcol}{0.44\textwidth}
   \sectitle[wireOrange]{IS-IS Cost Styles (Narrow vs Wide) \& Cost Priority}
   {%
     \fontsize{7.2}{9.2}\selectfont
@@ -148,7 +148,7 @@
     \begin{tabularx}{\linewidth}{M{2.34cm} M{2.91cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Metric Mode} & \hdrtext{IF / Path Max} & \hdrtext{TLVs \& Huawei Default Notes} \\
-      \textbf{Narrow} (\textbf{Default}) & IF \textbf{63} / Path \textbf{1023} & TLVs 2, 128, 130; default IF cost = \textbf{10} regardless of link bandwidth! \\ \tabhline
+      \textbf{Narrow} (\textbf{Default}) & IF \textbf{63} / Path \textbf{1023} & TLVs 2, 128, 130; default IF cost = \textbf{10} regardless of link bandwidth. \\ \tabhline
       \textbf{Wide} (RFC 3784) & IF \textbf{16,777,215} ($2^{24}\!-1$) & TLVs 22, 135; required for TE, route tags, large-scale high-speed nets. \\ \tabhline
       \textbf{Compatible} & Both Narrow \& Wide & Accepts/sends both during migration (\cmd{cost-style compatible}). \\ \tabbottomrule
     \end{tabularx}\par
@@ -165,7 +165,7 @@
     \begin{tabularx}{\linewidth}{M{2.42cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Feature} & \hdrtext{Behavior \& Anti-Loop Mechanism} \\
-      \textbf{Route Leaking} & Solves sub-optimal L1 exit when multiple L1-2 routers exist. Leaks specific L2 prefixes into L1 LSPs with \textbf{Up/Down bit = 1} (prevents other L1-2 routers from re-advertising leaked routes back to L2!). \\ \tabhline
+      \textbf{Route Leaking} & Solves sub-optimal L1 exit when multiple L1-2 routers exist. Leaks specific L2 prefixes into L1 LSPs with \textbf{Up/Down bit = 1} (prevents other L1-2 routers from re-advertising leaked routes back to L2). \\ \tabhline
       \textbf{3 Auth Scopes} & \textbf{Interface} (\cmd{isis authentication-mode}): authenticates \textbf{IIH} only. \textbf{Area} (\cmd{area-authentication-mode}): L1 LSP/CSNP/PSNP. \textbf{Domain} (\cmd{domain-authentication-mode}): L2 LSP/CSNP/PSNP. \\ \tabhline
       \textbf{SNP Auth Flags} & \cmd{authentication-avoid} (auth LSP only, omit SNP TLV); \cmd{send-only} (send TLV in both, verify LSP only); \cmd{all-send-only} (send in both, verify neither — for hitless key rollout). \\ \tabbottomrule
     \end{tabularx}\par
@@ -188,5 +188,5 @@
       \textbf{Verification} & \cmd{display isis peer} $\vert$ \cmd{display isis lsdb [verbose]} $\vert$ \cmd{display isis route} $\vert$ \cmd{display isis error} \\ \tabbottomrule
     \end{tabularx}\par
   }
-  \notebox{withdrawnred}{\trap{Changing \cmd{is-level} or \cmd{isis circuit-type p2p}:} Changing \cmd{is-level} restarts the IS-IS process \& resets all neighbors! Converting Bcast $\to$ P2P resets IIH/retransmit timers, DIS settings, and interface authentication to defaults.}
-\end{minipage}
+  \notebox{withdrawnred}{\trap{Changing \cmd{is-level} or \cmd{isis circuit-type p2p}:} Changing \cmd{is-level} restarts the IS-IS process \& resets all neighbors. Converting Bcast $\to$ P2P resets IIH/retransmit timers, DIS settings, and interface authentication to defaults.}
+\end{hwcol}

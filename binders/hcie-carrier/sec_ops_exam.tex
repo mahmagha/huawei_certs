@@ -8,11 +8,11 @@
 \pageheader[17 Carrier Auto]{Carrier Network Automation: NETCONF / YANG, OpenConfig \& Huawei AOC}{Multi-Vendor Carrier Automation, OpenConfig vs Native YANG, Huawei AOC (SSP/SND), Dry-Run Diff \& Atomic 2-Phase Commit}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[withdrawnred]{Huawei AOC Multi-Vendor Carrier Orchestration (SSP + SND)}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzCarAutoAoc}
+    \hwdiagram{\tikzCarAutoAoc}
     \vspace{-4pt}
   \end{center}
 
@@ -27,9 +27,9 @@
       \textbf{Huawei AOC} & Decouples business service (\textbf{SSP}) from vendor NE driver (\textbf{SND}); guarantees Dry-Run preview \& all-or-nothing multi-NE commit. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeGreen]{Carrier CI/CD Change Safety Checklist}
   {%
     \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
@@ -51,7 +51,7 @@
       \textbf{1. Enable NC} & \cmd{snetconf server enable} $\to$ \cmd{netconf} $\to$ \cmd{protocol inbound ssh port 830} \\ \tabhline
       \textbf{2. AAA User} & \cmd{aaa} $\to$ \cmd{local-user aoc service-type ssh} $\to$ \cmd{ssh user aoc service-type snetconf} \\ \tabhline
       \textbf{3. Call-Home} & \cmd{netconf} $\to$ \cmd{callhome nce1} $\to$ \cmd{endpoint e1} $\to$ \cmd{peer-ip 10.9.0.10 port 4334} (ZTP behind NAT) \\ \tabhline
-      \textbf{4. Rollback} & \cmd{commit trial 300} (CLI confirmed-commit.) $\vert$ \cmd{rollback configuration to commit-id <id>} \\ \tabbottomrule
+      \textbf{4. Rollback} & \cmd{commit trial 300} (CLI confirmed-commit) $\vert$ \cmd{rollback configuration to commit-id <id>} \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -61,14 +61,14 @@
     \hwTabStyle{6.8}{8.6}{1.25}{2.4pt}
     \begin{tabularx}{\linewidth}{M{3.55cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{VRPv8 Command} & \hdrtext{Expected Healthy Output} \\
+      \hdrstrut\hdrtext{VRPv8 Command} & \hdrtext{Key Fields to Verify} \\
       \cmd{display netconf session} & Active SSH 830 session, \cmd{Candidate} + \cmd{Rollback} capabilities \\ \tabhline
       \cmd{display configuration commit list} & Clean commit IDs with user/timestamp for instant rollback \\ \tabhline
       \cmd{display ssh server status} & \cmd{SSH v2.0}, \cmd{SNETCONF: Enable}, port 830 listening \\ \tabbottomrule
     \end{tabularx}\par
   }
   \notebox[hybridbg]{withdrawnred}{\trap{AOC SSP vs SND:} \normalfont \textbf{SSP} (Specific Service Package) holds service YANG + Jinja2 business intent; \textbf{SND} (Specific NE Driver) translates to vendor device YANG/NETCONF—never hardcode device CLI in SSP.}
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -78,11 +78,11 @@
 \pageheader[18 Sec \& O\&M]{Carrier Security (FlowSpec / Anti-DDoS / RPKI) \& Fault Trees}{Volumetric DDoS Scrubbing Pipeline, BGP FlowSpec vs RTBH, RPKI Origin Validation, CoPP/GTSM \& Carrier Fault Trees}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[withdrawnred]{Carrier Anti-DDoS Scrubbing Pipeline (NetStream $\to$ FlowSpec $\to$ Clean)}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzCarSecOm}
+    \hwdiagram{\tikzCarSecOm}
     \vspace{-4pt}
   \end{center}
 
@@ -97,9 +97,9 @@
       \textbf{EVPN Traffic Loop} & Mismatched 10-byte ESI on dual-homed PEs, Type 4 DF election split, or missing Split-Horizon ESI label. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeGreen]{Control-Plane Protection (CoPP \& GTSM)}
   {%
     \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
@@ -118,10 +118,10 @@
     \begin{tabularx}{\linewidth}{M{2.05cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Hardening} & \hdrtext{Huawei NE8000 VRPv8 Configuration} \\
-      \textbf{1. BGP GTSM} & \cmd{bgp 100} $\to$ \cmd{peer 10.1.1.2 valid-ttl-hops 1} (accepts TTL $\ge 255$; drops forged remote TCP.) \\ \tabhline
+      \textbf{1. BGP GTSM} & \cmd{bgp 100} $\to$ \cmd{peer 10.1.1.2 valid-ttl-hops 1} (accepts TTL $\ge 255$; drops forged remote TCP) \\ \tabhline
       \textbf{2. Keychain} & \cmd{keychain kc1 mode periodic daily} $\to$ \cmd{key-id 1} $\to$ \cmd{algorithm hmac-sha-256} $\to$ \cmd{peer ... keychain kc1} \\ \tabhline
       \textbf{3. CPCAR} & \cmd{cpu-defend policy p1} $\to$ \cmd{car packet-type bgp cir 256} $\to$ \cmd{cpu-defend-policy p1} (per slot) \\ \tabhline
-      \textbf{4. Loose uRPF} & \cmd{interface 100GE0/1/0} $\to$ \cmd{ip urpf loose allow-default-route} (stops spoofed DDoS sources at peering.) \\ \tabbottomrule
+      \textbf{4. Loose uRPF} & \cmd{interface 100GE0/1/0} $\to$ \cmd{ip urpf loose allow-default-route} (stops spoofed DDoS sources at peering) \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -131,14 +131,14 @@
     \hwTabStyle{6.8}{8.6}{1.25}{2.4pt}
     \begin{tabularx}{\linewidth}{M{3.55cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{VRPv8 Command} & \hdrtext{Expected Healthy Output} \\
-      \cmd{display cpu-defend statistics packet-type bgp} & \cmd{Drop-Packets = 0} (nonzero drop means CPCAR throttled BGP.) \\ \tabhline
+      \hdrstrut\hdrtext{VRPv8 Command} & \hdrtext{Key Fields to Verify} \\
+      \cmd{display cpu-defend statistics packet-type bgp} & \cmd{Drop-Packets = 0} (nonzero drop means CPCAR throttled BGP) \\ \tabhline
       \cmd{display bgp peer 10.1.1.2 verbose} & Shows \cmd{GTSM: Enabled (Hops=1)} \& active \cmd{Keychain} \\ \tabhline
       \cmd{display bgp flow routing-table statistics} & Active FlowSpec rules matching DDoS diversion counters \\ \tabbottomrule
     \end{tabularx}\par
   }
   \notebox[hybridbg]{withdrawnred}{\trap{GTSM Symmetry Rule:} \normalfont Enable \cmd{valid-ttl-hops} on \textbf{BOTH} EBGP peers simultaneously—if only one side runs GTSM, the neighbor sends TTL=1 and the BGP session drops immediately.}
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -148,15 +148,15 @@
 \pageheader[19 H35-832 Lab]{HCIE-Carrier (H35-832) 8-Hour Lab Execution Plan \& Target Blueprint}{4-Phase 8-Hour Time Allocation, Mandatory Layer Verification Gates, Carrier Fault-Isolation Checklist \& Survival Rules}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[headerbg]{H35-832 8-Hour Lab Execution Timeline \& Target Carrier Blueprint}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzCarDesign}
+    \hwdiagram{\tikzCarDesign}
     \vspace{-4pt}
   \end{center}
 
-  \sectitle[ceeGreen]{Mandatory Layer-by-Layer Verification Gates (Pass Before Advancing.)}
+  \sectitle[ceeGreen]{Mandatory Layer-by-Layer Verification Gates (Pass Before Advancing)}
   {%
     \hwTabStyle{6.8}{8.6}{1.25}{2.4pt}
     \begin{tabularx}{\linewidth}{K{0.55cm} M{2.05cm} L}
@@ -168,9 +168,9 @@
       \textbf{4} & \textbf{NCE / iFIT / Save} & \cmd{display bgp link-state unicast routing-table} + \cmd{display ifit flow-statistics} + \cmd{display bier bift} + \cmd{save} ALL NEs. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeBlue]{Rapid Carrier Fault-Isolation Checklist (H35-832 TS)}
   {%
     \hwTabStyle{6.8}{8.6}{1.25}{2.4pt}
@@ -191,14 +191,14 @@
     \begin{tabularx}{\linewidth}{K{0.55cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{\#} & \hdrtext{Critical Exam Execution Habit} \\
-      \textbf{1} & \textbf{Commit Discipline:} Start every NE8000 with \cmd{system-view immediately} (or verify \cmd{commit} + \cmd{display configuration candidate} empty.). \\ \tabhline
+      \textbf{1} & \textbf{Commit Discipline:} Start every NE8000 with \cmd{system-view immediately} (or verify \cmd{commit} + \cmd{display configuration candidate} empty). \\ \tabhline
       \textbf{2} & \textbf{Underlay First (Hr 0--2):} Never configure EVPN/SRv6 Policy until IS-ISv6 MT, FlexE clients, and 1588v2 PTP are 100\% Green. \\ \tabhline
-      \textbf{3} & \textbf{MPLS-to-SRv6 Coexistence:} Legacy P routers forward SRv6 natively via IPv6 LPM; summarize Locators at ABRs (zero BGP-LU.). \\ \tabhline
+      \textbf{3} & \textbf{MPLS-to-SRv6 Coexistence:} Legacy P routers forward SRv6 natively via IPv6 LPM; summarize Locators at ABRs (zero BGP-LU). \\ \tabhline
       \textbf{4} & \textbf{Respect Constraints:} Watch forbidden static routes, exact Flex-Algo ID (128+), exact Color values, and exact RD/RT formats. \\ \tabhline
       \textbf{5} & \textbf{Milestone Saves:} Run \cmd{save} on every NE8000/ATN after each phase AND reserve final 45\,min for end-to-end ping/iFIT/NCE audit. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -208,7 +208,7 @@
 \pageheader[20 HCIE Traps]{Top 10 High-Frequency HCIE-Datacom-Carrier Written \& Lab Traps}{Rapid-Fire Expert Distinctions Across 5G Transport, vBRAS CUPS, BGP PIC, Inter-AS/CSC, G-SRv6, FlexE, 1588v2, BIERv6 \& iFIT}
 
 \noindent
-\begin{minipage}[t]{0.49\textwidth}
+\begin{hwcol}{0.49\textwidth}
   \sectitle[withdrawnred]{Traps 1--5: 5G, BNG, Routing, VPN \& SRv6}
   {%
     \hwTabStyle{7.0}{8.8}{1.28}{2.6pt}
@@ -237,9 +237,9 @@
       \textbf{Flex-Algo / NETCONF} & FAD range \textbf{128--255}; NETCONF SSH \textbf{830} (XML); Call-Home TCP \textbf{4334} \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.49\textwidth}
+\begin{hwcol}{0.49\textwidth}
   \sectitle[ceeBlue]{Traps 6--10: Slicing, Clock, Multicast, iFIT \& Security}
   {%
     \hwTabStyle{7.0}{8.8}{1.28}{2.6pt}
@@ -268,4 +268,4 @@
       \cmd{display flexe client} / \cmd{ptp all} / \cmd{ifit flow} & FlexE \cmd{Up}, PTP \cmd{Locked}, iFIT loss \cmd{0} \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}

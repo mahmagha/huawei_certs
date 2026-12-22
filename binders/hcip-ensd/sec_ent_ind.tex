@@ -8,11 +8,11 @@
 \pageheader[02 Enterprise Arch]{Enterprise Network 4-Domain Architecture (WAN, MAN, Campus \& DCN)}{End-to-End Enterprise Network Hierarchy, Domain Boundaries, Financial DCN Security Zone Partitioning \& Design Scope}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeBlue]{End-to-End Enterprise 4-Domain Data Communications Architecture}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzEntFourDomain}
+    \hwdiagram{\tikzEntFourDomain}
     \vspace{-4pt}
   \end{center}
 
@@ -28,9 +28,9 @@
       \textbf{Enterprise DCN} & Spine-Leaf + VXLAN/EVPN & High-BW non-blocking ECMP fabric interconnecting servers, storage \& HPC/AI. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeViolet]{Enterprise DCN Functional Zone Partitioning (Financial Example)}
   {%
     \hwTabStyle{7.0}{8.8}{1.28}{2.6pt}
@@ -59,7 +59,7 @@
     \end{tabularx}\par
   }
   \notebox[hybridbg]{headerbg}{Addressing Rule: \normalfont Assign power-of-2 contiguous supernets per region (e.g., \cmd{10.<Region>.<Zone>.0/24}) so ABRs/ASBRs advertise single summary routes and prevent FIB bloat.}
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -69,11 +69,11 @@
 \pageheader[03 Industry Scen.]{Typical Industry Network Scenarios: Education, Finance, Railway \& Power}{Education CERNET/MAN, Financial Dual-Net vs Converged Backbone, Railway Two-Layer CTC/RBC Network \& Electric Power Dual Networks}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeViolet]{Four Typical Enterprise Industry Network Architectures}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzIndustryScen}
+    \hwdiagram{\tikzIndustryScen}
     \vspace{-4pt}
   \end{center}
 
@@ -89,9 +89,9 @@
       \textbf{Electric Power} & Two physically independent parallel networks: \textbf{Dispatching Network} (power grid control) + \textbf{Integrated Data Network} (OA, weather, unmanned substation monitoring: National $\to$ Prov $\to$ Muni). \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[wireOrange]{Key Industry Acronyms \& Design Takeaways}
   {%
     \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
@@ -119,4 +119,4 @@
     \end{tabularx}\par
   }
   \notebox[hybridbg]{headerbg}{Design Rule: \normalfont Always map industry compliance constraints (regulatory isolation, RPO/RTO, clock sync) before choosing shared VRF vs FlexE hard slice vs physical air-gap.}
-\end{minipage}
+\end{hwcol}

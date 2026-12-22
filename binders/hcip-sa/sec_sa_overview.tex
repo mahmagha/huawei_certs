@@ -8,11 +8,11 @@
 \pageheader[02 Net Overview]{Enterprise Network Overview: The Digital "Power Grid" \& 4 Domains}{Cloudification Drivers, 4 Enterprise Network Types (Campus, DCN, WAN, WAN Interconnection) \& Architect Responsibilities}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeBlue]{The Digital "Power Grid": Connecting Cloud Compute to Endpoints}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzSaNetOv}
+    \hwdiagram{\tikzSaNetOv}
     \vspace{-4pt}
   \end{center}
 
@@ -28,9 +28,10 @@
       \textbf{WAN Interconn} & Private enterprise network linking HQ, DCs, branches \& mobile offices over leased/Internet links (primary SD-WAN target). \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeViolet]{Solution Architect Core Engineering Responsibilities}
   {%
     \hwTabStyle{7.0}{8.8}{1.26}{2.5pt}
@@ -56,7 +57,7 @@
       \textbf{WAN OPEX Cut 40\%+} & Dual AR6000 SD-WAN (MPLS + Internet/5G) + App-ID SLA steering + local SaaS breakout + A-FEC. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -66,11 +67,11 @@
 \pageheader[03 Industry Map]{Vertical Industry Scenarios: Pain Points to Huawei Solution Mapping}{Education, Finance, Government, Healthcare, Manufacturing \& Retail Requirements, Compliance Constraints \& Winning Designs}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeViolet]{Six Core Vertical Industries: Pain Points $\to$ Huawei Solutions}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzSaIndMap}
+    \hwdiagram{\tikzSaIndMap}
     \vspace{-4pt}
   \end{center}
 
@@ -86,9 +87,10 @@
       \textbf{Manufacturing} & Industrial switches (wide temp/IP40), low-latency AGV wireless roaming, IT/OT security isolation. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[wireOrange]{Government \& Retail / Multi-Branch Architecture Fit}
   {%
     \hwTabStyle{7.0}{8.8}{1.26}{2.5pt}
@@ -114,4 +116,4 @@
       \textbf{Retail} & Low CAPEX, 5G backup & AR651/6121 + S5735-L PoE + Cloud AP (NCE Cloud) \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}

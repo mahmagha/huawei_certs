@@ -8,11 +8,11 @@
 \pageheader[21 DCN, VXLAN \& V2]{Data Center Network (VXLAN), YunShan OS, FW Zones \& Protocol Gaps}{Spine-Leaf Clos, 24-Bit VNI, YunShan Commit Model, Security Zones, TCP 4-Way, ARP \& ICMP}
 
 \noindent
-\begin{minipage}[t]{0.49\textwidth}
+\begin{hwcol}{0.49\textwidth}
   \sectitle[ceeBlue]{Spine-Leaf (Clos) Fabric \& VXLAN Overlay Encapsulation (RFC\,7348)}
   \begin{center}
     \vspace{-3pt}
-    \resizebox{\linewidth}{!}{\tikzSpineLeafVXLAN}
+    \hwdiagram{\tikzSpineLeafVXLAN}
     \vspace{-4pt}
   \end{center}
 
@@ -26,7 +26,7 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Feature} & \hdrtext{Traditional VLAN (802.1Q)} & \hdrtext{VXLAN (MAC-in-UDP)} \\
       \textbf{Tenant Scale} & 12-bit VID $\to$ \textbf{4,094} segments & 24-bit \textbf{VNI} $\to$ \textbf{16.7 Million} segments \\ \tabhline
-      \textbf{Underlay Path} & L2 STP (blocks redundant links!) & L3 \textbf{Spine-Leaf ECMP} (all links active, 2 hops) \\ \tabhline
+      \textbf{Underlay Path} & L2 STP (blocks redundant links) & L3 \textbf{Spine-Leaf ECMP} (all links active, 2 hops) \\ \tabhline
       \textbf{Encapsulation} & 4\,B L2 tag (\cmd{0x8100}) & \textbf{UDP Dst 4789} + 8\,B VXLAN (\textbf{+50\,B total}) \\ \tabhline
       \textbf{Core Entities} & Access / Trunk / Hybrid ports & \textbf{NVE / VTEP} (tunnel ends) + \textbf{BD} (1:1 to VNI) \\ \tabbottomrule
     \end{tabularx}\par
@@ -42,14 +42,14 @@
     \begin{tabularx}{\linewidth}{M{2.10cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{YunShan Concept} & \hdrtext{Behavior \& Mandatory V2.0 CLI} \\
-      \textbf{Two-Stage Config} & Classic VRP activates commands immediately. \textbf{YunShan OS} stages edits in a candidate database---nothing takes effect until \cmd{commit}! \\ \tabhline
+      \textbf{Two-Stage Config} & Classic VRP activates commands immediately. \textbf{YunShan OS} stages edits in a candidate database---nothing takes effect until \cmd{commit}. \\ \tabhline
       \textbf{Commit / Rollback} & \cmd{display configuration candidate} (preview) $\vert$ \cmd{commit} (apply) $\vert$ \cmd{clear configuration candidate} $\vert$ \cmd{rollback configuration to commit-id \textit{n}}. \\ \tabhline
       \textbf{Cloud-Native OS} & Modular microservices, container/virtualization support, native \textbf{YANG / NETCONF / RESTCONF} \& sub-second gRPC Telemetry. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.49\textwidth}
+\begin{hwcol}{0.49\textwidth}
   \sectitle[withdrawnred]{Huawei Firewall Default Security Zones \& V2.0 NAT Taxonomy}
   {%
     \scriptsize
@@ -101,7 +101,7 @@
       \textbf{DHCPv6 Server} & \cmd{dhcp enable} $\to$ \cmd{dhcpv6 pool p1} $\to$ \cmd{address prefix 2001:db8:1::/64} $\to$ \cmd{int g0/0/0} $\to$ \cmd{dhcpv6 server p1} $\vert$ \cmd{ipv6 nd autoconfig managed-address-flag} (\cmd{M=1}). \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -111,7 +111,7 @@
 \pageheader[22 SSH, RESTCONF \& Ops]{SSH/SFTP CLI, RESTCONF, Python \texttt{paramiko} \& Troubleshooting}{STelnet/SFTP VRP Config, RESTCONF vs.\ NETCONF, \texttt{paramiko} SSH Template \& Fault Playbook}
 
 \noindent
-\begin{minipage}[t]{0.49\textwidth}
+\begin{hwcol}{0.49\textwidth}
   \sectitle[headerbg]{Huawei VRP SSH (STelnet) \& SFTP Server CLI (TCP 22)}
   {%
     \scriptsize
@@ -121,12 +121,12 @@
     \begin{tabularx}{\linewidth}{M{5.10cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{VRP Command Block (\texttt{[R1]})} & \hdrtext{Mandatory Deployment Step} \\
-      \cmd{rsa local-key-pair create} & Generate RSA host keys (use $\ge 2048$\,bits; required first!). \\ \tabhline
+      \cmd{rsa local-key-pair create} & Generate RSA host keys (use $\ge 2048$\,bits; required first). \\ \tabhline
       \cmd{stelnet server enable} $\vert$ \cmd{sftp server enable} & Activate SSH remote CLI and encrypted SFTP file server. \\ \tabhline
-      \cmd{aaa} $\to$ \cmd{local-user admin password cipher \textit{Pwd}} & Add \cmd{privilege level 15} \& \cmd{service-type ssh} under AAA! \\ \tabhline
+      \cmd{aaa} $\to$ \cmd{local-user admin password cipher \textit{Pwd}} & Add \cmd{privilege level 15} \& \cmd{service-type ssh} under AAA. \\ \tabhline
       \cmd{ssh user admin authentication-type password} & Set SSH auth mode (\cmd{password}, \cmd{rsa}, or \cmd{all}). \\ \tabhline
       \cmd{ssh user admin service-type stelnet} & Use \cmd{sftp} or \cmd{all} (SFTP also needs \cmd{sftp-directory flash:}). \\ \tabhline
-      \cmd{user-interface vty 0 4} $\to$ \cmd{authentication-mode aaa} & Add \textbf{\cmd{protocol inbound ssh}} (disables plaintext Telnet!). \\ \tabhline
+      \cmd{user-interface vty 0 4} $\to$ \cmd{authentication-mode aaa} & Add \textbf{\cmd{protocol inbound ssh}} (disables plaintext Telnet). \\ \tabhline
       \cmd{display ssh server status} / \cmd{stelnet \textit{ip}} & Verify SSHv2 status, active users \& test outbound STelnet client. \\ \tabbottomrule
     \end{tabularx}\par
   }
@@ -143,7 +143,7 @@
       \hdrstrut\hdrtext{Protocol} & \hdrtext{Transport} & \hdrtext{Format} & \hdrtext{Model \& V2.0 Exam Role} \\
       \textbf{SNMP} & UDP 161/162 & ASN.1/BER & MIB/OID polling + Traps; legacy monitoring. \\ \tabhline
       \textbf{NETCONF} & \rpbadge{white}{ceeBlue}{SSH 830} & XML / RPC & \textbf{YANG}; stateful session, candidate/rollback config. \\ \tabhline
-      \textbf{RESTCONF} & \rpbadge{white}{ceeGreen}{HTTPS 443} & \textbf{JSON} / XML & \textbf{YANG} over stateless HTTP (\cmd{GET/POST/PUT/PATCH/DELETE}); DevOps/Web API friendly! \\ \tabhline
+      \textbf{RESTCONF} & \rpbadge{white}{ceeGreen}{HTTPS 443} & \textbf{JSON} / XML & \textbf{YANG} over stateless HTTP (\cmd{GET/POST/PUT/PATCH/DELETE}); DevOps/Web API friendly. \\ \tabhline
       \textbf{Telemetry} & gRPC / TCP & GPB / JSON & Device-pushed sub-second streaming for AI O\&M. \\ \tabbottomrule
     \end{tabularx}\par
   }
@@ -165,13 +165,13 @@
       \textcolor{ceeViolet}{print}(output); ssh.close()
     }%
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.49\textwidth}
+\begin{hwcol}{0.49\textwidth}
   \sectitle[ceeViolet]{Structured Network Troubleshooting Workflow (10\% Exam Weight)}
   \begin{center}
     \vspace{-3pt}
-    \resizebox{\linewidth}{!}{\tikzTroubleshootFlow}
+    \hwdiagram{\tikzTroubleshootFlow}
     \vspace{-4pt}
   \end{center}
 
@@ -186,7 +186,7 @@
       \hdrstrut\hdrtext{Method} & \hdrtext{Best Scenario \& Execution Rule} \\
       \textbf{Bottom-Up (L1$\to$L7)} & Check LEDs/cables/transceivers $\to$ VLAN/STP/ARP $\to$ IP/OSPF $\to$ App. Ideal for new installs or suspected physical/L2 faults. \\ \tabhline
       \textbf{Top-Down (L7$\to$L1)} & Start at browser/DNS/ACL/L4 ports downward. Ideal when \cmd{ping} succeeds or only a single application fails. \\ \tabhline
-      \textbf{Divide-\&-Conquer} & Test \textbf{L3 first} (\cmd{ping} GW \& remote IP): failure $\Rightarrow$ debug L1--L3; success $\Rightarrow$ debug L4--L7. \textbf{Fastest general method!} \\ \tabhline
+      \textbf{Divide-\&-Conquer} & Test \textbf{L3 first} (\cmd{ping} GW \& remote IP): failure $\Rightarrow$ debug L1--L3; success $\Rightarrow$ debug L4--L7. \textbf{Fastest general method} \\ \tabhline
       \textbf{Compare / Swap} & Diff working vs.\ broken config (\cmd{display current-configuration}) or substitute known-good patch cord / SFP / port. \\ \tabbottomrule
     \end{tabularx}\par
   }
@@ -206,7 +206,7 @@
       \cmd{display interface [g0/0/0]} & Check Phy/Proto UP, CRC/input errors, duplex, drops \& load. \\ \tabhline
       \cmd{display logbuffer} / \cmd{trapbuffer} & Audit link flaps, OSPF/STP state changes \& AAA login failures. \\ \tabhline
       \cmd{display cpu-usage} / \cmd{memory-usage} & Verify device health before running live protocol debugs. \\ \tabhline
-      \cmd{debugging \textit{proto}} + \cmd{terminal debugging} & Live packet trace (User View); \textbf{always end with \cmd{undo debugging all}}! \\ \tabbottomrule
+      \cmd{debugging \textit{proto}} + \cmd{terminal debugging} & Live packet trace (User View); \textbf{always end with \cmd{undo debugging all}}. \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -214,5 +214,5 @@
     \textbf{1.} \trap{YunShan OS changes do NOTHING until \cmd{commit}} is executed.
     \textbf{2.} SSH fails silently unless BOTH \cmd{protocol inbound ssh} (VTY) AND \cmd{ssh user \textit{u} service-type stelnet} exist.
     \textbf{3.} \cmd{paramiko} needs \cmd{AutoAddPolicy()} to avoid unknown host-key exceptions on first connect.
-    \textbf{4.} Never leave \cmd{debugging} active in production---it spikes CPU and can drop OSPF/STP adjacencies!}
-\end{minipage}
+    \textbf{4.} Never leave \cmd{debugging} active in production---it spikes CPU and can drop OSPF/STP adjacencies}
+\end{hwcol}

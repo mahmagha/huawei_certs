@@ -8,11 +8,11 @@
 \pageheader[15 Unified NCE]{iMaster NCE: Unified Cross-Domain CT Management, Control \& Analysis}{4-in-1 Autonomous Driving Platform (Mgmt/Ctrl/Analysis/AI), Southbound Protocols, 1-3-5 O\&M \& IP+Optical Synergy}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeViolet]{iMaster NCE Cross-Domain CT Management, Control \& Analysis}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzCtNce}
+    \hwdiagram{\tikzCtNce}
     \vspace{-4pt}
   \end{center}
 
@@ -28,9 +28,10 @@
       \textbf{NCE-FAN (Access)} & Fixed Optical Access: OptiXaccess OLT / ODN / ONU (PON / POL) \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeGreen]{Four Core Capabilities \& Protocol Stack of iMaster NCE}
   {%
     \hwTabStyle{6.9}{8.7}{1.28}{2.5pt}
@@ -47,7 +48,8 @@
 
   \vspace{4pt}
   \notebox[hybridbg]{withdrawnred}{\trap{ADN Levels \& NCE Modules:} \normalfont Autonomous Driving Networks scale from L0 (Manual) to L5 (Full Autonomy); iMaster NCE targets \textbf{L3$\to$L4} closed-loop ops. Never confuse \textbf{NCE-T} (OTN/DWDM) with \textbf{NCE-FAN} (PON/POL).}
-\end{minipage}
+
+\end{hwcol}
 
 \clearpage
 
@@ -57,11 +59,11 @@
 \pageheader[16 CT Cases]{Converged CT Industry Cases: Electric Power Grid, Smart Airport \& Port}{Real-World Combinations of Optical (PON/OTN/fgOTN), Datacom (IP/SRv6/VXLAN) \& Wireless (5G/eLTE/HPLC) with SLAs}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[fiberAqua]{Converged CT Industry Blueprints (Power Distribution \& Smart Airport)}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzCtCases}
+    \hwdiagram{\tikzCtCases}
     \vspace{-4pt}
   \end{center}
 
@@ -77,9 +79,10 @@
       \textbf{Smart Hospital} & FTTO POL + Wi-Fi 7 + IoT & EMI-immune fiber to wards + zero-roaming bedside IoT. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeViolet]{Hop-by-Hop Architecture Breakdown (Exam Scenarios)}
   {%
     \hwTabStyle{6.9}{8.7}{1.28}{2.5pt}
@@ -104,7 +107,7 @@
     \end{tabularx}\par
   }
   \notebox[hybridbg]{withdrawnred}{\trap{HPLC vs PON in Smart Grids:} \normalfont \textbf{HPLC} (High-speed Power Line Communication) is used on the \textbf{400\,V low-voltage} last mile to smart meters; \textbf{PON/Wireless} handles the \textbf{10\,kV medium-voltage} backhaul.}
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -114,7 +117,7 @@
 \pageheader[17 Exam Traps]{Top 12 High-Frequency HCIA-CT V1.0 (H14-511) Exam Traps}{Rapid-Fire Distinctions Across Datacom Fundamentals (VRP/OSPF/VLAN/STP/ACL/NAT) \& Optical / Wireless / NCE Pillars}
 
 \noindent
-\begin{minipage}[t]{0.49\textwidth}
+\begin{hwcol}{0.49\textwidth}
   \sectitle[withdrawnred]{Traps 1--6: Datacom Fundamentals (40\% Exam Weight)}
   {%
     \hwTabStyle{7.0}{8.9}{1.34}{2.6pt}
@@ -126,12 +129,28 @@
       \textbf{3} & \textbf{OSPF DR/BDR \& Wildcard:} \cmd{network} takes a \textbf{wildcard mask} (not subnet mask). DR/BDR election is \textbf{non-preemptive}; Hello/Dead/Area/MTU must match. \\ \tabhline
       \textbf{4} & \textbf{Huawei Default Switch Port:} Default link-type is \textbf{Hybrid} (not Access). Trunk strips the 802.1Q tag only when VID equals PVID; Access always sends untagged. \\ \tabhline
       \textbf{5} & \textbf{STP vs RSTP:} Lowest BID (Priority 32768 default, steps of 4096 + MAC) is Root Bridge. RSTP (802.1w) P/A handshake converges in $<$1\,s vs STP 30--50\,s. \\ \tabhline
-      \textbf{6} & \textbf{ACL, NAT \& DHCP:} Basic ACL = \cmd{2000--2999} (Src IP); Adv ACL = \cmd{3000--3999} (5-tuple). Easy IP translates outbound via WAN IP; NAT Server publishes inbound DMZ. \\ \tabbottomrule
+      \textbf{6} & \textbf{ACL, NAT \& DHCP:} Basic ACL = \cmd{2000{\textendash}2999} (Src IP); Adv ACL = \cmd{3000{\textendash}3999} (5-tuple). Easy IP translates outbound via WAN IP; NAT Server publishes inbound DMZ. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+
+  \vspace{4pt}
+  \sectitle[ceeGreen]{Quick Reference: Default Preferences, Timers \& Ports}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.55cm} M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Item} & \hdrtext{Value} & \hdrtext{Note} \\
+      \textbf{OSPF (ASE/NSSA)} & 10 (150) & Internal routes beat external routes \\ \tabhline
+      \textbf{OSPF Hello / Dead} & 10\,s / 40\,s & Broadcast and P2P networks \\ \tabhline
+      \textbf{STP Hello / Max Age} & 2\,s / 20\,s & Forward Delay = 15\,s per state \\ \tabhline
+      \textbf{DHCP} & UDP 67 / 68 & Server / client \\ \tabhline
+      \textbf{SSH / Telnet} & TCP 22 / 23 & Telnet is plaintext; prefer SSH \\ \tabhline
+      \textbf{SNMP / Trap} & UDP 161 / 162 & Agent polling / asynchronous alarms \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.49\textwidth}
+\begin{hwcol}{0.49\textwidth}
   \sectitle[ceeBlue]{Traps 7--12: Optical, Wireless, NCE \& CT Cases}
   {%
     \hwTabStyle{7.0}{8.9}{1.34}{2.6pt}
@@ -146,4 +165,20 @@
       \textbf{12} & \textbf{NCE-T vs NCE-FAN \& Grid:} \textbf{NCE-T} manages OTN/DWDM; \textbf{NCE-FAN} manages PON/POL. Power grid uses PON/Wireless at 10\,kV and \textbf{HPLC} on 400\,V lines. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+
+  \vspace{4pt}
+  \sectitle[wireOrange]{Quick Reference: Optical Rates \& Wavelengths}
+  {%
+    \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.55cm} M{2.30cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Technology} & \hdrtext{Rate (Down / Up)} & \hdrtext{Wavelength / Standard} \\
+      \textbf{GPON} & 2.488 / 1.244\,Gbps & 1490 / 1310\,nm, ITU-T G.984 \\ \tabhline
+      \textbf{XG(S)-PON} & 9.953\,Gbps down & 1577 / 1270\,nm; XGS up = 9.953\,Gbps \\ \tabhline
+      \textbf{STM-1 / STM-64} & 155.52\,M / 9.953\,G & SDH, ITU-T G.707 \\ \tabhline
+      \textbf{OTU2} & 10.709\,Gbps & OTN, carries 10GE / STM-64 \\ \tabhline
+      \textbf{OTU4} & 111.81\,Gbps & OTN, carries 100GE \\ \tabhline
+      \textbf{C-band} & 1530--1565\,nm & Lowest-loss DWDM window, EDFA amplified \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{hwcol}

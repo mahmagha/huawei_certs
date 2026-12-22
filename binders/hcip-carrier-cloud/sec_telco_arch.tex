@@ -8,11 +8,11 @@
 \pageheader[02 Telco Cloud]{Ch 1: Telecom Cloud Bearer Overview \& ETSI NFV MANO Architecture}{Legacy Hardware Appliance Silos vs NFV Cloudification, ETSI MANO Layers (NFVO / VNFM / VIM) \& Onboarding Checks}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeBlue]{ETSI NFV MANO Reference Architecture (VNF $\leftrightarrow$ NFVI $\leftrightarrow$ MANO)}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzCcbMano}
+    \hwdiagram{\tikzCcbMano}
     \vspace{-4pt}
   \end{center}
 
@@ -28,9 +28,10 @@
       \textbf{VNFM \& NFVO} & \textbf{VNFM} manages VNF lifecycle (instantiate/scale/heal); \textbf{NFVO} orchestrates E2E Network Services (NS). \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeViolet]{ETSI MANO Descriptors \& Reference Points}
   {%
     \hwTabStyle{6.9}{8.7}{1.27}{2.4pt}
@@ -57,7 +58,7 @@
     \end{tabularx}\par
   }
   \notebox[hybridbg]{withdrawnred}{\trap{MANO Role Split:} \normalfont \textbf{NFVO} handles cross-VNF orchestration (NSD); \textbf{VNFM} handles single-VNF lifecycle (VNFD); \textbf{VIM} (OpenStack/FusionSphere) manages physical/virtual NFVI pools.}
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -67,11 +68,11 @@
 \pageheader[03 NFVI Fabric]{Ch 1: Telecom Cloud DC Planes (Mgmt / Service / Storage) \& DCGW}{Three-Plane Network Isolation, Lossless Storage (RoCEv2), DCGW WAN Peering \& CloudEngine/NE8000 CLI}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeBlue]{Telecom Cloud DC Three-Plane Isolation \& DCGW Architecture}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzCcbNfviPlanes}
+    \hwdiagram{\tikzCcbNfviPlanes}
     \vspace{-4pt}
   \end{center}
 
@@ -86,9 +87,10 @@
       \textbf{3. Mgmt Plane} & Dedicated OOB BMC switch isolating iBMC, OpenStack API \& NCE-Fabric NETCONF from service bursts. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[wireOrange]{Storage Lossless (iLossless) \& DCGW VRF CLI}
   {%
     \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
@@ -117,4 +119,5 @@
     \end{tabularx}\par
   }
   \notebox[hybridbg]{withdrawnred}{\trap{DCGW Dual-Homing:} \normalfont Dual active-active DCGWs (NetEngine 8000 / CE16800) bridge intra-DC VXLAN/EVPN to WAN MPLS/SRv6 with BFD ($<$50\,ms) and zero single point of failure.}
-\end{minipage}
+
+\end{hwcol}

@@ -8,11 +8,11 @@
 \pageheader[09 FW Security]{Ch 5: Firewall Fundamentals — Security Zones, ASPF \& Policies}{Default Security Zones \& Priorities, Stateful Session Table, ASPF Multi-Channel Server-Map \& USG VRPv8 CLI}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[withdrawnred]{Huawei USG / Eudemon Security Zones, ASPF \& Packet Processing}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzCcbFwZones}
+    \hwdiagram{\tikzCcbFwZones}
     \vspace{-4pt}
   \end{center}
 
@@ -28,9 +28,10 @@
       \textbf{Untrust} & \textbf{5} & External carrier WAN / Internet / untrusted peers. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[wireOrange]{USG / Eudemon Security Zone, Policy \& ASPF CLI}
   {%
     \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
@@ -60,7 +61,8 @@
     \end{tabularx}\par
   }
   \notebox[hybridbg]{withdrawnred}{\trap{First-Packet vs Subsequent:} \normalfont Only the \textbf{first packet} traverses security policy; subsequent \& return packets fast-path via the \textbf{Session Table}. Default inter-zone action is \textbf{DENY}.}
-\end{minipage}
+
+\end{hwcol}
 
 \clearpage
 
@@ -70,11 +72,11 @@
 \pageheader[10 NAT \& HRP]{Ch 5: Firewall NAT (SNAT / DNAT / Server-Map) \& HRP Dual-System HA}{Source NAT Modes, NAT Server Static Server-Map, HRP State Sync, VGMP Priority Tracking \& USG VRPv8 CLI}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[withdrawnred]{Firewall NAT Modes \& HRP Dual-System Hot Standby (VGMP)}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzCcbNatHrp}
+    \hwdiagram{\tikzCcbNatHrp}
     \vspace{-4pt}
   \end{center}
 
@@ -89,9 +91,10 @@
       \textbf{VGMP Track} & Monitors uplink/downlink IFs \& BFD & Any link failure lowers VGMP priority (-2) for unified failover. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[wireOrange]{USG NAT Policy, NAT Server \& HRP/VGMP CLI}
   {%
     \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
@@ -101,7 +104,7 @@
       \cmd{nat-policy} / \cmd{rule name SNAT1} & Create outbound Source NAT rule \\ \tabhline
       \cmd{action source-nat easy-ip} (or \cmd{address-group}) & Translate Trust$\to$Untrust IP:Port \\ \tabhline
       \cmd{nat server WEB protocol tcp global ... inside ...} & Create static DNAT Server-Map \\ \tabhline
-      \cmd{hrp interface GE1/0/7 remote 10.255.0.2} & Bind heartbeat Eth-Trunk (in a zone!) \\ \tabhline
+      \cmd{hrp interface GE1/0/7 remote 10.255.0.2} & Bind heartbeat Eth-Trunk (in a zone) \\ \tabhline
       \cmd{hrp track interface GE1/0/1} & VGMP link/BFD health tracking (-2) \\ \tabhline
       \cmd{hrp enable} / \cmd{hrp standby-device} & Activate HRP Active/Standby pair \\ \tabbottomrule
     \end{tabularx}\par
@@ -120,8 +123,8 @@
       \cmd{display nat-policy all} & Active SNAT rules \& hit counters \\ \tabbottomrule
     \end{tabularx}\par
   }
-  \notebox[hybridbg]{withdrawnred}{\trap{NAT \& HRP Rules:} \normalfont Security policy evaluates the \textbf{post-DNAT} (private inside) IP for \cmd{nat server} and \textbf{pre-SNAT} IP for Source NAT. Always place the \cmd{hrp interface} inside a security zone!}
-\end{minipage}
+  \notebox[hybridbg]{withdrawnred}{\trap{NAT \& HRP Rules:} \normalfont Security policy evaluates the \textbf{post-DNAT} (private inside) IP for \cmd{nat server} and \textbf{pre-SNAT} IP for Source NAT. Always place the \cmd{hrp interface} inside a security zone}
+\end{hwcol}
 
 \clearpage
 
@@ -131,11 +134,11 @@
 \pageheader[11 vsys \& SFC]{Ch 5: Multi-Tenant Virtual Firewalls (\cmd{vsys}) \& SFC VAS Steering}{One Physical FW Serving $N$ Telco Tenants, Resource Quotas, Inter-vsys Virtual-if Routing \& USG VRPv8 CLI}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeViolet]{Multi-Tenant Virtual Firewalls (\cmd{vsys}) \& SFC Steering on Service Leaf}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzCcbVsysSfc}
+    \hwdiagram{\tikzCcbVsysSfc}
     \vspace{-4pt}
   \end{center}
 
@@ -150,9 +153,10 @@
       \textbf{Virtual-if Routing} & Cross-vsys traffic traverses logical \cmd{Virtual-if} ports (requires \cmd{cross-vsys extended}). \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[wireOrange]{USG \cmd{vsys} Creation \& NCE-Fabric SFC Prep CLI}
   {%
     \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
@@ -183,4 +187,5 @@
     \end{tabularx}\par
   }
   \notebox[hybridbg]{withdrawnred}{\trap{SFC Auto-Onboarding:} \normalfont NCE-Fabric steers East-West/North-South VXLAN flows through Service Leaf $\to$ USG \cmd{vsys} automatically via PBR/EVPN only when \cmd{Virtual-if api transform} is enabled.}
-\end{minipage}
+
+\end{hwcol}

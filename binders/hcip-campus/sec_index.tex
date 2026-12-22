@@ -5,7 +5,7 @@
 \pageheader[01 Index \& Directory]{Huawei HCIP-Datacom-Campus V1.5 (H12-841) Field \& Exam Reference Binder}{Clickable 20-Sheet Directory, CloudCampus V1.5 Architecture Scope, Key Ports/Defaults \& Monorepo Controls}
 
 \noindent
-\begin{minipage}[t]{0.565\textwidth}
+\begin{hwcol}{0.565\textwidth}
   \sectitle[ceeBlue]{Clickable 20-Sheet Directory (Tap Any Row to Jump)}
   {%
     \hwTabStyle{6.8}{8.5}{1.44}{3.2pt}
@@ -34,9 +34,9 @@
       \dirlink{20}{Campus Design} & Small/Mid/Large selection matrix, GW/Auth placement \& Exam Traps & \dombadge{headerbg}{DESIGN} & \cmd{sec\_om\_design} \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.420\textwidth}
+\begin{hwcol}{0.420\textwidth}
   \sectitle[ceeGreen]{H12-841 V1.5 Lab \& Technology Pillars}
   {%
     \hwTabStyle{7.2}{9.2}{1.38}{2.8pt}
@@ -62,7 +62,7 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Protocol / Feature} & \hdrtext{Port / Value / Exam Trap} \\
       \textbf{RADIUS Auth / Acct / CoA} & UDP \textbf{1812} (Auth) $\vert$ UDP \textbf{1813} (Acct) $\vert$ UDP \textbf{3799} (CoA) \\ \tabhline
-      \textbf{Portal 2.0 vs HACA} & Portal 2.0 = \textbf{UDP 2000} (needs NAT map!) $\vert$ HACA = TCP/HTTPS \\ \tabhline
+      \textbf{Portal 2.0 vs HACA} & Portal 2.0 = \textbf{UDP 2000} (needs NAT map) $\vert$ HACA = TCP/HTTPS \\ \tabhline
       \textbf{DHCP PnP Options} & \textbf{Option 43} (Fit AP $\to$ AC) $\vert$ \textbf{Option 148} (Device $\to$ NCE-Campus) \\ \tabhline
       \textbf{RADIUS VLAN Attrs} & \cmd{Tunnel-Type=13} + \cmd{Tunnel-Medium-Type=6} + \cmd{Tunnel-Private-Group-ID} \\ \tabhline
       \textbf{VXLAN / NETCONF / gRPC} & VXLAN \textbf{UDP 4789} $\vert$ NETCONF \textbf{TCP 830} (or 10020) $\vert$ gRPC Telemetry \\ \tabhline
@@ -82,4 +82,4 @@
       \cmd{make png-audit} & Render 150\,DPI PNGs into \cmd{audit\_png/} for visual inspection \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}

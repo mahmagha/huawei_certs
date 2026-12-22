@@ -8,11 +8,11 @@
 \pageheader[09 E2E Security]{Xinghe Intelligent SASE \& End-to-End Enterprise Security Design}{Cloud-Network-Edge-Endpoint Synergy, USG6000F NGFW, HiSec Insight NDR, Encrypted Traffic Detection \& Zero-Trust Access}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[withdrawnred]{Huawei Xinghe Intelligent SASE \& E2E Defense-in-Depth Architecture}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzSaSec}
+    \hwdiagram{\tikzSaSec}
     \vspace{-4pt}
   \end{center}
 
@@ -27,9 +27,10 @@
       \textbf{Ransomware / Lateral} & \textbf{HiSec Insight} + Campus Free Mobility / DCN EPG Microsegmentation quarantines infected hosts in seconds. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeGreen]{NGFW Sizing Checklist \& Worked Calculation}
   {%
     \hwTabStyle{6.9}{8.6}{1.25}{2.4pt}
@@ -54,7 +55,8 @@
       \textbf{USG \cmd{vsys} + SFC} & Multi-tenant DCN & Per-VPC virtual firewalls chained via Service Function Chaining. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+
+\end{hwcol}
 
 \clearpage
 
@@ -64,11 +66,11 @@
 \pageheader[10 HW Portfolio]{Huawei Datacom Hardware Portfolio \& Product Selection Matrix}{CloudEngine S-Series Campus, AirEngine Wi-Fi 7, NetEngine AR6000 / NE8000, CloudEngine DCN \& USG6000F Selection}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeViolet]{Huawei Enterprise Datacom End-to-End Hardware Portfolio}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzSaPortfolio}
+    \hwdiagram{\tikzSaPortfolio}
     \vspace{-4pt}
   \end{center}
 
@@ -84,9 +86,10 @@
       \textbf{DCN Spine / Leaf} & CE16800 / CE6866 & 400G/800G Clos, M-LAG, iLossless AI Ethernet \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[wireOrange]{Common Hardware Sizing Traps}
   {%
     \hwTabStyle{7.0}{8.8}{1.26}{2.5pt}
@@ -110,7 +113,8 @@
       \textbf{WAN Router} & IMIX IPsec + DPI throughput (AR6000), IPv4/IPv6 FIB capacity (NE8000), FlexE 5G slice count, 1588v2/SyncE clock support. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+
+\end{hwcol}
 
 \clearpage
 
@@ -120,11 +124,11 @@
 \pageheader[11 NCE \& AI]{iMaster NCE Autonomous Driving Platform \& NetMaster AI O\&M}{4-in-1 Management/Control/Analysis/AI Engine, NetMaster Network Large Model Copilot, 4-Layer Digital Map \& Digital Twin}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeViolet]{iMaster NCE + NetMaster AI Copilot \& Network Digital Map}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzSaNceAi}
+    \hwdiagram{\tikzSaNceAi}
     \vspace{-4pt}
   \end{center}
 
@@ -139,9 +143,10 @@
       \textbf{MSP Multi-Tenant} & Carriers / Managed IT & One platform manages hundreds of isolated enterprise tenants. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeGreen]{NetMaster AI Copilot Capabilities}
   {%
     \hwTabStyle{7.0}{8.8}{1.26}{2.5pt}
@@ -165,4 +170,19 @@
       \textbf{Northbound (NBI)} & Open RESTful APIs integrating with enterprise ITSM (ServiceNow), CMDB, SIEM (HiSec Insight), and cloud CMP (OpenStack/K8s). \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+
+  \vspace{4pt}
+  \sectitle[wireOrange]{Controller Rollout Checklist}
+  {%
+    \hwTabStyle{7.0}{8.9}{1.32}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.05cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Item} & \hdrtext{Confirm Before Go-Live} \\
+      \textbf{Reachability} & Management route, DNS, NTP and firewall ports from every NE to the cluster. \\ \tabhline
+      \textbf{Compatibility} & Device models and software versions are on the controller support list. \\ \tabhline
+      \textbf{Licenses} & Device count and feature packages match the BoQ. \\ \tabhline
+      \textbf{Controller loss} & Forwarding must continue when NCE is unreachable; test it. \\ \tabhline
+      \textbf{Backup} & Scheduled off-box database backup and one rehearsed restore. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{hwcol}

@@ -8,11 +8,11 @@
 \pageheader[13 ACL \& AAA]{Network Security: Access Control Lists (ACL) \& AAA}{ACL Number Ranges, Wildcard Math, Match Order, Implicit Action Traps \& Local/RADIUS/HWTACACS CLI}
 
 \noindent
-\begin{minipage}[t]{0.49\textwidth}
+\begin{hwcol}{0.49\textwidth}
   \sectitle[withdrawnred]{ACL Matching Pipeline (First-Match-Wins)}
   \begin{center}
     \vspace{-3pt}
-    \resizebox{\linewidth}{!}{\tikzACLPipeline}
+    \hwdiagram{\tikzACLPipeline}
     \vspace{-4pt}
   \end{center}
 
@@ -42,10 +42,10 @@
     \begin{tabularx}{\linewidth}{M{2.05cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Concept / Trap} & \hdrtext{Exact Rule \& Huawei VRP Behavior} \\
-      \textbf{Wildcard Bits} & \textbf{0 = exact match}, \textbf{1 = ignore (don't care)}. Need \textbf{NOT} be contiguous! E.g., \cmd{192.168.1.1 0.0.0.254} matches all \textbf{odd} hosts in \cmd{.1.0/24}. \\ \tabhline
+      \textbf{Wildcard Bits} & \textbf{0 = exact match}, \textbf{1 = ignore (don't care)}. Need \textbf{NOT} be contiguous. E.g., \cmd{192.168.1.1 0.0.0.254} matches all \textbf{odd} hosts in \cmd{.1.0/24}. \\ \tabhline
       \textbf{Special Masks} & Exact host = \cmd{0.0.0.0} (all 0s); Any IP = \cmd{0.0.0.0 255.255.255.255} (or \cmd{any}). \\ \tabhline
       \textbf{Match Order} & \cmd{config} (default): ascending Rule ID (\textbf{step 5}: 5, 10, 15\dots). \cmd{auto}: \textbf{depth-first} (most specific mask/port first). \\ \tabhline
-      \textbf{Implicit Action} & \trap{Huawei ACLs have NO universal implicit deny!} Unmatched action depends on the \textbf{calling module}: \cmd{traffic-filter} = \textbf{PERMIT} (must add \cmd{rule deny} if whitelist!); \cmd{NAT / VTY / Route-Policy} = \textbf{DENY}. \\ \tabbottomrule
+      \textbf{Implicit Action} & \trap{Huawei ACLs have NO universal implicit deny} Unmatched action depends on the \textbf{calling module}: \cmd{traffic-filter} = \textbf{PERMIT} (must add \cmd{rule deny} if whitelist); \cmd{NAT / VTY / Route-Policy} = \textbf{DENY}. \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -65,13 +65,13 @@
       \cmd{display acl all} / \cmd{display traffic-filter applied-record} & Verify rules, hit counts \& bound interfaces. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.49\textwidth}
+\begin{hwcol}{0.49\textwidth}
   \sectitle[ceeBlue]{AAA Architecture (Authentication, Authorization \& Accounting)}
   \begin{center}
     \vspace{-3pt}
-    \resizebox{\linewidth}{!}{\tikzAAAArch}
+    \hwdiagram{\tikzAAAArch}
     \vspace{-4pt}
   \end{center}
 
@@ -122,11 +122,11 @@
       \cmd{domain huawei} $\to$ \cmd{authentication-scheme auth1} & Bind scheme to domain \cmd{huawei}. \\ \tabhline
       \cmd{local-user admin@huawei password cipher \textit{Pwd123}} & Create domain-scoped local user account. \\ \tabhline
       \cmd{local-user admin@huawei privilege level 15} & Assign management level (0--15). \\ \tabhline
-      \cmd{local-user admin@huawei service-type telnet ssh} & Permit login service types (mandatory!). \\ \tabhline
+      \cmd{local-user admin@huawei service-type telnet ssh} & Permit login service types (mandatory). \\ \tabhline
       \cmd{user-interface vty 0 4} $\to$ \cmd{authentication-mode aaa} & Enforce AAA login on VTY lines; check via \cmd{display aaa online-fail-record}. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -136,11 +136,11 @@
 \pageheader[14 NAT \& ALG]{Network Address Translation (NAT), Easy IP, NAT Server \& ALG}{Static/Dynamic NAT, NAPT, Easy IP, NAT Server, ALG Behavior, Session Table \& Huawei VRP CLI}
 
 \noindent
-\begin{minipage}[t]{0.49\textwidth}
+\begin{hwcol}{0.49\textwidth}
   \sectitle[wireOrange]{NAPT / Easy IP Outbound Flow \& NAT Server Inbound Mapping}
   \begin{center}
     \vspace{-3pt}
-    \resizebox{\linewidth}{!}{\tikzNATFlow}
+    \hwdiagram{\tikzNATFlow}
     \vspace{-4pt}
   \end{center}
 
@@ -156,7 +156,7 @@
       \textbf{Static NAT} & \rpbadge{white}{ceeBlue}{1 : 1} & No & Permanent bidirectional IP-to-IP mapping. Wastes public IPs; no port sharing. \\ \tabhline
       \textbf{Dynamic NAT} & \rpbadge{white}{ceeViolet}{1 : 1} & No & Dynamic pool (\cmd{no-pat}) leased on demand; freed after timeout. Still 1 public IP per active host. \\ \tabhline
       \textbf{NAPT (PAT)} & \rpbadge{white}{ceeGreen}{N : 1} & \textbf{Yes} & Translates \textbf{IP + L4 Port} using an \cmd{address-group} pool; maximizes public IP reuse (standard enterprise). \\ \tabhline
-      \textbf{Easy IP} & \rpbadge{white}{wireOrange}{N : 1} & \textbf{Yes} & Special NAPT using the \textbf{outbound interface's own IP} directly (no pool needed; ideal for DHCP/PPPoE WAN!). \\ \tabhline
+      \textbf{Easy IP} & \rpbadge{white}{wireOrange}{N : 1} & \textbf{Yes} & Special NAPT using the \textbf{outbound interface's own IP} directly (no pool needed; ideal for DHCP/PPPoE WAN). \\ \tabhline
       \textbf{NAT Server} & \rpbadge{white}{withdrawnred}{1 : 1*} & \textbf{Yes} & Static \textbf{inbound} mapping of Public IP:Port $\to$ DMZ Private IP:Port (publishes Web/FTP/SSH servers). \\ \tabbottomrule
     \end{tabularx}\par
   }
@@ -172,14 +172,14 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Mechanism} & \hdrtext{Behavior \& Troubleshooting Notes} \\
       \textbf{NAT ALG} & \textbf{Application Layer Gateway}: inspects \& rewrites private IPs embedded inside \textbf{L7 payloads} for multi-channel protocols (\textbf{FTP Active PORT}, SIP, DNS, ICMP). Enable with \cmd{nat alg ftp enable}. \\ \tabhline
-      \textbf{No-PAT Keyword} & \trap{Omitting \cmd{no-pat} in \cmd{nat outbound} defaults to \textbf{NAPT} (port translation)!} Add \cmd{no-pat} strictly when Dynamic 1:1 NAT is intended. \\ \tabhline
+      \textbf{No-PAT Keyword} & \trap{Omitting \cmd{no-pat} in \cmd{nat outbound} defaults to \textbf{NAPT} (port translation)} Add \cmd{no-pat} strictly when Dynamic 1:1 NAT is intended. \\ \tabhline
       \textbf{ACL in NAT} & Basic ACL (2000--2999) selects which private source subnets are translated; unmatched traffic is \textbf{NOT translated} (routed as-is unless blocked). \\ \tabhline
       \textbf{NAT vs.\ Route Order} & \textbf{Outbound}: Route lookup runs \textbf{first} to select exit IF, then outbound NAT applies. \textbf{Inbound}: NAT Server / session match translates Dst IP \textbf{first}, then route lookup runs. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.49\textwidth}
+\begin{hwcol}{0.49\textwidth}
   \sectitle[headerbg]{Huawei VRP NAT Configuration CLI (Applied on Outbound WAN Interface)}
   {%
     \scriptsize
@@ -198,9 +198,9 @@
       \multicolumn{2}{l}{\textbf{\color{ceeGreen}3. NAPT (Many-to-Few Pool with Port Translation)}} \\ \tabhline
       \cmd{int g0/0/1} $\to$ \cmd{nat outbound 2000 address-group 1} & Same as Dynamic NAT but \textbf{without \cmd{no-pat}}. \\ \grprule
       \multicolumn{2}{l}{\textbf{\color{wireOrange}4. Easy IP (Many-to-One via Exit Interface IP)}} \\ \tabhline
-      \cmd{int g0/0/1} $\to$ \cmd{nat outbound 2000} & No \cmd{address-group} needed; tracks dynamic WAN IP! \\ \grprule
+      \cmd{int g0/0/1} $\to$ \cmd{nat outbound 2000} & No \cmd{address-group} needed; tracks dynamic WAN IP. \\ \grprule
       \multicolumn{2}{l}{\textbf{\color{withdrawnred}5. NAT Server (Inbound DMZ Server Publication)}} \\ \tabhline
-      \cmd{int g0/0/1} $\to$ \cmd{nat server protocol tcp global 202.1.1.2 80 inside 10.1.1.10 8080} & Use \cmd{global current-interface www} when publishing on the router's own WAN IP! \\ \tabbottomrule
+      \cmd{int g0/0/1} $\to$ \cmd{nat server protocol tcp global 202.1.1.2 80 inside 10.1.1.10 8080} & Use \cmd{global current-interface www} when publishing on the router's own WAN IP. \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -227,7 +227,7 @@
     \textbf{1.} Always apply NAT commands on the \textbf{untrust / WAN-facing interface}, never the LAN interface.
     \textbf{2.} If \cmd{global} IP in Static NAT / NAT Server differs from the WAN IF IP, ensure the ISP routes that public IP to you (or enable Proxy/Gratuitous ARP).
     \textbf{3.} For \cmd{nat server} using the WAN interface's own IP, replace the IP with \cmd{current-interface} to avoid address-conflict errors.}
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -237,11 +237,11 @@
 \pageheader[15 Network Services]{Network Services \& Applications: DHCP, FTP/TFTP, DNS, HTTP \& NTP}{DHCP DORA, T1/T2 Lease Renewal, Global/Interface/Relay CLI, FTP Active vs.\ Passive \& App Protocols}
 
 \noindent
-\begin{minipage}[t]{0.49\textwidth}
+\begin{hwcol}{0.49\textwidth}
   \sectitle[ceeBlue]{DHCP DORA Exchange (UDP 67/68) \& Lease Renewal Timeline}
   \begin{center}
     \vspace{-3pt}
-    \resizebox{\linewidth}{!}{\tikzDHCPDora}
+    \hwdiagram{\tikzDHCPDora}
     \vspace{-4pt}
   \end{center}
 
@@ -258,7 +258,7 @@
       \textbf{T1 (50\% Lease)} & Client sends \textbf{Unicast DHCP Request} to original server to renew. \\ \tabhline
       \textbf{T2 (87.5\% Lease)} & If no reply at T1, client sends \textbf{Broadcast DHCP Request} to \textbf{any} DHCP server. At \textbf{100\%}, client releases IP \& restarts DORA. \\ \tabhline
       \textbf{Conflict / DAD} & Server pings candidate IP before offering; client sends \textbf{Gratuitous ARP} after ACK (sends \cmd{DHCP Decline} if duplicate found). \\ \tabhline
-      \textbf{DHCP Relay} & Routers drop broadcast Discover! Relay agent converts broadcast Discover into \textbf{Unicast} to remote DHCP server, setting \cmd{giaddr} = relay IF IP (server selects matching pool via \cmd{giaddr}). \\ \tabbottomrule
+      \textbf{DHCP Relay} & Routers drop broadcast Discover. Relay agent converts broadcast Discover into \textbf{Unicast} to remote DHCP server, setting \cmd{giaddr} = relay IF IP (server selects matching pool via \cmd{giaddr}). \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -272,7 +272,7 @@
     \begin{tabularx}{\linewidth}{M{5.10cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{VRP Command Block (\texttt{[R1]})} & \hdrtext{Action \& Mode} \\
-      \cmd{dhcp enable} & \textbf{Mandatory global prerequisite} for Server \& Relay! \\ \grprule
+      \cmd{dhcp enable} & \textbf{Mandatory global prerequisite} for Server \& Relay. \\ \grprule
       \multicolumn{2}{l}{\textbf{\color{ceeBlue}A. Global Address Pool (Supports Multiple Subnets \& Relays)}} \\ \tabhline
       \cmd{ip pool pool1} $\to$ \cmd{network 10.1.10.0 mask 24} & Create pool; \cmd{gateway-list 10.1.10.1} $\vert$ \cmd{dns-list 8.8.8.8}. \\ \tabhline
       \cmd{ excluded-ip-address 10.1.10.2 10.1.10.10} & Reserve static IPs; \cmd{lease day 2} $\vert$ \cmd{static-bind ip ... mac ...}. \\ \tabhline
@@ -282,9 +282,9 @@
       \cmd{int g0/0/2} $\to$ \cmd{dhcp select relay} & \cmd{dhcp relay server-ip 10.1.100.2} (verify: \cmd{display ip pool}). \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.49\textwidth}
+\begin{hwcol}{0.49\textwidth}
   \sectitle[ceeViolet]{File Transfer: FTP (Active vs.\ Passive) vs.\ TFTP}
   {%
     \scriptsize
@@ -296,9 +296,9 @@
       \hdrstrut\hdrtext{Attribute} & \hdrtext{FTP (TCP 21 Ctrl / 20 Data)} & \hdrtext{TFTP (UDP 69)} \\
       \textbf{Transport} & \textbf{TCP} (reliable; dual connections) & \textbf{UDP} (lightweight; lock-step ACK) \\ \tabhline
       \textbf{Auth / Dir} & Username/password + directory browsing & \textbf{No auth}, no directory listing \\ \tabhline
-      \textbf{Transfer Mode} & \textbf{ASCII} (text) \& \textbf{Binary} (\cmd{.cc}/\cmd{.zip} images!) & \textbf{Binary (Octet)} / Netascii (small files) \\ \tabhline
-      \textbf{Active Mode} & Client opens Ctrl $\to$ Srv:21, sends \cmd{PORT}; \textbf{Server:20 initiates} Data $\to$ Client (breaks behind strict NAT/FW!). & N/A (single UDP session) \\ \tabhline
-      \textbf{Passive Mode} & Client sends \cmd{PASV}; Server opens random port $P$; \textbf{Client initiates} Data $\to$ Server:$P$ (firewall-friendly!). & N/A \\ \tabhline
+      \textbf{Transfer Mode} & \textbf{ASCII} (text) \& \textbf{Binary} (\cmd{.cc}/\cmd{.zip} images) & \textbf{Binary (Octet)} / Netascii (small files) \\ \tabhline
+      \textbf{Active Mode} & Client opens Ctrl $\to$ Srv:21, sends \cmd{PORT}; \textbf{Server:20 initiates} Data $\to$ Client (breaks behind strict NAT/FW). & N/A (single UDP session) \\ \tabhline
+      \textbf{Passive Mode} & Client sends \cmd{PASV}; Server opens random port $P$; \textbf{Client initiates} Data $\to$ Server:$P$ (firewall-friendly). & N/A \\ \tabhline
       \textbf{VRP CLI} & \cmd{ftp server enable} $\vert$ \cmd{set default ftp-directory flash:} $\vert$ \cmd{ftp \textit{ip}} (\cmd{binary}, \cmd{get}, \cmd{put}). & \cmd{tftp \textit{srv-ip} get|put \textit{file}} (VRP acts as TFTP \textbf{client only}). \\ \tabbottomrule
     \end{tabularx}\par
   }
@@ -321,8 +321,8 @@
   }
 
   \notebox[hybridbg]{withdrawnred}{Services Exam Traps: \normalfont
-    \textbf{1.} Always switch FTP to \cmd{binary} mode before transferring VRP \cmd{.cc} or \cmd{.zip} files, or ASCII CRLF conversion corrupts the image!
+    \textbf{1.} Always switch FTP to \cmd{binary} mode before transferring VRP \cmd{.cc} or \cmd{.zip} files, or ASCII CRLF conversion corrupts the image.
     \textbf{2.} DNS uses \textbf{UDP 53} for normal queries and \textbf{TCP 53} for zone transfers or responses $> 512$\,B.
     \textbf{3.} \trap{Forgetting \cmd{dhcp enable}} globally causes DHCP pools and relays to stay completely silent.
     \textbf{4.} Huawei VRP devices support \textbf{TFTP Client only} (cannot run as a TFTP Server), whereas they support both \textbf{FTP Client \& Server}.}
-\end{minipage}
+\end{hwcol}

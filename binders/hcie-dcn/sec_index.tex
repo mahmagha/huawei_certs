@@ -5,7 +5,7 @@
 \pageheader[01 Index \& Directory]{Huawei HCIE-Data Center Network V1.0 (H12-921 / H12-922) Expert Reference Binder}{Clickable 20-Sheet Directory, 4-Lab CloudFabric \& MDC Stack (NCE-Fabric V100R023), Key Rules \& Make Controls}
 
 \noindent
-\begin{minipage}[t]{0.565\textwidth}
+\begin{hwcol}{0.565\textwidth}
   \sectitle[ceeBlue]{Clickable 20-Sheet Directory (Tap Any Row to Jump)}
   {%
     \hwTabStyle{6.8}{8.5}{1.44}{3.0pt}
@@ -34,9 +34,9 @@
       \dirlink{20}{HCIE Traps} & Top 10 High-Frequency HCIE-Data Center Network Exam Traps & \dombadge{headerbg}{EXAM} & \cmd{sec\_ops\_exam} \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.420\textwidth}
+\begin{hwcol}{0.420\textwidth}
   \sectitle[ceeGreen]{HCIE-DCN V1.0 4-Lab CloudFabric \& MDC Stack}
   {%
     \hwTabStyle{7.2}{9.2}{1.38}{2.8pt}
@@ -58,12 +58,12 @@
     \begin{tabularx}{\linewidth}{M{3.00cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Technology / Metric} & \hdrtext{Expert Rule / Benchmark} \\
-      \textbf{M-LAG + OSPF Hold} & \cmd{ospf peer hold-max-cost timer 300000} (240\,s Up + 60\,s sync!) \\ \tabhline
+      \textbf{M-LAG + OSPF Hold} & \cmd{ospf peer hold-max-cost timer 300000} (240\,s Up + 60\,s sync) \\ \tabhline
       \textbf{M-LAG Anycast VTEP} & Shared \cmd{LoopBack0} (VTEP) + Unique \cmd{LoopBack1} (RID / DFS) \\ \tabhline
       \textbf{EVPN Multi-Homing} & \textbf{Type 1} (Aliasing/Mass-Withdraw) + \textbf{Type 4} (ES / DF Election) \\ \tabhline
-      \textbf{RoCEv2 Lossless} & 0.1\% loss cuts RDMA throughput by 50\% $\to$ \textbf{PFC + AI ECN!} \\ \tabhline
-      \textbf{Multi-DC Anti-Tromb.} & Border advertises \textbf{EVPN /32 Host Routes} + \textbf{GSLB} optimal DC! \\ \tabhline
-      \textbf{Oversubscription} & General Cloud DC = \textbf{3:1} $\vert$ AI / HPC / NVMe-oF = \textbf{1:1}! \\ \tabbottomrule
+      \textbf{RoCEv2 Lossless} & 0.1\% loss cuts RDMA throughput by 50\% $\to$ \textbf{PFC + AI ECN} \\ \tabhline
+      \textbf{Multi-DC Anti-Tromb.} & Border advertises \textbf{EVPN /32 Host Routes} + \textbf{GSLB} optimal DC. \\ \tabhline
+      \textbf{Oversubscription} & General Cloud DC = \textbf{3:1} $\vert$ AI / HPC / NVMe-oF = \textbf{1:1}. \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -79,4 +79,4 @@
       \cmd{make png-audit} & Render 150\,DPI PNGs into \cmd{audit\_png/} for visual inspection \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}

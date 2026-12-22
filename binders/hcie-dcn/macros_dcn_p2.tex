@@ -11,16 +11,16 @@
       \node[hw box, hw blue, minimum width=2.85cm, minimum height=1.18cm] (e1) at (1.72, 1.72)
         {\textbf{EPG 1: Web Tier}\hwSub{Match: VM Name / IP}\hwSub{BD 100 / VNI 100}\hwSub{Public-Facing}};
       \node[hw box, hw green, minimum width=2.85cm, minimum height=1.18cm] (e2) at (6.90, 1.72)
-        {\textbf{EPG 2: App Tier}\hwSub{Match: Subnet / MAC}\hwSub{Same BD 100 / VNI!}\hwSub{Internal Logic}};
+        {\textbf{EPG 2: App Tier}\hwSub{Match: Subnet / MAC}\hwSub{Same BD 100 / VNI}\hwSub{Internal Logic}};
       \node[hw box, hw red, minimum width=2.85cm, minimum height=1.18cm] (e3) at (12.08, 1.72)
-        {\textbf{EPG 3: DB Tier}\hwSub{Match: Scattered IPs}\hwSub{Same BD 100 / VNI!}\hwSub{Core Sensitive Data}};
+        {\textbf{EPG 3: DB Tier}\hwSub{Match: Scattered IPs}\hwSub{Same BD 100 / VNI}\hwSub{Core Sensitive Data}};
 
       \draw[hw biarr, ceeGreen!80!black, line width=0.90pt] (e1.east) -- node[hw lbl, above=1pt, text=ceeGreen!80!black] {TCP 443 Permit} (e2.west);
       \draw[hw biarr, ceeGreen!80!black, line width=0.90pt] (e2.east) -- node[hw lbl, above=1pt, text=ceeGreen!80!black] {TCP 3306 Permit} (e3.west);
       \draw[hw dasharr, withdrawnred, line width=0.85pt] (e1.south) -- (1.72, 0.88) -- (12.08, 0.88) -- (e3.south);
-      \node[hw lbl, text=withdrawnred] at (6.90, 0.72) {Web $\leftrightarrow$ DB Direct Lateral Traffic DENIED on Server Leaf Hardware!};
+      \node[hw lbl, text=withdrawnred] at (6.90, 0.72) {Web $\leftrightarrow$ DB Direct Lateral Traffic DENIED on Server Leaf Hardware};
 
-      \hwNoteStrip[hw red]{6.90, 0.28}{13.20cm}{\textbf{Key Advantage:} Policy binds to \textbf{EPG identity} (not static IP ACLs) — follows VMs automatically on live migration via NCE-Fabric!}
+      \hwNoteStrip[hw red]{6.90, 0.28}{13.20cm}{\textbf{Key Advantage:} Policy binds to \textbf{EPG identity} (not static IP ACLs) — follows VMs automatically on live migration via NCE-Fabric}
     \end{tikzpicture}%
   }%
 }
@@ -41,7 +41,7 @@
       \draw[hw arr, ceeGreen!80!black, line width=0.90pt] (lb.east) -- node[hw lbl, above right=0pt, pos=0.52, fill=white, inner sep=1pt, text=ceeGreen!80!black] {3. Egress} (bl.north);
       \draw[hw dasharr, shellline] (sl.east) -- node[hw lbl, below=1pt, text=headerbg] {Bypassed Direct Path (Non-VAS Traffic)} (bl.west);
 
-      \hwNoteStrip[hw violet]{6.90, 0.30}{13.20cm}{\textbf{USG \cmd{vsys} Mandatory Prep:} \cmd{vsys enable} + \cmd{firewall forward cross-vsys extended} + \cmd{interface Virtual-if api transform}!}
+      \hwNoteStrip[hw violet]{6.90, 0.30}{13.20cm}{\textbf{USG \cmd{vsys} Mandatory Prep:} \cmd{vsys enable} + \cmd{firewall forward cross-vsys extended} + \cmd{interface Virtual-if api transform}}
     \end{tikzpicture}%
   }%
 }
@@ -65,7 +65,7 @@
 
       \node[hw box, hw red, minimum width=4.95cm, minimum height=1.10cm, align=left] (r1) at (11.10, 2.00)
         {\textbf{RoCEv2 (UDP 4791) Sensitivity:}\\
-         $\bullet$ 0.1\% loss drops RDMA throughput 50\%!\\
+         $\bullet$ 0.1\% loss drops RDMA throughput 50\%.\\
          $\bullet$ \textbf{AI ECN} slows sender BEFORE PFC pauses\\
          $\bullet$ \textbf{DLB} eliminates ECMP hash polarization};
 
@@ -74,7 +74,7 @@
          $\bullet$ Buffer tuning + lossless RoCEv2\\
          $\bullet$ Replaces FC (32G) \& InfiniBand};
 
-      \hwNoteStrip[hw muted]{6.90, 0.18}{13.20cm}{\textbf{iLossless Target:} 0\% Packet Loss + Ultra-Low Latency + 100\% Throughput on 1:1 Non-Blocking Ethernet Clos!}
+      \hwNoteStrip[hw muted]{6.90, 0.18}{13.20cm}{\textbf{iLossless Target:} 0\% Packet Loss + Ultra-Low Latency + 100\% Throughput on 1:1 Non-Blocking Ethernet Clos}
     \end{tikzpicture}%
   }%
 }
@@ -101,7 +101,7 @@
       \draw[hw arr, ceeViolet] (f3.east) -- (f4.west);
       \draw[hw arr, wireOrange] (f4.east) -- (f5.west);
 
-      \hwNoteStrip[hw orange]{6.90, 0.40}{13.20cm}{\textbf{NETCONF XML/YANG:} Every logical VPC change is formally verified by the Digital Twin BEFORE atomic push to CloudEngine switches!}
+      \hwNoteStrip[hw orange]{6.90, 0.40}{13.20cm}{\textbf{NETCONF XML/YANG:} Every logical VPC change is formally verified by the Digital Twin BEFORE atomic push to CloudEngine switches}
     \end{tikzpicture}%
   }%
 }
@@ -125,7 +125,7 @@
       \draw[hw biarr, ceeGreen!80!black] (t2.east) -- node[hw lbl, above=1pt, text=ceeGreen!80!black] {VXLAN} (bl.west);
       \draw[hw biarr, withdrawnred] (bl.east) -- node[hw lbl, above=1pt, text=withdrawnred] {M-LAG} (fw.west);
 
-      \hwNoteStrip[hw orange]{6.90, 0.34}{13.20cm}{\textbf{Zero Cross-Tenant Leak:} Tenant A \& Tenant B cannot communicate directly — NCE-Fabric steers inter-VPC traffic strictly through USG \cmd{vsys}!}
+      \hwNoteStrip[hw orange]{6.90, 0.34}{13.20cm}{\textbf{Zero Cross-Tenant Leak:} Tenant A \& Tenant B cannot communicate directly — NCE-Fabric steers inter-VPC traffic strictly through USG \cmd{vsys}}
     \end{tikzpicture}%
   }%
 }
@@ -146,7 +146,7 @@
       \draw[hw biarr, ceeViolet, line width=0.90pt] (cm.east) -- node[hw lbl, above=1pt, text=ceeViolet] {REST} (nc.west);
       \draw[hw biarr, ceeGreen!80!black, line width=0.90pt] (nc.east) -- node[hw lbl, above=1pt, text=ceeGreen!80!black] {NETCONF} (lf.west);
 
-      \hwNoteStrip[hw blue]{6.90, 0.34}{13.20cm}{\textbf{Hardware vs Software Overlay:} Hardware Overlay terminates VXLAN on CE Leaf ASICs (max throughput); Software terminates on host OVS!}
+      \hwNoteStrip[hw blue]{6.90, 0.34}{13.20cm}{\textbf{Hardware vs Software Overlay:} Hardware Overlay terminates VXLAN on CE Leaf ASICs (max throughput); Software terminates on host OVS}
     \end{tikzpicture}%
   }%
 }

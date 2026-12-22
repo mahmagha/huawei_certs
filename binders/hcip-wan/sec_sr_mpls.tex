@@ -8,11 +8,11 @@
 \pageheader[08 SR-MPLS Core]{SR-MPLS I: Source Routing, SRGB / SRLB, SID Types \& SR-MPLS BE (Lab 1.1)}{Segment Routing Principles, Prefix/Node vs Adjacency SIDs, SRGB Label Math, PHP \& L3VPNv4 over SR-MPLS BE CLI}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeGreen]{L3VPNv4 over SR-MPLS BE: Uniform SRGB \& 2-Label Stack (Lab 1.1)}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzSrMplsBe}
+    \hwdiagram{\tikzSrMplsBe}
     \vspace{-4pt}
   \end{center}
 
@@ -22,25 +22,25 @@
     \begin{tabularx}{\linewidth}{M{2.45cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{SR-MPLS Concept} & \hdrtext{Scope, Allocation \& Operational Function} \\
-      \textbf{Source Routing} & Ingress node encodes the complete forwarding path as an ordered \textbf{label stack}; transit nodes hold \textbf{ZERO per-tunnel state} (replaces LDP + RSVP-TE!). \\ \tabhline
-      \textbf{SRGB (Global Block)} & Label range reserved for \textbf{Global SIDs} (e.g., \cmd{16000--17000}). Best practice: configure \textbf{identical SRGB} on all nodes so global labels never change hop-by-hop! \\ \tabhline
-      \textbf{Prefix / Node SID} & \textbf{Global} SID identifying a prefix or LoopBack0 \cmd{/32} (Node SID). Advertised by IGP as an \textbf{Index} $\Rightarrow$ $\text{Label} = \text{SRGB Base} + \text{Index}$ (ECMP-capable!). \\ \tabhline
-      \textbf{Adjacency SID} & \textbf{Local} SID identifying a specific outgoing link/neighbor (dynamic outside SRGB, or static from \textbf{SRLB}). Used in SR-TE to force exact interface hops! \\ \tabbottomrule
+      \textbf{Source Routing} & Ingress node encodes the complete forwarding path as an ordered \textbf{label stack}; transit nodes hold \textbf{ZERO per-tunnel state} (replaces LDP + RSVP-TE). \\ \tabhline
+      \textbf{SRGB (Global Block)} & Label range reserved for \textbf{Global SIDs} (e.g., \cmd{16000{\textendash}17000}). Best practice: configure \textbf{identical SRGB} on all nodes so global labels never change hop-by-hop. \\ \tabhline
+      \textbf{Prefix / Node SID} & \textbf{Global} SID identifying a prefix or LoopBack0 \cmd{/32} (Node SID). Advertised by IGP as an \textbf{Index} $\Rightarrow$ $\text{Label} = \text{SRGB Base} + \text{Index}$ (ECMP-capable). \\ \tabhline
+      \textbf{Adjacency SID} & \textbf{Local} SID identifying a specific outgoing link/neighbor (dynamic outside SRGB, or static from \textbf{SRLB}). Used in SR-TE to force exact interface hops. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[wireOrange]{SR-MPLS BE vs MPLS LDP (Why SR-MPLS Wins)}
   {%
     \hwTabStyle{7.3}{9.4}{1.38}{2.6pt}
     \begin{tabularx}{\linewidth}{M{2.10cm} M{2.75cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Criterion} & \hdrtext{MPLS LDP} & \hdrtext{SR-MPLS BE} \\
-      \textbf{Control Plane} & IGP + separate LDP (UDP/TCP 646) & \textbf{IGP ONLY} (IS-IS / OSPF SR ext!) \\ \tabhline
-      \textbf{IGP Sync Bug} & Needs LDP-IGP Sync to avoid blackholes & \textbf{Zero sync issue} (SIDs flooded inside IGP!) \\ \tabhline
-      \textbf{Interface MPLS} & Must enable \cmd{mpls} + \cmd{mpls ldp} per IF & \textbf{NO \cmd{mpls} needed on interfaces!} \\ \tabhline
-      \textbf{DR Role} & Standalone SPF LSP & Also acts as \textbf{DR fallback} for SR-TE! \\ \tabbottomrule
+      \textbf{Control Plane} & IGP + separate LDP (UDP/TCP 646) & \textbf{IGP ONLY} (IS-IS / OSPF SR ext) \\ \tabhline
+      \textbf{IGP Sync Bug} & Needs LDP-IGP Sync to avoid blackholes & \textbf{Zero sync issue} (SIDs flooded inside IGP) \\ \tabhline
+      \textbf{Interface MPLS} & Must enable \cmd{mpls} + \cmd{mpls ldp} per IF & \textbf{NO \cmd{mpls} needed on interfaces} \\ \tabhline
+      \textbf{DR Role} & Standalone SPF LSP & Also acts as \textbf{DR fallback} for SR-TE. \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -59,7 +59,7 @@
         \cmd{ping lsp segment-routing ip 1.0.0.4 32 version draft2} \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -69,11 +69,11 @@
 \pageheader[09 SR-MPLS TE]{SR-MPLS II: Explicit SID Stacks \& EVPN L3VPNv4 over SR-MPLS TE (Lab 1.2)}{Prefix + Adjacency SID Stacking, Static Adj SIDs, SR-MPLS TE Tunnel Interface, EVPN Type 5 Recursion \& Label Capture}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeBlue]{EVPN L3VPNv4 over SR-MPLS TE Explicit Label Stack (Lab 1.2)}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzSrMplsTe}
+    \hwdiagram{\tikzSrMplsTe}
     \vspace{-4pt}
   \end{center}
 
@@ -83,15 +83,15 @@
     \begin{tabularx}{\linewidth}{M{2.40cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Path Design Mode} & \hdrtext{Behavior, Stack Depth (MSD) \& Trade-Offs} \\
-      \textbf{Strict Adj-SID Only} & Every hop uses an Adjacency SID: 100\% deterministic link path, NO ECMP, highest label stack depth (may hit hardware \textbf{MSD} limit!). \\ \tabhline
+      \textbf{Strict Adj-SID Only} & Every hop uses an Adjacency SID: 100\% deterministic link path, NO ECMP, highest label stack depth (may hit hardware \textbf{MSD} limit). \\ \tabhline
       \textbf{Loose Node-SID Only} & Steers through key midpoint routers via Node SIDs: minimal labels, follows IGP ECMP between midpoints. \\ \tabhline
-      \textbf{Hybrid (Lab 1.2)} & Combine \textbf{Node SID (\cmd{16006})} to reach P2 + \textbf{Static Adj SID (\cmd{145537})} to force exact egress link \cmd{GE0/3/2} on P2! \\ \tabhline
-      \textbf{Why Static Adj-SID?} & Dynamic Adj-SIDs change after router reboot—manual static Adj-SIDs persist so explicit paths never break! \\ \tabbottomrule
+      \textbf{Hybrid (Lab 1.2)} & Combine \textbf{Node SID (\cmd{16006})} to reach P2 + \textbf{Static Adj SID (\cmd{145537})} to force exact egress link \cmd{GE0/3/2} on P2. \\ \tabhline
+      \textbf{Why Static Adj-SID?} & Dynamic Adj-SIDs change after router reboot—manual static Adj-SIDs persist so explicit paths never break. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[wireOrange]{SR-MPLS TE Explicit Path \& Tunnel CLI (Lab 1.2 — NE8000)}
   {%
     \hwTabStyle{7.1}{9.0}{1.33}{2.6pt}
@@ -113,7 +113,7 @@
       \textbf{6. Verify} & \cmd{ping lsp segment-routing te Tunnel 10} $\vert$ \cmd{display tunnel-info all} \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -123,11 +123,11 @@
 \pageheader[10 SR-MPLS Policy]{SR-MPLS III: SR-MPLS Policy, Candidate Paths \& DSCP-Color Groups (Lab 1.3)}{SR Policy 3-Tuple, Candidate Path Preference, Weighted ECMP SID-Lists, DSCP-to-Color Differentiated Steering \& Lab 1.3 CLI}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeViolet]{SR Policy 3-Tuple Model \& DSCP-to-Color Policy Group (Lab 1.3)}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzSrMplsPolicy}
+    \hwdiagram{\tikzSrMplsPolicy}
     \vspace{-4pt}
   \end{center}
 
@@ -136,17 +136,17 @@
     \hwTabStyle{7.1}{9.1}{1.34}{2.5pt}
     \begin{tabularx}{\linewidth}{M{2.10cm} M{3.35cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{Dimension} & \hdrtext{SR-MPLS TE Tunnel IF} & \hdrtext{SR-MPLS Policy (Mainstream!)} \\
+      \hdrstrut\hdrtext{Dimension} & \hdrtext{SR-MPLS TE Tunnel IF} & \hdrtext{SR-MPLS Policy (Mainstream)} \\
       \textbf{Identifier} & \cmd{Tunnel<id>} interface & \textbf{3-Tuple: \cmd{<Headend, Color, Endpoint>}} \\ \tabhline
-      \textbf{Load Balancing} & Single active path per tunnel & Multiple \textbf{Segment Lists} per Candidate Path (\textbf{WCMP} by weight!) \\ \tabhline
-      \textbf{Resilience} & Hot-Standby tunnel config & Multiple \textbf{Candidate Paths} (highest \textbf{Preference} = active, lower = backup!) \\ \tabhline
-      \textbf{Controller Push} & PCEP / NETCONF & Standardized \textbf{BGP SR Policy} (interoperable across vendors!) \\ \tabhline
-      \textbf{Traffic Steering} & Requires \cmd{tnl-policy} & Native \textbf{Color}, \textbf{DSCP Policy Group}, or \textbf{BSID}! \\ \tabbottomrule
+      \textbf{Load Balancing} & Single active path per tunnel & Multiple \textbf{Segment Lists} per Candidate Path (\textbf{WCMP} by weight) \\ \tabhline
+      \textbf{Resilience} & Hot-Standby tunnel config & Multiple \textbf{Candidate Paths} (highest \textbf{Preference} = active, lower = backup) \\ \tabhline
+      \textbf{Controller Push} & PCEP / NETCONF & Standardized \textbf{BGP SR Policy} (interoperable across vendors) \\ \tabhline
+      \textbf{Traffic Steering} & Requires \cmd{tnl-policy} & Native \textbf{Color}, \textbf{DSCP Policy Group}, or \textbf{BSID}. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[wireOrange]{Static SR-MPLS Policy \& DSCP Group CLI (Lab 1.3 — PE2)}
   {%
     \hwTabStyle{7.1}{9.0}{1.33}{2.6pt}
@@ -167,4 +167,4 @@
     \end{tabularx}\par
   }
   \notebox[hybridbg]{headerbg}{Exam Quiz Answer (Lab 1.3): \normalfont An SR Policy is uniquely identified by the 3-tuple \textbf{\cmd{<Headend, Color, Endpoint>}}; Candidate Path origin priority = BGP/PCEP/Local + Discriminator.}
-\end{minipage}
+\end{hwcol}

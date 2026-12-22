@@ -8,11 +8,11 @@
 \pageheader[02 Python Basics]{Python 3 Programming I: Data Types, Copy Semantics \& Control Flow}{Mutable vs Immutable Types, String/List/Dict/Set Operations, Shallow vs Deep Copy, \cmd{if/elif/else} \& \cmd{for/while} Loops}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeBlue]{Python 3 Mutability \& Shallow vs Deep Copy Memory Model}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzPyCopyTypes}
+    \hwdiagram{\tikzPyCopyTypes}
     \vspace{-4pt}
   \end{center}
 
@@ -23,40 +23,41 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Data Type} & \hdrtext{Key Operators, Methods \& Exam Traps} \\
       \textbf{Numerics \& Bool} & \cmd{True==1}, \cmd{False==0} (\cmd{True+False == 1}); \cmd{//} floor div (\cmd{5//2==2}), \cmd{\%} modulo, \cmd{**} power; logic keywords: \cmd{and}, \cmd{or}, \cmd{not}. \\ \tabhline
-      \textbf{Strings (\cmd{str})} & Immutable! Slicing \cmd{S[1:]}, negative index \cmd{S[-1]}; \cmd{.split()}, \cmd{.replace()}, \cmd{.upper()}/\cmd{.lower()}, \cmd{''.join(list)}, \cmd{'\%s \%d' \% (...)}. \\ \tabhline
+      \textbf{Strings (\cmd{str})} & Immutable. Slicing \cmd{S[1:]}, negative index \cmd{S[-1]}; \cmd{.split()}, \cmd{.replace()}, \cmd{.upper()}/\cmd{.lower()}, \cmd{''.join(list)}, \cmd{'\%s \%d' \% (...)}. \\ \tabhline
       \textbf{Lists (\cmd{[]})} & Mutable ordered sequence: \cmd{.append(x)}, \cmd{.insert(i,x)}, \cmd{.remove(x)}, \cmd{.pop(i)}, \cmd{.sort()}, \cmd{.reverse()}, \cmd{enumerate(L)}, comprehension \cmd{[x*2 for x in L]}. \\ \tabhline
-      \textbf{Dicts (\cmd{\{k:v\}})} & Fast key-value map: \cmd{d.get('k', default)} (avoids \cmd{KeyError}!), \cmd{d.keys()}, \cmd{d.values()}, \cmd{d.items()}, \cmd{d.clear()}. \\ \tabhline
-      \textbf{Sets (\cmd{\{a,b\}})} & Unordered unique elements: \cmd{list(set(L))} deduplicates a list! \cmd{.add()}, \cmd{.remove()}, \cmd{frozenset()} (immutable). \\ \tabbottomrule
+      \textbf{Dicts (\cmd{\{k:v\}})} & Fast key-value map: \cmd{d.get('k', default)} (avoids \cmd{KeyError}), \cmd{d.keys()}, \cmd{d.values()}, \cmd{d.items()}, \cmd{d.clear()}. \\ \tabhline
+      \textbf{Sets (\cmd{\{a,b\}})} & Unordered unique elements: \cmd{list(set(L))} deduplicates a list. \cmd{.add()}, \cmd{.remove()}, \cmd{frozenset()} (immutable). \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[wireOrange]{Control Flow: Conditionals \& Loops (Lab 2.2.3--2.2.4)}
   {%
     \hwTabStyle{7.2}{9.2}{1.36}{2.6pt}
     \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Construct} & \hdrtext{Syntax \& Execution Behavior} \\
-      \textbf{Chained \cmd{if}} & Python allows chained comparisons: \cmd{if 100 >= score >= 90:} $\to$ \cmd{elif} $\to$ \cmd{else:}. Indentation (4 spaces) defines blocks! \\ \tabhline
+      \textbf{Chained \cmd{if}} & Python allows chained comparisons: \cmd{if 100 >= score >= 90:} $\to$ \cmd{elif} $\to$ \cmd{else:}. Indentation (4 spaces) defines blocks. \\ \tabhline
       \textbf{\cmd{for} Loop} & Traverses any iterable (\cmd{range(1, 10)}, lists, dicts, files): \cmd{for i, val in enumerate(items):}. \\ \tabhline
-      \textbf{\cmd{break} vs \cmd{continue}} & \cmd{continue} skips the rest of the \textbf{current iteration} and jumps to the next; \cmd{break} exits the \textbf{entire innermost loop} immediately! \\ \tabbottomrule
+      \textbf{\cmd{break} vs \cmd{continue}} & \cmd{continue} skips the rest of the \textbf{current iteration} and jumps to the next; \cmd{break} exits the \textbf{entire innermost loop} immediately. \\ \tabbottomrule
     \end{tabularx}\par
   }
 
   \vspace{7pt}
-  \sectitle[ceeViolet]{Shallow vs Deep Copy Trap (Lab 2.2.2 Exam Favorite!)}
+  \sectitle[ceeViolet]{Shallow vs Deep Copy Trap (Lab 2.2.2 Exam Favorite)}
   {%
     \hwTabStyle{7.1}{9.1}{1.35}{2.6pt}
     \begin{tabularx}{\linewidth}{M{2.25cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Assignment} & \hdrtext{Effect When Nested \cmd{Dict1['num'][1] = 6} Runs} \\
-      \cmd{Dict2 = Dict1} & Copies object reference only $\to$ \textbf{Dict2 changes!} \\ \tabhline
-      \cmd{Dict1.copy()} & Shallow copy (new outer dict, \textbf{shared inner list}) $\to$ \textbf{changes!} \\ \tabhline
-      \cmd{copy.deepcopy(D)} & Recursive full clone $\to$ \textbf{completely isolated (unchanged)!} \\ \tabbottomrule
+      \cmd{Dict2 = Dict1} & Copies object reference only $\to$ \textbf{Dict2 changes} \\ \tabhline
+      \cmd{Dict1.copy()} & Shallow copy (new outer dict, \textbf{shared inner list}) $\to$ \textbf{changes} \\ \tabhline
+      \cmd{copy.deepcopy(D)} & Recursive full clone $\to$ \textbf{completely isolated (unchanged)} \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -66,11 +67,11 @@
 \pageheader[03 Func, I/O \& OOP]{Python 3 Programming II: Functions, File I/O, Exceptions \& OOP}{Positional/Keyword/\cmd{*args}/\cmd{**kwargs}, File Modes \& \cmd{with} Context Manager, \cmd{try/except/else/finally} \& Python Classes}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[withdrawnred]{Exception Handling Pipeline \& Python OOP Hierarchy}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzPyOopExcept}
+    \hwdiagram{\tikzPyOopExcept}
     \vspace{-4pt}
   \end{center}
 
@@ -80,28 +81,30 @@
     \begin{tabularx}{\linewidth}{M{2.30cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Feature} & \hdrtext{Exact Python 3 Syntax \& Rules} \\
-      \textbf{Function Params} & \cmd{def f(a, b=1, *args, **kwargs):} — default args, \cmd{*args} packs extra positional args into a \textbf{tuple}, \cmd{**kwargs} packs keyword args into a \textbf{dict}! \\ \tabhline
-      \textbf{File Open Modes} & \cmd{'r'} read (def) $\vert$ \cmd{'w'} write (overwrites/creates) $\vert$ \cmd{'a'} append $\vert$ \cmd{'rb'/'wb'} binary $\vert$ \cmd{'r+'/'w+'/'a+'} read+write! \\ \tabhline
-      \textbf{Context Manager} & \cmd{with open('cfg.txt', 'r') as f: data = f.read()} — automatically closes file handle even if an exception occurs! \\ \tabhline
+      \textbf{Function Params} & \cmd{def f(a, b=1, *args, **kwargs):} — default args, \cmd{*args} packs extra positional args into a \textbf{tuple}, \cmd{**kwargs} packs keyword args into a \textbf{dict}. \\ \tabhline
+      \textbf{File Open Modes} & \cmd{'r'} read (def) $\vert$ \cmd{'w'} write (overwrites/creates) $\vert$ \cmd{'a'} append $\vert$ \cmd{'rb'/'wb'} binary $\vert$ \cmd{'r+'/'w+'/'a+'} read+write. \\ \tabhline
+      \textbf{Context Manager} & \cmd{with open('cfg.txt', 'r') as f: data = f.read()} — automatically closes file handle even if an exception occurs. \\ \tabhline
       \textbf{Common Errors} & \cmd{ZeroDivisionError}, \cmd{SyntaxError}, \cmd{NameError}, \cmd{AttributeError}, \cmd{KeyError}; catch all via \cmd{except Exception as e:}. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeGreen]{Object-Oriented Programming (OOP) Pillars (Lab 2.2.8)}
   {%
     \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
     \begin{tabularx}{\linewidth}{M{2.25cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{OOP Concept} & \hdrtext{Python 3 Implementation \& Rules} \\
-      \textbf{Class \& \cmd{\_\_init\_\_}} & Constructor \cmd{def \_\_init\_\_(self, name, age):} initializes instance attributes; \cmd{self} is always the 1st parameter of instance methods! \\ \tabhline
-      \textbf{Encapsulation} & Prefix with \textbf{double underscore} (\cmd{self.\_\_age}) to make an attribute private (direct external access raises \cmd{AttributeError}; expose via getter method!). \\ \tabhline
-      \textbf{Inheritance} & \cmd{class Husky(Dog):} inherits parent attributes \& methods (supports multiple inheritance \cmd{class C(A, B):}); private \cmd{\_\_attrs} are NOT directly inherited! \\ \tabhline
-      \textbf{Polymorphism} & Duck typing: functions call \cmd{obj.shout()} without checking class type—each subclass overrides \cmd{shout()} with its own behavior! \\ \tabbottomrule
+      \textbf{Class \& \cmd{\_\_init\_\_}} & Constructor \cmd{def \_\_init\_\_(self, name, age):} initializes instance attributes; \cmd{self} is always the 1st parameter of instance methods. \\ \tabhline
+      \textbf{Encapsulation} & Prefix with \textbf{double underscore} (\cmd{self.\_\_age}) to make an attribute private (direct external access raises \cmd{AttributeError}; expose via getter method). \\ \tabhline
+      \textbf{Inheritance} & \cmd{class Husky(Dog):} inherits parent attributes \& methods (supports multiple inheritance \cmd{class C(A, B):}); private \cmd{\_\_attrs} are NOT directly inherited. \\ \tabhline
+      \textbf{Polymorphism} & Duck typing: functions call \cmd{obj.shout()} without checking class type—each subclass overrides \cmd{shout()} with its own behavior. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+
+\end{hwcol}
 
 \clearpage
 
@@ -111,11 +114,11 @@
 \pageheader[04 Python Advanced]{Python 3 Programming III: Regex (\cmd{re}), Decorators, Generators \& Concurrency}{\cmd{re} Module Functions \& Flags, \cmd{@decorator} Closures, \cmd{yield} Generators, Iterators \& \cmd{threading} vs \cmd{multiprocessing}}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeViolet]{Decorators, Lazy Generators \& Multithreading vs Multiprocessing}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzPyAdvConc}
+    \hwdiagram{\tikzPyAdvConc}
     \vspace{-4pt}
   \end{center}
 
@@ -125,16 +128,17 @@
     \begin{tabularx}{\linewidth}{M{2.25cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{\cmd{re} Function / Flag} & \hdrtext{Exact Behavior \& Network Automation Use} \\
-      \textbf{\cmd{re.match(p, s)}} & Matches ONLY at the \textbf{start} of string \cmd{s} (returns \cmd{None} if mismatch at pos 0!). \\ \tabhline
-      \textbf{\cmd{re.search(p, s)}} & Scans the \textbf{entire string} and returns the 1st match object anywhere! \\ \tabhline
-      \textbf{\cmd{re.findall(p, s)}} & Returns a \textbf{list of ALL} non-overlapping matches (e.g., all IPs in \cmd{display ip int brief})! \\ \tabhline
-      \textbf{\cmd{re.sub} / \cmd{re.split}} & \cmd{re.sub(p, repl, s)} replaces matches; \cmd{re.split(p, s)} splits string into list; \cmd{re.compile(p)} pre-compiles pattern for loops! \\ \tabhline
+      \textbf{\cmd{re.match(p, s)}} & Matches ONLY at the \textbf{start} of string \cmd{s} (returns \cmd{None} if mismatch at pos 0). \\ \tabhline
+      \textbf{\cmd{re.search(p, s)}} & Scans the \textbf{entire string} and returns the 1st match object anywhere. \\ \tabhline
+      \textbf{\cmd{re.findall(p, s)}} & Returns a \textbf{list of ALL} non-overlapping matches (e.g., all IPs in \cmd{display ip int brief}). \\ \tabhline
+      \textbf{\cmd{re.sub} / \cmd{re.split}} & \cmd{re.sub(p, repl, s)} replaces matches; \cmd{re.split(p, s)} splits string into list; \cmd{re.compile(p)} pre-compiles pattern for loops. \\ \tabhline
       \textbf{Key Tokens \& Flags} & \cmd{\textbackslash d} digit, \cmd{\textbackslash w} alnum, \cmd{.} any char, \cmd{*} 0+, \cmd{+} 1+, \cmd{?} 0/1, \cmd{\{n,m\}} range. Flags: \cmd{re.I} (ignore case), \cmd{re.M} (multiline), \cmd{re.S} (dot matches \cmd{\textbackslash n}). \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeGreen]{Multithreading (\cmd{threading}) vs Multiprocessing (Lab 3.2.5)}
   {%
     \hwTabStyle{7.2}{9.2}{1.36}{2.6pt}
@@ -142,7 +146,7 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Dimension} & \hdrtext{\cmd{threading}} & \hdrtext{\cmd{multiprocessing}} \\
       \textbf{Memory} & Shared global vars (needs \cmd{Lock()}) & \textbf{Isolated} per process (own PID) \\ \tabhline
-      \textbf{Python GIL} & Limited to 1 CPU core at a time & \textbf{True multi-core} parallelism! \\ \tabhline
+      \textbf{Python GIL} & Limited to 1 CPU core at a time & \textbf{True multi-core} parallelism. \\ \tabhline
       \textbf{Best NetAuto Use} & \textbf{I/O-bound}: 100+ SSH/API calls & \textbf{CPU-bound}: giant log/XML parse \\ \tabbottomrule
     \end{tabularx}\par
   }
@@ -154,8 +158,9 @@
     \begin{tabularx}{\linewidth}{M{1.90cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Pattern} & \hdrtext{Minimal Reference Code (Lab 3.2)} \\
-      \textbf{Mutex Lock} & \cmd{mutex = threading.Lock()} $\to$ \cmd{mutex.acquire()} $\to$ modify shared var $\to$ \cmd{mutex.release()} (or \cmd{with mutex:})! \\ \tabhline
-      \textbf{Generator} & \cmd{G = (x*2 for x in range(5))} or \cmd{def fib(): yield num1} — call \cmd{next(f)} or \cmd{f.send(val)}! \\ \tabbottomrule
+      \textbf{Mutex Lock} & \cmd{mutex = threading.Lock()} $\to$ \cmd{mutex.acquire()} $\to$ modify shared var $\to$ \cmd{mutex.release()} (or \cmd{with mutex:}). \\ \tabhline
+      \textbf{Generator} & \cmd{G = (x*2 for x in range(5))} or \cmd{def fib(): yield num1} — call \cmd{next(f)} or \cmd{f.send(val)}. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+
+\end{hwcol}

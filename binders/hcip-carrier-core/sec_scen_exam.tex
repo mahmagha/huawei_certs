@@ -8,11 +8,11 @@
 \pageheader[18 Scenarios \& O\&M]{Carrier Network Scenarios, NetEngine NE8000 VRPv8 O\&M \& Fault-Isolation Matrix}{Metro/Backbone Convergence Design, VRPv8 Two-Phase \cmd{commit}/Rollback Cutover Safety \& \cmd{display} Triage Matrix}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeBlue]{Metro/Backbone Convergence Architecture \& VRPv8 Two-Phase \cmd{commit}}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzCcNetOm}
+    \hwdiagram{\tikzCcNetOm}
     \vspace{-4pt}
   \end{center}
 
@@ -29,16 +29,16 @@
       \textbf{VoIP jitter / VPN drops on burst} & DiffServ / HQoS & \cmd{display port-queue statistics interface} $\to$ \textbf{EF/SQ tail drops}, missing \cmd{remark mpls-exp}, or CAR CBS burst too small. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[wireOrange]{NetEngine NE40E/NE8000 VRPv8 Operational Mastery}
   {%
     \hwTabStyle{7.0}{8.9}{1.31}{2.5pt}
     \begin{tabularx}{\linewidth}{M{2.25cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{VRPv8 Workflow} & \hdrtext{Exact Command \& Carrier Cutover Safety Role} \\
-      \textbf{Candidate Stage} & \cmd{system-view} enters \cmd{[\textasciitilde NE8000]}; any edit changes prompt to \cmd{[*NE8000]} (NOT active yet.). Preview via \cmd{display configuration candidate [merge]}. \\ \tabhline
+      \textbf{Candidate Stage} & \cmd{system-view} enters \cmd{[\textasciitilde NE8000]}; any edit changes prompt to \cmd{[*NE8000]} (NOT active yet). Preview via \cmd{display configuration candidate [merge]}. \\ \tabhline
       \textbf{Safe Trial Commit} & \cmd{commit trial 300} activates config for 300\,s; if remote SSH locks out, NE8000 \textbf{auto-rolls back} unless you confirm with \cmd{commit}. \\ \tabhline
       \textbf{Instant Rollback} & \cmd{display configuration commit list} (shows Commit-IDs) $\to$ \cmd{rollback configuration to commit-id <id>} (or \cmd{last 1}) restores cleanly. \\ \tabhline
       \textbf{Abort Candidate} & \cmd{clear configuration candidate} discards all uncommitted \cmd{[*]} edits without impacting live carrier traffic. \\ \tabbottomrule
@@ -58,7 +58,7 @@
       \textbf{Carrier NetMgmt} & \textbf{SNMPv3} (authPriv) + \textbf{NETCONF/YANG} (TCP 830) + \textbf{Info-Center Syslog} + \textbf{NTP/PTP} + \textbf{SSH/AAA} (\cmd{display snmp-agent sys-info}). \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -68,7 +68,7 @@
 \pageheader[19 Exam Traps]{Top 10 HCIP-Datacom-Carrier Core Technology V1.0 (H35-821) Exam Traps}{High-Yield Exam Distinctions Across OSPF/IS-IS, Policy, BGP, MPLS/VPN, IPv6/Tunnels, BFD/FRR/NSR, Multicast \& QoS}
 
 \noindent
-\begin{minipage}[t]{0.49\textwidth}
+\begin{hwcol}{0.49\textwidth}
   \sectitle[withdrawnred]{Traps 1--5: Adv IGP, Policy, BGP \& MPLS/VPN}
   {%
     \hwTabStyle{7.1}{9.0}{1.35}{2.6pt}
@@ -76,10 +76,10 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{\#} & \hdrtext{Critical Carrier Core (H35-821) Exam Distinction} \\
       \textbf{1} & \textbf{OSPF Intelligent Timer Reset:} Exponential backoff ($\text{hold}\times 2^{n-2}$) resets back to \cmd{start-interval} only after \textbf{3 consecutive} runs at \cmd{max-interval}. \textbf{Node-and-Link LFA} always beats Link-only LFA. \\ \tabhline
-      \textbf{2} & \textbf{IS-IS Overload \& Up/Down Bit:} \cmd{set-overload} blocks \textbf{transit} traffic only (local direct routes remain reachable.). L2$\to$L1 leaked routes carry \textbf{Up/Down bit = 1} in TLV 135 to prevent L1$\to$L2 feedback loops. \\ \tabhline
+      \textbf{2} & \textbf{IS-IS Overload \& Up/Down Bit:} \cmd{set-overload} blocks \textbf{transit} traffic only (local direct routes remain reachable). L2$\to$L1 leaked routes carry \textbf{Up/Down bit = 1} in TLV 135 to prevent L1$\to$L2 feedback loops. \\ \tabhline
       \textbf{3} & \textbf{Implicit Deny \& Route-Tag:} \cmd{ip-prefix}, \cmd{as-path-filter}, \cmd{community-filter}, and \cmd{route-policy} ALL end with \textbf{implicit deny}. Dual-point OSPF$\leftrightarrow$IS-IS redistribution needs \cmd{cost-style wide} to carry IS-IS \cmd{route-tag}s. \\ \tabhline
       \textbf{4} & \textbf{Huawei BGP Best-Path \& GTSM:} \textbf{PrefVal} (def 0, local) beats \textbf{Local\_Pref} (def 100, AS-wide). RR NEVER reflects Non-Client$\to$Non-Client. \textbf{GTSM} (\cmd{valid-ttl-hops}) checks $[255-H+1, 255]$ and is \textbf{mutually exclusive} with \cmd{ebgp-max-hop}. \\ \tabhline
-      \textbf{5} & \textbf{LDP Defaults, PHP \& RD vs RT:} Huawei LDP defaults to \textbf{DU + Ordered + Liberal}, PHP \textbf{Implicit Null (Label 3)} (never on wire.), and \cmd{/32} host trigger. \textbf{RD} disambiguates prefixes; \textbf{RT} controls VRF import/export. \\ \tabbottomrule
+      \textbf{5} & \textbf{LDP Defaults, PHP \& RD vs RT:} Huawei LDP defaults to \textbf{DU + Ordered + Liberal}, PHP \textbf{Implicit Null (Label 3)} (never on wire), and \cmd{/32} host trigger. \textbf{RD} disambiguates prefixes; \textbf{RT} controls VRF import/export. \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -95,9 +95,9 @@
       \textbf{Reserved MPLS} & \textbf{0} = IPv4 Exp-Null $\vert$ \textbf{1} = Router Alert $\vert$ \textbf{2} = IPv6 Exp-Null $\vert$ \textbf{3} = Implicit Null (PHP) $\vert$ \textbf{16--1023} = Static \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.49\textwidth}
+\begin{hwcol}{0.49\textwidth}
   \sectitle[ceeBlue]{Traps 6--10: IPv6/Tunnels, BFD/FRR/NSR, Multicast \& QoS}
   {%
     \hwTabStyle{7.1}{9.0}{1.35}{2.6pt}
@@ -106,7 +106,7 @@
       \hdrstrut\hdrtext{\#} & \hdrtext{Critical Carrier Core (H35-821) Exam Distinction} \\
       \textbf{6} & \textbf{OSPFv3 LSAs \& 6PE vs 6VPE:} OSPFv3 \textbf{0x2001/0x2002} carry topology ONLY; \textbf{0x0008} is Link-LSA (link-local); \textbf{0x2009} carries intra-area prefixes. \textbf{6PE} = public IPv6 over IPv4 MPLS (\cmd{::FFFF:PE}); \textbf{6VPE} = isolated IPv6 VPN (RD/RT). \\ \tabhline
       \textbf{7} & \textbf{RSVP-TE vs SR-MPLS:} RSVP-TE maintains $O(N^2)$ soft-state on every transit P router; \textbf{SR-MPLS} keeps \textbf{ZERO transit state} (encodes Node/Adj SIDs at headend). \textbf{TI-LFA} gives 100\% topology FRR. \\ \tabhline
-      \textbf{8} & \textbf{BFD Formula \& GR vs NSR:} BFD detect $= \text{DM}_{\text{rem}}\times\max(\text{Min\_Rx}_{\text{loc}}, \text{Min\_Tx}_{\text{rem}})$ (remote DM.). \textbf{GR} requires peer Helper support; \textbf{NSR} syncs AMB$\to$SMB locally with \textbf{ZERO peer awareness}. \\ \tabhline
+      \textbf{8} & \textbf{BFD Formula \& GR vs NSR:} BFD detect $= \text{DM}_{\text{rem}}\times\max(\text{Min\_Rx}_{\text{loc}}, \text{Min\_Tx}_{\text{rem}})$ (remote DM). \textbf{GR} requires peer Helper support; \textbf{NSR} syncs AMB$\to$SMB locally with \textbf{ZERO peer awareness}. \\ \tabhline
       \textbf{9} & \textbf{PIM-SM RPF, SPT \& Anycast-RP:} RPF breaks equal-pref/cost ties by \textbf{highest Next-Hop IP}. Huawei default \cmd{spt-switch-threshold 0} switches RPT$\to$SPT on first packet. Anycast-RP shares one Loopback IP + syncs sources via \textbf{MSDP SA}. \\ \tabhline
       \textbf{10} & \textbf{CAR vs GTS, WRED \& HQoS:} \textbf{CAR} drops/remarks excess immediately; \textbf{GTS} buffers bursts (adds delay). \textbf{WRED} prevents TCP Global Synchronization. NE8000 \textbf{HQoS} schedules \textbf{FQ (service) $\to$ SQ (user/VPN) $\to$ GQ (VLAN/OLT)}. \\ \tabbottomrule
     \end{tabularx}\par
@@ -124,4 +124,4 @@
       \textbf{MCast / QoS / Commit} & \cmd{display pim routing-table} $\vert$ \cmd{display multicast rpf-info} $\vert$ \cmd{display port-queue statistics} $\vert$ \cmd{commit trial} / \cmd{rollback} \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}

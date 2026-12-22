@@ -8,7 +8,7 @@
 \pageheader[02 Models \& Devices]{Data Communication Basics, Topologies \& Reference Models}{Network Devices, LAN/MAN/WAN, 6 Topology Trade-Offs, OSI vs.\ Equivalent TCP/IP \& Well-Known Ports}
 
 \noindent
-\begin{minipage}[t]{0.49\textwidth}
+\begin{hwcol}{0.49\textwidth}
   \sectitle[ceeBlue]{Core Network Devices \& Broadcast Domain Boundaries}
   {%
     \scriptsize
@@ -76,13 +76,13 @@
       \textbf{ISO} & International standards: \textbf{OSI 7-Layer Model} (\textbf{ISO/IEC 7498-1}, 1984) \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.49\textwidth}
+\begin{hwcol}{0.49\textwidth}
   \sectitle[ceeBlue]{OSI vs.\ Equivalent TCP/IP Model \& PDU Encapsulation}
   \begin{center}
     \vspace{-3pt}
-    \resizebox{\linewidth}{!}{\tikzOSIStack}
+    \hwdiagram{\tikzOSIStack}
     \vspace{-4pt}
   \end{center}
 
@@ -124,7 +124,7 @@
   }
 
   \notebox[hybridbg]{headerbg}{Layered Model Benefits (Quiz Q1): \normalfont (1) Clear layer boundaries simplify design \& troubleshooting; (2) Drives industry standardization; (3) Ensures multi-vendor hardware/software compatibility. \trap{Client source port is randomly chosen ($> 1023$); destination port = server listening port.}}
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -134,11 +134,11 @@
 \pageheader[03 TCP, UDP \& ARP]{Transport Layer (TCP / UDP), Flow Control \& ARP Resolution}{TCP 20\,B vs.\ UDP 8\,B Headers, 3-Way Setup, Seq/Ack Math, Sliding Window, 4-Way Shutdown \& ARP}
 
 \noindent
-\begin{minipage}[t]{0.49\textwidth}
+\begin{hwcol}{0.49\textwidth}
   \sectitle[ceeBlue]{TCP (20 B) vs.\ UDP (8 B) Header Formats}
   \begin{center}
     \vspace{-3pt}
-    \resizebox{\linewidth}{!}{\tikzTCPUDPHeader}
+    \hwdiagram{\tikzTCPUDPHeader}
     \vspace{-4pt}
   \end{center}
 
@@ -178,13 +178,13 @@
       \textbf{Control Flags} & \cmd{SYN} (setup), \cmd{ACK} (ack valid), \cmd{FIN} (graceful close), \cmd{RST} (abort), \cmd{PSH} (immediate app delivery), \cmd{URG} (Urgent Pointer valid). \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.49\textwidth}
+\begin{hwcol}{0.49\textwidth}
   \sectitle[ceeBlue]{TCP 3-Way Handshake (Setup) \& 4-Way Handshake (Shutdown)}
   \begin{center}
     \vspace{-3pt}
-    \resizebox{\linewidth}{!}{\tikzTCPHandshake}
+    \hwdiagram{\tikzTCPHandshake}
     \vspace{-4pt}
   \end{center}
 
@@ -194,7 +194,7 @@
   \sectitle[wireOrange]{Address Resolution Protocol (ARP -- IPv4 $\to$ MAC, EthType \texttt{0x0806})}
   \begin{center}
     \vspace{-3pt}
-    \resizebox{\linewidth}{!}{\tikzARPFlow}
+    \hwdiagram{\tikzARPFlow}
     \vspace{-4pt}
   \end{center}
 
@@ -215,4 +215,4 @@
       \textbf{VRP CLI / Verify} & \cmd{display arp [all | dynamic | static]} $\vert$ \cmd{reset arp all} $\vert$ \cmd{arp static \textit{ip mac}} $\vert$ \cmd{arp expire-time \textit{sec}} (course default aging: \textbf{180\,s}). \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}

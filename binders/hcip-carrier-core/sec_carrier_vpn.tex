@@ -8,11 +8,11 @@
 \pageheader[08 MPLS \& LDP]{Carrier VPNs I: MPLS Shim Header, Forwarding Tables \& LDP Core Engine}{32-Bit Shim Header, Reserved Labels (0--15), FTN/ILM/NHLFE, LDP DU+Ordered+Liberal, PHP, LSP Triggers \& Verification}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeGreen]{MPLS 32-Bit Shim Header \& LDP Downstream Unsolicited (DU) + PHP}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzCcMplsLdp}
+    \hwdiagram{\tikzCcMplsLdp}
     \vspace{-4pt}
   \end{center}
 
@@ -23,15 +23,15 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Component} & \hdrtext{Range / Default} & \hdrtext{Exact MPLS Forwarding Behavior (RFC 3032)} \\
       \textbf{Reserved 0 / 2} & IPv4 / IPv6 Explicit Null & Preserves EXP QoS bits to Egress LER (Egress pops 0/2 $\to$ IP lookup). \\ \tabhline
-      \textbf{Reserved 3} & \textbf{Implicit Null (PHP)} & Advertised by Egress (never on wire.); penultimate LSR pops outer label. \\ \tabhline
-      \textbf{Label Ranges} & \cmd{16--1023} / \cmd{1024+} & \cmd{16--1023} = Static LSP/CR-LSP; \cmd{1024--1048575} = LDP / RSVP-TE / MP-BGP. \\ \tabhline
+      \textbf{Reserved 3} & \textbf{Implicit Null (PHP)} & Advertised by Egress (never on wire); penultimate LSR pops outer label. \\ \tabhline
+      \textbf{Label Ranges} & \cmd{16{\textendash}1023} / \cmd{1024+} & \cmd{16{\textendash}1023} = Static LSP/CR-LSP; \cmd{1024{\textendash}1048575} = LDP / RSVP-TE / MP-BGP. \\ \tabhline
       \textbf{FTN / ILM / NHLFE} & Ingress / Transit / Action & \textbf{FTN} maps IP prefix (FIB \cmd{TunnelID != 0x0}) $\to$ NHLFE; \textbf{ILM} maps in-label $\to$ NHLFE (Push/Swap/Pop). \\ \tabhline
-      \textbf{TTL Modes} & \textbf{Uniform (Def)} / Pipe & Uniform copies IP TTL $\leftrightarrow$ MPLS TTL (exposes core); Pipe sets MPLS TTL=255 (hides carrier core.). \\ \tabbottomrule
+      \textbf{TTL Modes} & \textbf{Uniform (Def)} / Pipe & Uniform copies IP TTL $\leftrightarrow$ MPLS TTL (exposes core); Pipe sets MPLS TTL=255 (hides carrier core). \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeViolet]{LDP Session Mechanics, Modes (DU/Ordered/Liberal) \& Triggers}
   {%
     \hwTabStyle{7.0}{8.9}{1.31}{2.5pt}
@@ -40,7 +40,7 @@
       \hdrstrut\hdrtext{LDP Aspect} & \hdrtext{Huawei NetEngine VRPv8 Default \& Rule} \\
       \textbf{Discovery / TCP} & Basic Link Hello = UDP \textbf{646} to \cmd{224.0.0.2} (5\,s/15\,s); Targeted = unicast UDP 646 (15\,s/45\,s). \textbf{Largest Transport IP} (= \cmd{mpls lsr-id}) initiates \textbf{TCP 646} (Active). \\ \tabhline
       \textbf{Session FSM} & Non-Existent $\to$ Initialized $\to$ OpenSent/OpenRec $\to$ \textbf{Operational} (Keepalive 15\,s, Hold 45\,s). \\ \tabhline
-      \textbf{3 Policy Modes} & Huawei defaults: \textbf{DU} (Downstream Unsolicited) + \textbf{Ordered} control + \textbf{Liberal} retention (keeps backup labels for LDP FRR.). \\ \tabhline
+      \textbf{3 Policy Modes} & Huawei defaults: \textbf{DU} (Downstream Unsolicited) + \textbf{Ordered} control + \textbf{Liberal} retention (keeps backup labels for LDP FRR). \\ \tabhline
       \textbf{LSP Triggers} & Default triggers LDP LSPs ONLY for \textbf{/32 host routes} (Loopbacks). Use \cmd{[mpls] lsp-trigger all} or \cmd{ip-prefix} for transit subnets. \\ \tabbottomrule
     \end{tabularx}\par
   }
@@ -52,15 +52,15 @@
     \begin{tabularx}{\linewidth}{M{1.85cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Stage} & \hdrtext{Huawei VRPv8 CLI (\cmd{commit} to activate)} \\
-      \textbf{1. Enable LDP} & \cmd{mpls lsr-id 10.0.0.1} (MUST be /32 in IGP.) $\to$ \cmd{mpls} $\to$ \cmd{mpls ldp}\\
-      & \cmd{[GE0/1/0] mpls} $\to$ \cmd{mpls ldp} (enable on every core link.) \\ \tabhline
+      \textbf{1. Enable LDP} & \cmd{mpls lsr-id 10.0.0.1} (MUST be /32 in IGP) $\to$ \cmd{mpls} $\to$ \cmd{mpls ldp}\\
+      & \cmd{[GE0/1/0] mpls} $\to$ \cmd{mpls ldp} (enable on every core link) \\ \tabhline
       \textbf{2. PHP / Sync} & \cmd{[mpls] label advertise implicit-null} (or \cmd{explicit-null})\\
-      & \cmd{[isis-1] ldp-sync enable} (avoids LDP--IGP blackhole on link up.) \\ \tabhline
+      & \cmd{[isis-1] ldp-sync enable} (avoids LDP--IGP blackhole on link up) \\ \tabhline
       \textbf{3. Verify} & \cmd{display mpls ldp session} (\cmd{Status: Operational}, Role: \cmd{Active/Passive})\\
       & \cmd{display mpls lsp} (In/Out Label \cmd{NULL/1024}, \cmd{3}) $\vert$ \cmd{display mpls ldp peer} \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -70,11 +70,11 @@
 \pageheader[09 BGP/MPLS VPN]{Carrier VPNs II: BGP/MPLS IP VPN (RD/RT, VPNv4, 2-Label Fwd \& PE--CE)}{VRF Isolation, 96-Bit VPNv4, Export/Import RT Matching, 2-Label Stack, OSPF/BGP PE--CE Loop Prevention \& Hub-and-Spoke}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeGreen]{BGP/MPLS IP VPN Control Plane (MP-BGP VPNv4) \& 2-Label Data Plane}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzCcMplsVpn}
+    \hwdiagram{\tikzCcMplsVpn}
     \vspace{-4pt}
   \end{center}
 
@@ -90,9 +90,9 @@
       \textbf{Hub-and-Spoke} & Spokes export \cmd{RT\_Spoke} \& import \cmd{RT\_Hub}; Hub-PE uses \textbf{two sub-IFs/VRFs} (\cmd{VPN\_In} imports \cmd{RT\_Spoke} $\to$ Hub-CE FW $\to$ \cmd{VPN\_Out} exports \cmd{RT\_Hub}) so Spoke$\leftrightarrow$Spoke MUST traverse Hub-CE. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeViolet]{PE--CE Routing Protocols (OSPF Sham-Link / DN-Bit \& EBGP)}
   {%
     \hwTabStyle{7.0}{8.9}{1.31}{2.5pt}
@@ -100,7 +100,7 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{PE--CE Protocol} & \hdrtext{Carrier Integration \& Loop-Prevention Rules} \\
       \textbf{OSPF Domain-ID} & Matching \cmd{domain-id} across PEs advertises routes as \textbf{Type 3} (inter-area); mismatched Domain-ID advertises as \textbf{Type 5} (external). \\ \tabhline
-      \textbf{OSPF DN-Bit/Tag} & PE sets \textbf{DN-Bit=1} on T3/T5/T7 LSAs (plus \cmd{VPN Route Tag} on T5) when exporting MP-BGP$\to$OSPF; any PE seeing DN=1 ignores LSA (zero PE-CE loop.). \\ \tabhline
+      \textbf{OSPF DN-Bit/Tag} & PE sets \textbf{DN-Bit=1} on T3/T5/T7 LSAs (plus \cmd{VPN Route Tag} on T5) when exporting MP-BGP$\to$OSPF; any PE seeing DN=1 ignores LSA (zero PE-CE loop). \\ \tabhline
       \textbf{OSPF Sham-Link} & Creates virtual intra-area link across MPLS core so OSPF prefers MPLS backbone over a slow customer backdoor link. \\ \tabhline
       \textbf{EBGP PE--CE} & If sites share same ASN: use \cmd{peer <CE> substitute-as} on PE (or \cmd{allow-as-loop} on CE) + \textbf{SoO} extended community to block loops. \\ \tabbottomrule
     \end{tabularx}\par
@@ -120,23 +120,23 @@
       & \cmd{ipv4-family vpn-instance VPNA} $\to$ \cmd{peer 10.1.1.2 as-number 65200} \\ \tabhline
       \textbf{3. Verify} & \cmd{display bgp vpnv4 all routing-table} (RD, RT, In/Out Label)\\
       & \cmd{display ip routing-table vpn-instance VPNA} $\vert$ \cmd{ping -vpn-instance VPNA} \\ \tabhline
-      \textbf{4. L2VPN Scope} & \textbf{VLL/PWE3} (\cmd{mpls l2vc}, P2P Martini/Kompella), \textbf{VPLS} (\cmd{vsi}, P2MP LDP/BGP), \& \textbf{EVPN} (modern unified L2/L3 control plane) \\ \tabbottomrule
+      \textbf{4. L2VPN Scope} & \textbf{VLL/PWE3} (\cmd{mpls l2vc}, P2P Martini/Kompella), \textbf{VPLS} (\cmd{vsi}, MP2MP LDP/BGP), \& \textbf{EVPN} (modern unified L2/L3 control plane) \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}
 \clearpage
 
 % ==============================================================================
 % PAGE 10 [L2VPN]: Carrier L2VPN — VLL / PWE3, VPLS & Evolution to EVPN
 % ==============================================================================
-\pageheader[10 Carrier L2VPN]{Carrier L2VPN: VLL / PWE3 (Martini \& Kompella), VPLS \& EVPN}{P2P Pseudowires (LDP Martini vs BGP Kompella vs CCC), PW Redundancy, P2MP VPLS Full-Mesh Split-Horizon, H-VPLS \& EVPN}
+\pageheader[10 Carrier L2VPN]{Carrier L2VPN: VLL / PWE3 (Martini \& Kompella), VPLS \& EVPN}{P2P Pseudowires (LDP Martini vs BGP Kompella vs CCC), PW Redundancy, MP2MP VPLS Full-Mesh Split-Horizon, H-VPLS \& EVPN}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
-  \sectitle[ceeGreen]{P2P VLL / PWE3 Two-Label Forwarding vs P2MP VPLS Full-Mesh VSI}
+\begin{hwcol}{0.55\textwidth}
+  \sectitle[ceeGreen]{P2P VLL / PWE3 Two-Label Forwarding vs MP2MP VPLS Full-Mesh VSI}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzCcLtwoVpn}
+    \hwdiagram{\tikzCcLtwoVpn}
     \vspace{-4pt}
   \end{center}
 
@@ -149,13 +149,13 @@
       \textbf{CCC} & Static LSP & Single-label local/remote cross-connect; zero signaling overhead, poor scalability (static manual labels). \\ \tabhline
       \textbf{Martini VLL} & Targeted LDP & P2P PWE3 using VC-ID + VC-Type (Ethernet/VLAN); remote LDP exchanges inner VC label (most deployed P2P VLL). \\ \tabhline
       \textbf{Kompella VLL} & MP-BGP & Allocates CE-ID label blocks via BGP (no full-mesh LDP needed); simplifies inter-AS L2VPN provisioning. \\ \tabhline
-      \textbf{VPLS (LDP/BGP)} & LDP or BGP & P2MP emulated LAN via Virtual Switch Instance (\cmd{vsi}) with MAC learning; \textbf{Split-Horizon} blocks PW$\to$PW flooding. \\ \tabhline
+      \textbf{VPLS (LDP/BGP)} & LDP or BGP & MP2MP emulated LAN via Virtual Switch Instance (\cmd{vsi}) with MAC learning; \textbf{Split-Horizon} blocks PW$\to$PW flooding. \\ \tabhline
       \textbf{H-VPLS / EVPN} & SPE-UPE / BGP & \textbf{H-VPLS} cuts $N(N-1)/2$ PW mesh via UPE$\to$SPE hierarchy; \textbf{EVPN} replaces VPLS with BGP MAC/All-Active ESI control. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[wireOrange]{NetEngine NE8000 VRPv8 VLL (Martini) \& VPLS CLI}
   {%
     \hwTabStyle{6.9}{8.7}{1.27}{2.4pt}
@@ -171,12 +171,12 @@
   }
 
   \vspace{4pt}
-  \sectitle[ceeViolet]{L2VPN Verification (\cmd{display} Expected Outputs)}
+  \sectitle[ceeViolet]{L2VPN Verification (Key \cmd{display} Fields)}
   {%
     \hwTabStyle{6.9}{8.7}{1.27}{2.4pt}
     \begin{tabularx}{\linewidth}{M{3.55cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{VRPv8 Command} & \hdrtext{Expected Healthy Output} \\
+      \hdrstrut\hdrtext{VRPv8 Command} & \hdrtext{Key Fields to Verify} \\
       \cmd{display mpls l2vc} & \cmd{session state: up}, AC status = \cmd{up}, local/remote VC labels \\ \tabhline
       \cmd{display vsi name VPLS1 verbose} & VSI state = \cmd{up}, full-mesh peer PWs = \cmd{up}, Split-Horizon active \\ \tabhline
       \cmd{display mac-address vsi VPLS1} & Dynamic CE MACs learned on AC and remote PW peers \\ \tabhline
@@ -184,4 +184,4 @@
     \end{tabularx}\par
   }
   \notebox[hybridbg]{withdrawnred}{\trap{Martini VLL Up Checklist:} \normalfont A Martini PW stays \cmd{Down} if VC-ID, encapsulation type (\cmd{Ethernet} vs \cmd{VLAN}), or interface MTU mismatches between PE1 and PE2 (or if no outer LSP tunnel exists).}
-\end{minipage}
+\end{hwcol}

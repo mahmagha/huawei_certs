@@ -8,11 +8,11 @@
 \pageheader[17 USG Firewall \& NAT]{Huawei USG Firewall Technology, Security Zones, ASPF \& NAT}{Zone Priorities (100/85/50/5), Stateful Session Table, Server-Map, Multi-Channel ASPF, Security Policy \& NAT CLI}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[withdrawnred]{Huawei USG Stateful Packet Inspection \& ASPF / Server-Map Flow}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzUsgFirewallFlow}
+    \hwdiagram{\tikzUsgFirewallFlow}
     \vspace{-4pt}
   \end{center}
 
@@ -29,7 +29,7 @@
       \textbf{Trust} & \textbf{85} & Internal corporate LAN (trusted users) \\ \tabhline
       \textbf{DMZ} & \textbf{50} & Public-facing servers (Web, Mail, FTP); isolated from Trust \\ \tabhline
       \textbf{Untrust} & \textbf{5} & External Internet / untrusted WAN \\ \tabhline
-      \textbf{Direction Rules} & High $\to$ Low & \textbf{Outbound}: High priority $\to$ Low priority (e.g., Trust 85 $\to$ Untrust 5). \textbf{Inbound}: Low $\to$ High (e.g., Untrust 5 $\to$ DMZ 50). One IF belongs to ONLY \textbf{1} zone! \\ \tabbottomrule
+      \textbf{Direction Rules} & High $\to$ Low & \textbf{Outbound}: High priority $\to$ Low priority (e.g., Trust 85 $\to$ Untrust 5). \textbf{Inbound}: Low $\to$ High (e.g., Untrust 5 $\to$ DMZ 50). One IF belongs to ONLY \textbf{1} zone. \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -43,14 +43,14 @@
     \begin{tabularx}{\linewidth}{M{2.42cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Table / Feature} & \hdrtext{Operational Role on USG6000} \\
-      \textbf{Session Table} & Tracks active flows by \textbf{5-tuple} (Src/Dst IP, Src/Dst Port, Proto) + VPN/Zone. Return packets matching Session Table are forwarded directly (no reverse policy needed!). \\ \tabhline
+      \textbf{Session Table} & Tracks active flows by \textbf{5-tuple} (Src/Dst IP, Src/Dst Port, Proto) + VPN/Zone. Return packets matching Session Table are forwarded directly (no reverse policy needed). \\ \tabhline
       \textbf{ASPF} (Multi-Channel) & Dynamically inspects Layer 7 payloads of multi-channel protocols (\textbf{Active FTP} PORT cmd, SIP, H.323) where data channel uses negotiated dynamic ports. \\ \tabhline
-      \textbf{Server-Map Table} & Temporary "pinhole" created by \textbf{ASPF} (for dynamic data channel), \textbf{NAT Server} (static reverse mapping), or \textbf{NO-PAT}. Checked BEFORE Security Policy on 1st packet! \\ \tabbottomrule
+      \textbf{Server-Map Table} & Temporary "pinhole" created by \textbf{ASPF} (for dynamic data channel), \textbf{NAT Server} (static reverse mapping), or \textbf{NO-PAT}. Checked BEFORE Security Policy on 1st packet. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[wireOrange]{Firewall NAT Taxonomy (Source, Destination \& Bidirectional)}
   {%
     \fontsize{7.5}{9.7}\selectfont
@@ -64,8 +64,8 @@
       \textbf{Source NAPT} & Many-to-many IP + Port translation (PAT) using \cmd{nat address-group}; NO Server-Map created \\ \tabhline
       \textbf{Easy-IP} & Many-to-one PAT using egress interface's public IP directly (\cmd{action source-nat easy-ip}) \\ \tabhline
       \textbf{Smart-NAT} & Uses 1:1 NO-PAT pool first; overflows to NAPT on a reserved IP when pool exhausts \\ \tabhline
-      \textbf{NAT Server} (Dest NAT) & Static Public IP:Port $\to$ Private DMZ Server IP:Port. Generates \textbf{static Server-Map} (add \cmd{no-reverse} to block outbound use!) \\ \tabhline
-      \textbf{Bidirectional NAT} & Combines Dest NAT + Source NAT simultaneously (e.g., Trust user accessing DMZ server via public IP — hairpin NAT!) \\ \tabbottomrule
+      \textbf{NAT Server} (Dest NAT) & Static Public IP:Port $\to$ Private DMZ Server IP:Port. Generates \textbf{static Server-Map} (add \cmd{no-reverse} to block outbound use) \\ \tabhline
+      \textbf{Bidirectional NAT} & Combines Dest NAT + Source NAT simultaneously (e.g., Trust user accessing DMZ server via public IP — hairpin NAT) \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -86,8 +86,8 @@
       \textbf{Verify / ASPF} & \cmd{display firewall session table} $\vert$ \cmd{display firewall server-map} $\vert$ \cmd{firewall detect ftp} \\ \tabbottomrule
     \end{tabularx}\par
   }
-  \notebox{withdrawnred}{\trap{USG Order of Operations (Critical Exam Question!):} \textbf{Dest NAT (NAT Server)} executes \textbf{BEFORE} route lookup \& Security Policy (so Security Policy must match the \textbf{post-NAT private DMZ IP}!). \textbf{Source NAT} executes \textbf{AFTER} Security Policy (so policy matches \textbf{pre-NAT private Src IP}!). Default interzone policy = \textbf{DENY ALL}.}
-\end{minipage}
+  \notebox{withdrawnred}{\trap{USG Order of Operations (Critical Exam Question):} \textbf{Dest NAT (NAT Server)} executes \textbf{BEFORE} route lookup \& Security Policy (so Security Policy must match the \textbf{post-NAT private DMZ IP}). \textbf{Source NAT} executes \textbf{AFTER} Security Policy (so policy matches \textbf{pre-NAT private Src IP}). Default interzone policy = \textbf{DENY ALL}.}
+\end{hwcol}
 
 \clearpage
 
@@ -97,7 +97,7 @@
 \pageheader[18 Hardening \& VRF]{Network Device Hardening, L2/L3 Access Security \& VRF Isolation}{Local Attack Defense (CP-CAR), URPF Strict/Loose, DHCP Snooping, DAI, IPSG, Port Security \& ip vpn-instance}
 
 \noindent
-\begin{minipage}[t]{0.535\textwidth}
+\begin{hwcol}{0.535\textwidth}
   \sectitle[withdrawnred]{Control-Plane Protection (Local Attack Defense / CP-CAR)}
   {%
     \fontsize{7.7}{10.0}\selectfont
@@ -110,7 +110,7 @@
       \textbf{CP-CAR} (Control Plane CAR) & Applies per-protocol rate limits (bps/pps) on packets punted from LPU PFE to \textbf{MPU CPU} (prevents ARP/ICMP/OSPF floods from starving CPU). Enabled by default via \cmd{cpu-defend policy}. \\ \tabhline
       \textbf{Attack Source Tracing} & Automatically analyzes abnormal CPU-bound packet rates to pinpoint offending source MAC/IP/VLAN/Port and optionally auto-punish (drop). \\ \tabhline
       \textbf{Whitelist / Blacklist} & \textbf{Whitelist}: guarantees CPU bandwidth for trusted management/BGP peers. \textbf{Blacklist}: immediately discards traffic from known attackers at hardware level. \\ \tabhline
-      \textbf{URPF} (Unicast RPF) & Anti-IP-spoofing check on ingress IF (looks up \textbf{Source IP} in FIB):\newline $\bullet$ \textbf{Strict Mode}: Src IP route MUST exist AND egress IF MUST equal ingress IF (breaks asymmetric routing!).\newline $\bullet$ \textbf{Loose Mode}: Src IP route simply MUST exist in FIB (safe for asymmetric WANs; add \cmd{allow-default-route} carefully). CLI: \cmd{[IF] urpf \{strict|loose\}}. \\ \tabbottomrule
+      \textbf{URPF} (Unicast RPF) & Anti-IP-spoofing check on ingress IF (looks up \textbf{Source IP} in FIB):\newline $\bullet$ \textbf{Strict Mode}: Src IP route MUST exist AND egress IF MUST equal ingress IF (breaks asymmetric routing).\newline $\bullet$ \textbf{Loose Mode}: Src IP route simply MUST exist in FIB (safe for asymmetric WANs; add \cmd{allow-default-route} carefully). CLI: \cmd{[IF] urpf \{strict|loose\}}. \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -124,15 +124,15 @@
     \begin{tabularx}{\linewidth}{M{2.47cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{L2 Security Control} & \hdrtext{Mitigated Attack \& Dependency on Binding Table} \\
-      \textbf{DHCP Snooping} & Blocks \textbf{rogue DHCP servers} (drops DHCP Offer/ACK/NAK on \textbf{Untrusted} ports; default = Untrusted! Mark uplink \cmd{dhcp snooping trusted}). Builds dynamic \textbf{Binding Table} (\cmd{MAC + IP + VLAN + Port + Lease}). Also prevents DHCP starvation via CHADDR/rate check. \\ \tabhline
-      \textbf{DAI} (Dynamic ARP Inspection) & Blocks \textbf{ARP spoofing / MITM}. Validates ARP Request/Reply Src IP + Src MAC + VLAN + Port against DHCP Snooping Binding Table (or static entries); drops mismatches! CLI: \cmd{[IF/VLAN] arp anti-attack check user-bind enable}. \\ \tabhline
+      \textbf{DHCP Snooping} & Blocks \textbf{rogue DHCP servers} (drops DHCP Offer/ACK/NAK on \textbf{Untrusted} ports; default = Untrusted. Mark uplink \cmd{dhcp snooping trusted}). Builds dynamic \textbf{Binding Table} (\cmd{MAC + IP + VLAN + Port + Lease}). Also prevents DHCP starvation via CHADDR/rate check. \\ \tabhline
+      \textbf{DAI} (Dynamic ARP Inspection) & Blocks \textbf{ARP spoofing / MITM}. Validates ARP Request/Reply Src IP + Src MAC + VLAN + Port against DHCP Snooping Binding Table (or static entries); drops mismatches. CLI: \cmd{[IF/VLAN] arp anti-attack check user-bind enable}. \\ \tabhline
       \textbf{IPSG} (IP Source Guard) & Blocks \textbf{IP/MAC spoofing} on data packets. Enforces hardware ACL dynamically from Binding Table on Untrusted access ports. CLI: \cmd{[IF/VLAN] ip source check user-bind enable}. \\ \tabhline
-      \textbf{Port Security \& MAC Limit} & Caps max learned MACs per port (\cmd{port-security enable}, \cmd{port-security max-mac-num N}). Actions on violation: \textbf{Restrict} (default: drop+alarm), \textbf{Protect} (drop silent), \textbf{Shutdown} (error-down). \textbf{Sticky MAC} saves learned MACs to config! \\ \tabbottomrule
+      \textbf{Port Security \& MAC Limit} & Caps max learned MACs per port (\cmd{port-security enable}, \cmd{port-security max-mac-num N}). Actions on violation: \textbf{Restrict} (default: drop+alarm), \textbf{Protect} (drop silent), \textbf{Shutdown} (error-down). \textbf{Sticky MAC} saves learned MACs to config. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.45\textwidth}
+\begin{hwcol}{0.45\textwidth}
   \sectitle[ceeBlue]{VRF / Multi-Instance Routing (\cmd{ip vpn-instance})}
   {%
     \fontsize{7.5}{9.7}\selectfont
@@ -143,8 +143,8 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{VRF Concept} & \hdrtext{Logical Isolation Mechanics on Huawei VRP} \\
       \textbf{What is VRF?} & Virtual Routing and Forwarding (\cmd{vpn-instance} on Huawei) partitions a single physical router/L3 switch into multiple independent virtual routers, each with its own \textbf{RIB, FIB, interfaces, and routing processes}. \\ \tabhline
-      \textbf{Overlapping IPs} & Tenant A (\cmd{10.1.1.0/24}) and Tenant B (\cmd{10.1.1.0/24}) can coexist on the exact same router with zero route conflict or cross-talk! \\ \tabhline
-      \textbf{Local VRF-Lite} & Isolates campus departments (e.g., Finance vs Guest vs IoT) end-to-end across sub-interfaces/VLANs without requiring MPLS! \\ \tabhline
+      \textbf{Overlapping IPs} & Tenant A (\cmd{10.1.1.0/24}) and Tenant B (\cmd{10.1.1.0/24}) can coexist on the exact same router with zero route conflict or cross-talk. \\ \tabhline
+      \textbf{Local VRF-Lite} & Isolates campus departments (e.g., Finance vs Guest vs IoT) end-to-end across sub-interfaces/VLANs without requiring MPLS. \\ \tabhline
       \textbf{Routing Protocols} & OSPF (\cmd{ospf 10 vpn-instance A}), IS-IS (\cmd{isis 10 vpn-instance A}), Static (\cmd{ip route-static vpn-instance A ...}), and BGP (\cmd{ipv4-family vpn-instance A}) run strictly inside their bound VRF. \\ \tabbottomrule
     \end{tabularx}\par
   }
@@ -161,12 +161,12 @@
       \hdrstrut\hdrtext{Feature} & \hdrtext{Huawei VRP CLI Commands} \\
       \textbf{DHCP Snooping + DAI + IPSG} & \cmd{[sys] dhcp enable} $\vert$ \cmd{dhcp snooping enable}\newline \cmd{[vlan10] dhcp snooping enable} $\vert$ \cmd{ip source check user-bind enable}\newline \cmd{[GE0/0/24-uplink] dhcp snooping trusted}\newline \cmd{[GE0/0/1-access] arp anti-attack check user-bind enable} \\ \tabhline
       \textbf{Static User-Bind} & \cmd{user-bind static ip-address 10.1.1.5 mac-address 00e0-fc11-2233 interface GE0/0/1 vlan 10} \\ \tabhline
-      \textbf{VRF Creation \& Binding} & \cmd{ip vpn-instance CORP\_A} $\to$ \cmd{ipv4-family}\newline \cmd{interface GE0/0/1} $\to$ \cmd{ip binding vpn-instance CORP\_A}\newline \cmd{\ \ ip address 10.1.1.1 24} (\textbf{MUST bind VRF BEFORE IP!}) \\ \tabhline
+      \textbf{VRF Creation \& Binding} & \cmd{ip vpn-instance CORP\_A} $\to$ \cmd{ipv4-family}\newline \cmd{interface GE0/0/1} $\to$ \cmd{ip binding vpn-instance CORP\_A}\newline \cmd{\ \ ip address 10.1.1.1 24} (\textbf{MUST bind VRF BEFORE IP}) \\ \tabhline
       \textbf{VRF Verification} & \cmd{display ip routing-table vpn-instance CORP\_A}\newline \cmd{ping -vpn-instance CORP\_A 10.1.1.2}\newline \cmd{display dhcp snooping user-bind all} \\ \tabbottomrule
     \end{tabularx}\par
   }
-  \notebox{withdrawnred}{\trap{Two Huge Exam Traps:} (1) Binding an interface to a VRF (\cmd{ip binding vpn-instance}) \textbf{AUTOMATICALLY DELETES} any existing IP address \& L3 config on that interface—always bind first, then configure IP! (2) Static-IP hosts on an IPSG/DAI-enabled port MUST have a \cmd{user-bind static} entry or all their traffic will be dropped!}
-\end{minipage}
+  \notebox{withdrawnred}{\trap{Two Huge Exam Traps:} (1) Binding an interface to a VRF (\cmd{ip binding vpn-instance}) \textbf{AUTOMATICALLY DELETES} any existing IP address \& L3 config on that interface—always bind first, then configure IP. (2) Static-IP hosts on an IPSG/DAI-enabled port MUST have a \cmd{user-bind static} entry or all their traffic will be dropped}
+\end{hwcol}
 
 \clearpage
 
@@ -176,11 +176,11 @@
 \pageheader[19 Enterprise VPNs]{Enterprise VPN Technologies: GRE, IPsec, SSL VPN \& MPLS L3VPN}{GRE Tunneling, IPsec AH vs ESP, Transport vs Tunnel Anatomy, IKEv1/v2 SA Negotiation, SSL VPN \& MPLS RD/RT}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[withdrawnred]{IPsec ESP Packet Anatomy — Transport Mode vs Tunnel Mode}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzIpsecPacketMode}
+    \hwdiagram{\tikzIpsecPacketMode}
     \vspace{-4pt}
   \end{center}
 
@@ -193,9 +193,9 @@
     \begin{tabularx}{\linewidth}{M{2.35cm} M{3.86cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Capability} & \hdrtext{AH (Authentication Header, IP 51)} & \hdrtext{ESP (Encap Security Payload, IP 50)} \\
-      \textbf{Confidentiality} & \textcolor{withdrawnred}{\textbf{NO Encryption!}} (Cleartext payload) & \textbf{YES} (AES-128/256, 3DES, SM4) \\ \tabhline
+      \textbf{Confidentiality} & \textcolor{withdrawnred}{\textbf{NO Encryption}} (Cleartext payload) & \textbf{YES} (AES-128/256, 3DES, SM4) \\ \tabhline
       \textbf{Integrity / Auth} & \textbf{YES} — authenticates \textbf{entire packet INCLUDING Outer IP Hdr} & \textbf{YES} — authenticates ESP Hdr + Payload + Trailer (NOT Outer IP Hdr) \\ \tabhline
-      \textbf{NAT Traversal} & \textcolor{withdrawnred}{\textbf{Incompatible with NAT!}} (Outer IP change breaks ICV) & \textbf{Compatible via NAT-T} (wraps ESP in \textbf{UDP 4500}) \\ \tabhline
+      \textbf{NAT Traversal} & \textcolor{withdrawnred}{\textbf{Incompatible with NAT}} (Outer IP change breaks ICV) & \textbf{Compatible via NAT-T} (wraps ESP in \textbf{UDP 4500}) \\ \tabhline
       \textbf{Anti-Replay} & YES (32-bit Sequence Number + SPI) & YES (32-bit Sequence Number + SPI) \\ \tabbottomrule
     \end{tabularx}\par
   }
@@ -210,14 +210,14 @@
     \begin{tabularx}{\linewidth}{M{2.41cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Aspect} & \hdrtext{GRE Characteristics \& Why Combine with IPsec?} \\
-      \textbf{GRE Strengths} & Encapsulates \textbf{multicast, broadcast, IPv6, OSPF/IS-IS} across IPv4 WANs! Adds 24\,B overhead (20\,B Outer IP + 4\,B GRE). Stateless by default $\to$ enable \cmd{keepalive} to detect dead remote peer! \\ \tabhline
-      \textbf{GRE Weakness} & \textbf{ZERO encryption} — payload travels in cleartext! \\ \tabhline
-      \textbf{GRE over IPsec} & Standard enterprise pattern: GRE carries OSPF/multicast inside logical \cmd{Tunnel0}, then IPsec encrypts GRE packets (Transport Mode saves 20\,B outer IP overhead!). \\ \tabbottomrule
+      \textbf{GRE Strengths} & Encapsulates \textbf{multicast, broadcast, IPv6, OSPF/IS-IS} across IPv4 WANs. Adds 24\,B overhead (20\,B Outer IP + 4\,B GRE). Stateless by default $\to$ enable \cmd{keepalive} to detect dead remote peer. \\ \tabhline
+      \textbf{GRE Weakness} & \textbf{ZERO encryption} — payload travels in cleartext. \\ \tabhline
+      \textbf{GRE over IPsec} & Standard enterprise pattern: GRE carries OSPF/multicast inside logical \cmd{Tunnel0}, then IPsec encrypts GRE packets (Transport Mode saves 20\,B outer IP overhead). \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[wireOrange]{IKEv1 vs IKEv2 SA Negotiation (UDP 500 / NAT-T UDP 4500)}
   {%
     \fontsize{7.5}{9.7}\selectfont
@@ -227,10 +227,10 @@
     \begin{tabularx}{\linewidth}{M{2.18cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Phase / Mode} & \hdrtext{Exact Message Flow \& Characteristics} \\
-      \textbf{IPsec SA} & Unidirectional! Identified by \textbf{3-tuple}: \textbf{SPI} + \textbf{Dst IP} + \textbf{Security Proto (AH/ESP)}. Bidirectional traffic requires a \textbf{pair} of IPsec SAs. \\ \tabhline
-      \textbf{IKEv1 Phase 1} (ISAKMP SA) & Builds 1 \textbf{bidirectional} encrypted control channel (DH key exchange + auth):\newline $\bullet$ \textbf{Main Mode} (\textbf{6 msgs}): encrypts peer identities (safer; requires fixed peer IPs for PSK).\newline $\bullet$ \textbf{Aggressive Mode} (\textbf{3 msgs}): faster, supports dynamic IPs / NAT, sends IDs in cleartext! \\ \tabhline
+      \textbf{IPsec SA} & Unidirectional. Identified by \textbf{3-tuple}: \textbf{SPI} + \textbf{Dst IP} + \textbf{Security Proto (AH/ESP)}. Bidirectional traffic requires a \textbf{pair} of IPsec SAs. \\ \tabhline
+      \textbf{IKEv1 Phase 1} (ISAKMP SA) & Builds 1 \textbf{bidirectional} encrypted control channel (DH key exchange + auth):\newline $\bullet$ \textbf{Main Mode} (\textbf{6 msgs}): encrypts peer identities (safer; requires fixed peer IPs for PSK).\newline $\bullet$ \textbf{Aggressive Mode} (\textbf{3 msgs}): faster, supports dynamic IPs / NAT, sends IDs in cleartext. \\ \tabhline
       \textbf{IKEv1 Phase 2} (Quick Mode) & \textbf{3 msgs} protected by Phase 1 SA; negotiates unidirectional \textbf{IPsec SAs} (optional PFS re-runs DH). \\ \tabhline
-      \textbf{IKEv2} (RFC 7296) & Replaces Phases 1+2 with just \textbf{4 messages} (\cmd{IKE\_SA\_INIT} 2 msgs + \cmd{IKE\_AUTH} 2 msgs); built-in NAT-T, DPD \& EAP auth! \\ \tabbottomrule
+      \textbf{IKEv2} (RFC 7296) & Replaces Phases 1+2 with just \textbf{4 messages} (\cmd{IKE\_SA\_INIT} 2 msgs + \cmd{IKE\_AUTH} 2 msgs); built-in NAT-T, DPD \& EAP auth. \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -245,10 +245,10 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{VPN Technology} & \hdrtext{Key Architecture, Components \& Exam Points} \\
       \textbf{SSL VPN} (Remote Access) & Runs over \textbf{HTTPS / TLS (TCP 443)} — traverses any NAT/FW cleanly, clientless browser access. 4 services: \textbf{Web Proxy}, \textbf{File Sharing}, \textbf{Port Forwarding}, \textbf{Network Extension} (virtual NIC). \\ \tabhline
-      \textbf{MPLS L3VPN Roles} & \textbf{CE} (Customer Edge — normal IP router); \textbf{PE} (Provider Edge — runs VRF, MP-BGP VPNv4, pushes/pops VPN label); \textbf{P} (Provider Core — swaps outer MPLS transport label only; zero customer routes!). \\ \tabhline
-      \textbf{RD vs RT} (Exam Classic!) & $\bullet$ \textbf{RD (Route Distinguisher, 64b)}: prepended to IPv4 prefix to create globally unique \textbf{96-bit VPNv4} prefix (solves overlapping IPs!).\newline $\bullet$ \textbf{RT (Route Target, Ext Community)}: controls \textbf{Export/Import} of VPNv4 routes between VRFs (defines Hub-Spoke or Full-Mesh VPN topology!). \\ \tabhline
-      \textbf{2 MPLS Labels} & \textbf{Outer Label} (LDP/SR): forwards PE$\to$PE across P core (PHP pops at penultimate P). \textbf{Inner Label} (MP-BGP): identifies target VRF on egress PE! \\ \tabbottomrule
+      \textbf{MPLS L3VPN Roles} & \textbf{CE} (Customer Edge — normal IP router); \textbf{PE} (Provider Edge — runs VRF, MP-BGP VPNv4, pushes/pops VPN label); \textbf{P} (Provider Core — swaps outer MPLS transport label only; zero customer routes). \\ \tabhline
+      \textbf{RD vs RT} (Exam Classic) & $\bullet$ \textbf{RD (Route Distinguisher, 64b)}: prepended to IPv4 prefix to create globally unique \textbf{96-bit VPNv4} prefix (solves overlapping IPs).\newline $\bullet$ \textbf{RT (Route Target, Ext Community)}: controls \textbf{Export/Import} of VPNv4 routes between VRFs (defines Hub-Spoke or Full-Mesh VPN topology). \\ \tabhline
+      \textbf{2 MPLS Labels} & \textbf{Outer Label} (LDP/SR): forwards PE$\to$PE across P core (PHP pops at penultimate P). \textbf{Inner Label} (MP-BGP): identifies target VRF on egress PE. \\ \tabbottomrule
     \end{tabularx}\par
   }
-  \notebox{withdrawnred}{\trap{IPsec ACL Trap:} In Huawei IPsec, the ACL referenced by \cmd{ipsec policy} defines \textbf{interesting traffic} (what gets encrypted)—NOT a firewall drop rule! Always verify live SAs with \cmd{display ike sa} and \cmd{display ipsec sa}.}
-\end{minipage}
+  \notebox{withdrawnred}{\trap{IPsec ACL Trap:} In Huawei IPsec, the ACL referenced by \cmd{ipsec policy} defines \textbf{interesting traffic} (what gets encrypted)—NOT a firewall drop rule. Always verify live SAs with \cmd{display ike sa} and \cmd{display ipsec sa}.}
+\end{hwcol}

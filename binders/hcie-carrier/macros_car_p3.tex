@@ -18,7 +18,7 @@
       \draw[hw biarr, ceeBlue] (ai1.east) -- (ai2.west);
       \draw[hw biarr, ceeGreen!80!black] (ai2.east) -- (ai3.west);
 
-      \hwNoteStrip[hw aqua]{6.90, 0.34}{13.20cm}{\textbf{LEAN Network:} \textbf{L}ightweight, \textbf{E}lastic, \textbf{A}utomatic, \textbf{N}ormalized $\to$ drives carrier evolution from L2 (Partial) to L4/L5 Autonomy!}
+      \hwNoteStrip[hw aqua]{6.90, 0.34}{13.20cm}{\textbf{LEAN Network:} \textbf{L}ightweight, \textbf{E}lastic, \textbf{A}utomatic, \textbf{N}ormalized $\to$ drives carrier evolution from L2 (Partial) to L4/L5 Autonomy}
     \end{tikzpicture}%
   }%
 }
@@ -39,7 +39,7 @@
       \draw[hw biarr, ceeViolet, line width=0.90pt] (oss.east) -- node[hw lbl, above=1pt, text=ceeViolet] {REST} (nce.west);
       \draw[hw biarr, ceeGreen!80!black, line width=0.90pt] (nce.east) -- node[hw lbl, above=1pt, text=ceeGreen!80!black] {BGP-LS/PCEP} (net.west);
 
-      \hwNoteStrip[hw blue]{6.90, 0.34}{13.20cm}{\textbf{Global Optimization:} Re-optimizes congested backbone trunks automatically when link utilization or TWAMP delay breaches SLA!}
+      \hwNoteStrip[hw blue]{6.90, 0.34}{13.20cm}{\textbf{Global Optimization:} Re-optimizes congested backbone trunks automatically when link utilization or TWAMP delay breaches SLA}
     \end{tikzpicture}%
   }%
 }
@@ -52,7 +52,7 @@
 
       \node[hw dev, hw blue, minimum width=2.25cm, minimum height=0.66cm] (in) at (1.50, 1.66) {Ingress PE\hwSub{Colors Real Pkts}\hwSub{Marks Loss/Delay}};
       \node[hw dev, hw violet, minimum width=2.45cm, minimum height=0.66cm] (p1) at (5.10, 1.66) {Transit P1\hwSub{Counts Color Block}\hwSub{Zero Drop (0)}};
-      \node[hw dev, hw red, minimum width=2.45cm, minimum height=0.66cm] (p2) at (8.70, 1.66) {Transit P2 ($\times$)\hwSub{Detects Drop!}\hwSub{Reports via gRPC}};
+      \node[hw dev, hw red, minimum width=2.45cm, minimum height=0.66cm] (p2) at (8.70, 1.66) {Transit P2 ($\times$)\hwSub{Detects Drop}\hwSub{Reports via gRPC}};
       \node[hw dev, hw green, minimum width=2.25cm, minimum height=0.66cm] (eg) at (12.30, 1.66) {Egress PE\hwSub{Strips iFIT Hdr}\hwSub{E2E SLA Report}};
 
       \draw[hw arr, ceeBlue, line width=0.90pt] (in.east) -- (p1.west);
@@ -60,10 +60,10 @@
       \draw[hw arr, ceeGreen!80!black, line width=0.90pt] (p2.east) -- (eg.west);
 
       \node[hw box, hw orange, minimum width=7.25cm, minimum height=0.44cm] (col) at (6.90, 2.42)
-        {\textbf{iMaster NCE-IP Analyzer (gRPC / GPB):} Isolates Exact Faulty Link (P1--P2) in Seconds!};
+        {\textbf{iMaster NCE-IP Analyzer (gRPC / GPB):} Isolates Exact Faulty Link (P1--P2) in Seconds};
       \draw[hw dasharr, wireOrange] (p2.north) -- (col.south);
 
-      \hwNoteStrip[hw aqua]{6.90, 0.34}{13.20cm}{\textbf{Why iFIT Beats TWAMP/NQA:} Measures \textbf{100\% real customer packets} (zero synthetic probe overhead) at \textbf{$10^{-6}$} loss precision!}
+      \hwNoteStrip[hw aqua]{6.90, 0.34}{13.20cm}{\textbf{Why iFIT Beats TWAMP/NQA:} Measures \textbf{100\% real customer packets} (zero synthetic probe overhead) at \textbf{$10^{-6}$} loss precision}
     \end{tikzpicture}%
   }%
 }
@@ -84,7 +84,7 @@
       \draw[hw arr, ceeBlue] (ssp.east) -- (aoc.west);
       \draw[hw arr, ceeGreen!80!black] (aoc.east) -- (snd.west);
 
-      \hwNoteStrip[hw red]{6.90, 0.34}{13.20cm}{\textbf{Carrier Scale:} AOC eliminates manual CLI scripts across multi-vendor backbones with atomic all-or-nothing transactions!}
+      \hwNoteStrip[hw red]{6.90, 0.34}{13.20cm}{\textbf{Carrier Scale:} AOC eliminates manual CLI scripts across multi-vendor backbones with atomic all-or-nothing transactions}
     \end{tikzpicture}%
   }%
 }
@@ -108,7 +108,7 @@
       \draw[hw arr, wireOrange] (s2.east) -- (s3.west);
       \draw[hw arr, ceeBlue] (s3.east) -- (s4.west);
 
-      \hwNoteStrip[hw red]{6.90, 0.36}{13.20cm}{\textbf{FlowSpec vs RTBH:} RTBH blackholes ALL traffic to victim IP; \textbf{BGP FlowSpec} filters surgical L3/L4 tuples without collateral outage!}
+      \hwNoteStrip[hw red]{6.90, 0.36}{13.20cm}{\textbf{FlowSpec vs RTBH:} RTBH blackholes ALL traffic to victim IP; \textbf{BGP FlowSpec} filters surgical L3/L4 tuples without collateral outage}
     \end{tikzpicture}%
   }%
 }
@@ -132,7 +132,7 @@
       \draw[hw arr, headerbg, line width=0.90pt] (d2.east) -- (d3.west);
       \draw[hw arr, headerbg, line width=0.90pt] (d3.east) -- (d4.west);
 
-      \hwNoteStrip[hw muted]{6.90, 0.34}{13.20cm}{\textbf{8-Hour Rule:} Pass each layer's \cmd{display} Gate + \cmd{save} before advancing; reserve the final 45\,min for fault isolation \& full reboot-safe audit!}
+      \hwNoteStrip[hw muted]{6.90, 0.34}{13.20cm}{\textbf{8-Hour Rule:} Pass each layer's \cmd{display} Gate + \cmd{save} before advancing; reserve the final 45\,min for fault isolation \& full reboot-safe audit}
     \end{tikzpicture}%
   }%
 }

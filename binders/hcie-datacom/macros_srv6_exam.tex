@@ -13,8 +13,8 @@
       \node[hw seg, hw violet, minimum width=2.10cm, minimum height=0.66cm] (fnc) at (3.72, 2.02) {\textbf{Function} ($F$)\hwSub{Local Opcode}\hwSub{\cmd{::22} (End.DT4)}};
       \node[hw seg, hw orange, minimum width=1.60cm, minimum height=0.66cm] (arg) at (5.58, 2.02) {\textbf{Args} ($A$)\hwSub{Optional}\hwSub{Metadata}};
 
-      \node[hw box, hw green, minimum width=6.10cm, minimum height=0.58cm] (ex) at (3.32, 1.12)
-        {\textbf{IGP Scaling:} IS-IS floods ONLY \cmd{Locator /96}; legacy IPv6 P routers forward natively via standard LPM!};
+      \node[hw box, hw green, minimum width=6.10cm, text width=5.85cm, minimum height=0.58cm] (ex) at (3.32, 1.12)
+        {\textbf{IGP Scaling:} IS-IS floods ONLY \cmd{Locator /96}; legacy IPv6 P routers forward natively via standard LPM};
 
       \hwNoteStrip[hw yellow]{3.32, 0.34}{6.15cm}{Total $L+F+A = 128$ bits; Flavors: \textbf{PSP} (def), \textbf{USP}, \textbf{USD}.}
 
@@ -32,7 +32,7 @@
 
       \draw[hw arr, wireOrange, line width=0.80pt] (12.42, 1.02) -- node[hw lbl, below=1pt, text=wireOrange] {SL decrements $2 \to 1 \to 0$ (copied to IPv6 DA)} (8.18, 1.02);
 
-      \hwNoteStrip[hw violet]{10.38, 0.34}{6.35cm}{\textbf{PSP:} Penultimate node pops SRH when \cmd{SL} hits 0!}
+      \hwNoteStrip[hw violet]{10.38, 0.34}{6.35cm}{\textbf{PSP:} Penultimate node pops SRH when \cmd{SL} hits 0}
     \end{tikzpicture}%
   }%
 }
@@ -47,7 +47,7 @@
       \node[hw box, hw green, minimum width=3.15cm, minimum height=0.62cm] (b1) at (1.95, 2.22)
         {\textbf{SRv6 BE (Best Effort)}\hwSub{1 SID in IPv6 DA (\cmd{End.DT4})}};
       \node[hw box, hw aqua, minimum width=4.35cm, minimum height=0.62cm] (b2) at (6.50, 2.22)
-        {\textbf{NO SRH Header Needed!}\hwSub{IPv6 DA = \cmd{FC00:2::1:9D} $\vert$ NH = 4 (IPv4)}};
+        {\textbf{NO SRH Header Needed}\hwSub{IPv6 DA = \cmd{FC00:2::1:9D} $\vert$ NH = 4 (IPv4)}};
       \node[hw box, hw blue, minimum width=3.55cm, minimum height=0.62cm] (b3) at (11.55, 2.22)
         {\textbf{Auto-Allocated SID}\hwSub{\cmd{segment-routing ipv6 best-effort}}};
 
@@ -64,7 +64,7 @@
       \draw[hw arr, ceeViolet] (p1.east) -- (p2.west);
       \draw[hw arr, wireOrange] (p2.east) -- (p3.west);
 
-      \hwNoteStrip[hw blue]{6.90, 0.30}{13.20cm}{\textbf{Mandatory RR Config:} Enable \cmd{peer <PE> prefix-sid} under \cmd{ipv4-family vpnv4} on BOTH PEs and RRs!}
+      \hwNoteStrip[hw blue]{6.90, 0.30}{13.20cm}{\textbf{Mandatory RR Config:} Enable \cmd{peer <PE> prefix-sid} under \cmd{ipv4-family vpnv4} on BOTH PEs and RRs}
     \end{tikzpicture}%
   }%
 }
@@ -81,7 +81,7 @@
       \node[hw box, hw blue, minimum width=2.95cm, minimum height=0.72cm] (c1) at (1.82, 1.12)
         {\textbf{One-Hop Cloud}\hwSub{E2E SRv6 Provisioning}\hwSub{Minutes vs Weeks}};
       \node[hw box, hw orange, minimum width=2.95cm, minimum height=0.72cm] (c2) at (5.20, 1.12)
-        {\textbf{FlexE Slicing}\hwSub{L1.5 TDM 5G Slots}\hwSub{100\% Hard BW!}};
+        {\textbf{FlexE Slicing}\hwSub{L1.5 TDM 5G Slots}\hwSub{100\% Hard BW}};
       \node[hw box, hw violet, minimum width=2.95cm, minimum height=0.72cm] (c3) at (8.60, 1.12)
         {\textbf{Cloud-Map Opt}\hwSub{Cloud + Net Factors}\hwSub{Optimal DC Steer}};
       \node[hw box, hw green, minimum width=2.95cm, minimum height=0.72cm] (c4) at (11.98, 1.12)
@@ -92,7 +92,7 @@
       \draw[hw dasharr, headerbg] (nce.south) -- (c3.north);
       \draw[hw dasharr, headerbg] (nce.south) -- (c4.north);
 
-      \hwNoteStrip[hw yellow]{6.90, 0.28}{13.20cm}{\textbf{Exam Key:} \textbf{FlexE} guarantees absolute bandwidth; \textbf{iFIT} measures real customer flows (zero synthetic probe distortion)!}
+      \hwNoteStrip[hw yellow]{6.90, 0.28}{13.20cm}{\textbf{Exam Key:} \textbf{FlexE} guarantees absolute bandwidth; \textbf{iFIT} measures real customer flows (zero synthetic probe distortion)}
     \end{tikzpicture}%
   }%
 }
@@ -113,7 +113,7 @@
       \draw[hw biarr, ceeBlue, line width=0.90pt] (py.east) -- (md.west);
       \draw[hw biarr, ceeGreen!80!black, line width=0.90pt] (md.east) -- (ne.west);
 
-      \hwNoteStrip[hw red]{6.90, 0.34}{13.20cm}{\textbf{ncclient Rule:} Always pass \cmd{device\_params=\{'name':'huaweiyang'\}}; use \cmd{with m.locked('candidate'):} before \cmd{edit\_config} + \cmd{commit}!}
+      \hwNoteStrip[hw red]{6.90, 0.34}{13.20cm}{\textbf{ncclient Rule:} Always pass \cmd{device\_params=\{'name':'huaweiyang'\}}; use \cmd{with m.locked('candidate'):} before \cmd{edit\_config} + \cmd{commit}}
     \end{tikzpicture}%
   }%
 }
@@ -134,7 +134,7 @@
       \draw[hw biarr, wireOrange] (t1.east) -- (t2.west);
       \draw[hw biarr, ceeGreen!80!black] (t2.east) -- (t3.west);
 
-      \hwNoteStrip[hw green]{6.90, 0.34}{13.20cm}{\textbf{Closed-Loop NetDevOps:} Telemetry detects anomaly $\to$ OPS heals locally OR AOC/NCE executes atomic multi-device rollback!}
+      \hwNoteStrip[hw green]{6.90, 0.34}{13.20cm}{\textbf{Closed-Loop NetDevOps:} Telemetry detects anomaly $\to$ OPS heals locally OR AOC/NCE executes atomic multi-device rollback}
     \end{tikzpicture}%
   }%
 }
@@ -158,7 +158,7 @@
       \draw[hw biarr, headerbg, line width=0.90pt] (d2.east) -- (d3.west);
       \draw[hw biarr, headerbg, line width=0.90pt] (d3.east) -- (d4.west);
 
-      \hwNoteStrip[hw muted]{6.90, 0.34}{13.20cm}{\textbf{Unifying Threads:} \textbf{BGP EVPN} (control), \textbf{VXLAN/SRv6} (data), \textbf{NETCONF/YANG} (config), and \textbf{gRPC Telemetry} (AI O\&M)!}
+      \hwNoteStrip[hw muted]{6.90, 0.34}{13.20cm}{\textbf{Unifying Threads:} \textbf{BGP EVPN} (control), \textbf{VXLAN/SRv6} (data), \textbf{NETCONF/YANG} (config), and \textbf{gRPC Telemetry} (AI O\&M)}
     \end{tikzpicture}%
   }%
 }
@@ -172,17 +172,17 @@
       \node[hw step, hw blue, minimum width=2.85cm, minimum height=1.18cm] (l1) at (1.72, 1.74)
         {\textbf{Hr 0--1: Read \& Plan}\hwSub{Audit Topology / IPs}\hwSub{Map ASNs / RDs / RTs}\hwSub{Check Pre-Configs}};
       \node[hw step, hw green, minimum width=2.85cm, minimum height=1.18cm] (l2) at (5.16, 1.74)
-        {\textbf{Hr 1--4: Core Build}\hwSub{IGP $\to$ MPLS/SR/SRv6}\hwSub{BGP VPN / EVPN}\hwSub{Verify Every Layer!}};
+        {\textbf{Hr 1--4: Core Build}\hwSub{IGP $\to$ MPLS/SR/SRv6}\hwSub{BGP VPN / EVPN}\hwSub{Verify Every Layer}};
       \node[hw step, hw orange, minimum width=2.85cm, minimum height=1.18cm] (l3) at (8.60, 1.74)
         {\textbf{Hr 4--6.5: SDN \& Auto}\hwSub{NCE-Campus / WAN / IP}\hwSub{Python / NETCONF}\hwSub{Policy \& Security}};
       \node[hw step, hw red, minimum width=2.85cm, minimum height=1.18cm] (l4) at (12.04, 1.74)
-        {\textbf{Hr 6.5--8: Audit \& Save}\hwSub{Full Ping / Tracert}\hwSub{Failover Tests}\hwSub{\cmd{save} All Devices!}};
+        {\textbf{Hr 6.5--8: Audit \& Save}\hwSub{Full Ping / Tracert}\hwSub{Failover Tests}\hwSub{\cmd{save} All Devices}};
 
       \draw[hw arr, ceeBlue] (l1.east) -- (l2.west);
       \draw[hw arr, ceeGreen!80!black] (l2.east) -- (l3.west);
       \draw[hw arr, wireOrange] (l3.east) -- (l4.west);
 
-      \hwNoteStrip[hw blue]{6.90, 0.36}{13.20cm}{\textbf{Golden Lab Rule:} NEVER start Overlay (EVPN/VXLAN/SR) until Underlay (OSPF/IS-IS + Loopbacks) is 100\% verified; \cmd{save} after every milestone!}
+      \hwNoteStrip[hw blue]{6.90, 0.36}{13.20cm}{\textbf{Golden Lab Rule:} NEVER start Overlay (EVPN/VXLAN/SR) until Underlay (OSPF/IS-IS + Loopbacks) is 100\% verified; \cmd{save} after every milestone}
     \end{tikzpicture}%
   }%
 }

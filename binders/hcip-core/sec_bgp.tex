@@ -8,11 +8,11 @@
 \pageheader[08 BGP Core \& FSM]{BGP Core Mechanics, Message Types, 6-State FSM \& Peering}{TCP 179, 5 BGP Messages, 6-State FSM, EBGP vs IBGP, Loopback/Max-Hop, Route Injection \& 4 Advertisement Rules}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeBlue]{BGP 6-State Finite State Machine (TCP Port 179)}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzBgpFsm}
+    \hwdiagram{\tikzBgpFsm}
     \vspace{-4pt}
   \end{center}
 
@@ -26,9 +26,9 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Type} & \hdrtext{Message} & \hdrtext{Key Fields, Function \& Timers} \\
       \textbf{1} & \textbf{Open} & Version (4), My AS, \textbf{Hold Time} (negotiates smaller; def \textbf{180\,s}), BGP Router ID, Optional Params (MP-BGP, 4-byte AS, Route-Refresh) \\ \tabhline
-      \textbf{2} & \textbf{Update} & Carries \textbf{Withdrawn Routes}, \textbf{Path Attributes} (TLV), and \textbf{NLRI} (reachable prefixes). Triggered incremental updates only (no periodic floods!). \\ \tabhline
+      \textbf{2} & \textbf{Update} & Carries \textbf{Withdrawn Routes}, \textbf{Path Attributes} (TLV), and \textbf{NLRI} (reachable prefixes). Triggered incremental updates only (no periodic floods). \\ \tabhline
       \textbf{3} & \textbf{Notification} & Error Code + Subcode + Data; immediately tears down BGP session $\to$ \textbf{Idle} \\ \tabhline
-      \textbf{4} & \textbf{Keepalive} & 19-byte header only! Confirms Open \& maintains peer every \textbf{60\,s} (1/3 Hold Time) \\ \tabhline
+      \textbf{4} & \textbf{Keepalive} & 19-byte header only. Confirms Open \& maintains peer every \textbf{60\,s} (1/3 Hold Time) \\ \tabhline
       \textbf{5} & \textbf{Route-Refresh} & AFI + SAFI; requests peer to resend routes after policy change without session reset (\cmd{refresh bgp all import|export}) \\ \tabbottomrule
     \end{tabularx}\par
   }
@@ -50,9 +50,9 @@
       \textbf{Rule 4 (Sync / BH)} & \textbf{BGP Synchronization} (disabled by default on Huawei): prevents transit blackholes when non-BGP IGP routers sit between IBGP peers (solved by full-mesh IBGP or MPLS/VXLAN). \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[wireOrange]{EBGP vs IBGP Peering Rules \& TCP Mechanics}
   {%
     \fontsize{7.4}{9.5}\selectfont
@@ -62,7 +62,7 @@
     \begin{tabularx}{\linewidth}{M{2.42cm} M{3.39cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Parameter} & \hdrtext{EBGP (Diff AS)} & \hdrtext{IBGP (Same AS)} \\
-      \textbf{AS Numbers} & Private 16b: \cmd{64512--65534}; 32b: \cmd{4.2B--4.29B} & Identical AS number on both peers \\ \tabhline
+      \textbf{AS Numbers} & Private 16b: \cmd{64512{\textendash}65534}; 32b: \cmd{4.2B{\textendash}4.29B} & Identical AS number on both peers \\ \tabhline
       \textbf{Default TTL} & \textbf{1} (must be directly connected unless \cmd{ebgp-max-hop}) & \textbf{255} (relies on IGP reachability) \\ \tabhline
       \textbf{TCP Source IP} & Usually direct IF IP (if Loopback: need \cmd{connect-interface} + \cmd{ebgp-max-hop 2}) & \textbf{LoopBack} recommended (\cmd{connect-interface LoopBack0}) for link redundancy \\ \tabhline
       \textbf{Next\_Hop} & Updated to local TCP source IP & Unchanged from EBGP unless \cmd{next-hop-local} \\ \tabhline
@@ -92,11 +92,11 @@
   \sectitle[withdrawnred]{Common BGP Peering Failure Traps (Exam Favorites)}
   \begin{itemize}\fontsize{7.4}{9.5}\selectfont\setlength{\itemsep}{2.4pt}
     \item \textbf{Stuck in Idle:} No route to peer IP in IP RIB, or local interface down.
-    \item \textbf{Stuck in Active/Connect:} TCP 179 blocked by ACL/FW, missing \cmd{connect-interface LoopBack} on one side (source IP mismatch!), or missing \cmd{ebgp-max-hop} on Loopback EBGP.
+    \item \textbf{Stuck in Active/Connect:} TCP 179 blocked by ACL/FW, missing \cmd{connect-interface LoopBack} on one side (source IP mismatch), or missing \cmd{ebgp-max-hop} on Loopback EBGP.
     \item \textbf{Dual TCP Collision:} Both peers initiate TCP 179 simultaneously; after exchanging Open messages, the router with the \textbf{higher BGP Router ID} keeps its initiated TCP connection and the lower RID drops its own.
-    \item \textbf{Route Present without \cmd{*}:} Next\_Hop is unreachable in IP RIB $\to$ configure \cmd{peer ... next-hop-local} on the ASBR!
+    \item \textbf{Route Present without \cmd{*}:} Next\_Hop is unreachable in IP RIB $\to$ configure \cmd{peer ... next-hop-local} on the ASBR.
   \end{itemize}
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -106,11 +106,11 @@
 \pageheader[09 BGP Attrs \& Path]{BGP Path Attributes Matrix \& Huawei Best-Path Selection Order}{Well-Known vs Optional Attribute Taxonomy, Next\_Hop/AS\_Path/LocPrf/MED Rules, 12-Rule Selection (+ ECMP) \& Tie-Breakers}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeBlue]{Huawei BGP Best-Path Selection Funnel (Strict Top-Down Sequence)}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzBgpBestPath}
+    \hwdiagram{\tikzBgpBestPath}
     \vspace{-4pt}
   \end{center}
 
@@ -127,7 +127,7 @@
       \textbf{Well-Known Discretionary} & \textbf{Local\_Preference}, \textbf{Atomic\_Aggregate} & MUST be recognized by all speakers, but optional per Update (e.g., LocPrf only inside IBGP). \\ \tabhline
       \textbf{Optional Transitive} & \textbf{Community}, \textbf{Aggregator} & May be unrecognized; unrecognized speaker accepts \& passes to peers with Partial bit set. \\ \tabhline
       \textbf{Optional Non-Transitive} & \textbf{MED}, \textbf{Originator\_ID}, \textbf{Cluster\_List}, \textbf{MP\_REACH/UNREACH} & May be unrecognized; unrecognized speaker ignores and does \textbf{NOT} forward to peers. \\ \tabhline
-      \textbf{Huawei Local} & \textbf{Preferred-Value} (\cmd{PrefVal}) & \textbf{Proprietary} (0--65535, def 0); local router ONLY, NEVER advertised to any peer! \\ \tabbottomrule
+      \textbf{Huawei Local} & \textbf{Preferred-Value} (\cmd{PrefVal}) & \textbf{Proprietary} (0--65535, def 0); local router ONLY, NEVER advertised to any peer. \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -141,15 +141,15 @@
     \begin{tabularx}{\linewidth}{M{2.32cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Attribute} & \hdrtext{Default Rules \& Modification Syntax} \\
-      \textbf{Next\_Hop (3 Rules)} & (1) Sent to \textbf{EBGP} $\to$ set to local TCP source IP; (2) EBGP route sent to \textbf{IBGP} $\to$ unchanged (fix via \cmd{next-hop-local}); (3) \textbf{Third-party Next\_Hop}: if Next\_Hop shares same MA subnet as EBGP peer, retain original Next\_Hop! \\ \tabhline
+      \textbf{Next\_Hop (3 Rules)} & (1) Sent to \textbf{EBGP} $\to$ set to local TCP source IP; (2) EBGP route sent to \textbf{IBGP} $\to$ unchanged (fix via \cmd{next-hop-local}); (3) \textbf{Third-party Next\_Hop}: if Next\_Hop shares same MA subnet as EBGP peer, retain original Next\_Hop. \\ \tabhline
       \textbf{AS\_Path Types} & \textbf{AS\_Sequence} (ordered list), \textbf{AS\_Set} (unordered \cmd{\{100,200\}} via \cmd{aggregate ... as-set}, counts as \textbf{1} hop in path length), \textbf{AS\_Confed\_Sequence/Set} (ignored in length). \\ \tabhline
       \textbf{Modify AS\_Path} & \cmd{apply as-path 300 additive} (prepend) $\vert$ \cmd{overwrite} (replace) $\vert$ \cmd{none overwrite} (clear). \\ \tabhline
       \textbf{Atomic\_Aggregate \& Aggregator} & Manual \cmd{aggregate ... detail-suppressed} attaches \textbf{Atomic\_Aggregate} (path-loss warning) + \textbf{Aggregator} (AS + RID). Auto-summary (\cmd{summary automatic}) does NOT add Atomic\_Aggregate. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeGreen]{Traffic Steering Attributes: PrefVal vs LocPrf vs MED}
   {%
     \fontsize{7.3}{9.4}\selectfont
@@ -161,16 +161,16 @@
       \hdrstrut\hdrtext{Attribute} & \hdrtext{Winner} & \hdrtext{Scope / Direction} & \hdrtext{Default \& Key Rules} \\
       \textbf{PrefVal} & \textbf{Higher} & Local router only (Outbound) & Def \textbf{0}; \cmd{peer <ip> preferred-value 100} or inbound route-policy \\ \tabhline
       \textbf{LocPrf} & \textbf{Higher} & Entire local AS (Outbound exit) & Def \textbf{100}; NEVER sent over EBGP; set on ASBR inbound or IBGP outbound \\ \tabhline
-      \textbf{MED} & \textbf{Lower} & Neighboring AS (Inbound entry) & Def \textbf{0} (inherits IGP cost on \cmd{network}/\cmd{import}); \cmd{default med} applies ONLY to \cmd{import}/\cmd{aggregate}! \\ \tabbottomrule
+      \textbf{MED} & \textbf{Lower} & Neighboring AS (Inbound entry) & Def \textbf{0} (inherits IGP cost on \cmd{network}/\cmd{import}); \cmd{default med} applies ONLY to \cmd{import}/\cmd{aggregate}. \\ \tabbottomrule
     \end{tabularx}\par
   }
 
   \vspace{7pt}
-  \sectitle[withdrawnred]{MED Propagation \& Comparison Traps (Frequently Tested!)}
+  \sectitle[withdrawnred]{MED Propagation \& Comparison Traps (Frequently Tested)}
   \begin{itemize}\fontsize{7.3}{9.4}\selectfont\setlength{\itemsep}{2.4pt}
-    \item \textbf{Cross-AS Drop:} Locally originated routes carry MED to EBGP peers; routes learned from another BGP peer strip MED when advertised to a third AS!
+    \item \textbf{Cross-AS Drop:} Locally originated routes carry MED to EBGP peers; routes learned from another BGP peer strip MED when advertised to a third AS.
     \item \textbf{Same-AS Comparison Only:} By default, BGP compares MED ONLY for routes received from the \textbf{same neighboring AS}. Override with \cmd{[bgp] compare-different-as-med}.
-    \item \textbf{Missing MED = 0:} A route received without a MED attribute is treated as \textbf{MED = 0} (best!) unless \cmd{bestroute med-none-as-maximum} is configured.
+    \item \textbf{Missing MED = 0:} A route received without a MED attribute is treated as \textbf{MED = 0} (best) unless \cmd{bestroute med-none-as-maximum} is configured.
   \end{itemize}
 
   \vspace{7pt}
@@ -185,12 +185,12 @@
       \hdrstrut\hdrtext{ECMP Aspect} & \hdrtext{Exact Huawei VRP Rules} \\
       \textbf{9 Tie Conditions} & Routes must tie on \textbf{Steps 1--8} (PrefVal, LocPrf, Local/Summary, AS\_Path length, Origin, MED, all EBGP or all IBGP, IGP metric to Next\_Hop) \textbf{AND} have identical \textbf{AS\_Path content} (override with \cmd{load-balancing as-path-ignore}). \\ \tabhline
       \textbf{EBGP + IBGP Mix} & Cannot load-balance across mixed EBGP and IBGP paths (unless \cmd{maximum load-balancing eibgp N} in MPLS VPN). \\ \tabhline
-      \textbf{Advertisement} & Even with ECMP installed in IP RIB/FIB, BGP still selects \textbf{ONE} best route (\cmd{>}) to advertise to peers! \\ \tabhline
-      \textbf{VRP CLI} & \cmd{[R1-bgp] maximum load-balancing \{ebgp | ibgp\} <1--128>}\newline \cmd{display bgp routing-table <prefix> <mask>} (shows exact \cmd{not preferred for ...} reason!) \\ \tabbottomrule
+      \textbf{Advertisement} & Even with ECMP installed in IP RIB/FIB, BGP still selects \textbf{ONE} best route (\cmd{>}) to advertise to peers. \\ \tabhline
+      \textbf{VRP CLI} & \cmd{[R1-bgp] maximum load-balancing \{ebgp | ibgp\} <1{\textendash}128>}\newline \cmd{display bgp routing-table <prefix> <mask>} (shows exact \cmd{not preferred for ...} reason) \\ \tabbottomrule
     \end{tabularx}\par
   }
-  \notebox{withdrawnred}{\trap{Local Origination Sub-Order (Step 3):} Manual \cmd{aggregate} $>$ \cmd{summary automatic} $>$ \cmd{network} $>$ \cmd{import-route} $>$ Peer-learned! Note: Step 10 uses \textbf{Originator\_ID} instead of peer Router ID whenever a route has been reflected by an RR.}
-\end{minipage}
+  \notebox{withdrawnred}{\trap{Local Origination Sub-Order (Step 3):} Manual \cmd{aggregate} $>$ \cmd{summary automatic} $>$ \cmd{network} $>$ \cmd{import-route} $>$ Peer-learned. Note: Step 10 uses \textbf{Originator\_ID} instead of peer Router ID whenever a route has been reflected by an RR.}
+\end{hwcol}
 
 \clearpage
 
@@ -200,11 +200,11 @@
 \pageheader[10 BGP Scale \& EVPN]{BGP Scalability (RR, Confederation, Communities) \& MP-BGP EVPN}{Route Reflector Rules, Originator\_ID \& Cluster\_List, Communities, MP-BGP RFC 4760 \& BGP EVPN Types 1--5}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeBlue]{Route Reflector (RR) Topology, Reflection Rules \& Anti-Loop}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzBgpRrLoops}
+    \hwdiagram{\tikzBgpRrLoops}
     \vspace{-4pt}
   \end{center}
 
@@ -217,16 +217,16 @@
     \begin{tabularx}{\linewidth}{M{2.47cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Mechanism} & \hdrtext{Operational Rules \& VRP CLI} \\
-      \textbf{RR 3 Rules} & (1) From \textbf{Non-Client} $\to$ reflect to all \textbf{Clients} ONLY (never other Non-Clients!); (2) From \textbf{Client} $\to$ reflect to all Non-Clients \& all other Clients; (3) From \textbf{EBGP} $\to$ send to all Clients \& Non-Clients. Reflects \textbf{best route only}; clients need NO RR config! \\ \tabhline
+      \textbf{RR 3 Rules} & (1) From \textbf{Non-Client} $\to$ reflect to all \textbf{Clients} ONLY (never other Non-Clients); (2) From \textbf{Client} $\to$ reflect to all Non-Clients \& all other Clients; (3) From \textbf{EBGP} $\to$ send to all Clients \& Non-Clients. Reflects \textbf{best route only}; clients need NO RR config. \\ \tabhline
       \textbf{Originator\_ID} & Created by \textbf{first RR} = RID of originating IBGP speaker (never overwritten by later RRs). Speaker drops update if Originator\_ID == own RID. \\ \tabhline
       \textbf{Cluster\_List} & Each RR prepends its \textbf{Cluster\_ID} (def = RR Router ID). RR drops update if its own Cluster\_ID appears in Cluster\_List. CLI: \cmd{peer <ip> reflect-client}; \cmd{reflector cluster-id <id>}. \\ \tabhline
       \textbf{Confederation} & Splits large AS into sub-ASs (private 64512--65534); sub-ASs use IBGP internally \& Confed-EBGP between sub-ASs (preserves Next\_Hop, LocPrf, MED; uses \cmd{AS\_Confed\_Sequence}). \\ \tabhline
-      \textbf{4 Well-Known Communities} & 32-bit \cmd{AA:NN} tag (\textbf{must enable} \cmd{peer <ip> advertise-community}!): \textbf{Internet} (adv to all), \textbf{No\_Advertise} (adv to NO peer), \textbf{No\_Export} (do NOT leave AS / confed), \textbf{No\_Export\_Subconfed} (do NOT leave sub-AS). \\ \tabbottomrule
+      \textbf{4 Well-Known Communities} & 32-bit \cmd{AA:NN} tag (\textbf{must enable} \cmd{peer <ip> advertise-community}): \textbf{Internet} (adv to all), \textbf{No\_Advertise} (adv to NO peer), \textbf{No\_Export} (do NOT leave AS / confed), \textbf{No\_Export\_Subconfed} (do NOT leave sub-AS). \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[fiberAqua]{MP-BGP (RFC 4760) — Multiprotocol Address Families}
   {%
     \fontsize{7.4}{9.5}\selectfont
@@ -274,5 +274,5 @@
       \textbf{SD-WAN} & \textbf{BGP EVPN} between RR \& CPEs (distributes VPN prefixes + IPsec keys) + \textbf{IPsec / GRE} Data Plane \\ \tabbottomrule
     \end{tabularx}\par
   }
-  \notebox{withdrawnred}{\trap{RR Attribute Rule:} An RR MUST NOT modify \textbf{Next\_Hop}, \textbf{AS\_Path}, \textbf{Local\_Preference}, or \textbf{MED} when reflecting routes (doing so risks loops). Also remember: \cmd{peer next-hop-local} on an RR does NOT change reflected IBGP routes!}
-\end{minipage}
+  \notebox{withdrawnred}{\trap{RR Attribute Rule:} An RR MUST NOT modify \textbf{Next\_Hop}, \textbf{AS\_Path}, \textbf{Local\_Preference}, or \textbf{MED} when reflecting routes (doing so risks loops). Also remember: \cmd{peer next-hop-local} on an RR does NOT change reflected IBGP routes}
+\end{hwcol}

@@ -30,16 +30,23 @@ define build_variant
 	@mkdir -p tikzcache
 	@( \
 	  flock -x 9; \
+	  rm -f main.aux main.out; \
 	  echo "==> Pass 1 ($(TRACK_SLUG) $(1))"; \
-	  $(PDFLATEX) '$(2)' >/dev/null || { echo "Build failed — tail of main.log:"; tail -n 35 main.log; exit 1; }; \
+	  $(PDFLATEX) -draftmode '$(2)' >/dev/null || { echo "Build failed — tail of main.log:"; tail -n 35 main.log; exit 1; }; \
+	  refs=$$(grep -E 'newlabel|settotalpages' main.aux | md5sum); \
 	  echo "==> Pass 2 ($(TRACK_SLUG) $(1))"; \
 	  $(PDFLATEX) '$(2)' >/dev/null || { echo "Build failed — tail of main.log:"; tail -n 35 main.log; exit 1; }; \
+	  if [ "$$refs" != "$$(grep -E 'newlabel|settotalpages' main.aux | md5sum)" ]; then \
+	    echo "==> Pass 3 ($(TRACK_SLUG) $(1)): page references changed"; \
+	    $(PDFLATEX) '$(2)' >/dev/null || { echo "Build failed — tail of main.log:"; tail -n 35 main.log; exit 1; }; \
+	  fi; \
+	  cp -f main.log "$(basename $(3)).log"; \
 	  cp -f main.pdf "$(3)"; \
 	  echo "Built $(3)"; \
 	) 9>.build.lock
 endef
 
-.PHONY: all simplex duplex portrait portrait-duplex slides all-variants verify png-audit clean clean-cache
+.PHONY: all simplex duplex portrait portrait-duplex slides all-variants check verify png-audit clean clean-cache
 
 all: simplex
 
@@ -65,33 +72,31 @@ $(PDF_PORTRAIT_DUPLEX): $(DEPS)
 $(PDF_SLIDES): $(DEPS)
 	$(call build_variant,16:9 presentation,\newif\ifslidesmode\slidesmodetrue\input{main.tex},$@)
 
-verify:
-	@echo "================================================================"
-	@echo " $(TRACK_NAME) — Pre-Flight & Build Audit"
-	@echo "================================================================"
-	@echo "[1/5] Running pre-flight LaTeX hygiene validator..."
+# Audit the already-built variants: lint, page counts, overfull boxes, references
+check:
 	@python3 "$(VALIDATOR)" .
-	@echo "[2/5] Clearing TikZ external cache and building duplex $(PDF_DUPLEX)..."
+	@fail=0; \
+	 audit() { \
+	   pages=$$(pdfinfo "$$1" | awk '/^Pages:/ {print $$2}'); \
+	   log="$${1%.pdf}.log"; \
+	   [ -f "$$log" ] || { echo "ERROR: $$log missing, rebuild $$1"; fail=1; return; }; \
+	   oh=$$(grep -c "^Overfull .hbox" "$$log"); \
+	   ov=$$(grep -c "^Overfull .vbox" "$$log"); \
+	   ur=$$(grep -cE "undefined on input line|There were undefined references" "$$log"); \
+	   printf ' -> %-40s %3s pages, overfull h/v %s/%s, undefined refs %s\n' "$$1" "$$pages" "$$oh" "$$ov" "$$ur"; \
+	   if [ "$$pages" != "$$2" ]; then echo "ERROR: $$1 has $$pages pages, expected $$2"; fail=1; fi; \
+	   if ! pdftotext -f "$$pages" -l "$$pages" "$$1" - | grep -qE "(Page|Slide) $$pages of $$pages"; then echo "ERROR: $$1 prints a wrong page total"; fail=1; fi; \
+	   if [ $$((oh + ov + ur)) -gt 0 ]; then echo "ERROR: $$1 has layout or reference problems, see $$log"; fail=1; fi; \
+	 }; \
+	 for f in "$(PDF_SIMPLEX)" "$(PDF_DUPLEX)" "$(PDF_PORTRAIT)" "$(PDF_PORTRAIT_DUPLEX)"; do audit "$$f" "$(EXPECTED_PAGES)"; done; \
+	 audit "$(PDF_SLIDES)" "$(EXPECTED_SLIDES)"; \
+	 exit $$fail
+
+# Same audit after rebuilding all five variants with an empty diagram cache
+verify:
 	@$(MAKE) clean-cache
-	@$(MAKE) -B duplex
-	@echo "[3/5] Building simplex $(PDF_SIMPLEX) (reusing tikzcache/)..."
-	@$(MAKE) -B simplex
-	@echo "[4/5] Auditing PDF page counts..."
-	@P_SIM=$$(pdfinfo "$(PDF_SIMPLEX)" | awk '/^Pages:/ {print $$2}'); \
-	 P_DUP=$$(pdfinfo "$(PDF_DUPLEX)"  | awk '/^Pages:/ {print $$2}'); \
-	 echo " -> $(PDF_SIMPLEX): $$P_SIM pages"; \
-	 echo " -> $(PDF_DUPLEX): $$P_DUP pages"; \
-	 if [ "$$P_SIM" != "$(EXPECTED_PAGES)" ] || [ "$$P_DUP" != "$(EXPECTED_PAGES)" ]; then \
-	   echo "ERROR: Expected $(EXPECTED_PAGES) pages!"; exit 1; \
-	 fi
-	@echo "[5/5] Auditing main.log for Overfull boxes and unresolved references..."
-	@OH=$$(grep -c "Overfull \\\\hbox" main.log || true); \
-	 OV=$$(grep -c "Overfull \\\\vbox" main.log || true); \
-	 UR=$$(grep -c "undefined on input line\|Reference .* undefined" main.log || true); \
-	 echo " -> Overfull \\hbox count : $$OH"; \
-	 echo " -> Overfull \\vbox count : $$OV"; \
-	 echo " -> Unresolved refs/??   : $$UR"
-	@echo "Done."
+	@$(MAKE) -B all-variants
+	@$(MAKE) check
 
 png-audit: $(PDF_SIMPLEX)
 	@mkdir -p audit_png

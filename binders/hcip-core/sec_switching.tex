@@ -5,11 +5,11 @@
 \pageheader[13 RSTP, MSTP \& Stack]{Advanced Layer 2 Switching: RSTP, MSTP, iStack / CSS \& MAD}{RSTP Fast P/A \& Protection Guards, MSTP Region/MSTI/CIST Hierarchy, iStack/CSS Election \& Multi-Active Detection}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[wireOrange]{RSTP Fast P/A Handshake \& iStack/CSS Split-Brain MAD}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzRstpStackMad}
+    \hwdiagram{\tikzRstpStackMad}
     \vspace{-4pt}
   \end{center}
 
@@ -22,17 +22,17 @@
     \begin{tabularx}{\linewidth}{M{2.47cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{RSTP Feature} & \hdrtext{Mechanism, Behavior \& Huawei VRP CLI} \\
-      \textbf{Roles \& States} & \textbf{4 Roles:} Root (RP), Designated (DP), \textbf{Alternate} (backup RP), \textbf{Backup} (backup DP on shared hub). \textbf{3 States:} Discarding, Learning, Forwarding. Hello \textbf{2\,s}; timeout = \textbf{3$\times$Hello = 6\,s}! \\ \tabhline
-      \textbf{Edge Port} & Connects directly to end hosts; skips Listening/Learning $\to$ instant Forwarding; state change does NOT trigger TC. Reverts to normal STP port if BPDU received! CLI: \cmd{[IF] stp edged-port enable}. \\ \tabhline
-      \textbf{BPDU Protection} & Protects Edge ports: if rogue BPDU arrives on an Edge port, switch \textbf{shuts down (error-down)} the port! CLI: \cmd{[sys] stp bpdu-protection}. \\ \tabhline
+      \textbf{Roles \& States} & \textbf{4 Roles:} Root (RP), Designated (DP), \textbf{Alternate} (backup RP), \textbf{Backup} (backup DP on shared hub). \textbf{3 States:} Discarding, Learning, Forwarding. Hello \textbf{2\,s}; timeout = \textbf{3$\times$Hello = 6\,s}. \\ \tabhline
+      \textbf{Edge Port} & Connects directly to end hosts; skips Listening/Learning $\to$ instant Forwarding; state change does NOT trigger TC. Reverts to normal STP port if BPDU received. CLI: \cmd{[IF] stp edged-port enable}. \\ \tabhline
+      \textbf{BPDU Protection} & Protects Edge ports: if rogue BPDU arrives on an Edge port, switch \textbf{shuts down (error-down)} the port. CLI: \cmd{[sys] stp bpdu-protection}. \\ \tabhline
       \textbf{Root Protection} & Configured ONLY on \textbf{Designated Ports (DP)}: if superior BPDU arrives, port enters \textbf{Discarding} until superior BPDUs cease (protects Root Bridge role). CLI: \cmd{[IF] stp root-protection}. \\ \tabhline
       \textbf{Loop Protection} & Configured on \textbf{RP / Alternate Ports}: if BPDUs stop arriving (unidirectional fiber fault), port stays \textbf{Discarding} instead of becoming DP. CLI: \cmd{[IF] stp loop-protection}. \\ \tabhline
       \textbf{TC Protection} & Limits TC-BPDU MAC-flushing rate per Hello interval (def 1--3) to block TC DoS floods. CLI: \cmd{[sys] stp tc-protection} + \cmd{stp tc-protection threshold <N>}. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeGreen]{MSTP (802.1s) — Regions, MSTI, CST, IST \& CIST}
   {%
     \fontsize{7.4}{9.6}\selectfont
@@ -46,7 +46,7 @@
       \textbf{MSTI 0 (IST)} & Default instance holding all unmapped VLANs. Each region has an \textbf{IST} (Internal ST) and a \textbf{Regional Root}. \\ \tabhline
       \textbf{CST \& CIST} & \textbf{CST} connects all MST Regions (treating each region as 1 virtual bridge). \textbf{CIST = CST + all ISTs} (1 global loop-free tree with 1 \textbf{CIST Root}). \\ \tabhline
       \textbf{Master Port} & The single shortest-path port connecting a non-root MST Region to the CIST Root (acts as RP for IST and Master for all MSTIs). \\ \tabhline
-      \textbf{VRP MSTP CLI} & \cmd{stp mode mstp} $\to$ \cmd{stp region-configuration} $\to$ \cmd{region-name RG1} $\to$ \cmd{revision-level 1} $\to$ \cmd{instance 1 vlan 10 20} $\to$ \cmd{active region-configuration} (\textbf{MUST activate!}) $\to$ \cmd{stp instance 1 root primary}. \\ \tabbottomrule
+      \textbf{VRP MSTP CLI} & \cmd{stp mode mstp} $\to$ \cmd{stp region-configuration} $\to$ \cmd{region-name RG1} $\to$ \cmd{revision-level 1} $\to$ \cmd{instance 1 vlan 10 20} $\to$ \cmd{active region-configuration} (\textbf{MUST activate}) $\to$ \cmd{stp instance 1 root primary}. \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -60,12 +60,12 @@
     \begin{tabularx}{\linewidth}{M{2.36cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Stack Aspect} & \hdrtext{Huawei Election Rules \& MAD Mechanisms} \\
-      \textbf{Roles \& Scope} & \textbf{iStack}: fixed switches (S5700/S6700, up to 9; Master, Standby, Slave). \textbf{CSS}: modular chassis (S12700E, max \textbf{2}: Master + Standby). Single control plane \& cross-chassis Eth-Trunk (no STP block!). \\ \tabhline
-      \textbf{Master Election} & (1) \textbf{Running status} (already Master wins — non-preemptive!); (2) \textbf{Highest Priority} (def \textbf{100}, 1--255); (3) \textbf{Smallest MAC Address}. \\ \tabhline
+      \textbf{Roles \& Scope} & \textbf{iStack}: fixed switches (S5700/S6700, up to 9; Master, Standby, Slave). \textbf{CSS}: modular chassis (S12700E, max \textbf{2}: Master + Standby). Single control plane \& cross-chassis Eth-Trunk (no STP block). \\ \tabhline
+      \textbf{Master Election} & (1) \textbf{Running status} (already Master wins — non-preemptive); (2) \textbf{Highest Priority} (def \textbf{100}, 1--255); (3) \textbf{Smallest MAC Address}. \\ \tabhline
       \textbf{Direct MAD} & Dedicated inter-switch link (or intermediate switch) running MAD BPDUs; zero extra Eth-Trunk needed. CLI: \cmd{[IF] mad detect mode direct}. \\ \tabhline
-      \textbf{Relay MAD} & Runs over existing \textbf{cross-chassis Eth-Trunk} via extended LACP packets on an upstream Huawei switch (Agent). CLI: \cmd{[Eth-Trunk] mad detect mode relay} + \cmd{mad relay} on agent! \\ \tabhline
+      \textbf{Relay MAD} & Runs over existing \textbf{cross-chassis Eth-Trunk} via extended LACP packets on an upstream Huawei switch (Agent). CLI: \cmd{[Eth-Trunk] mad detect mode relay} + \cmd{mad relay} on agent. \\ \tabhline
       \textbf{MAD Action} & Competing stack with \textbf{lower Master priority / higher MAC} enters \textbf{Recovery} state and shuts down ALL service ports (except reserved \cmd{mad exclude interface}). \\ \tabbottomrule
     \end{tabularx}\par
   }
-  \notebox{withdrawnred}{\trap{MSTP \cmd{active region-configuration} \& MAD Exclusion:} Forgetting \cmd{active region-configuration} leaves all VLANs in MSTI\,0! For MAD, NEVER mix Direct MAD and Relay MAD on the same interface, and always check \cmd{display stack} / \cmd{display mad verbose}.}
-\end{minipage}
+  \notebox{withdrawnred}{\trap{MSTP \cmd{active region-configuration} \& MAD Exclusion:} Forgetting \cmd{active region-configuration} leaves all VLANs in MSTI\,0. For MAD, NEVER mix Direct MAD and Relay MAD on the same interface, and always check \cmd{display stack} / \cmd{display mad verbose}.}
+\end{hwcol}

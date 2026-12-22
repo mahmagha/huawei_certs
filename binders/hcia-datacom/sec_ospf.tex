@@ -8,7 +8,7 @@
 \pageheader[07 OSPF Mechanics]{OSPFv2 Mechanics: Packets, 8-State FSM, Timers \& DR/BDR}{IP Proto 89, Router ID Election, 5 Packet Types, Neighbor vs.\ Adjacency, Network Types \& DR/BDR}
 
 \noindent
-\begin{minipage}[t]{0.49\textwidth}
+\begin{hwcol}{0.49\textwidth}
   \sectitle[ceeBlue]{OSPFv2 Core Characteristics \& Three Tables}
   {%
     \scriptsize
@@ -62,20 +62,20 @@
       \textbf{P2MP} & Manual only & \textbf{30\,s / 120\,s} & \rpbadge{white}{shellline}{No} & Multicast \cmd{.5} \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.49\textwidth}
+\begin{hwcol}{0.49\textwidth}
   \sectitle[ceeBlue]{OSPF 8-State Neighbor \& Adjacency State Machine (FSM)}
   \begin{center}
     \vspace{-3pt}
-    \resizebox{\linewidth}{!}{\tikzOSPFFSM}
+    \hwdiagram{\tikzOSPFFSM}
     \vspace{-4pt}
   \end{center}
 
   \sectitle[ceeViolet]{DR / BDR Role Election \& Adjacency Reduction ($n(n-1)/2 \to 2n-3$)}
   \begin{center}
     \vspace{-3pt}
-    \resizebox{\linewidth}{!}{\tikzOSPFDRBDR}
+    \hwdiagram{\tikzOSPFDRBDR}
     \vspace{-4pt}
   \end{center}
 
@@ -90,12 +90,12 @@
       \hdrstrut\hdrtext{Rule / Trap} & \hdrtext{Exam-Critical Behavior} \\
       \textbf{Election Order} & \textbf{1.} Highest \textbf{Interface DR Priority} (range \textbf{0--255}, default \textbf{1}). \textbf{2.} Tie-breaker: highest \textbf{Router ID}. \\ \tabhline
       \textbf{Priority = 0} & Interface \textbf{never participates} in DR/BDR election (forced permanent DROther). \\ \tabhline
-      \textbf{Non-Preemptive!} & \trap{DR/BDR election is STRICTLY non-preemptive!} Adding a higher-priority router later does NOT displace an existing DR/BDR until \cmd{reset ospf process} or DR/BDR fails. \\ \tabhline
+      \textbf{Non-Preemptive} & \trap{DR/BDR election is STRICTLY non-preemptive} Adding a higher-priority router later does NOT displace an existing DR/BDR until \cmd{reset ospf process} or DR/BDR fails. \\ \tabhline
       \textbf{DR Failure} & If DR fails, \textbf{BDR promotes immediately to DR} and a new BDR is elected among DROthers. \\ \tabhline
       \textbf{Hello Match Rules} & Neighbors form ONLY if \textbf{Area ID}, \textbf{Hello/Dead timers}, \textbf{Subnet Mask} (on Broadcast/NBMA), \textbf{Auth type/key}, and \textbf{Stub/Option flags} match, AND \textbf{Router IDs are unique}. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -105,11 +105,11 @@
 \pageheader[08 OSPF Areas \& CLI]{OSPFv2 Cost, Multi-Area LSAs, Huawei VRP CLI \& Troubleshooting}{Reference Bandwidth Cost, Area 0 Rules, LSA Types 1--5, VRP Config/Auth \& Stuck-State Traps}
 
 \noindent
-\begin{minipage}[t]{0.49\textwidth}
+\begin{hwcol}{0.49\textwidth}
   \sectitle[ceeBlue]{Multi-Area Topology, Backbone (Area 0) \& Router Roles}
   \begin{center}
     \vspace{-3pt}
-    \resizebox{\linewidth}{!}{\tikzOSPFAreas}
+    \hwdiagram{\tikzOSPFAreas}
     \vspace{-4pt}
   \end{center}
 
@@ -128,7 +128,7 @@
       \textbf{10\,Gbit/s (XGE)} & \textbf{1} & 1 & \textbf{Path Cost} = sum of \textbf{outbound} IF costs \\ \tabbottomrule
     \end{tabularx}\par
   }
-  \notebox[hybridbg]{withdrawnred}{\trap{Default RefBW 100\,M treats FE, GE, and 10GE identically as Cost 1!} \normalfont Raise reference bandwidth identically on ALL routers: \cmd{bandwidth-reference 10000} (in Mbit/s), or override per interface with \cmd{ospf cost \textit{val}}.}
+  \notebox[hybridbg]{withdrawnred}{\trap{Default RefBW 100\,M treats FE, GE, and 10GE identically as Cost 1} \normalfont Raise reference bandwidth identically on ALL routers: \cmd{bandwidth-reference 10000} (in Mbit/s), or override per interface with \cmd{ospf cost \textit{val}}.}
 
   \vspace{2pt}
   \sectitle[ceeViolet]{Core OSPF LSA Types (1--5 Summary for HCIA)}
@@ -147,9 +147,9 @@
       \rpbadge{white}{withdrawnred}{T5} & AS-External & \textbf{ASBR} & Entire AS & Imported routes (Static/BGP) \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.49\textwidth}
+\begin{hwcol}{0.49\textwidth}
   \sectitle[headerbg]{Huawei VRP OSPF Configuration \& Tuning CLI}
   {%
     \scriptsize
@@ -159,7 +159,7 @@
     \begin{tabularx}{\linewidth}{M{4.95cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{VRP Command Block} & \hdrtext{Action \& Notes} \\
-      \cmd{ospf 1 router-id 1.1.1.1} & Create local Process 1 (process IDs need \textbf{NOT} match peers!). \\ \tabhline
+      \cmd{ospf 1 router-id 1.1.1.1} & Create local Process 1 (process IDs need \textbf{NOT} match peers). \\ \tabhline
       \cmd{ area 0} (or \cmd{area 0.0.0.0}) & Enter Backbone Area 0 (mandatory transit between non-0 areas). \\ \tabhline
       \cmd{  network 10.1.12.0 0.0.0.255} & Enable OSPF using \textbf{wildcard mask} (0=match, 1=ignore). \\ \tabhline
       \cmd{ silent-interface GigabitEthernet 0/0/1} & Advertise LAN subnet in OSPF without sending/accepting Hellos. \\ \tabhline
@@ -184,7 +184,7 @@
       \hdrstrut\hdrtext{Symptom / Verify CLI} & \hdrtext{Root Cause / Diagnostic Action} \\
       \textbf{Stuck in \cmd{Down} / Blank} & Area ID, Hello/Dead timer, Subnet Mask, Auth mismatch, \cmd{silent-interface}, or ACL blocking IP Proto 89 / \cmd{224.0.0.5}. \\ \tabhline
       \textbf{Stuck in \cmd{Init}} & One-way Hello visibility (ACL/firewall blocking return Hellos or unidirectional link fault). \\ \tabhline
-      \textbf{Stuck in \cmd{2-Way}} & \textbf{Normal} between two \textbf{DROthers}! Fault only if ALL peers have \cmd{dr-priority 0} (no DR can be elected). \\ \tabhline
+      \textbf{Stuck in \cmd{2-Way}} & \textbf{Normal} between two \textbf{DROthers}. Fault only if ALL peers have \cmd{dr-priority 0} (no DR can be elected). \\ \tabhline
       \textbf{Stuck in \cmd{ExStart/Exch}} & \textbf{MTU mismatch} (VRP ignores MTU by default unless \cmd{ospf mtu-enable} is configured) or duplicate Router ID. \\ \grprule
       \cmd{display ospf peer [brief]} & Verify peer Router ID, Interface, State (\cmd{Full}), DR/BDR role. \\ \tabhline
       \cmd{display ospf interface [g0/0/0]} & Check Area, Cost, Network Type, Priority, Hello/Dead timers. \\ \tabhline
@@ -192,4 +192,4 @@
       \cmd{display ospf error} & Pinpoint exact drop counters (bad area, bad mask, auth fail). \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}

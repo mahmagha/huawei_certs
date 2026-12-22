@@ -8,11 +8,11 @@
 \pageheader[17 SRv6 Core]{SRv6 Expert I: SRH Extension Header, 128-Bit SIDs \& Network Programming (Lab 9)}{RFC 8754 SRH (NH 43 / Type 4 / SL), Locator:Function:Args, Core End/End.X/DT4/DT6/B6 Behaviors \& PSP/USP/USD Flavors}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[wireBrown]{128-Bit SRv6 SID Anatomy \& IPv6 SRH Extension Header (RFC 8754)}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzHcieSrvSixCore}
+    \hwdiagram{\tikzHcieSrvSixCore}
     \vspace{-4pt}
   \end{center}
 
@@ -22,25 +22,25 @@
     \begin{tabularx}{\linewidth}{M{2.15cm} M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{SRv6 Behavior} & \hdrtext{MPLS Equiv} & \hdrtext{Exact Forwarding Action} \\
-      \textbf{\cmd{End}} & Node SID & Decrement \cmd{SL}, copy \cmd{List[SL]} to IPv6 DA, lookup IPv6 FIB! \\ \tabhline
-      \textbf{\cmd{End.X}} & Adj SID & Decrement \cmd{SL}, update DA, forward out specific L3 link! \\ \tabhline
-      \textbf{\cmd{End.DT4/DT6}} & L3VPN Label & Decapsulate outer IPv6+SRH $\to$ IPv4/IPv6 lookup in VRF! \\ \tabhline
-      \textbf{\cmd{End.DT2U/M}} & EVPN L2 & Decapsulate $\to$ L2 Bridge Domain Unicast / BUM forward! \\ \tabhline
-      \textbf{\cmd{End.B6.Encaps}} & Binding SID & Encapsulates packet into a new SRv6 Policy (cross-domain)! \\ \tabbottomrule
+      \textbf{\cmd{End}} & Node SID & Decrement \cmd{SL}, copy \cmd{List[SL]} to IPv6 DA, lookup IPv6 FIB. \\ \tabhline
+      \textbf{\cmd{End.X}} & Adj SID & Decrement \cmd{SL}, update DA, forward out specific L3 link. \\ \tabhline
+      \textbf{\cmd{End.DT4/DT6}} & L3VPN Label & Decapsulate outer IPv6+SRH $\to$ IPv4/IPv6 lookup in VRF. \\ \tabhline
+      \textbf{\cmd{End.DT2U/M}} & EVPN L2 & Decapsulate $\to$ L2 Bridge Domain Unicast / BUM forward. \\ \tabhline
+      \textbf{\cmd{End.B6.Encaps}} & Binding SID & Encapsulates packet into a new SRv6 Policy (cross-domain). \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeViolet]{SRv6 Headend Modes \& Penultimate Flavors}
   {%
     \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
     \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Mode / Flavor} & \hdrtext{Packet Transformation Rule} \\
-      \textbf{\cmd{H.Encaps}} & Adds NEW outer IPv6 + SRH around original packet (standard for L3VPN/EVPN!). \\ \tabhline
+      \textbf{\cmd{H.Encaps}} & Adds NEW outer IPv6 + SRH around original packet (standard for L3VPN/EVPN). \\ \tabhline
       \textbf{\cmd{H.Insert}} & Inserts SRH inside existing IPv6 header (saves 40\,B, native IPv6 only). \\ \tabhline
-      \textbf{PSP / USP / USD} & \textbf{PSP} (Huawei def): penultimate node strips SRH when \cmd{SL: 1$\to$0}. \textbf{USP}: egress strips SRH. \textbf{USD}: egress strips outer IPv6+SRH! \\ \tabbottomrule
+      \textbf{PSP / USP / USD} & \textbf{PSP} (Huawei def): penultimate node strips SRH when \cmd{SL: 1$\to$0}. \textbf{USP}: egress strips SRH. \textbf{USD}: egress strips outer IPv6+SRH. \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -51,13 +51,13 @@
     \begin{tabularx}{\linewidth}{M{2.00cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Task / CLI} & \hdrtext{Huawei NE8000 VRPv8 Syntax \& Verify} \\
-      \textbf{1. Locator} & \cmd{segment-routing ipv6} $\to$ \cmd{locator loc1 ipv6-prefix FC00:1:: 64 static 32} (add \cmd{compress-static 32} for G-SRv6!) \\ \tabhline
+      \textbf{1. Locator} & \cmd{segment-routing ipv6} $\to$ \cmd{locator loc1 ipv6-prefix FC00:1:: 64 static 32} (add \cmd{compress-static 32} for G-SRv6) \\ \tabhline
       \textbf{2. Static SIDs} & \cmd{opcode ::1 end psp} $\vert$ \cmd{opcode ::10 end-x interface GE0/1/0 nexthop FE80::2} $\vert$ \cmd{opcode ::44 end-dt4 vpn-instance v1} \\ \tabhline
-      \textbf{3. Verify SID} & \cmd{display segment-routing ipv6 local-sid} (lists \cmd{End / End.X / End.DT4} + Flavor \cmd{PSP/USD}!) \\ \tabbottomrule
+      \textbf{3. Verify SID} & \cmd{display segment-routing ipv6 local-sid} (lists \cmd{End / End.X / End.DT4} + Flavor \cmd{PSP/USD}) \\ \tabbottomrule
     \end{tabularx}\par
   }
-  \notebox[hybridbg]{withdrawnred}{\trap{SRH Segment List Reverse Order:} \normalfont In an RFC 8754 SRH, \cmd{Segment List[0]} is the \textbf{LAST} hop (\cmd{End.DT4}), while \cmd{Segment List[SL]} is the next hop—each transit router decrements \cmd{SL} by 1!}
-\end{minipage}
+  \notebox[hybridbg]{withdrawnred}{\trap{SRH Segment List Reverse Order:} \normalfont In an RFC 8754 SRH, \cmd{Segment List[0]} is the \textbf{LAST} hop (\cmd{End.DT4}), while \cmd{Segment List[SL]} is the next hop—each transit router decrements \cmd{SL} by 1}
+\end{hwcol}
 
 \clearpage
 
@@ -67,11 +67,11 @@
 \pageheader[18 SRv6 Policy]{SRv6 Expert II: SRv6 BE vs SRv6 TE Policy \& Color Steering (Lab 9)}{Single-SID SRv6 BE Without SRH, SRv6 TE Policy Color Extended Community, Manual vs Auto SIDs \& NE8000 Lab 9 CLI}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeBlue]{SRv6 BE (Zero SRH) vs SRv6 TE Policy (Color + Explicit SRH)}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzHcieSrvSixPol}
+    \hwdiagram{\tikzHcieSrvSixPol}
     \vspace{-4pt}
   \end{center}
 
@@ -85,16 +85,16 @@
         \cmd{locator SRv6 ipv6-prefix FC00:2:: 96 static 16}\newline
         \cmd{opcode ::1 end} $\vert$ \cmd{opcode ::22 end-dt4 vpn-instance vpna} \\ \tabhline
       \textbf{2. IS-IS + BGP} & \cmd{[isis-1] segment-routing ipv6 locator SRv6 [auto-sid-disable]}\newline
-        \cmd{[bgp-af-vpnv4] peer FC01::6 prefix-sid} (on PEs AND RRs!) \\ \tabhline
+        \cmd{[bgp-af-vpnv4] peer FC01::6 prefix-sid} (on PEs AND RRs) \\ \tabhline
       \textbf{3. SRv6 Policy} & \cmd{segment-list L1} $\to$ \cmd{index 5 sid ipv6 FC00:6::1}\newline
         \cmd{srv6-te policy p1 endpoint FC01::4 color 100} $\to$ \cmd{candidate-path ...} \\ \tabhline
       \textbf{4. Bind VRF} & \cmd{tunnel-policy p1} $\to$ \cmd{tunnel select-seq ipv6 srv6-te-policy load-balance-number 1}\newline
         \cmd{[vpn-vpna] tnl-policy p1} \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[wireOrange]{SRv6 Lab 9 Verification Commands}
   {%
     \hwTabStyle{6.8}{8.6}{1.25}{2.4pt}
@@ -116,12 +116,12 @@
     \begin{tabularx}{\linewidth}{M{2.00cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Step} & \hdrtext{Huawei NE8000 VRPv8 Config} \\
-      \textbf{1. Color Tag} & Egress PE: \cmd{route-policy COL100} $\to$ \cmd{apply extcommunity color 0:100} (apply on VPNv4/EVPN export!) \\ \tabhline
+      \textbf{1. Color Tag} & Egress PE: \cmd{route-policy COL100} $\to$ \cmd{apply extcommunity color 0:100} (apply on VPNv4/EVPN export) \\ \tabhline
       \textbf{2. S-BFD} & Egress: \cmd{sbfd} $\to$ \cmd{reflector discriminator 100}; Headend: \cmd{srv6-te policy p1} $\to$ \cmd{bfd enable} \\ \tabbottomrule
     \end{tabularx}\par
   }
-  \notebox[hybridbg]{withdrawnred}{\trap{Forgetting \cmd{prefix-sid} on RR:} \normalfont Even if both PEs configure \cmd{peer <rr> prefix-sid}, forgetting \cmd{peer <pe> prefix-sid} on the Route Reflector strips the SRv6 \cmd{End.DT4} SID during reflection!}
-\end{minipage}
+  \notebox[hybridbg]{withdrawnred}{\trap{Forgetting \cmd{prefix-sid} on RR:} \normalfont Even if both PEs configure \cmd{peer <rr> prefix-sid}, forgetting \cmd{peer <pe> prefix-sid} on the Route Reflector strips the SRv6 \cmd{End.DT4} SID during reflection}
+\end{hwcol}
 
 \clearpage
 
@@ -131,11 +131,11 @@
 \pageheader[19 CloudWAN 3.0]{CloudWAN 3.0 Expert: iMaster NCE-IP, BGP-LS, FlexE Slicing \& iFIT}{Centralized PCE Path Computation, BGP-LS + BGP SR Policy Delivery, FlexE Hard TDM Slicing, iFIT ($10^{-6}$) \& Cloud-Map}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[wireBrown]{Huawei CloudWAN 3.0 Architecture (NCE-IP + 4 Core Pillars)}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzHcieCloudWan}
+    \hwdiagram{\tikzHcieCloudWan}
     \vspace{-4pt}
   \end{center}
 
@@ -145,24 +145,24 @@
     \begin{tabularx}{\linewidth}{M{2.30cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{CloudWAN Tech} & \hdrtext{Exact Function in Enterprise Bearer WAN} \\
-      \textbf{BGP-LS + TWAMP} & RRs export IS-IS/OSPF topology, SR/SRv6 SIDs, BW \& TWAMP real-time link delay to NCE-IP PCE (\cmd{[isis-1] bgp-ls enable})! \\ \tabhline
-      \textbf{BGP SR Policy} & Standardized vendor-interoperable delivery of SR-MPLS / SRv6 Policies from NCE-IP $\to$ RRs $\to$ Headend PEs! \\ \tabhline
-      \textbf{FlexE Hard Slicing} & L1.5 TDM shim splits 100GE PHY into 20 $\times$ 5G calendar slots (64B/66B): \textbf{100\% guaranteed BW} for relay protection / finance! \\ \tabhline
-      \textbf{iFIT (RFC 9341)} & Alternate-marking in-band flow coloring on real service packets ($10^{-6}$ loss precision); on-demand hop-by-hop fault locating! \\ \tabbottomrule
+      \textbf{BGP-LS + TWAMP} & RRs export IS-IS/OSPF topology, SR/SRv6 SIDs, BW \& TWAMP real-time link delay to NCE-IP PCE (\cmd{[isis-1] bgp-ls enable}). \\ \tabhline
+      \textbf{BGP SR Policy} & Standardized vendor-interoperable delivery of SR-MPLS / SRv6 Policies from NCE-IP $\to$ RRs $\to$ Headend PEs. \\ \tabhline
+      \textbf{FlexE Hard Slicing} & L1.5 TDM shim splits 100GE PHY into 20 $\times$ 5G calendar slots (64B/66B): \textbf{100\% guaranteed BW} for relay protection / finance. \\ \tabhline
+      \textbf{iFIT (RFC 9341)} & Alternate-marking in-band flow coloring on real service packets ($10^{-6}$ loss precision); on-demand hop-by-hop fault locating. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeGreen]{Global Traffic Optimization Constraints \& Targets}
   {%
     \hwTabStyle{7.0}{8.8}{1.28}{2.5pt}
     \begin{tabularx}{\linewidth}{M{2.10cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{PCE Factor} & \hdrtext{Optimization Rule} \\
-      \textbf{6 Constraints} & Bandwidth, Priority/Preemption, Hop Count / \textbf{MSD}, Delay Threshold, Affinity (\cmd{include/exclude}), Explicit Path! \\ \tabhline
-      \textbf{4 Targets} & Least-Cost, Shortest-Delay, Bandwidth-Balanced (most remaining BW), Maximum-Availability! \\ \tabhline
-      \textbf{Cloud-Map} & Combines DC compute/storage load + WAN delay/BW to steer traffic to the optimal cloud DC! \\ \tabbottomrule
+      \textbf{6 Constraints} & Bandwidth, Priority/Preemption, Hop Count / \textbf{MSD}, Delay Threshold, Affinity (\cmd{include/exclude}), Explicit Path. \\ \tabhline
+      \textbf{4 Targets} & Least-Cost, Shortest-Delay, Bandwidth-Balanced (most remaining BW), Maximum-Availability. \\ \tabhline
+      \textbf{Cloud-Map} & Combines DC compute/storage load + WAN delay/BW to steer traffic to the optimal cloud DC. \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -174,10 +174,10 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Pillar / CLI} & \hdrtext{Huawei NE8000 VRPv8 Config \& Check} \\
       \textbf{1. BGP-LS} & \cmd{isis 1} $\to$ \cmd{bgp-ls enable level-2}; \cmd{bgp 100} $\to$ \cmd{link-state-family unicast} $\to$ \cmd{peer <nce> enable} \\ \tabhline
-      \textbf{2. FlexE Slice} & \cmd{flexe-group 1} $\to$ \cmd{flexe-client 10} $\to$ \cmd{bandwidth 20} (4 $\times$ 5G TDM slots = 20G hard pipe!) \\ \tabhline
-      \textbf{3. iFIT Color} & \cmd{ifit} $\to$ \cmd{node-id 1} $\to$ \cmd{dynamic-flow-hop enable} (real-flow $10^{-6}$ hop-by-hop telemetry!) \\ \tabhline
+      \textbf{2. FlexE Slice} & \cmd{flexe-group 1} $\to$ \cmd{flexe-client 10} $\to$ \cmd{bandwidth 20} (4 $\times$ 5G TDM slots = 20G hard pipe) \\ \tabhline
+      \textbf{3. iFIT Color} & \cmd{ifit} $\to$ \cmd{node-id 1} $\to$ \cmd{dynamic-flow-hop enable} (real-flow $10^{-6}$ hop-by-hop telemetry) \\ \tabhline
       \textbf{4. Verify CLI} & \cmd{display bgp link-state unicast routing-table} $\vert$ \cmd{display flexe client} $\vert$ \cmd{display ifit flow-statistics} \\ \tabbottomrule
     \end{tabularx}\par
   }
-  \notebox[hybridbg]{withdrawnred}{\trap{BGP SR Policy vs PCEP:} \normalfont Use \textbf{BGP SR Policy} (via RRs) to scale policy delivery across thousands of PEs; use stateful \textbf{PCEP} (TCP 4189) when headend PEs delegate dynamic bandwidth re-optimization directly to NCE-IP!}
-\end{minipage}
+  \notebox[hybridbg]{withdrawnred}{\trap{BGP SR Policy vs PCEP:} \normalfont Use \textbf{BGP SR Policy} (via RRs) to scale policy delivery across thousands of PEs; use stateful \textbf{PCEP} (TCP 4189) when headend PEs delegate dynamic bandwidth re-optimization directly to NCE-IP}
+\end{hwcol}

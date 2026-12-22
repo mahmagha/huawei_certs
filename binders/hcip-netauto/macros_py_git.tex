@@ -10,24 +10,24 @@
       \hwPane{0.00, 0.00}{6.65, 3.05}{ceeBlue}{Python 3 Core Data Types: Immutable vs Mutable}
 
       \node[hw box, hw blue, minimum width=2.85cm, minimum height=1.50cm] (im) at (1.68, 1.66)
-        {\textbf{Immutable Types}\hwSub{\cmd{int}, \cmd{float}, \cmd{bool}}\hwSub{\cmd{str} (\cmd{'python'})}\hwSub{\cmd{tuple} (\cmd{(1,2,)})}\hwSub{\cmd{frozenset}}\hwSub{Edit $\to$ New Object!}};
+        {\textbf{Immutable Types}\hwSub{\cmd{int}, \cmd{float}, \cmd{bool}}\hwSub{\cmd{str} (\cmd{'python'})}\hwSub{\cmd{tuple} (\cmd{(1,2,)})}\hwSub{\cmd{frozenset}}\hwSub{Edit $\to$ New Object}};
       \node[hw box, hw green, minimum width=2.85cm, minimum height=1.50cm] (mu) at (4.98, 1.66)
-        {\textbf{Mutable Types}\hwSub{\cmd{list} (\cmd{[1, 2, 3]})}\hwSub{\cmd{dict} (\cmd{\{'k': 'v'\}})}\hwSub{\cmd{set} (\cmd{\{1, 2, 3\}})}\hwSub{Edit In-Place!}\hwSub{(Same Memory ID)}};
+        {\textbf{Mutable Types}\hwSub{\cmd{list} (\cmd{[1, 2, 3]})}\hwSub{\cmd{dict} (\cmd{\{'k': 'v'\}})}\hwSub{\cmd{set} (\cmd{\{1, 2, 3\}})}\hwSub{Edit In-Place}\hwSub{(Same Memory ID)}};
 
-      \hwNoteStrip[hw blue]{3.32, 0.34}{6.15cm}{\textbf{Tuple Trap:} \cmd{t=(42,)} needs trailing comma; mutable list inside tuple CAN change!}
+      \hwNoteStrip[hw blue]{3.32, 0.34}{6.15cm}{\textbf{Tuple Trap:} \cmd{t=(42,)} needs trailing comma; mutable list inside tuple CAN change}
 
       % Right Pane: Shallow Copy vs Deep Copy
       \hwPane{6.95, 0.00}{13.80, 3.05}{ceeViolet}{Reference Assignment vs Shallow Copy vs Deep Copy}
 
       \node[hw box, hw orange, minimum width=1.95cm, minimum height=0.56cm] (d1) at (8.18, 2.15) {\textbf{Dict1}\hwSub{\cmd{'num': [1,2,8]}}};
       \node[hw box, hw aqua, minimum width=1.95cm, minimum height=0.56cm] (dc) at (8.18, 1.15) {\textbf{Dict\_copy}\hwSub{\cmd{Dict1.copy()}}};
-      \node[hw box, hw red, minimum width=2.05cm, minimum height=0.62cm] (sh) at (10.75, 1.65) {\textbf{Shared List}\hwSub{\cmd{[1, 6, 8]}}\hwSub{(Both Change!)}};
-      \node[hw box, hw green, minimum width=1.95cm, minimum height=1.18cm] (dd) at (12.75, 1.65) {\textbf{Dict\_dcopy}\hwSub{\cmd{deepcopy()}}\hwSub{Own List:}\hwSub{\cmd{[1, 2, 8]}}\hwSub{(Isolated!)}};
+      \node[hw box, hw red, minimum width=2.05cm, minimum height=0.62cm] (sh) at (10.75, 1.65) {\textbf{Shared List}\hwSub{\cmd{[1, 6, 8]}}\hwSub{(Both Change)}};
+      \node[hw box, hw green, minimum width=1.95cm, minimum height=1.18cm] (dd) at (12.75, 1.65) {\textbf{Dict\_dcopy}\hwSub{\cmd{deepcopy()}}\hwSub{Own List:}\hwSub{\cmd{[1, 2, 8]}}\hwSub{(Isolated)}};
 
       \draw[hw arr, wireOrange] (d1.east) -- (sh.north west);
       \draw[hw arr, fiberAqua!85!black] (dc.east) -- (sh.south west);
 
-      \hwNoteStrip[hw violet]{10.38, 0.34}{6.35cm}{\textbf{Rule:} \cmd{Dict2=Dict1} copies reference; \cmd{.copy()} shares nested objects; \cmd{copy.deepcopy()} clones all!}
+      \hwNoteStrip[hw violet]{10.38, 0.34}{6.35cm}{\textbf{Rule:} \cmd{Dict2=Dict1} copies reference; \cmd{.copy()} shares nested objects; \cmd{copy.deepcopy()} clones all}
     \end{tikzpicture}%
   }%
 }
@@ -43,7 +43,7 @@
       \node[hw dec, minimum width=1.45cm, minimum height=0.56cm] (er) at (2.88, 1.85) {Error?};
       \node[hw box, hw red, minimum width=1.75cm, minimum height=0.50cm] (ex) at (5.15, 2.26) {\textbf{\cmd{except E:}}\hwSub{Handle Error}};
       \node[hw box, hw green, minimum width=1.75cm, minimum height=0.50cm] (el) at (5.15, 1.44) {\textbf{\cmd{else:}}\hwSub{If No Error}};
-      \node[hw box, hw dark, minimum width=5.65cm, minimum height=0.44cm] (fn) at (3.32, 0.72) {\textbf{\texttt{finally:}} ALWAYS Executes (Close SSH / File Handles!)};
+      \node[hw box, hw dark, minimum width=5.65cm, minimum height=0.44cm] (fn) at (3.32, 0.72) {\textbf{\texttt{finally:}} ALWAYS Executes (Close SSH / File Handles)};
 
       \draw[hw arr] (tr.east) -- (er.west);
       \draw[hw arr, withdrawnred] (er.east) -- node[hw lbl, above=1pt, text=withdrawnred] {Yes} (ex.west);
@@ -51,7 +51,7 @@
       \draw[hw arr, headerbg] (ex.south) -- ++(0,-0.15) -| ([xshift=1.8cm]fn.north);
       \draw[hw arr, headerbg] (el.south) -- ([xshift=1.8cm]fn.north);
 
-      \hwNoteStrip[hw red]{3.32, 0.24}{6.15cm}{Use \cmd{with open(...) as f:} context manager to guarantee file close!}
+      \hwNoteStrip[hw red]{3.32, 0.24}{6.15cm}{Use \cmd{with open(...) as f:} context manager to guarantee file close}
 
       % Right Pane: OOP Encapsulation, Inheritance & Polymorphism
       \hwPane{6.95, 0.00}{13.80, 3.05}{ceeGreen!85!black}{Python OOP: Encapsulation, Inheritance \& Polymorphism}
@@ -66,7 +66,7 @@
       \draw[hw arr, ceeGreen!80!black] (c1.north) -- (par.south west);
       \draw[hw arr, wireOrange] (c2.north) -- (par.south east);
 
-      \hwNoteStrip[hw green]{10.38, 0.34}{6.35cm}{\textbf{Polymorphism:} \cmd{sound(dog)} calls \cmd{dog.shout()} regardless of subclass!}
+      \hwNoteStrip[hw green]{10.38, 0.34}{6.35cm}{\textbf{Polymorphism:} \cmd{sound(dog)} calls \cmd{dog.shout()} regardless of subclass}
     \end{tikzpicture}%
   }%
 }
@@ -79,9 +79,9 @@
       \hwPane{0.00, 0.00}{6.65, 3.05}{ceeViolet}{Decorators (\cmd{@wrapper}) \& Lazy Generators (\cmd{yield})}
 
       \node[hw box, hw violet, minimum width=2.80cm, minimum height=1.35cm] (dec) at (1.68, 1.72)
-        {\textbf{Decorator (\cmd{@dec})}\hwSub{Wraps \cmd{func()} inside}\hwSub{\cmd{wrapper()} without}\hwSub{modifying original}\hwSub{function source!}};
+        {\textbf{Decorator (\cmd{@dec})}\hwSub{Wraps \cmd{func()} inside}\hwSub{\cmd{wrapper()} without}\hwSub{modifying original}\hwSub{function source}};
       \node[hw box, hw aqua, minimum width=2.85cm, minimum height=1.35cm] (gen) at (4.98, 1.72)
-        {\textbf{Generator (\cmd{yield})}\hwSub{Lazy on-demand eval}\hwSub{Woken via \cmd{next()}}\hwSub{or \cmd{send(val)}}\hwSub{Saves huge RAM!}};
+        {\textbf{Generator (\cmd{yield})}\hwSub{Lazy on-demand eval}\hwSub{Woken via \cmd{next()}}\hwSub{or \cmd{send(val)}}\hwSub{Saves huge RAM}};
 
       \hwNoteStrip[hw violet]{3.32, 0.36}{6.15cm}{\textbf{Iterator Protocol:} Implements \cmd{\_\_iter\_\_()} + \cmd{\_\_next\_\_()} (raises \cmd{StopIteration}).}
 
@@ -95,7 +95,7 @@
 
       \draw[hw biarr, headerbg] (th.east) -- node[hw lbl, above=1pt, text=headerbg] {vs} (mp.west);
 
-      \hwNoteStrip[hw blue]{10.38, 0.36}{6.35cm}{\textbf{NetAuto Rule:} Use \cmd{threading} / \cmd{ThreadPoolExecutor} to poll 100+ routers concurrently!}
+      \hwNoteStrip[hw blue]{10.38, 0.36}{6.35cm}{\textbf{NetAuto Rule:} Use \cmd{threading} / \cmd{ThreadPoolExecutor} to poll 100+ routers concurrently}
     \end{tikzpicture}%
   }%
 }
@@ -125,7 +125,7 @@
       \draw[hw dasharr, withdrawnred, line width=0.80pt] ([yshift=-0.22cm]l.west) -- node[hw lbl, below=1pt, text=withdrawnred] {\cmd{switch / reset}} ([yshift=-0.22cm]s.east);
       \draw[hw dasharr, shellline, line width=0.80pt] ([yshift=-0.22cm]s.west) -- node[hw lbl, below=1pt, text=headerbg] {\cmd{restore / rm}} ([yshift=-0.22cm]w.east);
 
-      \hwNoteStrip[hw orange]{6.90, 0.36}{13.20cm}{\textbf{Key Distinction:} \cmd{git fetch} updates remote tracking refs only; \cmd{git pull} = \cmd{git fetch} + \cmd{git merge} into current branch!}
+      \hwNoteStrip[hw orange]{6.90, 0.36}{13.20cm}{\textbf{Key Distinction:} \cmd{git fetch} updates remote tracking refs only; \cmd{git pull} = \cmd{git fetch} + \cmd{git merge} into current branch}
     \end{tikzpicture}%
   }%
 }
@@ -172,7 +172,7 @@
       \node[hw pill, draw=wireOrange, text=wireOrange] at (10.00, 1.52) {QA / Staging};
       \node[hw pill, draw=ceeBlue, text=ceeBlue] at (12.40, 2.34) {v1.1};
 
-      \hwNoteStrip[hw blue]{6.90, 0.26}{13.20cm}{\textbf{Merge Rule:} \cmd{hotfix} branches from \cmd{master} and merges back into \textbf{BOTH \cmd{master} \& \cmd{develop}}; \cmd{feature} merges ONLY into \cmd{develop}!}
+      \hwNoteStrip[hw blue]{6.90, 0.26}{13.20cm}{\textbf{Merge Rule:} \cmd{hotfix} branches from \cmd{master} and merges back into \textbf{BOTH \cmd{master} \& \cmd{develop}}; \cmd{feature} merges ONLY into \cmd{develop}}
     \end{tikzpicture}%
   }%
 }

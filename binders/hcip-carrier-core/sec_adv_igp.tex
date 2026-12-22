@@ -8,11 +8,11 @@
 \pageheader[03 OSPF Fast Conv]{Advanced IP Routing I: OSPF Fast Convergence, IP FRR, Stub-Router \& FA}{PRC, I-SPF, Exponential Intelligent Timers, LFA Link/Node FRR, OSPF--BGP Sync (Stub-Router) \& Forwarding Address Rules}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeGreen]{OSPF IP FRR (LFA) Inequalities \& Intelligent Timer Backoff}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzCcOspfFast}
+    \hwdiagram{\tikzCcOspfFast}
     \vspace{-4pt}
   \end{center}
 
@@ -29,9 +29,9 @@
     \end{tabularx}\par
   }
   \notebox[hybridbg]{headerbg}{Backoff Cycle: \normalfont Event 1 waits \cmd{start}; Event $n \ge 2$ waits $\min(\text{hold}\times 2^{n-2},\,\text{max})$. After \textbf{3 consecutive} runs at \cmd{max}, resets to \cmd{start}.}
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[wireOrange]{OSPF IP FRR (LFA), Stub-Router \& Forwarding Address (FA)}
   {%
     \hwTabStyle{7.1}{9.0}{1.33}{2.6pt}
@@ -60,7 +60,7 @@
       & \cmd{display ospf lsdb ase} (check \cmd{Forwarding Address}) $\vert$ \cmd{display ospf brief} \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -70,11 +70,11 @@
 \pageheader[04 Adv IS-IS]{Advanced IP Routing II: Carrier IS-IS (L1/L2, Fast-Flood, MT, Overload \& Leaking)}{Level-1/Level-2 Hierarchy, PRC/I-SPF, LSP Fast-Flood, Wide Metrics \& Multi-Topology (MT), Overload Bit \& Route Leaking}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeViolet]{Carrier IS-IS L1/L2 Route Leaking, Multi-Topology \& Overload Bit}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzCcIsisAdv}
+    \hwdiagram{\tikzCcIsisAdv}
     \vspace{-4pt}
   \end{center}
 
@@ -90,18 +90,18 @@
       \textbf{Wide + MT} & \cmd{cost-style wide} expands link metric from 6-bit (63) to \textbf{24-bit (16,777,215)} and enables \textbf{Multi-Topology} (TLV 222/235/237), Traffic Engineering (TLV 22), and SR-MPLS. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[wireOrange]{Overload Bit (OL), Route Leaking \& Up/Down Bit Loop Guard}
   {%
     \hwTabStyle{7.1}{9.0}{1.33}{2.6pt}
     \begin{tabularx}{\linewidth}{M{2.15cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Control Tool} & \hdrtext{Operational Purpose \& VRPv8 Rules} \\
-      \textbf{Overload Bit} & Sets \textbf{OL=1} in LSP header: other routers stop using this node for \textbf{transit} SPF, while keeping its direct/stub routes reachable!\\
+      \textbf{Overload Bit} & Sets \textbf{OL=1} in LSP header: other routers stop using this node for \textbf{transit} SPF, while keeping its direct/stub routes reachable.\\
       & CLI: \cmd{set-overload on-startup wait-for-bgp [timeout]} (syncs IS-IS with BGP after NE8000 reboot; def 600\,s). \\ \tabhline
-      \textbf{Route Leaking} & Fixes suboptimal L1 exit (nearest L1/L2 via ATT=1 may not be shortest L2 path.). Leaks specific L2 prefixes into L1 via:\\
+      \textbf{Route Leaking} & Fixes suboptimal L1 exit (nearest L1/L2 via ATT=1 may not be shortest L2 path). Leaks specific L2 prefixes into L1 via:\\
       & \cmd{import-route isis level-2 into level-1 filter-policy ip-prefix P1} \\ \tabhline
       \textbf{Up/Down Bit} & Leaked L2$\to$L1 prefixes get \textbf{Up/Down bit = 1} in TLV 135; any L1/L2 router seeing U/D=1 \textbf{never re-advertises} it back to L2. \\ \tabhline
       \textbf{ATT Control} & Override ATT=1 on L1/L2 via \cmd{attached-bit advertise never} or ignore on L1 via \cmd{attached-bit avoid-learning}. \\ \tabbottomrule
@@ -122,7 +122,7 @@
       & \cmd{display isis lsdb verbose} (verify \cmd{OL} bit, \cmd{ATT}, TLV 135/222/237) \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -132,15 +132,15 @@
 \pageheader[05 Route Policy]{Advanced IP Routing III: Carrier Routing Policy, Filters \& Route-Tag Loop Guard}{Prefix-List (\cmd{ip-prefix}), AS\_Path \& Community Filters, \cmd{route-policy} Execution Logic \& Dual-Point Redistribution Tagging}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeViolet]{Carrier \cmd{route-policy} Node Pipeline \& Dual-Point \cmd{route-tag} Loop Fix}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzCcRoutePolicy}
+    \hwdiagram{\tikzCcRoutePolicy}
     \vspace{-4pt}
   \end{center}
 
-  \sectitle[ceeBlue]{Huawei Carrier Routing Filter Toolbox (All End in Implicit Deny.)}
+  \sectitle[ceeBlue]{Huawei Carrier Routing Filter Toolbox (All End in Implicit Deny)}
   {%
     \hwTabStyle{7.0}{8.9}{1.32}{2.6pt}
     \begin{tabularx}{\linewidth}{M{2.35cm} M{2.55cm} L}
@@ -152,9 +152,9 @@
       \textbf{\cmd{route-policy}} & Multi-Attr Match + Modify & Same node \cmd{if-match} = \textbf{AND}; nodes evaluated ascending = \textbf{OR}; stops on first match unless \cmd{goto next-node}. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[withdrawnred]{Dual-Point Mutual Redistribution Loops \& \cmd{route-tag} Fix}
   {%
     \hwTabStyle{7.1}{9.0}{1.33}{2.6pt}
@@ -162,9 +162,9 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Failure Mode} & \hdrtext{Root Cause \& Deterministic Carrier Solution} \\
       \textbf{Suboptimal / Loop} & Importing IS-IS (Pref \textbf{15}) into OSPF creates OSPF-ASE (Pref \textbf{150}). Importing OSPF (Pref \textbf{10}) into IS-IS creates IS-IS Ext (Pref \textbf{15}) $\Rightarrow$ ASBR-2 prefers IS-IS (15) over OSPF-ASE (150) and feeds routes back. \\ \tabhline
-      \textbf{Fix 1: Route-Tag} & Tag OSPF$\to$IS-IS routes with \textbf{Tag 100} and deny Tag 100 on IS-IS$\to$OSPF. Tag IS-IS$\to$OSPF with \textbf{Tag 200} and deny Tag 200 on OSPF$\to$IS-IS. (\textbf{Note:} IS-IS tags require \cmd{cost-style wide}.) \\ \tabhline
+      \textbf{Fix 1: Route-Tag} & Tag OSPF$\to$IS-IS routes with \textbf{Tag 100} and deny Tag 100 on IS-IS$\to$OSPF. Tag IS-IS$\to$OSPF with \textbf{Tag 200} and deny Tag 200 on OSPF$\to$IS-IS. (\textbf{Note:} IS-IS tags require \cmd{cost-style wide}) \\ \tabhline
       \textbf{Fix 2: Preference} & Raise imported external protocol preference (OSPF-ASE already defaults to 150; raise IS-IS external via \cmd{preference route-policy}) so native IGP always wins. \\ \tabhline
-      \textbf{Filter-Policy} & \cmd{[ospf-1] filter-policy ip-prefix P1 import} filters local RIB installation only (LSDB still holds LSA.); \cmd{export} filters ASBR Type 5 origination. \\ \tabbottomrule
+      \textbf{Filter-Policy} & \cmd{[ospf-1] filter-policy ip-prefix P1 import} filters local RIB installation only (LSDB still holds LSA); \cmd{export} filters ASBR Type 5 origination. \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -180,8 +180,8 @@
       & \cmd{[isis-1] import-route ospf 1 route-policy O2I} \\ \tabhline
       \textbf{2. BGP Policy} & \cmd{route-policy SET\_LP permit node 10} $\to$ \cmd{if-match ip-prefix P1}\\
       & \cmd{apply local-preference 200} $\to$ \cmd{apply community 65100:10 additive} \\ \tabhline
-      \textbf{3. Verify} & \cmd{display route-policy O2I} (hit counters.) $\vert$ \cmd{display ip ip-prefix P1}\\
+      \textbf{3. Verify} & \cmd{display route-policy O2I} (hit counters) $\vert$ \cmd{display ip ip-prefix P1}\\
       & \cmd{display ip routing-table 10.1.0.0 24 verbose} (inspect \cmd{Tag: 100}) \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}

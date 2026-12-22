@@ -8,11 +8,11 @@
 \pageheader[09 FMC Bearer]{Ch 5: Converged Service Bearer (FMC) \& Seamless MPLS}{Fixed-Mobile Convergence (MBB + FBB + B2B on 1 Network), Seamless MPLS BGP-LU Domain Stitching \& NE8000 CLI}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[wireOrange]{Converged FMC Service Bearer \& End-to-End Seamless MPLS}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzCipFmc}
+    \hwdiagram{\tikzCipFmc}
     \vspace{-4pt}
   \end{center}
 
@@ -27,9 +27,10 @@
       \textbf{B2B Private Line} & Enterprise CPE & EVPN VPWS/L3VPN, FlexE Hard Slice, iFIT SLA. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeGreen]{Seamless MPLS Core Rules \& ABR BGP-LU CLI}
   {%
     \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
@@ -59,7 +60,7 @@
     \end{tabularx}\par
   }
   \notebox[hybridbg]{withdrawnred}{\trap{Why Seamless MPLS Scales:} \normalfont Access, Agg, and Core run \textbf{separate IGP processes} (no edge SPF leakage into Core); ABRs carry ONLY labeled PE /32 routes via \textbf{BGP-LU} with zero VPNv4 state.}
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -69,11 +70,11 @@
 \pageheader[10 SDN \& NCE-IP]{Ch 6: Carrier SDN Technologies — iMaster NCE-IP, BGP-LS \& PCEP}{SDN Control/Forwarding Separation, BGP-LS Topology/Delay Collection, PCEP vs BGP SR Policy, NETCONF/gRPC \& CLI}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[wireOrange]{Carrier SDN Architecture: iMaster NCE-IP Northbound \& Southbound Stack}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzCipSdn}
+    \hwdiagram{\tikzCipSdn}
     \vspace{-4pt}
   \end{center}
 
@@ -89,9 +90,10 @@
       \textbf{NETCONF / gRPC} & SSH 830 XML atomic \cmd{<commit>} config; gRPC sub-second telemetry push to Analyzer. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[wireOrange]{NE8000 BGP-LS, PCEP, NETCONF \& Telemetry CLI}
   {%
     \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
@@ -121,4 +123,4 @@
     \end{tabularx}\par
   }
   \notebox[hybridbg]{withdrawnred}{\trap{PCEP vs BGP SR Policy:} \normalfont Use \textbf{PCEP} for stateful bandwidth reservation on direct headends; use \textbf{BGP SR Policy} when distributing policies at scale through BGP Route Reflectors.}
-\end{minipage}
+\end{hwcol}

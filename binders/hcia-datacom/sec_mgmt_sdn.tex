@@ -8,7 +8,7 @@
 \pageheader[19 SNMP, SDN \& NFV]{Network Management (SNMP / NETCONF), SDN \& NFV Basics}{SNMP v1/v2c/v3 \& MIB/OID, NETCONF/YANG/Telemetry, Huawei iMaster NCE SDN \& NFV MANO}
 
 \noindent
-\begin{minipage}[t]{0.49\textwidth}
+\begin{hwcol}{0.49\textwidth}
   \sectitle[ceeBlue]{SNMP Architecture, Versions (v1 / v2c / v3) \& PDUs}
   {%
     \scriptsize
@@ -60,13 +60,13 @@
       \textbf{Telemetry} & gRPC / GPB & \textbf{Device-initiated streaming push} (sub-second / ms granularity) for real-time AI O\&M in iMaster NCE. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.49\textwidth}
+\begin{hwcol}{0.49\textwidth}
   \sectitle[ceeViolet]{Huawei SDN Architecture (3 Planes + Northbound / Southbound APIs)}
   \begin{center}
     \vspace{-3pt}
-    \resizebox{\linewidth}{!}{\tikzSDNArch}
+    \hwdiagram{\tikzSDNArch}
     \vspace{-4pt}
   \end{center}
 
@@ -105,7 +105,7 @@
     \textbf{SDN} decouples the \textbf{control plane from the data plane} (centralized programmability).
     \textbf{NFV} decouples \textbf{network software from proprietary hardware} (virtualization on COTS servers).
     They are \textbf{independent yet complementary}—you can deploy either alone or combine both.}
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -115,7 +115,7 @@
 \pageheader[20 Python \& Campus]{Network Programmability (Python) \& Campus Network Architecture}{Python \texttt{telnetlib}/\texttt{paramiko}/\texttt{ncclient}, VRP Script Template, 3-Tier Campus \& Deployment Checklist}
 
 \noindent
-\begin{minipage}[t]{0.49\textwidth}
+\begin{hwcol}{0.49\textwidth}
   \sectitle[ceeBlue]{Python Network Automation Libraries (HCIA-Datacom Scope)}
   {%
     \scriptsize
@@ -168,13 +168,13 @@
       \textbf{Data Types} & \cmd{list} \cmd{[1,2]} (mutable), \cmd{tuple} \cmd{(1,2)} (immutable), \cmd{dict} \cmd{\{"k":"v"\}} (key-value JSON mapping); indentation defines code blocks. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.49\textwidth}
+\begin{hwcol}{0.49\textwidth}
   \sectitle[ceeViolet]{Typical 3-Tier Enterprise Campus Network Architecture}
   \begin{center}
     \vspace{-3pt}
-    \resizebox{\linewidth}{!}{\tikzCampusTopo}
+    \hwdiagram{\tikzCampusTopo}
     \vspace{-4pt}
   \end{center}
 
@@ -189,7 +189,7 @@
       \hdrstrut\hdrtext{Layer / Stage} & \hdrtext{Engineering Responsibility} \\
       \textbf{Access Layer} & End-user wired/PoE/AP attachment; VLAN isolation, RSTP \cmd{edged-port} + \cmd{bpdu-protection}, port security / 802.1X. \\ \tabhline
       \textbf{Aggregation} & Policy boundary: \textbf{Vlanif} L3 gateways, iStack/Eth-Trunk, DHCP Relay, ACL filtering, WLAN AC attachment, STP Root Bridge. \\ \tabhline
-      \textbf{Core Layer} & High-speed backbone forwarding (CSS + 10G/40G/100G); \textbf{OSPF Area 0}, minimal ACLs to keep latency ultra-low. (\textbf{Small campus} collapses Core+Agg into \textbf{2-Tier}.) \\ \tabhline
+      \textbf{Core Layer} & High-speed backbone forwarding (CSS + 10G/40G/100G); \textbf{OSPF Area 0}, minimal ACLs to keep latency ultra-low. (\textbf{Small campus} collapses Core+Agg into \textbf{2-Tier}) \\ \tabhline
       \textbf{Egress Layer} & Firewall (Trust/DMZ/Untrust zones, NAT Server), WAN Router (Easy IP / NAPT, PPP/PPPoE, dual-ISP floating static default). \\ \grprule
       \textbf{5-Stage Lifecycle} & \textbf{1. Planning} $\to$ \textbf{2. Design} (HLD/LLD) $\to$ \textbf{3. Implementation} $\to$ \textbf{4. Commissioning / Acceptance} $\to$ \textbf{5. O\&M / Optimization}. \\ \tabbottomrule
     \end{tabularx}\par
@@ -212,4 +212,4 @@
       \rpbadge{white}{ceeBlue}{5. Ops} & NTP, SNMP, Save & \cmd{display ntp-service status} $\vert$ \cmd{display snmp-agent sys-info} $\vert$ \cmd{save} \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}

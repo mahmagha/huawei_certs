@@ -5,11 +5,11 @@
 \pageheader[02 Eth \& L2 HA]{Carrier Ethernet Switching: QinQ, Eth-Trunk, RRPP, SEP \& Smart Link}{802.1Q / Selective QinQ Metro Isolation, LACP Link Aggregation, Sub-50\,ms RRPP / SEP Ring Protection \& Smart Link / Monitor Link}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeBlue]{Carrier Metro Ring (RRPP) \& Selective QinQ Tagging Architecture}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzCcEthSw}
+    \hwdiagram{\tikzCcEthSw}
     \vspace{-4pt}
   \end{center}
 
@@ -26,9 +26,9 @@
       \textbf{Smart Link} & \textbf{$<$50\,ms} & Dual-uplink active/standby (no STP needed); sends \textbf{Flush} packets to update upstream MACs; pairs with \textbf{Monitor Link} for uplink tracking. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[wireOrange]{Carrier Ethernet, QinQ, RRPP \& Smart Link VRPv8 CLI}
   {%
     \hwTabStyle{6.9}{8.7}{1.27}{2.4pt}
@@ -45,17 +45,17 @@
   }
 
   \vspace{4pt}
-  \sectitle[ceeViolet]{L2 Carrier Verification (\cmd{display} Expected Outputs)}
+  \sectitle[ceeViolet]{L2 Carrier Verification (Key \cmd{display} Fields)}
   {%
     \hwTabStyle{6.9}{8.7}{1.27}{2.4pt}
     \begin{tabularx}{\linewidth}{M{3.55cm} L}
       \rowcolor{headerbg}
-      \hdrstrut\hdrtext{VRP Command} & \hdrtext{Expected Healthy Output} \\
+      \hdrstrut\hdrtext{VRP Command} & \hdrtext{Key Fields to Verify} \\
       \cmd{display rrpp brief} & Domain = \cmd{Enable}, Ring = \cmd{Complete} (Secondary port \cmd{Blocking}) \\ \tabhline
       \cmd{display smart-link group 1} & Master = \cmd{Active}, Slave = \cmd{Inactive}, Flush = \cmd{Enabled} \\ \tabhline
       \cmd{display eth-trunk 1} & \cmd{WorkingMode: STATIC}, member ports = \cmd{Selected} \\ \tabhline
-      \cmd{display qinq-termination} & Active PE-VID / CE-VID double-tag mapping entries \\ \tabbottomrule
+      \cmd{display interface GE0/1/1.10} & Sub-interface and line protocol \cmd{UP}, input/output counters rising \\ \tabbottomrule
     \end{tabularx}\par
   }
   \notebox[hybridbg]{withdrawnred}{\trap{RRPP Control VLAN Isolation:} \normalfont RRPP \cmd{control-vlan} (plus adjacent Major/Sub-ring control VLANs) must NEVER carry user data or share an STP instance; always disable STP on RRPP ring ports.}
-\end{minipage}
+\end{hwcol}

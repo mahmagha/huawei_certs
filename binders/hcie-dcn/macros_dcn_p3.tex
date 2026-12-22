@@ -30,7 +30,7 @@
       \draw[hw arr, wireOrange] (c2.south) -- (f2.north);
       \draw[hw biarr, ceeViolet, line width=0.95pt] (f1.east) -- node[hw lbl, above=1pt, text=ceeViolet] {EVPN DCI} (f2.west);
 
-      \hwNoteStrip[hw aqua]{6.90, 0.22}{13.20cm}{\textbf{MDC Value:} Single-pane intent across DC1 + DC2; decouples local DC fault domains while automating cross-DC VXLAN/EVPN stitching!}
+      \hwNoteStrip[hw aqua]{6.90, 0.22}{13.20cm}{\textbf{MDC Value:} Single-pane intent across DC1 + DC2; decouples local DC fault domains while automating cross-DC VXLAN/EVPN stitching}
     \end{tikzpicture}%
   }%
 }
@@ -49,14 +49,14 @@
         {DC2 Border Leaf\hwSub{Terminates DC2 VNI}\hwSub{Local Anycast GW}};
 
       \node[hw box, hw orange, minimum width=6.15cm, minimum height=0.44cm] (gs) at (6.90, 2.42)
-        {\textbf{GSLB + External /32 Host Injection:} Steers Client Directly to VM's Current DC!};
+        {\textbf{GSLB + External /32 Host Injection:} Steers Client Directly to VM's Current DC};
 
       \draw[hw biarr, ceeBlue, line width=0.95pt] (dc1.east) -- (wan.west);
       \draw[hw biarr, ceeGreen!80!black, line width=0.95pt] (wan.east) -- (dc2.west);
       \draw[hw dasharr, wireOrange] (gs.south) -- (dc1.north east);
       \draw[hw dasharr, wireOrange] (gs.south) -- (dc2.north west);
 
-      \hwNoteStrip[hw violet]{6.90, 0.34}{13.20cm}{\textbf{Anti-Tromboning:} When VM1 migrates DC1$\to$DC2, Border-2 advertises \cmd{VM1/32} to WAN so ingress hits DC2 directly (no DCI hairpin)!}
+      \hwNoteStrip[hw violet]{6.90, 0.34}{13.20cm}{\textbf{Anti-Tromboning:} When VM1 migrates DC1$\to$DC2, Border-2 advertises \cmd{VM1/32} to WAN so ingress hits DC2 directly (no DCI hairpin)}
     \end{tikzpicture}%
   }%
 }
@@ -77,7 +77,7 @@
       \draw[hw biarr, ceeBlue, line width=0.95pt] (onp.east) -- (gw.west);
       \draw[hw biarr, ceeGreen!80!black, line width=0.95pt] (gw.east) -- (pub.west);
 
-      \hwNoteStrip[hw blue]{6.90, 0.34}{13.20cm}{\textbf{Hybrid Cloud Win:} NCE-Fabric MDC orchestrates on-prem VPCs and public cloud VPCs with consistent security policies \& routing!}
+      \hwNoteStrip[hw blue]{6.90, 0.34}{13.20cm}{\textbf{Hybrid Cloud Win:} NCE-Fabric MDC orchestrates on-prem VPCs and public cloud VPCs with consistent security policies \& routing}
     \end{tikzpicture}%
   }%
 }
@@ -101,7 +101,7 @@
       \draw[hw arr, ceeViolet] (i2.east) -- (i3.west);
       \draw[hw arr, ceeGreen!80!black] (i3.east) -- (i4.west);
 
-      \hwNoteStrip[hw yellow]{6.90, 0.36}{13.20cm}{\textbf{Microburst Visibility:} Sub-second buffer telemetry catches millisecond incast drops that 5-minute SNMP polling completely misses!}
+      \hwNoteStrip[hw yellow]{6.90, 0.36}{13.20cm}{\textbf{Microburst Visibility:} Sub-second buffer telemetry catches millisecond incast drops that 5-minute SNMP polling completely misses}
     \end{tikzpicture}%
   }%
 }
@@ -125,7 +125,7 @@
       \draw[hw arr, ceeGreen!80!black] (f2.east) -- (f3.west);
       \draw[hw arr, ceeViolet] (f3.east) -- (f4.west);
 
-      \hwNoteStrip[hw muted]{6.90, 0.36}{13.20cm}{\textbf{Digital Twin Engine:} Mathematically verifies reachability, loop-freedom \& security policy compliance BEFORE pushing config to live switches!}
+      \hwNoteStrip[hw muted]{6.90, 0.36}{13.20cm}{\textbf{Digital Twin Engine:} Mathematically verifies reachability, loop-freedom \& security policy compliance BEFORE pushing config to live switches}
     \end{tikzpicture}%
   }%
 }
@@ -143,13 +143,13 @@
       \node[hw step, hw orange, minimum width=2.85cm, minimum height=1.18cm] (l3) at (8.60, 1.74)
         {\textbf{Hr 3.5--6.5: MDC}\hwSub{DC1 + DC2 DCI}\hwSub{Multi-Cloud VPC}\hwSub{FabricInsight O\&M}};
       \node[hw step, hw red, minimum width=2.85cm, minimum height=1.18cm] (l4) at (12.04, 1.74)
-        {\textbf{Hr 6.5--8: Verify}\hwSub{VM Ping + Migrate}\hwSub{Link Failover Test}\hwSub{\cmd{save} All Devices!}};
+        {\textbf{Hr 6.5--8: Verify}\hwSub{VM Ping + Migrate}\hwSub{Link Failover Test}\hwSub{\cmd{save} All Devices}};
 
       \draw[hw arr, ceeBlue] (l1.east) -- (l2.west);
       \draw[hw arr, ceeGreen!80!black] (l2.east) -- (l3.west);
       \draw[hw arr, wireOrange] (l3.east) -- (l4.west);
 
-      \hwNoteStrip[hw blue]{6.90, 0.36}{13.20cm}{\textbf{Lab Survival Rule:} Always verify M-LAG \cmd{active(*)-active} \& OSPF \cmd{Full} BEFORE onboarding switches into NCE-Fabric!}
+      \hwNoteStrip[hw blue]{6.90, 0.36}{13.20cm}{\textbf{Lab Survival Rule:} Always verify M-LAG \cmd{active(*)-active} \& OSPF \cmd{Full} BEFORE onboarding switches into NCE-Fabric}
     \end{tikzpicture}%
   }%
 }

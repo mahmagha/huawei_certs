@@ -71,7 +71,7 @@
       \draw[decorate, decoration={brace, amplitude=3pt, mirror}, ceeGreen!80!black, line width=0.7pt]
         (5.95, 0.40) -- (11.05, 0.40) node[midway, below=3pt, font=\sffamily\bfseries\fontsize{4.9}{5.4}\selectfont, text=ceeGreen!80!black] {Encrypted (AES / SM4)};
       \draw[decorate, decoration={brace, amplitude=3pt, mirror}, ceeViolet, line width=0.7pt]
-        (4.58, -0.22) -- (11.05, -0.22) node[midway, below=3pt, font=\sffamily\bfseries\fontsize{4.9}{5.4}\selectfont, text=ceeViolet] {Authenticated by ESP Auth (HMAC-SHA256) — New IP Hdr NOT auth (NAT-T OK!)};
+        (4.58, -0.22) -- (11.05, -0.22) node[midway, below=3pt, font=\sffamily\bfseries\fontsize{4.9}{5.4}\selectfont, text=ceeViolet] {Authenticated by ESP Auth (HMAC-SHA256) — New IP Hdr NOT auth (NAT-T OK)};
     \end{tikzpicture}%
   }%
 }
@@ -126,7 +126,7 @@
 
       % STA Roaming
       \node[draw=headerbg, fill=ceeYellow!20, rounded corners=1.6pt, inner sep=2pt, font=\sffamily\bfseries\fontsize{5.0}{5.5}\selectfont, align=center] (sta) at (6.55, 0.22)
-        {STA (\cmd{10.1.10.50} unchanged!) — Roams HAP $\to$ FAP Across L3 Subnet};
+        {STA (\cmd{10.1.10.50} unchanged) — Roams HAP $\to$ FAP Across L3 Subnet};
 
       % Inter-AC Mobility Tunnel
       \draw[<->, ceeViolet, line width=0.85pt] (hac.east) -- node[above, font=\sffamily\bfseries\fontsize{4.9}{5.4}\selectfont, text=ceeViolet, align=center] {Inter-AC Mobility Tunnel\\(CAPWAP / UDP 5246/5247)} (fac.west);

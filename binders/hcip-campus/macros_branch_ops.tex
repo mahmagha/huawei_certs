@@ -25,7 +25,7 @@
       \node[hw dev, hw green, minimum width=2.35cm, minimum height=0.60cm] (sw) at (6.90, 1.08)
         {PoE Access SW\hwSub{Cloud Mode + VLANs}\hwSub{PnP via Opt 148 / RQC}};
       \node[hw dev, hw blue, minimum width=2.35cm, minimum height=0.60cm] (ap) at (11.45, 1.08)
-        {Cloud AP (AirEngine)\hwSub{Managed Directly by NCE}\hwSub{No Local AC Needed!}};
+        {Cloud AP (AirEngine)\hwSub{Managed Directly by NCE}\hwSub{No Local AC Needed}};
 
       \draw[hw link, wireOrange] (ar.east) -- (sw.west);
       \draw[hw link, ceeGreen!80!black] (sw.east) -- (ap.west);
@@ -33,7 +33,7 @@
       \draw[hw dasharr, ceeBlue] (ten.south) -- (sw.north);
       \draw[hw dasharr, ceeBlue] ([xshift=1.10cm]ten.south) -- (ap.north);
 
-      \hwNoteStrip[hw orange]{6.90, 0.28}{13.20cm}{\textbf{Lab 5 Workflow:} Import ESNs $\to$ Create Site $\to$ Switch Devices to Cloud Mode $\to$ Push Site Template (AR + SW + Cloud AP SSID) in minutes!}
+      \hwNoteStrip[hw orange]{6.90, 0.28}{13.20cm}{\textbf{Lab 5 Workflow:} Import ESNs $\to$ Create Site $\to$ Switch Devices to Cloud Mode $\to$ Push Site Template (AR + SW + Cloud AP SSID) in minutes}
     \end{tikzpicture}%
   }%
 }
@@ -60,10 +60,10 @@
 
       % Direct Spoke-to-Spoke Shortcut
       \draw[hw biarr, ceeGreen!80!black, dashed, line width=1.05pt] (sp1.east) --
-        node[hw lbl, above=1.5pt, text=ceeGreen!80!black] {2. NHRP Resolution Req/Reply $\to$ Direct Spoke-to-Spoke Tunnel!}
-        node[hw lbl, below=1.5pt, text=ceeViolet] {(Shortcut Mode: Bypasses Hub for Data Traffic!)} (sp2.west);
+        node[hw lbl, above=1.5pt, text=ceeGreen!80!black] {2. NHRP Resolution Req/Reply $\to$ Direct Spoke-to-Spoke Tunnel}
+        node[hw lbl, below=1.5pt, text=ceeViolet] {(Shortcut Mode: Bypasses Hub for Data Traffic)} (sp2.west);
 
-      \hwNoteStrip[hw orange]{6.90, 0.28}{13.20cm}{\textbf{DSVPN Key:} \textbf{Normal Mode} (Spoke learns peer subnet via IGP) vs \textbf{Shortcut Mode} (Hub summarizes $\to$ triggers NHRP Redirect!).}
+      \hwNoteStrip[hw orange]{6.90, 0.28}{13.20cm}{\textbf{DSVPN Key:} \textbf{Normal Mode} (Spoke learns peer subnet via IGP) vs \textbf{Shortcut Mode} (Hub summarizes $\to$ triggers NHRP Redirect).}
     \end{tikzpicture}%
   }%
 }
@@ -88,7 +88,7 @@
         node[hw lbl, above=1pt, text=ceeGreen!80!black] {802.11k/v/r Roam}
         node[hw lbl, below=1pt, text=ceeViolet] {($<$50ms Fast BSS)} (ap2.west);
 
-      \hwNoteStrip[hw aqua]{3.35, 0.34}{6.20cm}{No dedicated AC appliance; consistent wired/Wi-Fi SG policies!}
+      \hwNoteStrip[hw aqua]{3.35, 0.34}{6.20cm}{No dedicated AC appliance; consistent wired/Wi-Fi SG policies}
 
       % Right Pane: Smart Roaming & AI Radio Calibration Loop
       \hwPane{7.00, 0.00}{13.80, 3.05}{ceeGreen!85!black}{802.11k / v / r Standards \& Predictive RF Calibration}
@@ -103,7 +103,7 @@
       \draw[hw arr, ceeBlue] (k.east) -- (v.west);
       \draw[hw arr, ceeViolet] (v.east) -- (r.west);
 
-      \hwNoteStrip[hw green]{10.40, 0.56}{6.28cm}{\textbf{RF Calibration:} Auto-tunes Channel, Bandwidth (20/40/80 MHz) \& Tx Power to eliminate co-channel interference \& coverage holes!}
+      \hwNoteStrip[hw green]{10.40, 0.56}{6.28cm}{\textbf{RF Calibration:} Auto-tunes Channel, Bandwidth (20/40/80 MHz) \& Tx Power to eliminate co-channel interference \& coverage holes}
     \end{tikzpicture}%
   }%
 }
@@ -124,7 +124,7 @@
       \draw[hw biarr, ceeViolet] (nbi.east) -- node[hw lbl, above=1pt, text=ceeViolet] {REST} (nce.west);
       \draw[hw biarr, ceeGreen!80!black] (nce.east) -- (sbi.west);
 
-      \hwNoteStrip[hw yellow]{6.90, 0.36}{13.20cm}{\textbf{Config Consistency Audit:} Detects manual CLI drift against NCE intent $\to$ supports \textbf{Sync from Device} or \textbf{Reconcile (Overwrite from NCE)}!}
+      \hwNoteStrip[hw yellow]{6.90, 0.36}{13.20cm}{\textbf{Config Consistency Audit:} Detects manual CLI drift against NCE intent $\to$ supports \textbf{Sync from Device} or \textbf{Reconcile (Overwrite from NCE)}}
     \end{tikzpicture}%
   }%
 }
@@ -148,7 +148,7 @@
       \draw[hw arr, ceeViolet] (eng.east) -- (sc7.west);
       \draw[hw arr, ceeGreen!80!black] (sc7.east) -- (act.west);
 
-      \hwNoteStrip[hw violet]{6.90, 0.36}{13.20cm}{\textbf{Core Shift:} Moves O\&M from \textbf{Device-Centric} (interface Up/Down) to \textbf{User-Centric} (every user, every moment, every application)!}
+      \hwNoteStrip[hw violet]{6.90, 0.36}{13.20cm}{\textbf{Core Shift:} Moves O\&M from \textbf{Device-Centric} (interface Up/Down) to \textbf{User-Centric} (every user, every moment, every application)}
     \end{tikzpicture}%
   }%
 }
@@ -172,7 +172,7 @@
       \draw[hw arr, withdrawnred] (f2.east) -- (f3.west);
       \draw[hw arr, wireOrange] (f3.east) -- (f4.west);
 
-      \hwNoteStrip[hw red]{6.90, 0.36}{13.20cm}{\textbf{1-3-5 Target:} Detect faults in \textbf{1 min}, locate root cause in \textbf{3 min}, rectify in \textbf{5 min} via packet trace playback + AI knowledge base!}
+      \hwNoteStrip[hw red]{6.90, 0.36}{13.20cm}{\textbf{1-3-5 Target:} Detect faults in \textbf{1 min}, locate root cause in \textbf{3 min}, rectify in \textbf{5 min} via packet trace playback + AI knowledge base}
     \end{tikzpicture}%
   }%
 }
@@ -201,7 +201,7 @@
       \draw[hw arr, wireOrange] (sm.east) -- (sm2.west);
       \draw[hw arr, ceeGreen!80!black] (md.east) -- (md2.west);
 
-      \hwNoteStrip[hw muted]{6.90, 0.34}{13.20cm}{\textbf{Golden Planning Rule:} Match gateway model to scale, place Auth/PEP as close to edge as hardware allows, and reserve Jumbo MTU on Underlay!}
+      \hwNoteStrip[hw muted]{6.90, 0.34}{13.20cm}{\textbf{Golden Planning Rule:} Match gateway model to scale, place Auth/PEP as close to edge as hardware allows, and reserve Jumbo MTU on Underlay}
     \end{tikzpicture}%
   }%
 }

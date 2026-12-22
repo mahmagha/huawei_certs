@@ -8,11 +8,11 @@
 \pageheader[12 Survey \& Val]{Presales Discovery: Requirement Survey \& Pain-Point-to-Value Mapping}{Structured Customer Discovery Framework, Stakeholder Alignment (CIO vs IT Ops), Pain-to-Value Translation \& PoC Design}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[wireBrown]{Presales Solution Discovery: Business Goals $\to$ Winning Value Pitch}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzSaSurvey}
+    \hwdiagram{\tikzSaSurvey}
     \vspace{-4pt}
   \end{center}
 
@@ -27,9 +27,10 @@
       \textbf{NetOps / IT} & Uptime, fast O\&M & ZTP rollout, Digital Twin pre-verification, 1-3-5 AI fault locating. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeGreen]{Mandatory Site Survey Checklist}
   {%
     \hwTabStyle{7.0}{8.8}{1.26}{2.5pt}
@@ -54,7 +55,8 @@
       \textbf{Brownfield Interop} & Existing OSPF/BGP/MPLS core $\to$ IWG gateway (SD-WAN) or SR-MPLS coexistence before SRv6 cutover. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+
+\end{hwcol}
 
 \clearpage
 
@@ -64,11 +66,11 @@
 \pageheader[13 HLD \& LLD]{Architecture Blueprinting: HLD vs LLD, Redundancy \& Cutover}{HLD Architecture Scope vs LLD Implementation Spec, 4-Layer SPOF Audit, Parallel Migration \& Mandatory Rollback Plans}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[wireBrown]{Architecture Delivery Lifecycle: HLD $\to$ LLD $\to$ Phased Cutover}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzSaHldLld}
+    \hwdiagram{\tikzSaHldLld}
     \vspace{-4pt}
   \end{center}
 
@@ -82,9 +84,10 @@
       \textbf{Approval} & Signed off before contract / staging & Signed off before production cutover \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeGreen]{Zero-Downtime Migration Principles}
   {%
     \hwTabStyle{7.0}{8.8}{1.26}{2.5pt}
@@ -107,7 +110,23 @@
       \textbf{LLD Checklist} & (1) Full IPv4/IPv6, VLAN, VNI, RD/RT \& ASN tables; (2) Port-to-port cabling \& optic matrix (SR/LR/ER); (3) OOB/AAA/NTP/Syslog standards; (4) Exact CLI/NCE templates, UAT scripts \& time-boxed rollback plan. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+
+  \vspace{4pt}
+  \sectitle[wireOrange]{Cutover Runbook Timeline}
+  {%
+    \hwTabStyle{7.0}{8.9}{1.32}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{1.85cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Stage} & \hdrtext{Exit Criterion} \\
+      \textbf{Rehearsal} & Full procedure and rollback executed in a lab or on a pilot site. \\ \tabhline
+      \textbf{Baseline} & Saved configs, routes, neighbors and KPIs from the live network. \\ \tabhline
+      \textbf{Go / No-Go} & Staff, spares, console access and change approval confirmed. \\ \tabhline
+      \textbf{Execute} & Each step has an owner, an expected result and a time limit. \\ \tabhline
+      \textbf{Rollback point} & Latest time at which rollback still fits inside the window. \\ \tabhline
+      \textbf{Acceptance} & KPIs match the baseline; business owner signs off. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{hwcol}
 
 \clearpage
 
@@ -117,11 +136,11 @@
 \pageheader[14 BoQ \& Lic.]{Commercial Sizing: BoQ, Optics / PoE, N1 Licensing \& TCO / ROI}{Complete BoQ Anatomy, 20--30\% Growth Buffer, Huawei N1 Software Licensing Model, SnS Support \& 5-Year TCO Analysis}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeBlue]{Commercial BoQ Anatomy: Hardware + Optics + N1 Licensing + Services}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzSaBoq}
+    \hwdiagram{\tikzSaBoq}
     \vspace{-4pt}
   \end{center}
 
@@ -136,9 +155,10 @@
       \textbf{Add-On + SnS} & \textbf{Add-On}: VIP Fast-Track, Wi-Fi Shield, IoT. \textbf{SnS}: annual Software Subscription \& Support for upgrades, patches \& AI models. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[wireOrange]{Worked BoQ, PoE, Optics \& N1 License Math (500-User Campus)}
   {%
     \hwTabStyle{6.8}{8.5}{1.24}{2.4pt}
@@ -162,4 +182,4 @@
       \textbf{OPEX ($\sim 65\%$)} & WAN circuits, rack power/cooling, IT labor, annual SnS; SD-WAN hybrid links + ZTP + AI O\&M drive primary ROI. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}

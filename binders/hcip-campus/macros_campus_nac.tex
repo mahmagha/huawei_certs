@@ -101,9 +101,9 @@
       \draw[hw arr, ceeGreen!80!black, line width=0.85pt] (11.95, 1.12) --
         node[hw lbl, above=1.2pt, text=ceeGreen!80!black] {3. Access-Accept: \cmd{Filter-Id (ACL)} + \cmd{Tunnel-Type=13 / Med=6 / VLAN}} (6.65, 1.12);
       \draw[hw arr, ceeViolet, line width=0.85pt] (6.65, 0.78) --
-        node[hw lbl, above=1.2pt, text=ceeViolet] {4. EAP-Success $\to$ Port Authorized (Controlled Port Open!)} (1.75, 0.78);
+        node[hw lbl, above=1.2pt, text=ceeViolet] {4. EAP-Success $\to$ Port Authorized (Controlled Port Open)} (1.75, 0.78);
 
-      \hwNoteStrip[hw red]{6.90, 0.28}{13.20cm}{\textbf{CoA (UDP 3799):} RADIUS server pushes dynamic re-auth / disconnect / ACL update to online users on NAS!}
+      \hwNoteStrip[hw red]{6.90, 0.28}{13.20cm}{\textbf{CoA (UDP 3799):} RADIUS server pushes dynamic re-auth / disconnect / ACL update to online users on NAS}
     \end{tikzpicture}%
   }%
 }
@@ -124,7 +124,7 @@
       \draw[hw dasharr, ceeViolet] (pc.north) -- (0.98, 2.50) -- (5.72, 2.50) -- (ps.north);
       \node[hw lbl, text=ceeViolet] at (3.35, 2.64) {3. HTTPS Credentials Submit to Portal Server};
 
-      \hwNoteStrip[hw blue]{3.35, 0.56}{6.20cm}{\textbf{Portal 2.0 Trap:} Needs UDP 2000 NAT mapping for server challenge!\\\textbf{HACA (Huawei):} Device-initiated HTTPS — NAT-friendly!}
+      \hwNoteStrip[hw blue]{3.35, 0.56}{6.20cm}{\textbf{Portal 2.0 Trap:} Needs UDP 2000 NAT mapping for server challenge.\\\textbf{HACA (Huawei):} Device-initiated HTTPS — NAT-friendly}
 
       % Right Pane: Hybrid Auth (dot1x-mac-bypass) Decision Flow
       \hwPane{7.00, 0.00}{13.80, 3.05}{ceeViolet}{Hybrid Auth: \cmd{authentication dot1x-mac-bypass} (Lab 1)}
@@ -166,7 +166,7 @@
       \draw[hw dasharr, ceeBlue] ([xshift=-2.75cm]nce.south) -- node[hw lbl, left=1pt, text=ceeBlue] {Push Policy + IP-Group} (p1.north);
       \draw[hw dasharr, ceeBlue] ([xshift=2.75cm]nce.south) -- node[hw lbl, right=1pt, text=ceeBlue] {Subscribe IP-Group Table} (p2.north);
 
-      \hwNoteStrip[hw green]{6.90, 0.30}{13.20cm}{\textbf{Key Innovation:} Decouples policy from IP/VLAN! When R\&D user roams from HQ to Branch Wi-Fi, identical SG permissions follow automatically!}
+      \hwNoteStrip[hw green]{6.90, 0.30}{13.20cm}{\textbf{Key Innovation:} Decouples policy from IP/VLAN. When R\&D user roams from HQ to Branch Wi-Fi, identical SG permissions follow automatically}
     \end{tikzpicture}%
   }%
 }

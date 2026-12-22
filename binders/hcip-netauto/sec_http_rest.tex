@@ -8,11 +8,11 @@
 \pageheader[12 HTTP \& requests]{Web APIs I: HTTP/HTTPS Protocol, JSON vs XML \& Python \cmd{requests}}{HTTP Methods \& Status Codes, REST Architectural Principles, JSON/XML Serialization, Auth Headers \& Python \cmd{requests} Patterns}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[fiberAqua]{HTTP/HTTPS Client-Server Interaction \& Python \cmd{requests}}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzHttpRequests}
+    \hwdiagram{\tikzHttpRequests}
     \vspace{-4pt}
   \end{center}
 
@@ -23,15 +23,16 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Code} & \hdrtext{Meaning} & \hdrtext{Typical API Automation Interpretation} \\
       \textbf{200 / 201} & OK / Created & Request succeeded (\cmd{201} = new resource created via \cmd{POST}; \cmd{204} = No Content on \cmd{DELETE}). \\ \tabhline
-      \textbf{400} & Bad Request & Malformed JSON syntax or invalid YANG/schema field value! \\ \tabhline
-      \textbf{401 / 403} & Unauth / Forbidden & \cmd{401} = missing/expired Token or bad creds; \cmd{403} = valid login but insufficient RBAC rights! \\ \tabhline
+      \textbf{400} & Bad Request & Malformed JSON syntax or invalid YANG/schema field value. \\ \tabhline
+      \textbf{401 / 403} & Unauth / Forbidden & \cmd{401} = missing/expired Token or bad creds; \cmd{403} = valid login but insufficient RBAC rights. \\ \tabhline
       \textbf{404 / 405} & Not Found / Method & Wrong URI path (\cmd{404}) or unsupported HTTP verb (\cmd{405}). \\ \tabhline
       \textbf{500 / 503} & Server Error & Controller/device internal crash or overloaded service. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeGreen]{Python \cmd{requests} \& \cmd{json} Production Playbook}
   {%
     \hwTabStyle{7.0}{8.9}{1.32}{2.5pt}
@@ -42,8 +43,8 @@
         \cmd{s.headers.update(\{'Content-Type':'application/json', 'X-ACCESS-TOKEN': tok\})} \\ \tabhline
       \textbf{2. GET / POST} & \cmd{r = s.get(url, params=\{'page':1\}, timeout=10)}\newline
         \cmd{r = s.post(url, json=\{'name':'Site1'\})} \\ \tabhline
-      \textbf{3. Parse \& Check} & \cmd{r.raise\_for\_status()} (throws on 4xx/5xx!)\newline
-        \cmd{data = r.json()} (parses JSON body $\to$ Python \cmd{dict}!) \\ \tabhline
+      \textbf{3. Parse \& Check} & \cmd{r.raise\_for\_status()} (throws on 4xx/5xx)\newline
+        \cmd{data = r.json()} (parses JSON body $\to$ Python \cmd{dict}) \\ \tabhline
       \textbf{\cmd{json} Module} & \cmd{json.dumps(d)} (dict $\to$ str) $\vert$ \cmd{json.loads(s)} (str $\to$ dict) \\ \tabbottomrule
     \end{tabularx}\par
   }
@@ -55,11 +56,12 @@
     \begin{tabularx}{\linewidth}{M{2.20cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{REST Principle} & \hdrtext{Meaning for Network APIs} \\
-      \textbf{Stateless} & Every HTTP request carries full auth token \& context (server stores no client session state!). \\ \tabhline
-      \textbf{Uniform URI} & Every network object (Site, VLAN, Tunnel) is a unique noun URI manipulated via standard HTTP verbs! \\ \tabbottomrule
+      \textbf{Stateless} & Every HTTP request carries full auth token \& context (server stores no client session state). \\ \tabhline
+      \textbf{Uniform URI} & Every network object (Site, VLAN, Tunnel) is a unique noun URI manipulated via standard HTTP verbs. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+
+\end{hwcol}
 
 \clearpage
 
@@ -69,15 +71,15 @@
 \pageheader[13 RESTCONF API]{Web APIs II: RESTCONF (RFC 8040) URI Mapping \& CRUD Operations}{YANG-to-RESTCONF URI Encoding, Mandatory MIME Headers, HTTP-to-NETCONF Operation Mapping \& NETCONF vs RESTCONF Matrix}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeGreen]{RESTCONF (RFC 8040) URI Anatomy \& HTTP CRUD Mapping}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzRestconfUri}
+    \hwdiagram{\tikzRestconfUri}
     \vspace{-4pt}
   \end{center}
 
-  \sectitle[ceeBlue]{NETCONF vs RESTCONF Comparison (Exam Favorite!)}
+  \sectitle[ceeBlue]{NETCONF vs RESTCONF Comparison (Exam Favorite)}
   {%
     \hwTabStyle{7.1}{9.0}{1.33}{2.5pt}
     \begin{tabularx}{\linewidth}{M{2.10cm} M{3.30cm} L}
@@ -85,14 +87,15 @@
       \hdrstrut\hdrtext{Dimension} & \hdrtext{NETCONF (RFC 6241)} & \hdrtext{RESTCONF (RFC 8040)} \\
       \textbf{Transport / Port} & \textbf{SSH (TCP 830)} & \textbf{HTTPS (TCP 443)} \\ \tabhline
       \textbf{Data Encoding} & \textbf{XML only} & \textbf{JSON} (preferred) or XML \\ \tabhline
-      \textbf{Data Model} & YANG 1.0 / 1.1 & \textbf{Same YANG 1.0 / 1.1!} \\ \tabhline
-      \textbf{Transactions} & \textbf{Stateful}: Candidate, Lock, Commit, Rollback & \textbf{Stateless}: immediate single-request edit (NO lock/candidate!) \\ \tabhline
+      \textbf{Data Model} & YANG 1.0 / 1.1 & \textbf{Same YANG 1.0 / 1.1} \\ \tabhline
+      \textbf{Transactions} & \textbf{Stateful}: Candidate, Lock, Commit, Rollback & \textbf{Stateless}: immediate single-request edit (NO lock/candidate) \\ \tabhline
       \textbf{Best Use Case} & Complex multi-device atomic transactions & Lightweight web/cloud app integration \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[wireOrange]{RESTCONF Mandatory Headers \& URI Encoding Traps}
   {%
     \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
@@ -100,10 +103,26 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{RESTCONF Rule} & \hdrtext{Exact RFC 8040 Requirement} \\
       \textbf{MIME Headers} & \cmd{Content-Type: application/yang-data+json}\newline
-        \cmd{Accept: application/yang-data+json} (or \cmd{+xml})! \\ \tabhline
-      \textbf{List Key Syntax} & Use \cmd{=} to address list items by key: \cmd{/interface=GE0\%2F0\%2F1} (\trap{Slashes \cmd{/} inside key values MUST be percent-encoded as \cmd{\%2F}!}). \\ \tabhline
+        \cmd{Accept: application/yang-data+json} (or \cmd{+xml}). \\ \tabhline
+      \textbf{List Key Syntax} & Use \cmd{=} to address list items by key: \cmd{/interface=GE0\%2F0\%2F1} (\trap{Slashes \cmd{/} inside key values MUST be percent-encoded as \cmd{\%2F}}). \\ \tabhline
       \textbf{Root Resources} & \cmd{/restconf/data} (config + state) $\vert$ \cmd{/restconf/operations} (YANG RPCs via \cmd{POST}) $\vert$ \cmd{/restconf/yang-library-version}. \\ \tabhline
-      \textbf{PUT vs PATCH} & \textbf{\cmd{PUT}} replaces the entire target resource (deletes omitted fields!); \textbf{\cmd{PATCH}} merges only specified fields! \\ \tabbottomrule
+      \textbf{PUT vs PATCH} & \textbf{\cmd{PUT}} replaces the entire target resource (deletes omitted fields); \textbf{\cmd{PATCH}} merges only specified fields. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+
+  \vspace{4pt}
+  \sectitle[ceeBlue]{RESTCONF Status Codes to Test For}
+  {%
+    \hwTabStyle{7.0}{8.9}{1.32}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.25cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{HTTP Status} & \hdrtext{When RFC 8040 Servers Return It} \\
+      \textbf{200 / 201} & \cmd{GET} succeeded with a body / \cmd{POST} or \cmd{PUT} created a new resource. \\ \tabhline
+      \textbf{204} & \cmd{PUT}, \cmd{PATCH} or \cmd{DELETE} succeeded with no body to parse. \\ \tabhline
+      \textbf{400 / 404} & Malformed message or invalid value / wrong path, module name or list key. \\ \tabhline
+      \textbf{401 / 403} & Not authenticated / authenticated but not authorized. \\ \tabhline
+      \textbf{409} & Conflict: \cmd{POST} to an existing entry, or the datastore is locked. \\ \tabhline
+      \textbf{415} & Wrong \cmd{Content-Type}; send \cmd{application/yang-data+json}. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{hwcol}

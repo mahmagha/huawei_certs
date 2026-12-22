@@ -27,7 +27,7 @@
         node[hw lbl, above=1.5pt, text=wireOrange] {Outer Popped (PHP)}
         node[hw lbl, below=1.5pt, text=ceeViolet] {Inner: \textbf{48155} (VPNv4)} (pe4.west);
 
-      \hwNoteStrip[hw green]{6.90, 0.34}{13.20cm}{\textbf{SRGB Math:} $\text{Label} = \text{SRGB Base} + \text{Index}$ ($16000 + 4 = 16004$). With identical SRGB across all nodes, the outer label stays \textbf{16004} end-to-end!}
+      \hwNoteStrip[hw green]{6.90, 0.34}{13.20cm}{\textbf{SRGB Math:} $\text{Label} = \text{SRGB Base} + \text{Index}$ ($16000 + 4 = 16004$). With identical SRGB across all nodes, the outer label stays \textbf{16004} end-to-end}
     \end{tikzpicture}%
   }%
 }
@@ -41,13 +41,13 @@
       \node[hw dev, hw blue, minimum width=2.30cm, minimum height=0.68cm] (pe2) at (1.58, 1.88)
         {PE2 (Ingress)\hwSub{Tunnel10 $\to$ 1.0.0.4}\hwSub{Push [16006, 145537, 48156]}};
       \node[hw dev, hw orange, minimum width=2.65cm, minimum height=0.68cm] (p2) at (6.90, 1.88)
-        {P2 (Transit LSR)\hwSub{Node SID: \textbf{16006} (Popped!)}\hwSub{Adj SID GE0/3/2: \textbf{145537}}};
+        {P2 (Transit LSR)\hwSub{Node SID: \textbf{16006} (Popped)}\hwSub{Adj SID GE0/3/2: \textbf{145537}}};
       \node[hw dev, hw green, minimum width=2.30cm, minimum height=0.68cm] (pe4) at (12.22, 1.88)
         {PE4 (Egress)\hwSub{EVPN T5 Label: \textbf{48156}}\hwSub{Pop 48156 $\to$ VRF vpna}};
 
       \draw[hw arr, ceeBlue, line width=0.95pt] (pe2.east) --
         node[hw lbl, above=1.2pt, text=ceeBlue] {[145537 $\vert$ 48156]}
-        node[hw lbl, below=1.2pt, text=wireOrange] {(16006 PHP by PE2!)} (p2.west);
+        node[hw lbl, below=1.2pt, text=wireOrange] {(16006 PHP by PE2)} (p2.west);
       \draw[hw arr, ceeGreen!80!black, line width=0.95pt] (p2.east) --
         node[hw lbl, above=1.2pt, text=ceeGreen!80!black] {Pop 145537 $\to$ GE0/3/2}
         node[hw lbl, below=1.2pt, text=ceeViolet] {[48156 $\vert$ IPv4]} (pe4.west);
@@ -58,7 +58,7 @@
       \node[hw seg, hw violet, minimum width=2.55cm] (l3) at (8.00, 0.90) {BoS: 48156 (EVPN T5)\hwSub{PE4 VRF vpna}};
       \node[hw seg, hw muted, minimum width=2.40cm] (l4) at (10.48, 0.90) {Inner IPv4\hwSub{10.2.2.2 $\to$ 10.4.4.4}};
 
-      \hwNoteStrip[hw blue]{6.90, 0.28}{13.20cm}{\textbf{Lab 1.2 Exam Key:} Static \textbf{Adjacency SID} forces traffic out a specific interface; \cmd{tnl-policy p1 evpn} binds EVPN routes to \cmd{Tunnel10}!}
+      \hwNoteStrip[hw blue]{6.90, 0.28}{13.20cm}{\textbf{Lab 1.2 Exam Key:} Static \textbf{Adjacency SID} forces traffic out a specific interface; \cmd{tnl-policy p1 evpn} binds EVPN routes to \cmd{Tunnel10}}
     \end{tikzpicture}%
   }%
 }
@@ -86,7 +86,7 @@
       \draw[hw arr, fiberAqua!85!black] (cp1.east) -- (sl2.west);
       \draw[hw dasharr, shellline] (cp2.east) -- (sl3.west);
 
-      \hwNoteStrip[hw violet]{3.38, 0.36}{6.25cm}{Highest \textbf{Preference} wins (Primary/Backup); SID-Lists do \textbf{WCMP}!}
+      \hwNoteStrip[hw violet]{3.38, 0.36}{6.25cm}{Highest \textbf{Preference} wins (Primary/Backup); SID-Lists do \textbf{WCMP}}
 
       % Right Pane: DSCP -> Color -> SR-MPLS Policy Group (Lab 1.3)
       \hwPane{7.05, 0.00}{13.80, 3.05}{wireOrange}{DSCP-Based SR-MPLS Policy Group Mapping (Lab 1.3)}
@@ -102,7 +102,7 @@
       \draw[hw arr, ceeGreen!80!black] (grp.east |- p1.west) -- (p1.west);
       \draw[hw arr, fiberAqua!85!black] (grp.east |- p2.west) -- (p2.west);
 
-      \hwNoteStrip[hw orange]{10.42, 0.36}{6.25cm}{Bind via \cmd{tunnel binding destination 1.0.0.4 sr-te-policy group 1}!}
+      \hwNoteStrip[hw orange]{10.42, 0.36}{6.25cm}{Bind via \cmd{tunnel binding destination 1.0.0.4 sr-te-policy group 1}}
     \end{tikzpicture}%
   }%
 }
@@ -118,11 +118,11 @@
       \node[hw seg, hw violet, minimum width=2.05cm, minimum height=0.66cm] (fnc) at (3.77, 2.02) {\textbf{Function} ($F$ bits)\hwSub{Local Opcode}\hwSub{e.g., \cmd{::22} (End.DT4)}};
       \node[hw seg, hw orange, minimum width=1.55cm, minimum height=0.66cm] (arg) at (5.57, 2.02) {\textbf{Args} ($A$ bits)\hwSub{Optional}\hwSub{Params}};
 
-      \node[hw box, hw green, minimum width=6.10cm, minimum height=0.58cm] (ex) at (3.32, 1.12)
-        {\textbf{Example SID (\cmd{FC00:2::22/128}):} IGP advertises ONLY \cmd{FC00:2::/96} (Locator)!\\
-         Transit IPv6 routers route natively via Longest Prefix Match — zero per-SID IGP bloat!};
+      \node[hw box, hw green, minimum width=6.10cm, text width=5.85cm, minimum height=0.58cm] (ex) at (3.32, 1.12)
+        {\textbf{Example SID (\cmd{FC00:2::22/128}):} IGP advertises ONLY \cmd{FC00:2::/96} (Locator).\\
+         Transit IPv6 routers route natively via Longest Prefix Match — zero per-SID IGP bloat};
 
-      \hwNoteStrip[hw aqua]{3.32, 0.34}{6.15cm}{Total $L + F + A = \mathbf{128\text{ bits}}$ (standard IPv6 address format!).}
+      \hwNoteStrip[hw aqua]{3.32, 0.34}{6.15cm}{Total $L + F + A = \mathbf{128\text{ bits}}$ (standard IPv6 address format).}
 
       % Right Pane: IPv6 SRH (Next Header = 43, Routing Type = 4)
       \hwPane{6.95, 0.00}{13.80, 3.05}{ceeViolet}{IPv6 Segment Routing Header (SRH — RFC 8754)}
@@ -136,9 +136,9 @@
       \node[hw seg, hw blue, minimum width=2.05cm] (s1) at (10.30, 1.48) {\textbf{Seg List[1]}\hwSub{Mid SID (End)}};
       \node[hw seg, hw violet, minimum width=2.05cm] (s2) at (12.42, 1.48) {\textbf{Seg List[2]}\hwSub{1st Hop SID}};
 
-      \draw[hw arr, wireOrange, line width=0.80pt] (12.42, 1.02) -- node[hw lbl, below=1pt, text=wireOrange] {SL decrements $2 \to 1 \to 0$ (copied into IPv6 DA!)} (8.18, 1.02);
+      \draw[hw arr, wireOrange, line width=0.80pt] (12.42, 1.02) -- node[hw lbl, below=1pt, text=wireOrange] {SL decrements $2 \to 1 \to 0$ (copied into IPv6 DA)} (8.18, 1.02);
 
-      \hwNoteStrip[hw violet]{10.38, 0.34}{6.35cm}{\textbf{Order Trap:} \cmd{Segment List[0]} is the \textbf{LAST} hop; \cmd{Segment List[Last Entry]} is 1st!}
+      \hwNoteStrip[hw violet]{10.38, 0.34}{6.35cm}{\textbf{Order Trap:} \cmd{Segment List[0]} is the \textbf{LAST} hop; \cmd{Segment List[Last Entry]} is 1st}
     \end{tikzpicture}%
   }%
 }
@@ -147,12 +147,12 @@
 \newcommand{\tikzSrvSixBeVpn}{%
   \cachetikz{wan-srv6-be}{%
     \begin{tikzpicture}[hw pic]
-      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeGreen!85!black}{L3VPNv4 over SRv6 BE: Single-SID Forwarding (NO SRH Needed!) (Lab 2.1)}
+      \hwPane{0.00, 0.00}{13.80, 3.05}{ceeGreen!85!black}{L3VPNv4 over SRv6 BE: Single-SID Forwarding (NO SRH Needed) (Lab 2.1)}
 
       \node[hw dev, hw blue, minimum width=2.35cm, minimum height=0.66cm] (pe4) at (1.60, 1.66)
         {PE4 (Ingress — FC01::4)\hwSub{Encap IPv6 Src: \cmd{FC01::4}}\hwSub{Dst: \cmd{FC00:2::1:9D}}};
       \node[hw dev, hw muted, minimum width=2.55cm, minimum height=0.66cm] (p2) at (6.90, 1.66)
-        {P2 (Standard IPv6 Core)\hwSub{No SRv6 Config Needed!}\hwSub{Routes \cmd{FC00:2::/96} via IS-IS}};
+        {P2 (Standard IPv6 Core)\hwSub{No SRv6 Config Needed}\hwSub{Routes \cmd{FC00:2::/96} via IS-IS}};
       \node[hw dev, hw green, minimum width=2.35cm, minimum height=0.66cm] (pe2) at (12.20, 1.66)
         {PE2 (Egress — FC01::2)\hwSub{Hit Local \cmd{End.DT4}}\hwSub{Decap $\to$ Lookup \cmd{vpna}}};
 
@@ -166,9 +166,9 @@
         node[hw lbl, below=1.2pt, text=wireOrange] {Inner IPv4 [10.4.4.4 $\to$ 10.2.2.2]} (p2.west);
       \draw[hw arr, ceeGreen!80!black, line width=0.95pt] (p2.east) --
         node[hw lbl, above=1.2pt, text=ceeGreen!80!black] {Pure IPv6 LPM Forward}
-        node[hw lbl, below=1.2pt, text=ceeViolet] {Zero SRH Overhead!} (pe2.west);
+        node[hw lbl, below=1.2pt, text=ceeViolet] {Zero SRH Overhead} (pe2.west);
 
-      \hwNoteStrip[hw green]{6.90, 0.34}{13.20cm}{\textbf{SRv6 BE Superpower:} ONE 128-bit \cmd{End.DT4} SID simultaneously routes across the IPv6 backbone AND selects VRF \cmd{vpna} on PE2!}
+      \hwNoteStrip[hw green]{6.90, 0.34}{13.20cm}{\textbf{SRv6 BE Superpower:} ONE 128-bit \cmd{End.DT4} SID simultaneously routes across the IPv6 backbone AND selects VRF \cmd{vpna} on PE2}
     \end{tikzpicture}%
   }%
 }
@@ -201,7 +201,7 @@
       \node[hw box, hw orange, minimum width=3.95cm, minimum height=0.52cm] (c3) at (11.38, 0.90)
         {\textbf{Inner IPv4 (NH 4):} \cmd{10.2.2.2} $\to$ \cmd{10.4.4.4}};
 
-      \hwNoteStrip[hw violet]{6.90, 0.28}{13.20cm}{\textbf{Lab 2.2 Capture Proof:} At P2 ingress, DA=\cmd{FC00:6::1}, \cmd{Type=4}, \cmd{Segments Left=2}, \cmd{Last Entry=2}, \cmd{Next Header=4 (IPIP)}!}
+      \hwNoteStrip[hw violet]{6.90, 0.28}{13.20cm}{\textbf{Lab 2.2 Capture Proof:} At P2 ingress, DA=\cmd{FC00:6::1}, \cmd{Type=4}, \cmd{Segments Left=2}, \cmd{Last Entry=2}, \cmd{Next Header=4 (IPIP)}}
     \end{tikzpicture}%
   }%
 }

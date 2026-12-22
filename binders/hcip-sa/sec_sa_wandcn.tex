@@ -8,11 +8,11 @@
 \pageheader[06 IP WAN Sol.]{Intelligent IP WAN Solution: SRv6, FlexE Slicing, iFIT \& NetEngine}{Converged Multi-Service Backbone, SRv6/G-SRv6 One-Hop Cloud, FlexE 5G Hard Slicing, iFIT ($10^{-6}$) \& NE8000 Sizing}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[wireOrange]{Huawei Intelligent IP WAN 4-Pillar Architecture (NetEngine + NCE-IP)}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzSaIpWan}
+    \hwdiagram{\tikzSaIpWan}
     \vspace{-4pt}
   \end{center}
 
@@ -27,9 +27,10 @@
       \textbf{Blind SLA Outages} & \textbf{iFIT} measures real customer flows ($10^{-6}$ loss) and pinpoints faulty hops in seconds. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeGreen]{NetEngine 8000 Series Positioning}
   {%
     \hwTabStyle{7.0}{8.8}{1.26}{2.5pt}
@@ -55,7 +56,7 @@
     \end{tabularx}\par
   }
   \notebox[hybridbg]{headerbg}{HQoS vs FlexE Slicing: \normalfont Use \textbf{HQoS} (Port $\to$ VPN $\to$ Flow) for statistical multi-tenant SLA shaping; use \textbf{FlexE 5\,Gbps TDM slots} when zero-interference hard bandwidth isolation is mandatory.}
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -65,11 +66,11 @@
 \pageheader[07 SD-WAN Sol.]{Enterprise SD-WAN Multi-Branch Solution Design (AR6000 + NCE-WAN)}{Hybrid Link Cost Reduction, ZTP Rollout, L3--L7 App-ID + A-FEC Video Assurance, Dual-CPE Interlink \& AR6000 Sizing}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[wireOrange]{Huawei SD-WAN Multi-Branch Solution Architecture}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzSaSdwan}
+    \hwdiagram{\tikzSaSdwan}
     \vspace{-4pt}
   \end{center}
 
@@ -84,9 +85,10 @@
       \textbf{Topology Fit} & Hub-Spoke (central FW/POS), Full-Mesh (low-latency voice), Multi-PoP (global 1,000+ branches), IWG (legacy MPLS). \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeGreen]{NetEngine AR6000 CPE Positioning}
   {%
     \hwTabStyle{7.0}{8.8}{1.26}{2.5pt}
@@ -110,7 +112,8 @@
       \textbf{Worked Branch CPE} & 150-user branch: 200\,M MPLS + 500\,M Internet ($700$\,M total) + 30\% growth $= \mathbf{910\,\text{Mbps}}$ $\to$ dual \textbf{AR6280} ($\ge 1$\,Gbps IMIX IPsec+DPI). \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+
+\end{hwcol}
 
 \clearpage
 
@@ -120,11 +123,11 @@
 \pageheader[08 CloudFabric]{CloudFabric Intelligent DCN Solution: Spine-Leaf, iLossless AI \& MDC}{Full-Ethernet Convergence (Cloud + AI + Storage), iLossless Zero-Loss RoCEv2, Digital Twin Pre-Verify \& CloudEngine Sizing}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[fiberAqua]{Huawei CloudFabric Intelligent DCN 3-Pillar Architecture}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzSaDcn}
+    \hwdiagram{\tikzSaDcn}
     \vspace{-4pt}
   \end{center}
 
@@ -139,9 +142,10 @@
       \textbf{All-Flash SAN} & 1:1 / 2:1 (RoCEv2) & \textbf{iNoF} Lossless NVMe-oF replacing 32G Fibre Channel \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeGreen]{CloudEngine Data Center Switch Portfolio}
   {%
     \hwTabStyle{7.0}{8.8}{1.26}{2.5pt}
@@ -167,4 +171,5 @@
     \end{tabularx}\par
   }
   \notebox[hybridbg]{headerbg}{Port Speed Map: \normalfont \textbf{SFP+} = 10G, \textbf{SFP28} = 25G, \textbf{QSFP28} = 100G, \textbf{QSFP-DD / OSFP} = 400G/800G (always match SMF vs MMF wavelength on both ends).}
-\end{minipage}
+
+\end{hwcol}

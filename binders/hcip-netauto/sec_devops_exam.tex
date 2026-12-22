@@ -8,11 +8,11 @@
 \pageheader[19 NetDevOps CI/CD]{NetDevOps CI/CD Pipelines, Ansible, Jinja2 \& Automated Testing}{Infrastructure as Code (IaC), Git-Driven CI/CD Stages, Agentless Ansible Playbooks for Huawei VRP (\cmd{ce\_*} / \cmd{netconf}) \& Testing}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[headerbg]{NetDevOps CI/CD Pipeline: Infrastructure as Code (IaC) Lifecycle}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzNetDevOps}
+    \hwdiagram{\tikzNetDevOps}
     \vspace{-4pt}
   \end{center}
 
@@ -22,15 +22,16 @@
     \begin{tabularx}{\linewidth}{M{2.30cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Ansible Element} & \hdrtext{Role in Huawei VRP Automation} \\
-      \textbf{Agentless} & Runs from Linux control node over \textbf{SSH / NETCONF} (zero agent installed on switches/routers!). \\ \tabhline
+      \textbf{Agentless} & Runs from Linux control node over \textbf{SSH / NETCONF} (zero agent installed on switches/routers). \\ \tabhline
       \textbf{Inventory (\cmd{hosts})} & Defines managed device groups (\cmd{[spines]}, \cmd{[leafs]}) and connection vars (\cmd{ansible\_network\_os}). \\ \tabhline
-      \textbf{Playbook (YAML)} & Declarative, \textbf{idempotent} task list (running the same playbook twice produces the exact same desired state!). \\ \tabhline
-      \textbf{Roles \& Jinja2} & Packages reusable YAML tasks + \cmd{.j2} templates + group vars for clean Git version control! \\ \tabbottomrule
+      \textbf{Playbook (YAML)} & Declarative, \textbf{idempotent} task list (running the same playbook twice produces the exact same desired state). \\ \tabhline
+      \textbf{Roles \& Jinja2} & Packages reusable YAML tasks + \cmd{.j2} templates + group vars for clean Git version control. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeGreen]{Automated Network Testing \& Quality Gates}
   {%
     \hwTabStyle{7.2}{9.2}{1.36}{2.8pt}
@@ -38,11 +39,27 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{CI/CD Gate} & \hdrtext{Tools \& Checks Before Production Push} \\
       \textbf{1. Static Lint} & \cmd{flake8}/\cmd{ruff} (Python), \cmd{yamllint} (YAML), \cmd{pyang} (YANG syntax). \\ \tabhline
-      \textbf{2. Unit / Dry-Run} & \cmd{pytest} for parser logic + \textbf{AOC Dry-Run} or \cmd{ansible-playbook --check --diff}! \\ \tabhline
-      \textbf{3. Post-Deploy Test} & Automated \cmd{pytest} / Telemetry checks verifying BGP Established, OSPF Full, and zero packet loss! \\ \tabbottomrule
+      \textbf{2. Unit / Dry-Run} & \cmd{pytest} for parser logic + \textbf{AOC Dry-Run} or \cmd{ansible-playbook --check --diff}. \\ \tabhline
+      \textbf{3. Post-Deploy Test} & Automated \cmd{pytest} / Telemetry checks verifying BGP Established, OSPF Full, and zero packet loss. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+
+  \vspace{4pt}
+  \sectitle[wireOrange]{Ansible Controls for Safe Rollout}
+  {%
+    \hwTabStyle{7.0}{8.9}{1.32}{2.5pt}
+    \begin{tabularx}{\linewidth}{M{2.75cm} L}
+      \rowcolor{headerbg}
+      \hdrstrut\hdrtext{Option} & \hdrtext{Purpose} \\
+      \textbf{\cmd{--check --diff}} & Predicts changes and shows them without applying (module support required). \\ \tabhline
+      \textbf{\cmd{--limit site1}} & Runs against a subset of the inventory, such as a pilot site. \\ \tabhline
+      \textbf{\cmd{serial: 1}} & Processes one device at a time, so a failure cannot hit both HA peers. \\ \tabhline
+      \textbf{\cmd{max\_fail\_percentage}} & Stops the rollout once too many hosts in a batch fail. \\ \tabhline
+      \textbf{\cmd{ansible-vault}} & Encrypts credentials so they can be kept in Git. \\ \tabhline
+      \textbf{\cmd{handlers}} & Run once at the end, and only when a task reported \cmd{changed}. \\ \tabbottomrule
+    \end{tabularx}\par
+  }
+\end{hwcol}
 
 \clearpage
 
@@ -52,11 +69,11 @@
 \pageheader[20 H12-881 Traps]{Network Automation Protocol Selection Guide \& Top H12-881 Exam Traps}{Architectural Protocol Selection Decision Flow, Complete Protocol Matrix \& Top 8 High-Frequency H12-881 Exam Traps}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeBlue]{Network Automation Protocol Selection Decision Flow}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzNetautoDecision}
+    \hwdiagram{\tikzNetautoDecision}
     \vspace{-4pt}
   \end{center}
 
@@ -73,23 +90,25 @@
       \textbf{gRPC Telemetry} & HTTP/2+TLS & \textbf{GPB} & Sub-second streaming push KPIs \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[withdrawnred]{Top 8 H12-881 V1.0 Exam Traps (Rapid Review)}
   {%
     \hwTabStyle{7.2}{9.2}{1.35}{2.6pt}
     \begin{tabularx}{\linewidth}{K{0.65cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{\#} & \hdrtext{Critical Exam Rule / Distinction} \\
-      \textbf{1} & \textbf{Python Copy:} \cmd{d.copy()} is a \textbf{shallow copy} (nested lists stay shared!); use \cmd{copy.deepcopy(d)} for full isolation! \\ \tabhline
-      \textbf{2} & \textbf{\cmd{re.match} vs \cmd{re.search}:} \cmd{match()} checks ONLY the start of the string; \cmd{search()} scans the entire string! \\ \tabhline
-      \textbf{3} & \textbf{Gitflow Branches:} \cmd{hotfix} branches from \cmd{master} and merges into \textbf{BOTH \cmd{master} \& \cmd{develop}}; \cmd{feature} merges ONLY into \cmd{develop}! \\ \tabhline
-      \textbf{4} & \textbf{Paramiko on VRP:} Use \cmd{invoke\_shell()} (NOT \cmd{exec\_command()}) for multi-command VRP config sessions! \\ \tabhline
-      \textbf{5} & \textbf{NETCONF \cmd{<get>} vs \cmd{<get-config>}:} \cmd{<get>} returns config + operational state; \cmd{<get-config>} returns config ONLY! \\ \tabhline
-      \textbf{6} & \textbf{RESTCONF Stateless:} No candidate datastore, no \cmd{<lock>}, no \cmd{<commit>}; slashes in list keys MUST be \cmd{\%2F}-encoded! \\ \tabhline
-      \textbf{7} & \textbf{gRPC Telemetry:} Uses \textbf{HTTP/2 + GPB}; \textbf{Dial-Out} = device initiates to collector; \textbf{Dial-In} = collector initiates to device! \\ \tabhline
-      \textbf{8} & \textbf{Huawei AOC:} \textbf{SSP} = Service model + Jinja2 mapping; \textbf{SND} = Southbound NE device driver; \textbf{Dry-Run} previews diff! \\ \tabbottomrule
+      \textbf{1} & \textbf{Python Copy:} \cmd{d.copy()} is a \textbf{shallow copy} (nested lists stay shared); use \cmd{copy.deepcopy(d)} for full isolation. \\ \tabhline
+      \textbf{2} & \textbf{\cmd{re.match} vs \cmd{re.search}:} \cmd{match()} checks ONLY the start of the string; \cmd{search()} scans the entire string. \\ \tabhline
+      \textbf{3} & \textbf{Gitflow Branches:} \cmd{hotfix} branches from \cmd{master} and merges into \textbf{BOTH \cmd{master} \& \cmd{develop}}; \cmd{feature} merges ONLY into \cmd{develop}. \\ \tabhline
+      \textbf{4} & \textbf{Paramiko on VRP:} Use \cmd{invoke\_shell()} (NOT \cmd{exec\_command()}) for multi-command VRP config sessions. \\ \tabhline
+      \textbf{5} & \textbf{NETCONF \cmd{<get>} vs \cmd{<get-config>}:} \cmd{<get>} returns config + operational state; \cmd{<get-config>} returns config ONLY. \\ \tabhline
+      \textbf{6} & \textbf{RESTCONF Stateless:} No candidate datastore, no \cmd{<lock>}, no \cmd{<commit>}; slashes in list keys MUST be \cmd{\%2F}-encoded. \\ \tabhline
+      \textbf{7} & \textbf{gRPC Telemetry:} Uses \textbf{HTTP/2 + GPB}; \textbf{Dial-Out} = device initiates to collector; \textbf{Dial-In} = collector initiates to device. \\ \tabhline
+      \textbf{8} & \textbf{Huawei AOC:} \textbf{SSP} = Service model + Jinja2 mapping; \textbf{SND} = Southbound NE device driver; \textbf{Dry-Run} previews diff. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+
+\end{hwcol}

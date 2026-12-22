@@ -8,11 +8,11 @@
 \pageheader[07 VXLAN Basics]{VXLAN Technology I: Encapsulation, Core Entities \& Static Tunnel (Lab 2.1)}{RFC 7348 MAC-in-UDP (+50B Overhead), 24-Bit VNI, BD/NVE/VTEP Roles, Service Access Points \& Lab 2.1 CLI}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeViolet]{VXLAN MAC-in-UDP Frame (+50 B) \& Lab 2.1 Static Tunnel}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzVxlanStatic}
+    \hwdiagram{\tikzVxlanStatic}
     \vspace{-4pt}
   \end{center}
 
@@ -22,29 +22,29 @@
     \begin{tabularx}{\linewidth}{M{2.30cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{VXLAN Term} & \hdrtext{Definition, Scale \& Operational Behavior} \\
-      \textbf{NVE / VTEP} & \textbf{Network Virtualization Edge} (\cmd{interface Nve1}) is the logical tunnel endpoint; \textbf{VTEP} IP (LoopBack0 \cmd{/32}) performs MAC-in-UDP encap/decap! \\ \tabhline
-      \textbf{VNI (24-Bit)} & Virtual Network Identifier: supports \textbf{16.7 million} isolated L2/L3 segments (vs 4,094 VLANs). \textbf{L2 VNI} maps 1:1 to a BD; \textbf{L3 VNI} maps 1:1 to a VRF! \\ \tabhline
+      \textbf{NVE / VTEP} & \textbf{Network Virtualization Edge} (\cmd{interface Nve1}) is the logical tunnel endpoint; \textbf{VTEP} IP (LoopBack0 \cmd{/32}) performs MAC-in-UDP encap/decap. \\ \tabhline
+      \textbf{VNI (24-Bit)} & Virtual Network Identifier: supports \textbf{16.7 million} isolated L2/L3 segments (vs 4,094 VLANs). \textbf{L2 VNI} maps 1:1 to a BD; \textbf{L3 VNI} maps 1:1 to a VRF. \\ \tabhline
       \textbf{Bridge Domain (BD)} & Local L2 broadcast domain inside a switch (like a VLAN); binds to a VNI (\cmd{vxlan vni 1000}) and service access L2 sub-interfaces. \\ \tabhline
-      \textbf{UDP Ports \& ECMP} & \textbf{Dst UDP 4789} (IANA standard). \textbf{Src UDP Port} = hash of inner L2/L3/L4 headers $\Rightarrow$ enables underlay Spine-Leaf ECMP load balancing! \\ \tabhline
-      \textbf{BUM Handling} & Broadcast, Unknown Unicast, Multicast frames are replicated via \textbf{Head-End (Ingress) Replication} to every peer VTEP in the VNI peer-list (split-horizon drops VXLAN$\to$VXLAN echo!). \\ \tabbottomrule
+      \textbf{UDP Ports \& ECMP} & \textbf{Dst UDP 4789} (IANA standard). \textbf{Src UDP Port} = hash of inner L2/L3/L4 headers $\Rightarrow$ enables underlay Spine-Leaf ECMP load balancing. \\ \tabhline
+      \textbf{BUM Handling} & Broadcast, Unknown Unicast, Multicast frames are replicated via \textbf{Head-End (Ingress) Replication} to every peer VTEP in the VNI peer-list (split-horizon drops VXLAN$\to$VXLAN echo). \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[wireOrange]{VXLAN Service Access Points (L2 Sub-Interface Encap Types)}
   {%
     \hwTabStyle{7.3}{9.4}{1.38}{2.6pt}
     \begin{tabularx}{\linewidth}{M{2.45cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Encapsulation Mode} & \hdrtext{Matched Frames \& Tag Behavior} \\
-      \textbf{\cmd{dot1q vid <id>}} & Matches single-tagged frames with VLAN \cmd{<id>}; \textbf{strips} outer 802.1Q tag before entering BD (most common in Lab 2!). \\ \tabhline
+      \textbf{\cmd{dot1q vid <id>}} & Matches single-tagged frames with VLAN \cmd{<id>}; \textbf{strips} outer 802.1Q tag before entering BD (most common in Lab 2). \\ \tabhline
       \textbf{\cmd{untagged}} & Matches untagged frames only (keeps untagged into BD). \\ \tabhline
       \textbf{\cmd{qinq vid X ce-vid Y}} & Matches double-tagged QinQ frames. \\ \tabhline
-      \textbf{\cmd{default}} & Catch-all: accepts ALL frames not matched by other sub-IFs on the physical port (keeps original tags intact!). \\ \tabbottomrule
+      \textbf{\cmd{default}} & Catch-all: accepts ALL frames not matched by other sub-IFs on the physical port (keeps original tags intact). \\ \tabbottomrule
     \end{tabularx}\par
   }
-  \notebox[hybridbg]{headerbg}{VCMP Trap (Lab 2.1): \normalfont If switch VCMP role is \textbf{Client}, L2 sub-interfaces CANNOT be configured! Run \cmd{vcmp role silent} first.}
+  \notebox[hybridbg]{headerbg}{VCMP Trap (Lab 2.1): \normalfont If switch VCMP role is \textbf{Client}, L2 sub-interfaces CANNOT be configured. Run \cmd{vcmp role silent} first.}
 
   \vspace{6pt}
   \sectitle[ceeGreen]{Static VXLAN L2 Tunnel VRP CLI (Lab 2.1)}
@@ -61,7 +61,7 @@
       \textbf{4. Verify} & \cmd{display vxlan tunnel} $\vert$ \cmd{display mac-address bridge-domain 20} \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -71,11 +71,11 @@
 \pageheader[08 VXLAN Gateways]{VXLAN Technology II: Centralized vs Distributed Gateways (Lab 2.2)}{VBDIF Layer 3 Gateways, Hairpin Bottlenecks, Anycast Gateway MAC/IP, L2 VNI vs L3 VNI \& Lab 2.2 CLI}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[wireOrange]{Centralized VXLAN Gateway vs Distributed VXLAN Gateway}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzVxlanGw}
+    \hwdiagram{\tikzVxlanGw}
     \vspace{-4pt}
   \end{center}
 
@@ -85,26 +85,26 @@
     \begin{tabularx}{\linewidth}{M{2.10cm} M{4.10cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Dimension} & \hdrtext{Centralized GW (Lab 2.2)} & \hdrtext{Distributed GW (Lab 2.3 / CloudCampus)} \\
-      \textbf{L3 GW Location} & Single Core / Border device (\cmd{Vbdif} on CORE1 only) & \textbf{Every Edge / Leaf VTEP} acts as both L2 \& L3 GW! \\ \tabhline
-      \textbf{Inter-Subnet Path} & \textbf{Suboptimal hairpin}: Leaf1 $\to$ Core $\to$ Leaf1/Leaf2 & \textbf{Optimal shortest path}: routed directly at ingress Leaf! \\ \tabhline
-      \textbf{ARP / Host Scale} & Limited by Core switch ARP table capacity (bottleneck!) & \textbf{Linearly scalable}: each Leaf holds local hosts only! \\ \tabhline
+      \textbf{L3 GW Location} & Single Core / Border device (\cmd{Vbdif} on CORE1 only) & \textbf{Every Edge / Leaf VTEP} acts as both L2 \& L3 GW. \\ \tabhline
+      \textbf{Inter-Subnet Path} & \textbf{Suboptimal hairpin}: Leaf1 $\to$ Core $\to$ Leaf1/Leaf2 & \textbf{Optimal shortest path}: routed directly at ingress Leaf. \\ \tabhline
+      \textbf{ARP / Host Scale} & Limited by Core switch ARP table capacity (bottleneck) & \textbf{Linearly scalable}: each Leaf holds local hosts only. \\ \tabhline
       \textbf{Control Plane} & Static tunnels or basic EVPN (L2 VNI only) & \textbf{BGP EVPN} (L2 VNI + L3 VNI Symmetric IRB) \\ \tabhline
-      \textbf{Best Scenario} & Small/mid campus needing simple centralized policy & \textbf{Large virtualized campus \& DCN} (Huawei default!) \\ \tabbottomrule
+      \textbf{Best Scenario} & Small/mid campus needing simple centralized policy & \textbf{Large virtualized campus \& DCN} (Huawei default) \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeViolet]{L2 VNI vs L3 VNI \& Anycast Gateway Mechanics}
   {%
     \hwTabStyle{7.3}{9.4}{1.38}{2.8pt}
     \begin{tabularx}{\linewidth}{M{2.25cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Gateway Concept} & \hdrtext{Exact Function in VXLAN Fabric} \\
-      \textbf{VBDIF Interface} & Virtual L3 gateway interface bound 1:1 to a Bridge Domain (\cmd{interface Vbdif 10} for \cmd{bridge-domain 10})—VXLAN equivalent of \cmd{Vlanif}! \\ \tabhline
+      \textbf{VBDIF Interface} & Virtual L3 gateway interface bound 1:1 to a Bridge Domain (\cmd{interface Vbdif 10} for \cmd{bridge-domain 10})—VXLAN equivalent of \cmd{Vlanif}. \\ \tabhline
       \textbf{L2 VNI (BD-Bound)} & Identifies an intra-subnet L2 broadcast domain (\cmd{[bd10] vxlan vni 1000}); forwards same-subnet L2 traffic across VTEPs. \\ \tabhline
-      \textbf{L3 VNI (VRF-Bound)} & Identifies a tenant's L3 routing context (\cmd{[vpn-inst] vxlan vni 1020}); encapsulates \textbf{inter-subnet} routed packets between Distributed GWs! \\ \tabhline
-      \textbf{Anycast GW MAC} & All Distributed GWs share the \textbf{SAME \cmd{Vbdif} IP AND manual \cmd{mac-address}} (e.g., \cmd{0000-5e00-0110}) so roaming hosts never need to re-ARP! \\ \tabbottomrule
+      \textbf{L3 VNI (VRF-Bound)} & Identifies a tenant's L3 routing context (\cmd{[vpn-inst] vxlan vni 1020}); encapsulates \textbf{inter-subnet} routed packets between Distributed GWs. \\ \tabhline
+      \textbf{Anycast GW MAC} & All Distributed GWs share the \textbf{SAME \cmd{Vbdif} IP AND manual \cmd{mac-address}} (e.g., \cmd{0000-5e00-0110}) so roaming hosts never need to re-ARP. \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -124,7 +124,7 @@
         \cmd{interface Vbdif20} $\to$ \cmd{ip address 172.16.2.254 24} \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -134,11 +134,11 @@
 \pageheader[09 BGP EVPN Ctrl]{BGP EVPN I: Control Plane, Route Types (2 / 3 / 5) \& RD / RT Planning}{MP-BGP L2VPN EVPN (AFI 25 / SAFI 70), IMET Auto-Discovery, MAC/IP IRB Routes, IP Prefix Routes \& EVPN-to-VRF RT Rules}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeViolet]{EVPN Instance $\leftrightarrow$ IP VPN Instance RT Binding (Lab 2.3)}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzEvpnRoutes}
+    \hwdiagram{\tikzEvpnRoutes}
     \vspace{-4pt}
   \end{center}
 
@@ -148,15 +148,15 @@
     \begin{tabularx}{\linewidth}{K{1.05cm} M{2.55cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Type} & \hdrtext{EVPN Route Name} & \hdrtext{Key NLRI Fields \& Exact Control-Plane Role} \\
-      \textbf{Type 2} & \textbf{MAC / IP Adv Route} & Carries \textbf{MAC + L2 VNI} (builds remote MAC table) AND optionally \textbf{Host IP (/32) + L3 VNI + Router's MAC} (\textbf{IRB route} $\to$ builds remote ARP \& L3 host routes!). \\ \tabhline
-      \textbf{Type 3} & \textbf{Inclusive Multicast (IMET)} & Carries \textbf{Originating VTEP IP + L2 VNI + PMSI Tunnel Attr}: \textbf{automatically discovers VTEP peers} \& builds Ingress Replication BUM lists (zero manual peer-lists!). \\ \tabhline
-      \textbf{Type 5} & \textbf{IP Prefix Route} & Carries \textbf{IP Subnet Prefix (/24, 0/0) + L3 VNI + GW IP}: advertises external/campus-to-WAN network segments across VXLAN fabric! \\ \tabhline
+      \textbf{Type 2} & \textbf{MAC / IP Adv Route} & Carries \textbf{MAC + L2 VNI} (builds remote MAC table) AND optionally \textbf{Host IP (/32) + L3 VNI + Router's MAC} (\textbf{IRB route} $\to$ builds remote ARP \& L3 host routes). \\ \tabhline
+      \textbf{Type 3} & \textbf{Inclusive Multicast (IMET)} & Carries \textbf{Originating VTEP IP + L2 VNI + PMSI Tunnel Attr}: \textbf{automatically discovers VTEP peers} \& builds Ingress Replication BUM lists (zero manual peer-lists). \\ \tabhline
+      \textbf{Type 5} & \textbf{IP Prefix Route} & Carries \textbf{IP Subnet Prefix (/24, 0/0) + L3 VNI + GW IP}: advertises external/campus-to-WAN network segments across VXLAN fabric. \\ \tabhline
       \textbf{Type 1 / 4} & \textbf{Ethernet A-D / ES} & Used for multi-homed ESI active-active aliasing, fast convergence, and DF election (advanced DCN/Carrier). \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[wireOrange]{Why BGP EVPN Replaces Static VXLAN (4 Wins)}
   {%
     \hwTabStyle{7.3}{9.4}{1.38}{2.8pt}
@@ -164,9 +164,9 @@
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{EVPN Capability} & \hdrtext{Operational Improvement Over Data-Plane Flood-Learn} \\
       \textbf{1. Auto Tunnel} & Type 3 (IMET) routes automatically establish full-mesh VXLAN tunnels (\cmd{vni <id> head-end peer-list protocol bgp}). \\ \tabhline
-      \textbf{2. Control-Plane MAC} & Type 2 routes distribute MACs via MP-BGP instead of flooding unknown unicast across the entire campus! \\ \tabhline
-      \textbf{3. Host Mobility} & MAC Mobility Extended Community (Sequence Number) tracks roaming terminals—higher sequence wins immediately! \\ \tabhline
-      \textbf{4. ARP Suppression} & Local VTEP caches remote IP$\leftrightarrow$MAC from Type 2 routes and answers local ARP requests locally (eliminates ARP storms!). \\ \tabbottomrule
+      \textbf{2. Control-Plane MAC} & Type 2 routes distribute MACs via MP-BGP instead of flooding unknown unicast across the entire campus. \\ \tabhline
+      \textbf{3. Host Mobility} & MAC Mobility Extended Community (Sequence Number) tracks roaming terminals—higher sequence wins immediately. \\ \tabhline
+      \textbf{4. ARP Suppression} & Local VTEP caches remote IP$\leftrightarrow$MAC from Type 2 routes and answers local ARP requests locally (eliminates ARP storms). \\ \tabbottomrule
     \end{tabularx}\par
   }
 
@@ -179,10 +179,10 @@
       \hdrstrut\hdrtext{Instance} & \hdrtext{VNI} & \hdrtext{Export RT} & \hdrtext{Import RT} \\
       \textbf{EVPN BD10} & L2 \cmd{1000} & \cmd{213:10}, \textbf{\cmd{313:12}} & \cmd{213:10} (L2 sync) \\ \tabhline
       \textbf{EVPN BD20} & L2 \cmd{2000} & \cmd{213:20}, \textbf{\cmd{313:12}} & \cmd{213:20} (L2 sync) \\ \tabhline
-      \textbf{IP VPN VRF} & L3 \cmd{1020} & (Optional for T5) & \textbf{\cmd{313:12 evpn}} (L3 IRB!) \\ \tabbottomrule
+      \textbf{IP VPN VRF} & L3 \cmd{1020} & (Optional for T5) & \textbf{\cmd{313:12 evpn}} (L3 IRB) \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -192,11 +192,11 @@
 \pageheader[10 EVPN Forward]{BGP EVPN II: Symmetric IRB Forwarding, ARP Suppression \& Lab 2.3 CLI}{Intra-Subnet vs Inter-Subnet Distributed Forwarding, ARP Broadcast Suppression, Host Route Collection \& Complete Lab 2.3 VRP CLI}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeBlue]{Distributed GW Symmetric IRB Inter-Subnet Forwarding Flow}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzEvpnIrb}
+    \hwdiagram{\tikzEvpnIrb}
     \vspace{-4pt}
   \end{center}
 
@@ -206,14 +206,14 @@
     \begin{tabularx}{\linewidth}{M{2.30cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Traffic Flow} & \hdrtext{Exact Encapsulation \& Lookup Sequence} \\
-      \textbf{Same Subnet (L2)} & PC1 $\to$ AGG1 (BD 10): looks up BD 10 MAC table (learned via EVPN Type 2) $\to$ encapsulates with \textbf{L2 VNI 1000} + Outer IP (\cmd{10.0.1.1 $\to$ 10.0.3.3}) $\to$ AGG2 strips VXLAN \& forwards out GE0/0/2.100! \\ \tabhline
-      \textbf{Diff Subnet (L3 IRB)} & PC1 sends to Anycast GW MAC (\cmd{Vbdif10}) $\to$ AGG1 routes in VRF (\cmd{172.16.2.2/32} learned via IRB) $\to$ rewrites inner DMAC to \textbf{AGG2's Router MAC} $\to$ encapsulates with \textbf{L3 VNI 1020} $\to$ AGG2 strips VXLAN, routes in VRF, swaps DMAC to PC3 MAC \& delivers via BD 20! \\ \tabhline
-      \textbf{ARP Suppression} & Enable \cmd{[bd10] arp broadcast-suppress enable} + \cmd{[Vbdif10] arp collect host enable}: AGG1 intercepts ARP Requests and replies directly if remote host IP-MAC exists in EVPN Type 2 cache! \\ \tabbottomrule
+      \textbf{Same Subnet (L2)} & PC1 $\to$ AGG1 (BD 10): looks up BD 10 MAC table (learned via EVPN Type 2) $\to$ encapsulates with \textbf{L2 VNI 1000} + Outer IP (\cmd{10.0.1.1 $\to$ 10.0.3.3}) $\to$ AGG2 strips VXLAN \& forwards out GE0/0/2.100. \\ \tabhline
+      \textbf{Diff Subnet (L3 IRB)} & PC1 sends to Anycast GW MAC (\cmd{Vbdif10}) $\to$ AGG1 routes in VRF (\cmd{172.16.2.2/32} learned via IRB) $\to$ rewrites inner DMAC to \textbf{AGG2's Router MAC} $\to$ encapsulates with \textbf{L3 VNI 1020} $\to$ AGG2 strips VXLAN, routes in VRF, swaps DMAC to PC3 MAC \& delivers via BD 20. \\ \tabhline
+      \textbf{ARP Suppression} & Enable \cmd{[bd10] arp broadcast-suppress enable} + \cmd{[Vbdif10] arp collect host enable}: AGG1 intercepts ARP Requests and replies directly if remote host IP-MAC exists in EVPN Type 2 cache. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[ceeViolet]{Complete Distributed GW BGP EVPN CLI (Lab 2.3 — AGG1)}
   {%
     \hwTabStyle{7.0}{8.9}{1.31}{2.5pt}
@@ -240,4 +240,4 @@
         \cmd{display ip routing-table vpn-instance AGG1\_VPN\_10\_20} \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}

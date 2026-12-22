@@ -5,7 +5,7 @@
 \pageheader[01 Index \& Directory]{Huawei HCIP-Data Center Network V1.0 (H12-893) Field \& Exam Reference Binder}{Clickable 20-Sheet Directory, CloudFabric Lab Hardware Stack (CE8861 / CE6857 / USG6650E), DCN Defaults \& Make Controls}
 
 \noindent
-\begin{minipage}[t]{0.565\textwidth}
+\begin{hwcol}{0.565\textwidth}
   \sectitle[ceeBlue]{Clickable 20-Sheet Directory (Tap Any Row to Jump)}
   {%
     \hwTabStyle{6.8}{8.5}{1.44}{3.0pt}
@@ -34,9 +34,9 @@
       \dirlink{20}{DCN Design/Exam} & Spine-Leaf Oversubscription, Sizing, HA Rules \& Top H12-893 Traps & \dombadge{headerbg}{DESIGN} & \cmd{sec\_dcn\_ops} \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.420\textwidth}
+\begin{hwcol}{0.420\textwidth}
   \sectitle[ceeGreen]{H12-893 V1.0 4-Lab CloudFabric Stack}
   {%
     \hwTabStyle{7.2}{9.2}{1.38}{2.8pt}
@@ -58,11 +58,11 @@
     \begin{tabularx}{\linewidth}{M{3.05cm} L}
       \rowcolor{headerbg}
       \hdrstrut\hdrtext{Technology / Parameter} & \hdrtext{Exact Rule / Default on CloudEngine} \\
-      \textbf{L3 Main-IF Prep} & \cmd{vlan reserved for main-interface 3800 to 3999} before \cmd{undo portswitch}! \\ \tabhline
-      \textbf{M-LAG + OSPF Hold} & \cmd{ospf peer hold-max-cost timer 300000} (240\,s M-LAG Up + 60\,s sync!) \\ \tabhline
-      \textbf{M-LAG VTEP Plan} & \textbf{Shared \cmd{LoopBack0}} (Anycast VTEP) + \textbf{Unique \cmd{LoopBack1}} (RID / DFS)! \\ \tabhline
+      \textbf{L3 Main-IF Prep} & \cmd{vlan reserved for main-interface 3800 to 3999} before \cmd{undo portswitch}. \\ \tabhline
+      \textbf{M-LAG + OSPF Hold} & \cmd{ospf peer hold-max-cost timer 300000} (240\,s M-LAG Up + 60\,s sync) \\ \tabhline
+      \textbf{M-LAG VTEP Plan} & \textbf{Shared \cmd{LoopBack0}} (Anycast VTEP) + \textbf{Unique \cmd{LoopBack1}} (RID / DFS). \\ \tabhline
       \textbf{Cabinet / PoD} & Standard rack = \textbf{42U} ($1\text{U}=4.445$\,cm); ToR vs MoR vs EoR \\ \tabhline
-      \textbf{Server Utilization} & Bare metal: \textbf{5\%--30\%} $\to$ Virtualized cluster: \textbf{$>60\%$!} \\ \tabhline
+      \textbf{Server Utilization} & Bare metal: \textbf{5\%--30\%} $\to$ Virtualized cluster: \textbf{$>60\%$} \\ \tabhline
       \textbf{Telemetry vs SNMP} & Telemetry push: \textbf{$T < 1$\,s} vs SNMP pull: $T > 5$\,min \\ \tabbottomrule
     \end{tabularx}\par
   }
@@ -79,4 +79,4 @@
       \cmd{make png-audit} & Render 150\,DPI PNGs into \cmd{audit\_png/} for visual inspection \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}
+\end{hwcol}

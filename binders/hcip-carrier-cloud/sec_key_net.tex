@@ -8,11 +8,11 @@
 \pageheader[06 Clos \& M-LAG]{Ch 4: Spine-Leaf Clos Underlay \& M-LAG Dual-Homing}{L3 ECMP Spine-Leaf Underlay (OSPF / EBGP), M-LAG DFS/DAD, Hitless ISSU \& CloudEngine VRPv8 CLI}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeGreen]{Spine-Leaf Clos Underlay \& M-LAG Split-Brain Safeguards}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzCcbClosMlag}
+    \hwdiagram{\tikzCcbClosMlag}
     \vspace{-4pt}
   \end{center}
 
@@ -28,9 +28,10 @@
       \textbf{Underlay Routing} & \multicolumn{2}{L}{OSPF Area 0 P2P (single-PoD) or EBGP (multi-PoD: unique ASN/Leaf pair).} \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[wireOrange]{CloudEngine M-LAG DFS, Peer-Link \& DAD CLI}
   {%
     \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
@@ -60,7 +61,7 @@
     \end{tabularx}\par
   }
   \notebox[hybridbg]{withdrawnred}{\trap{Peer-Link Isolation:} \normalfont Traffic arriving across the M-LAG Peer-Link is \textbf{never} forwarded out a dual-homed M-LAG port (unidirectional isolation prevents L2 loops).}
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -70,11 +71,11 @@
 \pageheader[07 VXLAN Core]{Ch 4: VXLAN Encapsulation, Anycast VTEP \& Distributed Gateway}{RFC 7348 MAC-in-UDP (+50B / UDP 4789), 24-Bit VNI (16.7M), Shared LoopBack0 VTEP vs LoopBack1 RID \& CLI}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeGreen]{VXLAN MAC-in-UDP Encapsulation (+50\,B) \& M-LAG Anycast VTEP}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzCcbVxlan}
+    \hwdiagram{\tikzCcbVxlan}
     \vspace{-4pt}
   \end{center}
 
@@ -90,9 +91,10 @@
       \textbf{Distributed GW} & Anycast \cmd{Vbdif} on every Server Leaf eliminates Spine hairpinning \& scales ARP linearly. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[wireOrange]{CloudEngine VXLAN BD, NVE \& Anycast Vbdif CLI}
   {%
     \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
@@ -122,7 +124,7 @@
     \end{tabularx}\par
   }
   \notebox[hybridbg]{withdrawnred}{\trap{Dual LoopBack Rule:} \normalfont On M-LAG Leaf pairs, \cmd{LoopBack0} is \textbf{shared} (Anycast VTEP source), whereas \cmd{LoopBack1} is \textbf{unique} per Leaf (OSPF RID, DFS IP, BGP EVPN peering).}
-\end{minipage}
+\end{hwcol}
 
 \clearpage
 
@@ -132,11 +134,11 @@
 \pageheader[08 EVPN Control]{Ch 4: BGP EVPN Control Plane (Type 2/3/5) \& Symmetric IRB}{MP-BGP EVPN Route Types 2, 3 \& 5, L2 VNI vs L3 VNI Symmetric IRB, ARP Suppression \& CloudEngine CLI}
 
 \noindent
-\begin{minipage}[t]{0.55\textwidth}
+\begin{hwcol}{0.55\textwidth}
   \sectitle[ceeGreen]{BGP EVPN Control Plane (Type 2 / 3 / 5) \& Symmetric IRB}
   \begin{center}
     \vspace{-2pt}
-    \resizebox{\linewidth}{!}{\tikzCcbEvpn}
+    \hwdiagram{\tikzCcbEvpn}
     \vspace{-4pt}
   \end{center}
 
@@ -151,9 +153,10 @@
       \textbf{Type 5} & \textbf{IP Prefix Route} & Advertises external subnets (\cmd{0/0}) from Border Leaf / DCGW. \\ \tabbottomrule
     \end{tabularx}\par
   }
-\end{minipage}%
+
+\end{hwcol}%
 \hfill
-\begin{minipage}[t]{0.435\textwidth}
+\begin{hwcol}{0.435\textwidth}
   \sectitle[wireOrange]{CloudEngine EVPN \& Symmetric IRB VRPv8 CLI}
   {%
     \hwTabStyle{6.9}{8.7}{1.26}{2.4pt}
@@ -183,4 +186,4 @@
     \end{tabularx}\par
   }
   \notebox[hybridbg]{withdrawnred}{\trap{Unique RDs on M-LAG:} \normalfont Assign \textbf{unique RDs} (based on unique \cmd{LoopBack1}) to LeafA and LeafB in an M-LAG pair so Spine RRs reflect both paths instead of hiding one.}
-\end{minipage}
+\end{hwcol}

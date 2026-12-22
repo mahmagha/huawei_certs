@@ -26,7 +26,7 @@
       \draw[hw biarr, headerbg] (ss.south) -- (p1.north);
       \draw[hw biarr, headerbg] (ss.south) -- (p2.north);
 
-      \hwNoteStrip[hw blue]{6.90, 0.28}{13.20cm}{\textbf{Clos Scaling:} Max Spines $\le$ Leaf uplink ports; 3-stage Super-Spine scales seamlessly to 100,000+ servers with fixed hop latency!}
+      \hwNoteStrip[hw blue]{6.90, 0.28}{13.20cm}{\textbf{Clos Scaling:} Max Spines $\le$ Leaf uplink ports; 3-stage Super-Spine scales seamlessly to 100,000+ servers with fixed hop latency}
     \end{tikzpicture}%
   }%
 }
@@ -47,18 +47,18 @@
       \node[hw box, hw red, minimum width=4.85cm, minimum height=1.55cm, align=left] (rl) at (11.05, 1.66)
         {\textbf{3 Critical M-LAG Safeguards:}\\
          1. \textbf{Unidirectional Isolation:}\\
-         \quad Peer-Link Rx $\not\to$ M-LAG Tx (No Loops!)\\
+         \quad Peer-Link Rx $\not\to$ M-LAG Tx (No Loops)\\
          2. \textbf{Peer-Link Down + DAD OK:}\\
          \quad Backup $\to$ \cmd{Error-Down} (Stops Split-Brain)\\
          3. \textbf{Monitor-Link + OSPF Hold 300s:}\\
-         \quad Zero blackhole on uplink fail/recover!};
+         \quad Zero blackhole on uplink fail/recover};
 
       \draw[hw biarr, ceeBlue, line width=0.95pt] ([yshift=0.14cm]la.east) -- node[hw lbl, above=1pt, text=ceeBlue] {Peer-Link} ([yshift=0.14cm]lb.west);
       \draw[hw biarr, withdrawnred, dashed] ([yshift=-0.16cm]la.east) -- node[hw lbl, below=1pt, text=withdrawnred] {DAD (L3)} ([yshift=-0.16cm]lb.west);
       \draw[hw link, ceeGreen!80!black] (la.south) -- (sv.north west);
       \draw[hw link, ceeGreen!80!black] (lb.south) -- (sv.north east);
 
-      \hwNoteStrip[hw blue]{6.90, 0.26}{13.20cm}{\textbf{Hitless Upgrade (ISSU):} Independent control planes allow upgrading Backup first, shifting traffic, then upgrading Master (0 outage)!}
+      \hwNoteStrip[hw blue]{6.90, 0.26}{13.20cm}{\textbf{Hitless Upgrade (ISSU):} Independent control planes allow upgrading Backup first, shifting traffic, then upgrading Master (0 outage)}
     \end{tikzpicture}%
   }%
 }
@@ -79,7 +79,7 @@
       \draw[hw biarr, ceeBlue, line width=0.90pt] (l1.east) -- node[hw lbl, above=1pt, text=ceeBlue] {VXLAN} (sp.west);
       \draw[hw biarr, ceeGreen!80!black, line width=0.90pt] (sp.east) -- node[hw lbl, above=1pt, text=ceeGreen!80!black] {UDP 4789} (l2.west);
 
-      \hwNoteStrip[hw violet]{6.90, 0.34}{13.20cm}{\textbf{CloudEngine CLI Key:} Must enable \cmd{evpn-overlay enable} globally + \cmd{vlan reserved for main-interface} before L3 main-IFs!}
+      \hwNoteStrip[hw violet]{6.90, 0.34}{13.20cm}{\textbf{CloudEngine CLI Key:} Must enable \cmd{evpn-overlay enable} globally + \cmd{vlan reserved for main-interface} before L3 main-IFs}
     \end{tikzpicture}%
   }%
 }
@@ -91,21 +91,21 @@
       \hwPane{0.00, 0.00}{13.80, 3.05}{ceeViolet}{EVPN Active-Active Multi-Homing (10-Byte ESI, Type 1 Aliasing/Mass-Withdraw \& Type 4 DF Election)}
 
       \node[hw dev, hw blue, minimum width=2.35cm, minimum height=0.64cm] (pe1) at (2.10, 2.13) {Leaf1 (DF — Active)\hwSub{ESI: \cmd{0001.0001...}}\hwSub{Forwards BUM to Host}};
-      \node[hw dev, hw aqua, minimum width=2.35cm, minimum height=0.64cm] (pe2) at (2.10, 0.99) {Leaf2 (Non-DF — Active)\hwSub{Same ESI (No Peer-Link!)}\hwSub{Drops BUM to Host}};
+      \node[hw dev, hw aqua, minimum width=2.35cm, minimum height=0.64cm] (pe2) at (2.10, 0.99) {Leaf2 (Non-DF — Active)\hwSub{Same ESI (No Peer-Link)}\hwSub{Drops BUM to Host}};
       \node[hw dev, hw orange, minimum width=1.65cm, minimum height=0.78cm] (sv) at (5.45, 1.56) {Server\hwSub{LACP Bond}};
 
       \node[hw box, hw green, minimum width=6.15cm, minimum height=1.50cm, align=left] (tb) at (10.35, 1.62)
         {\textbf{EVPN Multi-Homing vs M-LAG:}\\
-         $\bullet$ \textbf{No Peer-Link Needed:} Scales to 3+ Leafs (N-way)!\\
+         $\bullet$ \textbf{No Peer-Link Needed:} Scales to 3+ Leafs (N-way).\\
          $\bullet$ \textbf{Type 4 (ES):} Auto-discovers ESI peers $\to$ \textbf{DF Election}\\
-         $\bullet$ \textbf{Type 1 (Per-EVI):} \textbf{Aliasing} (Remote Leaf ECMPs!)\\
-         $\bullet$ \textbf{Type 1 (Per-ES):} \textbf{Mass-Withdraw} on link fail!};
+         $\bullet$ \textbf{Type 1 (Per-EVI):} \textbf{Aliasing} (Remote Leaf ECMPs)\\
+         $\bullet$ \textbf{Type 1 (Per-ES):} \textbf{Mass-Withdraw} on link fail};
 
       \draw[hw link, ceeBlue] (pe1.east) -- (sv.north west);
       \draw[hw link, fiberAqua!85!black] (pe2.east) -- (sv.south west);
       \draw[hw biarr, ceeViolet, dashed] (pe1.south) -- node[hw lbl, left=3.5pt, text=ceeViolet] {Type 4} (pe2.north);
 
-      \hwNoteStrip[hw violet]{6.90, 0.26}{13.20cm}{\textbf{When to Choose:} Use \textbf{M-LAG} for standard 2-Leaf CloudEngine ToRs; use \textbf{EVPN Multi-Homing} for multi-vendor or $>$2-Leaf homing!}
+      \hwNoteStrip[hw violet]{6.90, 0.26}{13.20cm}{\textbf{When to Choose:} Use \textbf{M-LAG} for standard 2-Leaf CloudEngine ToRs; use \textbf{EVPN Multi-Homing} for multi-vendor or $>$2-Leaf homing}
     \end{tikzpicture}%
   }%
 }
@@ -119,17 +119,17 @@
       \node[hw step, hw blue, minimum width=2.85cm, minimum height=1.18cm] (v1) at (1.72, 1.74)
         {\textbf{1. VM1 on Leaf1}\hwSub{Type 2 MAC/IP}\hwSub{Seq = \textbf{0}}\hwSub{Cached on All Leafs}};
       \node[hw step, hw orange, minimum width=2.85cm, minimum height=1.18cm] (v2) at (5.16, 1.74)
-        {\textbf{2. Live Migrate}\hwSub{VM1 Moves $\to$ Leaf2}\hwSub{Sends Gratuitous ARP}\hwSub{(Same IP \& MAC!)}};
+        {\textbf{2. Live Migrate}\hwSub{VM1 Moves $\to$ Leaf2}\hwSub{Sends Gratuitous ARP}\hwSub{(Same IP \& MAC)}};
       \node[hw step, hw violet, minimum width=2.85cm, minimum height=1.18cm] (v3) at (8.60, 1.74)
-        {\textbf{3. Seq Increment}\hwSub{Leaf2 Advertises T2}\hwSub{MAC Mobility \textbf{Seq = 1}}\hwSub{Higher Seq Wins!}};
+        {\textbf{3. Seq Increment}\hwSub{Leaf2 Advertises T2}\hwSub{MAC Mobility \textbf{Seq = 1}}\hwSub{Higher Seq Wins}};
       \node[hw step, hw green, minimum width=2.85cm, minimum height=1.18cm] (v4) at (12.04, 1.74)
-        {\textbf{4. Withdraw Old}\hwSub{Leaf1 Sees Seq 1 $>$ 0}\hwSub{Deletes Stale Entry}\hwSub{Zero Traffic Drop!}};
+        {\textbf{4. Withdraw Old}\hwSub{Leaf1 Sees Seq 1 $>$ 0}\hwSub{Deletes Stale Entry}\hwSub{Zero Traffic Drop}};
 
       \draw[hw arr, ceeBlue] (v1.east) -- (v2.west);
       \draw[hw arr, wireOrange] (v2.east) -- (v3.west);
       \draw[hw arr, ceeViolet] (v3.east) -- (v4.west);
 
-      \hwNoteStrip[hw green]{6.90, 0.36}{13.20cm}{\textbf{ARP Suppression:} \cmd{[bd] arp broadcast-suppress enable} intercepts ARP Requests locally using Type 2 cache (unicast reply, zero VXLAN flood)!}
+      \hwNoteStrip[hw green]{6.90, 0.36}{13.20cm}{\textbf{ARP Suppression:} \cmd{[bd] arp broadcast-suppress enable} intercepts ARP Requests locally using Type 2 cache (unicast reply, zero VXLAN flood)}
     \end{tikzpicture}%
   }%
 }
@@ -147,7 +147,7 @@
       \draw[hw biarr, ceeGreen!80!black, line width=0.95pt] (sl.east) -- node[hw lbl, above=1pt, text=ceeViolet] {EVPN T5 (\cmd{0/0})} node[hw lbl, below=1pt, text=ceeGreen!80!black] {L3 VNI 10000} (bl.west);
       \draw[hw biarr, withdrawnred, line width=0.95pt] (bl.east) -- node[hw lbl, above=1pt, text=withdrawnred] {M-LAG 1 (V1499)} (ar.west);
 
-      \hwNoteStrip[hw orange]{6.90, 0.34}{13.20cm}{\textbf{Border HA:} Deploy a floating \textbf{Best-Effort Route} (\cmd{preference 150}) over dedicated inter-Border \cmd{Vlanif1000} in case one Border uplink dies!}
+      \hwNoteStrip[hw orange]{6.90, 0.34}{13.20cm}{\textbf{Border HA:} Deploy a floating \textbf{Best-Effort Route} (\cmd{preference 150}) over dedicated inter-Border \cmd{Vlanif1000} in case one Border uplink dies}
     \end{tikzpicture}%
   }%
 }
